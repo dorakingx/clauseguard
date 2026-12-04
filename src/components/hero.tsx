@@ -102,7 +102,6 @@ export function SegBar({ clauses, inferred = [], past = false, width = 240 }: { 
   return (
     <span className={`segbar${past ? " past" : ""}`} style={{ width }}>
       <span className="sb-row" aria-hidden="true">
-        {past && <Icon name="clock" size={14} className="sb-clock" />}
         <span className="sb-track">
           {segs.map((s) => (
             <span key={s.k} className={`sb-${s.k}`} style={{ width: `${(s.v / n) * 100}%` }} />
@@ -165,17 +164,15 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
 
 /** The current answer, drawn: a row of slots, one per scenario; a slot fills only when that scenario can order now.
  * Not a padlock (padlocks are verdicts). Empty slots: heavy outline in the muted ink (≥ 6:1). */
-function NowRow({ live, total, recorded }: { live: number; total: number; recorded: number }) {
-  // Each cell is one scenario: filled = can order now; otherwise a small mark says why it is empty
-  // (clock = only a recorded, expired result; dash = never checked).
+function NowRow({ live, total }: { live: number; total: number }) {
+  // One hollow socket per scenario on a borderless tinted track; a socket fills only when that scenario can order now.
+  // No marks inside: the band beside it says why the sockets are empty.
   return (
     <span className="nowtrack" aria-hidden="true">
       <b className="nt-num">{live}/{total}</b>
       <span className="nt-cells">
         {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={i < live ? "nt-cell on" : "nt-cell"}>
-            {i < live ? null : i < live + recorded ? <Icon name="clock" size={16} /> : <span className="nt-dash" />}
-          </span>
+          <span key={i} className={i < live ? "nt-cell on" : "nt-cell"} />
         ))}
       </span>
     </span>
@@ -201,7 +198,7 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
           <span className="sr-only">{live} of {total} </span>
           <span className="sl-txt">Scenarios that can order now</span>
         </h1>
-        <NowRow live={live} total={total} recorded={recorded} />
+        <NowRow live={live} total={total} />
       </div>
       {/* One strip, one slot per scenario: recorded padlocks grouped inside the dashed band; the not-checked
           scenario as an outline lock beside it. A slot would show a live padlock only if that scenario can order now. */}

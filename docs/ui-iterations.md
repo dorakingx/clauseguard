@@ -1365,3 +1365,28 @@ clause-chip history mark (A), "live checks off" line (B), check-page current ste
 | "Not checked" orphan column at 1440 | One line under the band at every width |
 
 Gate: E2E 10/10; 48 shots clean; phone home 46 / 48 words.
+
+| Iteration 56 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4.00 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 4 | 3 | 4.00 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | **3.91** |
+
+First round with both critic means at 4.00 (A: every criterion 4). Same-round agreements: the clocks in the rail read as
+"pending" inside "can order now" and are 9–14 px; clock before each row bar is a third history cue; hero has ~150 px
+dead right and zones not centred; clause chips carry no history marker; mode chips wrap at 320; evidence
+underline is noisy / runs over trailing spaces. Not agreed (left): brand accent on "0/7" (A), band collapse to one
+line (B), trigger line on phones (A), list-card chevron inset (B), injection chips (A).
+
+## Iteration 57 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 56, both critics) | Change |
+|---|---|
+| Rail clocks read as "pending", too small | Rail is purely "now": seven hollow sockets (30 px, 3 px muted ring 6.67 : 1) on a borderless tinted track; no marks |
+| Clock before row bars | Removed (padlock badge + "Recorded:" remain) |
+| Hero unbalanced | Zones centred; the band uses the full right column |
+| Clause chips look current | Recorded chips use the padlock vocabulary's clock badge (PastIcon) |
+| Mode chips wrap at 320 | Icons hidden below 360 px; labels kept in full |
+| Evidence underline noisy | Tint only, no underline or rule |
+
+Gate: E2E 10/10; 48 shots clean; phone first screens ≤ 60.

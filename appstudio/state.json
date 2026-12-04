@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T05:08:39+09:00",
+  "updated": "2026-12-05T05:19:09+09:00",
   "status": "in_progress",
   "headline": {
     "en": "ClauseGuard works locally; the UI loop is at iteration 56 (latest 3.91 lower-of-two, best so far; only aesthetic impact is below 4). A real 5-person recognition test is the remaining way to reach world-class and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
@@ -2177,9 +2177,9 @@
         "file": "home-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 46,
+        "words_first": 48,
         "words_total": 164,
-        "pictures_first": 21,
+        "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2200,9 +2200,9 @@
         "file": "case-match-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 52,
+        "words_first": 56,
         "words_total": 110,
-        "pictures_first": 13,
+        "pictures_first": 10,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2225,7 +2225,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 106,
-        "pictures_first": 16,
+        "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2248,7 +2248,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 108,
-        "pictures_first": 16,
+        "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2269,9 +2269,9 @@
         "file": "case-open-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 123,
-        "words_total": 172,
-        "pictures_first": 9,
+        "words_first": 54,
+        "words_total": 189,
+        "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2294,7 +2294,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 106,
-        "pictures_first": 16,
+        "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2317,7 +2317,7 @@
         "status": 200,
         "words_first": 56,
         "words_total": 106,
-        "pictures_first": 11,
+        "pictures_first": 8,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2340,7 +2340,7 @@
         "status": 200,
         "words_first": 45,
         "words_total": 45,
-        "pictures_first": 10,
+        "pictures_first": 7,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2363,7 +2363,7 @@
         "status": 200,
         "words_first": 48,
         "words_total": 164,
-        "pictures_first": 23,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2386,7 +2386,7 @@
         "status": 200,
         "words_first": 56,
         "words_total": 110,
-        "pictures_first": 14,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2409,7 +2409,7 @@
         "status": 200,
         "words_first": 57,
         "words_total": 106,
-        "pictures_first": 17,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2432,7 +2432,7 @@
         "status": 200,
         "words_first": 60,
         "words_total": 108,
-        "pictures_first": 18,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2455,7 +2455,7 @@
         "status": 200,
         "words_first": 57,
         "words_total": 192,
-        "pictures_first": 17,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2478,7 +2478,7 @@
         "status": 200,
         "words_first": 57,
         "words_total": 106,
-        "pictures_first": 17,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2547,7 +2547,7 @@
         "status": 200,
         "words_first": 106,
         "words_total": 181,
-        "pictures_first": 34,
+        "pictures_first": 23,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2570,7 +2570,7 @@
         "status": 200,
         "words_first": 148,
         "words_total": 253,
-        "pictures_first": 19,
+        "pictures_first": 18,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2593,7 +2593,7 @@
         "status": 200,
         "words_first": 161,
         "words_total": 247,
-        "pictures_first": 21,
+        "pictures_first": 20,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2616,7 +2616,7 @@
         "status": 200,
         "words_first": 138,
         "words_total": 216,
-        "pictures_first": 21,
+        "pictures_first": 20,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2639,7 +2639,7 @@
         "status": 200,
         "words_first": 236,
         "words_total": 333,
-        "pictures_first": 19,
+        "pictures_first": 18,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2662,7 +2662,7 @@
         "status": 200,
         "words_first": 161,
         "words_total": 247,
-        "pictures_first": 21,
+        "pictures_first": 20,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2729,9 +2729,9 @@
         "file": "home-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 46,
+        "words_first": 48,
         "words_total": 164,
-        "pictures_first": 21,
+        "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2752,9 +2752,9 @@
         "file": "case-match-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 52,
+        "words_first": 56,
         "words_total": 110,
-        "pictures_first": 13,
+        "pictures_first": 10,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2777,7 +2777,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 106,
-        "pictures_first": 16,
+        "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2800,7 +2800,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 108,
-        "pictures_first": 16,
+        "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2821,9 +2821,9 @@
         "file": "case-open-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 123,
-        "words_total": 172,
-        "pictures_first": 9,
+        "words_first": 54,
+        "words_total": 189,
+        "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2846,7 +2846,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 106,
-        "pictures_first": 16,
+        "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2869,7 +2869,7 @@
         "status": 200,
         "words_first": 56,
         "words_total": 106,
-        "pictures_first": 11,
+        "pictures_first": 8,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2892,7 +2892,7 @@
         "status": 200,
         "words_first": 45,
         "words_total": 45,
-        "pictures_first": 10,
+        "pictures_first": 7,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2915,7 +2915,7 @@
         "status": 200,
         "words_first": 48,
         "words_total": 164,
-        "pictures_first": 23,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2938,7 +2938,7 @@
         "status": 200,
         "words_first": 56,
         "words_total": 110,
-        "pictures_first": 14,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2961,7 +2961,7 @@
         "status": 200,
         "words_first": 57,
         "words_total": 106,
-        "pictures_first": 17,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2984,7 +2984,7 @@
         "status": 200,
         "words_first": 60,
         "words_total": 108,
-        "pictures_first": 18,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -3007,7 +3007,7 @@
         "status": 200,
         "words_first": 57,
         "words_total": 192,
-        "pictures_first": 17,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -3030,7 +3030,7 @@
         "status": 200,
         "words_first": 57,
         "words_total": 106,
-        "pictures_first": 17,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -3099,7 +3099,7 @@
         "status": 200,
         "words_first": 106,
         "words_total": 181,
-        "pictures_first": 34,
+        "pictures_first": 23,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3122,7 +3122,7 @@
         "status": 200,
         "words_first": 148,
         "words_total": 253,
-        "pictures_first": 19,
+        "pictures_first": 18,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3145,7 +3145,7 @@
         "status": 200,
         "words_first": 161,
         "words_total": 247,
-        "pictures_first": 21,
+        "pictures_first": 20,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3168,7 +3168,7 @@
         "status": 200,
         "words_first": 138,
         "words_total": 216,
-        "pictures_first": 21,
+        "pictures_first": 20,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3191,7 +3191,7 @@
         "status": 200,
         "words_first": 236,
         "words_total": 333,
-        "pictures_first": 19,
+        "pictures_first": 18,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3214,7 +3214,7 @@
         "status": 200,
         "words_first": 161,
         "words_total": 247,
-        "pictures_first": 21,
+        "pictures_first": 20,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3275,7 +3275,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T05:08:39+09:00",
-    "commit": "375c636"
+    "captured": "2026-12-05T05:19:09+09:00",
+    "commit": "52b1b87"
   }
 }
