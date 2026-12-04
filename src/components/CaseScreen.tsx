@@ -255,7 +255,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             {!d || !eff
               ? "Not checked"
               : past === "Recorded"
-                ? <><span className="rec-pre">Recorded:</span> {SHORT_VERDICT[d.verdict]}</>
+                ? `Recorded: ${SHORT_VERDICT[d.verdict]}`
                 : past === "Stale"
                   ? "Stale"
                   : VERDICT_LABEL[d.verdict]}

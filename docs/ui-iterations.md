@@ -1056,3 +1056,32 @@ half empty; check page on its own axis; mode-chip icons vanish at 320 and the ch
 
 Capture metric fix: pictures inside screen-reader-only elements no longer count as covering text (false positive).
 Gate: E2E 10/10; 48 shots clean; phone home 66 / 73 words (the shorter hero lets more rows into the first screen).
+
+| Iteration 43 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3.27 |
+| Critic B | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3.55 |
+| Lower of two | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | **3.27** |
+
+Both critics found "0 lit" spilling out of the hero card at 320 / 390 px — the collision gate missed it because it
+compared text with the card's border box, not its padded content area (gate fixed in iteration 44). Also both: uneven
+slot rhythm (2-2-2-1); counts line wraps away from its "Recorded" tag; hero ends short of the list's right edge; check
+page a small block in a void; the muted "Recorded:" beside a full-ink verdict makes the old verdict the loudest ink.
+
+## Iteration 44 — 2026-12-05 (gate blind spot closed; same-round agreements)
+
+**Gate fix (skill):** the collision metric skipped `aria-hidden` text — but hidden from screen readers is not hidden
+from eyes. The slot row is `aria-hidden`, so "0 lit" spilling out of the hero card passed the gate twice. It now
+checks all visible text against the box's content area. Lesson recorded in the skill tests.
+
+| Finding (round 43, both critics) | Change |
+|---|---|
+| "0 lit" spilled out of the hero at 320 / 390 | Removed (the headline says 0) |
+| Uneven 2-2-2-1 slot rhythm | Seven evenly spaced slots |
+| Counts wrapped away from their tag; counts had no glyphs | Tag on its own line ("Recorded 4 Dec · expired"), then one line of counts with status glyphs |
+| Hero ended short of the list's right edge; check page a small block in a void | Hero spans the content width; check page one centred 560 px column with a full-width card |
+| Muted "Recorded:" next to a full-ink verdict | "Recorded: <verdict>" in one ink (the history colour) |
+| Active stepper "Sign in" drawn filled (B, twice) | Root cause: the header-logo fill rule matched any `.brand` element — scoped to the header |
+| "Would have ordered" toggle styled unlike the others; chips wrapping at 320 | One toggle style; at ≤ 360 px the chip always sits on its own line |
+
+Gate: E2E 10/10; 48 shots clean (with the stricter collision check); phone home 67 words.

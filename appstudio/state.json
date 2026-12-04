@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T03:07:47+09:00",
+  "updated": "2026-12-05T03:17:33+09:00",
   "status": "in_progress",
   "headline": {
     "en": "UI loop running without pause toward world-class (human: don't stop): 43 iterations. Rounds 41–42 tied the best, 3.73 (B 4.09 / 3.91). Iteration 43 draws the zero as seven unlit lock slots (measured 6.0 / 7.1:1) — scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
@@ -1746,6 +1746,11 @@
         "round": 42,
         "label": "#42",
         "mean": 3.73
+      },
+      {
+        "round": 43,
+        "label": "#43",
+        "mean": 3.27
       }
     ],
     "runs": [
@@ -1980,9 +1985,9 @@
         "file": "home-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 66,
-        "words_total": 173,
-        "pictures_first": 19,
+        "words_first": 67,
+        "words_total": 174,
+        "pictures_first": 23,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2026,9 +2031,9 @@
         "file": "case-held-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 49,
+        "words_first": 48,
         "words_total": 102,
-        "pictures_first": 14,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2072,9 +2077,9 @@
         "file": "case-open-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 50,
-        "words_total": 185,
-        "pictures_first": 13,
+        "words_first": 117,
+        "words_total": 166,
+        "pictures_first": 7,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2095,9 +2100,9 @@
         "file": "case-focus-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 49,
+        "words_first": 48,
         "words_total": 102,
-        "pictures_first": 14,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2164,9 +2169,9 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 73,
-        "words_total": 173,
-        "pictures_first": 22,
+        "words_first": 67,
+        "words_total": 174,
+        "pictures_first": 23,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2348,9 +2353,9 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 129,
-        "words_total": 190,
-        "pictures_first": 29,
+        "words_first": 117,
+        "words_total": 191,
+        "pictures_first": 32,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2532,9 +2537,9 @@
         "file": "home-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 66,
-        "words_total": 173,
-        "pictures_first": 19,
+        "words_first": 67,
+        "words_total": 174,
+        "pictures_first": 23,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2578,9 +2583,9 @@
         "file": "case-held-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 49,
+        "words_first": 48,
         "words_total": 102,
-        "pictures_first": 14,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2624,9 +2629,9 @@
         "file": "case-open-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 50,
-        "words_total": 185,
-        "pictures_first": 13,
+        "words_first": 117,
+        "words_total": 166,
+        "pictures_first": 7,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2647,9 +2652,9 @@
         "file": "case-focus-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 49,
+        "words_first": 48,
         "words_total": 102,
-        "pictures_first": 14,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2716,9 +2721,9 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 73,
-        "words_total": 173,
-        "pictures_first": 22,
+        "words_first": 67,
+        "words_total": 174,
+        "pictures_first": 23,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2900,9 +2905,9 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 129,
-        "words_total": 190,
-        "pictures_first": 29,
+        "words_first": 117,
+        "words_total": 191,
+        "pictures_first": 32,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3078,7 +3083,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T03:07:47+09:00",
-    "commit": "594b0d3"
+    "captured": "2026-12-05T03:17:33+09:00",
+    "commit": "e09748c"
   }
 }

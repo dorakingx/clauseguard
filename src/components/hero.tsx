@@ -180,22 +180,23 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
       {/* The answer, drawn: one padlock slot per scenario; a slot lights (brand) only when that scenario can order now. */}
       <ol className="lit-row" aria-hidden="true">
         {marks.map((m, i) => (
-          <li key={i} className={`lit${i < live ? " on" : ""}${i > 0 && marks[i - 1] !== m ? " grp" : ""}`}>
+          <li key={i} className={`lit${i < live ? " on" : ""}`}>
             <HeroLock state="hold" brand size={40} />
           </li>
         ))}
-        <li className="lit-n" aria-hidden="true">{live} lit</li>
       </ol>
-      <p className="hist-line">
+      <div className="hist-block">
         <span className="chip rec-tag">
-          <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""}
+          <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
         </span>
-        {[counts.pass && `${counts.pass} matched`, counts.hold && `${counts.hold} held`, counts.review && `${counts.review} review`].filter(Boolean).map((w) => (
-          <span key={String(w)} className="hl-item">{w}</span>
-        ))}
-        {counts.none > 0 && <span className="hl-nc">{counts.none} not checked</span>}
-        <span className="sr-only">. Recorded results are expired; none can order now.</span>
-      </p>
+        <p className="hist-counts">
+          {counts.pass > 0 && <span><StatusIcon kind="pass" past size={18} /> {counts.pass} matched</span>}
+          {counts.hold > 0 && <span><StatusIcon kind="hold" past size={18} /> {counts.hold} held</span>}
+          {counts.review > 0 && <span><StatusIcon kind="review" past size={18} /> {counts.review} review</span>}
+          {counts.none > 0 && <span className="hc-nc"><StatusIcon kind="none" size={18} /> {counts.none} not checked</span>}
+          <span className="sr-only">. Recorded results are expired; none can order now.</span>
+        </p>
+      </div>
       {children}
     </div>
   );
