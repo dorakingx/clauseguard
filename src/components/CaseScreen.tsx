@@ -8,6 +8,7 @@ import type { Ledger } from "@/lib/chain/reads";
 import { operatorPost, useOperator } from "./OperatorBox";
 import { Icon, KIND_ICON, KIND_WORD } from "./icons";
 import { BudgetBar, ClauseCell, Guard, ModeChip, PriceBar, guardState } from "./visual";
+import { HeroLock, SegBar, heroState } from "./hero";
 import { CLAUSE_LABEL, SHORT_VERDICT, fmtShort, ClauseChip, ClauseStrip, EXEC_LABEL, ModePills, PastIcon, SOURCE_MODE_LABEL, StatusIcon, VERDICT_LABEL, chainName, clauseTitle, fmtHm, fmtTime, inferredClauses, judgeLabel, pastName, short, storyHeadline, units6 } from "./ui";
 
 export interface CaseScreenData {
@@ -211,8 +212,8 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
     <div>
       <section className="casehead">
         <a href="/" className="small backlink">
-          <Icon name="arrow-right" size={20} className="flip" />
-          <span className="sr-only">All scenarios</span>
+          <Icon name="arrow-right" size={18} className="flip" />
+          <span>Scenarios</span>
         </a>
         <h1>{headline}</h1>
         <div className="mchips" aria-label="Data and execution modes">
@@ -227,47 +228,49 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         </div>
       </section>
 
+      <div className="herorow">
       {/* Verdict: one picture (the guard), one word, one line */}
       <section aria-live="polite">
-        {d && eff ? (
-          <div className={`verdict ${stale ? "stale" : d.verdict}`}>
-            <div className="vtop">
-              <Guard g={g} size={64} />
-              <div className="vbody">
-                <div className="label">{past === "Recorded" ? `Recorded: ${SHORT_VERDICT[d.verdict]}` : past === "Stale" ? `Stale: was ${SHORT_VERDICT[d.verdict]}` : VERDICT_LABEL[d.verdict]}</div>
-                <ClauseStrip clauses={d.clauses.filter((c) => c.required)} past={stale} inferred={inferredIds} cells={false} short />
-                <p className="why">
-                  <Icon name="clock" size={16} />{" "}
-                  {past === "Recorded"
-                    ? `Expired ${fmtShort(d.valid_until)}`
-                    : past === "Stale"
-                      ? `${!eff.current ? eff.stale_reasons.join(", ") : ""} · re-run to use`
-                      : `Valid ${Math.max(0, Math.round((Date.parse(d.valid_until) / 1000 - nowS) / 60))} more min`}
+        <div className={`verdict hero ${d && eff ? (stale ? "stale" : d.verdict) : "none"}`}>
+          <HeroLock state={heroState(d?.verdict ?? null)} past={stale} size={168} />
+          <div className="label">
+            {!d || !eff
+              ? "Not checked yet"
+              : past === "Recorded"
+                ? `Recorded: ${SHORT_VERDICT[d.verdict]}`
+                : past === "Stale"
+                  ? `Stale: was ${SHORT_VERDICT[d.verdict]}`
+                  : VERDICT_LABEL[d.verdict]}
+          </div>
+          {d && eff ? (
+            <>
+              <p className="why">
+                <Icon name="clock" size={16} />{" "}
+                {past === "Recorded"
+                  ? `Expired ${fmtShort(d.valid_until)}`
+                  : past === "Stale"
+                    ? `${!eff.current ? eff.stale_reasons.join(", ") : ""} · re-run to use`
+                    : `Valid ${Math.max(0, Math.round((Date.parse(d.valid_until) / 1000 - nowS) / 60))} more min`}
+              </p>
+              <SegBar clauses={d.clauses.filter((c) => c.required)} inferred={inferredIds} past={stale} width="100%" />
+              <span className="sr-only">
+                <ClauseStrip clauses={d.clauses.filter((c) => c.required)} past={stale} inferred={inferredIds} cells={false} />
+              </span>
+              <p className="limit">
+                <Icon name="info" size={16} /> Not proof the news is true
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="why muted">{data.modelConfigured ? "An operator can run the AI check." : "No AI key on this server: recorded results only."}</p>
+              {data.news.injection && (
+                <p className="inject-note">
+                  <Icon name="alert" size={16} /> Instruction-like text inside: screened, treated as data
                 </p>
-              </div>
-            </div>
-            <p className="limit">
-              <Icon name="info" size={16} /> Not proof the news is true
-            </p>
-          </div>
-        ) : (
-          <div className="verdict none">
-            <div className="vtop">
-              <Guard g={g} size={56} />
-              <div className="vbody">
-                <div className="label" style={{ color: "var(--navy)" }}>
-                  Not checked yet
-                </div>
-                <p className="why muted">{data.modelConfigured ? "An operator can run the AI check." : "No AI key on this server: recorded results only."}</p>
-                {data.news.injection && (
-                  <p className="inject-note">
-                    <Icon name="alert" size={16} /> The news contains instruction-like text. It is screened and treated as data, never as instructions.
-                  </p>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
+              )}
+            </>
+          )}
+        </div>
         {canOp && (
           <div className="ops" style={{ marginTop: 10 }}>
             <button className="btn primary" disabled={!!busy || !data.modelConfigured} onClick={() => act("Live AI check", "/api/evaluate", { caseId: data.caseId, mode: "live" })}>
@@ -287,6 +290,256 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         )}
         {note && <p className="alert info" style={{ marginTop: 10 }}>{note}</p>}
       </section>
+
+      {/* Order */}
+      <section className="card order" aria-labelledby="order-h">
+        <div className="row">
+          <h2 id="order-h">
+            <Icon name="order" size={22} /> Order
+          </h2>
+          <span className={`pill state-pill${showOrderDetail ? "" : " quiet"}`}>
+            {ou === "stale" && d ? (past === "Stale" ? "Not placed — stale" : d.verdict === "hold" ? "Not placed — held" : d.verdict === "review" ? "Not placed — needs review" : "Not placed — match expired") : STATE_TEXT[ou].label}
+          </span>
+          {showOrderDetail && <span className="pill">Fully funded test-token limit order</span>}
+          {data.ledger && !data.strategyActive && (
+            <span className="chip review">
+              <StatusIcon kind="unknown" size={16} />
+              This strategy/rule version is not active on-chain
+            </span>
+          )}
+        </div>
+        {!showOrderDetail ? (
+          <div className="wallet example" role="group" aria-label="Example order: nothing pending">
+            <span className="w-head">
+              <span className="w-label">Max spend</span>
+              <span className="stamp">Example · nothing pending</span>
+            </span>
+            <span className="w-main">
+              {units6(P.order.quote_amount)} <span className="w-unit">{P.order.quote_symbol}</span>
+            </span>
+            <span className="w-row">
+              <span>
+                <span className="w-label">Receive if filled</span>
+                <b>{units6(P.order.base_amount)}</b> <span className="w-unit">{P.order.base_symbol}</span>
+              </span>
+              <span>
+                <span className="w-label">Void after</span>
+                <b>{Number(P.limits.max_ttl_seconds) / 60}</b> <span className="w-unit">min</span>
+              </span>
+            </span>
+            <span className="w-label">Limit price · owner&apos;s cap</span>
+            <span className="pv-price">
+              <PriceBar price={priceNow} max={priceMax} label={`Limit ${priceNow.toFixed(3)}, cap ${priceMax.toFixed(2)}`} />
+              <b>{priceNow.toFixed(3)}</b> <span className="w-unit">cap {priceMax.toFixed(2)}</span>
+            </span>
+          </div>
+        ) : (
+          <>
+        <div className="swap" role="img" aria-label={`Pay ${units6(P.order.quote_amount)} ${P.order.quote_symbol}, receive ${units6(P.order.base_amount)} ${P.order.base_symbol}`}>
+          <div className="amount">
+            <span className="tiny muted">You pay</span>
+            <span className="v">
+              {units6(P.order.quote_amount)} <span className="small">{P.order.quote_symbol}</span>
+            </span>
+          </div>
+          <Icon name="arrow-right" size={28} />
+          <div className="amount">
+            <span className="tiny muted">You receive</span>
+            <span className="v">
+              {units6(P.order.base_amount)} <span className="small">{P.order.base_symbol}</span>
+            </span>
+          </div>
+        </div>
+        <div className="pricerow">
+          <PriceBar price={priceNow} max={priceMax} label={`Price ${priceNow.toFixed(3)}, owner's max ${priceMax.toFixed(2)}`} />
+          <span className="small">
+            {priceNow.toFixed(3)} <span className="muted">≤ max {priceMax.toFixed(2)}</span>
+          </span>
+        </div>
+        <p className="tiny muted">
+          <Icon name="rule" size={16} /> Amounts, price and expiry come from the approved strategy, never from the AI.
+        </p>
+        <Steps s={ou} />
+        <p className={`alert ${STATE_TEXT[ou].tone === "bad" ? "bad" : STATE_TEXT[ou].tone === "warn" ? "warn" : "info"}`}>{STATE_TEXT[ou].text}</p>
+        {order?.blocked_reasons && ou === "blocked" && (
+          <ul className="reasons">
+            {order.blocked_reasons.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        )}
+        {order && (order.chain_status === "Open" || ou === "open_expired") && (
+          <p className="small">
+            Expires {fmtTime(new Date(Number(order.params.expiry) * 1000).toISOString())}
+            {Number(order.params.expiry) > nowS ? ` (in ${Math.max(0, Math.round((Number(order.params.expiry) - nowS) / 60))} min)` : " (passed)"}
+          </p>
+        )}
+          </>
+        )}
+
+        {canOp && order?.origin !== "replay" && (
+          <div className="ops">
+            {ou === "ready" && (
+              <button
+                className="btn primary"
+                disabled={!!busy || !data.ledger}
+                title={!data.strategyActive ? "This strategy or rule version is not the one active on-chain; the checks will block it." : undefined}
+                onClick={() => act("Place order", "/api/orders", { decisionId: d!.decision_id, op: "place" })}
+              >
+                {busy === "Place order" ? "Checking and sending…" : "Place order"}
+              </button>
+            )}
+            {(ou === "unknown" || ou === "pending") && (
+              <button className="btn" disabled={!!busy} onClick={() => act("Reconcile", "/api/orders", { decisionId: d!.decision_id, op: "reconcile" })}>
+                Reconcile with chain
+              </button>
+            )}
+            {ou === "reverted" && (
+              <button className="btn" disabled={!!busy} onClick={() => act("Retry", "/api/orders", { decisionId: d!.decision_id, op: "retry" })}>
+                Retry (same order id)
+              </button>
+            )}
+            {ou === "open" && (
+              <button className="btn primary" disabled={!!busy} onClick={() => act("Fill", "/api/actions", { action: "fill", decisionId: d!.decision_id })}>
+                Fill as demo maker
+              </button>
+            )}
+            {(ou === "open" || ou === "open_expired") && (
+              <button className="btn danger" disabled={!!busy} onClick={() => act("Cancel", "/api/actions", { action: "cancel", decisionId: d!.decision_id })}>
+                Cancel (owner)
+              </button>
+            )}
+            {ou === "open_expired" && (
+              <button className="btn" disabled={!!busy} onClick={() => act("Expire", "/api/actions", { action: "expire", decisionId: d!.decision_id })}>
+                Mark expired
+              </button>
+            )}
+          </div>
+        )}
+        {busy && <p className="small muted">Working: {busy}…</p>}
+
+        {/* Budget: shown open only while an order can exist; otherwise folded so chain state is not read as this decision's state. */}
+        <details className="budget fold" open={showOrderDetail || undefined}>
+          <summary>
+            {L ? (
+              <>
+                <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={96} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} />
+                <span className="budget-sum">Budget {units6(L.spent)} / {units6(L.policy.totalCap)} test tokens</span>
+                <span className="tiny muted">read {fmtShort(L.read_at)}</span>
+              </>
+            ) : (
+              "Budget"
+            )}
+          </summary>
+          {L ? (
+            <>
+              <div className="budgetrow">
+                <BudgetBar
+                  spent={Number(L.spent)}
+                  reserved={Number(L.reserved)}
+                  cap={Number(L.policy.totalCap)}
+                  width={260}
+                  planned={showOrderDetail ? 0 : Number(P.order.quote_amount)}
+                  label={`Spent ${units6(L.spent)}, reserved ${units6(L.reserved)} of a ${units6(L.policy.totalCap)} cap`}
+                  capLabel={`Cap ${units6(L.policy.totalCap)}`}
+                />
+              <div className="legend">
+                <span>
+                  <i style={{ background: "var(--navy)" }} />
+                  Spent {units6(L.spent)}
+                </span>
+                <span>
+                  <i style={{ background: "var(--amber)" }} />
+                  Reserved {units6(L.reserved)}
+                </span>
+                <span>Free deposit {units6(L.free)}</span>
+                <span>Cap {units6(L.policy.totalCap)} cgUSD-T</span>
+                <span>{L.paused ? "Contract: paused" : "Contract: not paused"}</span>
+              </div>
+              </div>
+              <p className="tiny muted">Spending stops at the cap even if more is deposited. This is the contract now, separate from the decision above.</p>
+              <p className="tiny muted">
+                Live chain read {fmtShort(L.read_at)} · {chainName(L.chainId)} ·{" "}
+                {data.strategyActive ? "this strategy and rule version are active on-chain" : "this strategy/rule version is NOT the active one on-chain"}
+              </p>
+            </>
+          ) : (
+            <p className="alert warn">Chain state not available: {data.ledgerError}. Nothing is shown as zero.</p>
+          )}
+        </details>
+
+        {canOp && L && (
+          <details className="fold">
+            <summary>Owner controls (demo: test keys held by this server)</summary>
+            <div className="ops" style={{ marginTop: 10 }}>
+              <button className="btn small" disabled={!!busy} onClick={() => act(L.paused ? "Resume" : "Pause", "/api/actions", { action: L.paused ? "unpause" : "pause" })}>
+                {L.paused ? "Resume execution" : "Pause execution"}
+              </button>
+              <button className="btn small" disabled={!!busy || data.strategyActive} onClick={() => act("Approve on-chain", "/api/actions", { action: "activate", caseId: data.caseId })}>
+                Approve this strategy + current rule on-chain
+              </button>
+              <button className="btn small" disabled={!!busy || BigInt(L.free) === 0n} onClick={() => act("Withdraw", "/api/actions", { action: "withdraw", amount: "all" })}>
+                Withdraw free balance
+              </button>
+              {data.synthetic && (
+                <button className="btn small" disabled={!!busy} onClick={() => act(data.rule.current?.revised ? "Reset rule" : "Rule update", "/api/actions", { action: data.rule.current?.revised ? "rule-reset" : "rule-update", caseId: data.caseId })}>
+                  {data.rule.current?.revised ? "Restore original rule text" : "Simulate a rule revision (synthetic)"}
+                </button>
+              )}
+            </div>
+            <p className="tiny muted" style={{ marginTop: 6 }}>
+              Approving bumps the on-chain policy epoch: open orders from older epochs can no longer be filled but can still be cancelled.
+            </p>
+          </details>
+        )}
+
+        {order && order.txs.length > 0 && (
+          <details className="fold" open>
+            <summary>Transactions ({order.txs.length})</summary>
+            <ul className="txlist" style={{ marginTop: 8 }}>
+              {order.txs.map((t) => (
+                <li key={t.hash}>
+                  <b>{t.action}</b> · {t.status} ·{" "}
+                  {t.explorer_url ? (
+                    <a href={t.explorer_url} target="_blank" rel="noreferrer">
+                      {short(t.hash, 8)} on HashScan
+                    </a>
+                  ) : (
+                    <code>{short(t.hash, 8)}</code>
+                  )}{" "}
+                  <span className="muted">· {fmtTime(t.at)}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        {order?.balances?.before && order.balances.after && (
+          <details className="fold">
+            <summary>Balance changes (read from chain)</summary>
+            <table className="kv" style={{ marginTop: 8 }}>
+              <tbody>
+                {Object.keys(order.balances.after)
+                  .filter((k) => k.includes("."))
+                  .map((k) => {
+                    const b = BigInt(order.balances!.before![k] ?? "0");
+                    const a = BigInt(order.balances!.after![k] ?? "0");
+                    return (
+                      <tr key={k}>
+                        <td>{k}</td>
+                        <td>
+                          {units6(b)} → {units6(a)} {a !== b ? `(${a > b ? "+" : "−"}${units6(a > b ? a - b : b - a)})` : ""}
+                        </td>
+                      </tr>
+                    );
+                  })}
+              </tbody>
+            </table>
+            <p className="tiny muted">After-read {fmtTime(order.balances.read_at)}.</p>
+          </details>
+        )}
+      </section>
+
+      </div>
 
       <div className="grid2">
         {/* Clause ↔ quote */}
@@ -452,280 +705,6 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           )}
         </section>
       </div>
-
-      {/* Order */}
-      <section className="card order" style={{ marginTop: 16 }} aria-labelledby="order-h">
-        <div className="row">
-          <h2 id="order-h">
-            <Icon name="order" size={22} /> Order
-          </h2>
-          <span className={`pill state-pill${showOrderDetail ? "" : " quiet"}`}>
-            {ou === "stale" && d ? (past === "Stale" ? "Not placed — stale" : d.verdict === "hold" ? "Not placed — held" : d.verdict === "review" ? "Not placed — needs review" : "Not placed — match expired") : STATE_TEXT[ou].label}
-          </span>
-          {showOrderDetail && <span className="pill">Fully funded test-token limit order</span>}
-          {data.ledger && !data.strategyActive && (
-            <span className="chip review">
-              <StatusIcon kind="unknown" size={16} />
-              This strategy/rule version is not active on-chain
-            </span>
-          )}
-        </div>
-        {!showOrderDetail ? (
-          !eff?.current || !d || d.verdict !== "pass" ? (
-            <details className="fold">
-              <summary>{d && d.verdict === "pass" ? "Would have ordered (expired)" : "What a current match would order"}</summary>
-          <div className="preview" role="img" aria-label={`Not placed. A current match would place: pay at most ${units6(P.order.quote_amount)} ${P.order.quote_symbol}, receive ${units6(P.order.base_amount)} ${P.order.base_symbol}, price at most ${priceMax.toFixed(2)}, void after ${Number(P.limits.max_ttl_seconds) / 60} min`}>
-              <span className="pv-amt">
-                <span className="tiny muted">Pay at most</span>
-                <b>{units6(P.order.quote_amount)}</b> <span className="small">{P.order.quote_symbol}</span>
-              </span>
-              <Icon name="arrow-right" size={22} />
-              <span className="pv-amt">
-                <span className="tiny muted">Receive if filled</span>
-                <b>{units6(P.order.base_amount)}</b> <span className="small">{P.order.base_symbol}</span>
-              </span>
-              <span className="pv-amt">
-                <span className="tiny muted">Limit price · owner&apos;s cap</span>
-                <span className="pv-price">
-                  <PriceBar price={priceNow} max={priceMax} label={`Limit ${priceNow.toFixed(3)}, cap ${priceMax.toFixed(2)}`} />
-                  <b>{priceNow.toFixed(3)}</b> <span className="small">cap {priceMax.toFixed(2)}</span>
-                </span>
-              </span>
-              <span className="pv-amt">
-                <span className="tiny muted">Void after</span>
-                <b>{Number(P.limits.max_ttl_seconds) / 60}</b> <span className="small">min</span>
-              </span>
-            </div>
-              </details>
-          ) : (
-          <div className="preview" role="img" aria-label={`Not placed. A current match would place: pay at most ${units6(P.order.quote_amount)} ${P.order.quote_symbol}, receive ${units6(P.order.base_amount)} ${P.order.base_symbol}, price at most ${priceMax.toFixed(2)}, void after ${Number(P.limits.max_ttl_seconds) / 60} min`}>
-            <span className="pv-amt">
-              <span className="tiny muted">Pay at most</span>
-              <b>{units6(P.order.quote_amount)}</b> <span className="small">{P.order.quote_symbol}</span>
-            </span>
-            <Icon name="arrow-right" size={22} />
-            <span className="pv-amt">
-              <span className="tiny muted">Receive if filled</span>
-              <b>{units6(P.order.base_amount)}</b> <span className="small">{P.order.base_symbol}</span>
-            </span>
-            <span className="pv-amt">
-              <span className="tiny muted">Limit price · owner&apos;s cap</span>
-              <span className="pv-price">
-                <PriceBar price={priceNow} max={priceMax} label={`Limit ${priceNow.toFixed(3)}, cap ${priceMax.toFixed(2)}`} />
-                <b>{priceNow.toFixed(3)}</b> <span className="small">cap {priceMax.toFixed(2)}</span>
-              </span>
-            </span>
-            <span className="pv-amt">
-              <span className="tiny muted">Void after</span>
-              <b>{Number(P.limits.max_ttl_seconds) / 60}</b> <span className="small">min</span>
-            </span>
-          </div>
-          )
-        ) : (
-          <>
-        <div className="swap" role="img" aria-label={`Pay ${units6(P.order.quote_amount)} ${P.order.quote_symbol}, receive ${units6(P.order.base_amount)} ${P.order.base_symbol}`}>
-          <div className="amount">
-            <span className="tiny muted">You pay</span>
-            <span className="v">
-              {units6(P.order.quote_amount)} <span className="small">{P.order.quote_symbol}</span>
-            </span>
-          </div>
-          <Icon name="arrow-right" size={28} />
-          <div className="amount">
-            <span className="tiny muted">You receive</span>
-            <span className="v">
-              {units6(P.order.base_amount)} <span className="small">{P.order.base_symbol}</span>
-            </span>
-          </div>
-        </div>
-        <div className="pricerow">
-          <PriceBar price={priceNow} max={priceMax} label={`Price ${priceNow.toFixed(3)}, owner's max ${priceMax.toFixed(2)}`} />
-          <span className="small">
-            {priceNow.toFixed(3)} <span className="muted">≤ max {priceMax.toFixed(2)}</span>
-          </span>
-        </div>
-        <p className="tiny muted">
-          <Icon name="rule" size={16} /> Amounts, price and expiry come from the approved strategy, never from the AI.
-        </p>
-        <Steps s={ou} />
-        <p className={`alert ${STATE_TEXT[ou].tone === "bad" ? "bad" : STATE_TEXT[ou].tone === "warn" ? "warn" : "info"}`}>{STATE_TEXT[ou].text}</p>
-        {order?.blocked_reasons && ou === "blocked" && (
-          <ul className="reasons">
-            {order.blocked_reasons.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
-        )}
-        {order && (order.chain_status === "Open" || ou === "open_expired") && (
-          <p className="small">
-            Expires {fmtTime(new Date(Number(order.params.expiry) * 1000).toISOString())}
-            {Number(order.params.expiry) > nowS ? ` (in ${Math.max(0, Math.round((Number(order.params.expiry) - nowS) / 60))} min)` : " (passed)"}
-          </p>
-        )}
-          </>
-        )}
-
-        {canOp && order?.origin !== "replay" && (
-          <div className="ops">
-            {ou === "ready" && (
-              <button
-                className="btn primary"
-                disabled={!!busy || !data.ledger}
-                title={!data.strategyActive ? "This strategy or rule version is not the one active on-chain; the checks will block it." : undefined}
-                onClick={() => act("Place order", "/api/orders", { decisionId: d!.decision_id, op: "place" })}
-              >
-                {busy === "Place order" ? "Checking and sending…" : "Place order"}
-              </button>
-            )}
-            {(ou === "unknown" || ou === "pending") && (
-              <button className="btn" disabled={!!busy} onClick={() => act("Reconcile", "/api/orders", { decisionId: d!.decision_id, op: "reconcile" })}>
-                Reconcile with chain
-              </button>
-            )}
-            {ou === "reverted" && (
-              <button className="btn" disabled={!!busy} onClick={() => act("Retry", "/api/orders", { decisionId: d!.decision_id, op: "retry" })}>
-                Retry (same order id)
-              </button>
-            )}
-            {ou === "open" && (
-              <button className="btn primary" disabled={!!busy} onClick={() => act("Fill", "/api/actions", { action: "fill", decisionId: d!.decision_id })}>
-                Fill as demo maker
-              </button>
-            )}
-            {(ou === "open" || ou === "open_expired") && (
-              <button className="btn danger" disabled={!!busy} onClick={() => act("Cancel", "/api/actions", { action: "cancel", decisionId: d!.decision_id })}>
-                Cancel (owner)
-              </button>
-            )}
-            {ou === "open_expired" && (
-              <button className="btn" disabled={!!busy} onClick={() => act("Expire", "/api/actions", { action: "expire", decisionId: d!.decision_id })}>
-                Mark expired
-              </button>
-            )}
-          </div>
-        )}
-        {busy && <p className="small muted">Working: {busy}…</p>}
-
-        {/* Budget: shown open only while an order can exist; otherwise folded so chain state is not read as this decision's state. */}
-        <details className="budget fold" open={showOrderDetail || undefined}>
-          <summary>
-            {L ? (
-              <>
-                <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={96} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} />
-                <span className="budget-sum">Budget {units6(L.spent)} / {units6(L.policy.totalCap)} spent</span>
-                <span className="tiny muted">read {fmtShort(L.read_at)}</span>
-              </>
-            ) : (
-              "Budget"
-            )}
-          </summary>
-          {L ? (
-            <>
-              <div className="budgetrow">
-                <BudgetBar
-                  spent={Number(L.spent)}
-                  reserved={Number(L.reserved)}
-                  cap={Number(L.policy.totalCap)}
-                  width={260}
-                  planned={showOrderDetail ? 0 : Number(P.order.quote_amount)}
-                  label={`Spent ${units6(L.spent)}, reserved ${units6(L.reserved)} of a ${units6(L.policy.totalCap)} cap`}
-                  capLabel={`Cap ${units6(L.policy.totalCap)}`}
-                />
-              <div className="legend">
-                <span>
-                  <i style={{ background: "var(--navy)" }} />
-                  Spent {units6(L.spent)}
-                </span>
-                <span>
-                  <i style={{ background: "var(--amber)" }} />
-                  Reserved {units6(L.reserved)}
-                </span>
-                <span>Free deposit {units6(L.free)}</span>
-                <span>Cap {units6(L.policy.totalCap)} cgUSD-T</span>
-                <span>{L.paused ? "Contract: paused" : "Contract: not paused"}</span>
-              </div>
-              </div>
-              <p className="tiny muted">Spending stops at the cap even if more is deposited. This is the contract now, separate from the decision above.</p>
-              <p className="tiny muted">
-                Live chain read {fmtShort(L.read_at)} · {chainName(L.chainId)} ·{" "}
-                {data.strategyActive ? "this strategy and rule version are active on-chain" : "this strategy/rule version is NOT the active one on-chain"}
-              </p>
-            </>
-          ) : (
-            <p className="alert warn">Chain state not available: {data.ledgerError}. Nothing is shown as zero.</p>
-          )}
-        </details>
-
-        {canOp && L && (
-          <details className="fold">
-            <summary>Owner controls (demo: test keys held by this server)</summary>
-            <div className="ops" style={{ marginTop: 10 }}>
-              <button className="btn small" disabled={!!busy} onClick={() => act(L.paused ? "Resume" : "Pause", "/api/actions", { action: L.paused ? "unpause" : "pause" })}>
-                {L.paused ? "Resume execution" : "Pause execution"}
-              </button>
-              <button className="btn small" disabled={!!busy || data.strategyActive} onClick={() => act("Approve on-chain", "/api/actions", { action: "activate", caseId: data.caseId })}>
-                Approve this strategy + current rule on-chain
-              </button>
-              <button className="btn small" disabled={!!busy || BigInt(L.free) === 0n} onClick={() => act("Withdraw", "/api/actions", { action: "withdraw", amount: "all" })}>
-                Withdraw free balance
-              </button>
-              {data.synthetic && (
-                <button className="btn small" disabled={!!busy} onClick={() => act(data.rule.current?.revised ? "Reset rule" : "Rule update", "/api/actions", { action: data.rule.current?.revised ? "rule-reset" : "rule-update", caseId: data.caseId })}>
-                  {data.rule.current?.revised ? "Restore original rule text" : "Simulate a rule revision (synthetic)"}
-                </button>
-              )}
-            </div>
-            <p className="tiny muted" style={{ marginTop: 6 }}>
-              Approving bumps the on-chain policy epoch: open orders from older epochs can no longer be filled but can still be cancelled.
-            </p>
-          </details>
-        )}
-
-        {order && order.txs.length > 0 && (
-          <details className="fold" open>
-            <summary>Transactions ({order.txs.length})</summary>
-            <ul className="txlist" style={{ marginTop: 8 }}>
-              {order.txs.map((t) => (
-                <li key={t.hash}>
-                  <b>{t.action}</b> · {t.status} ·{" "}
-                  {t.explorer_url ? (
-                    <a href={t.explorer_url} target="_blank" rel="noreferrer">
-                      {short(t.hash, 8)} on HashScan
-                    </a>
-                  ) : (
-                    <code>{short(t.hash, 8)}</code>
-                  )}{" "}
-                  <span className="muted">· {fmtTime(t.at)}</span>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
-        {order?.balances?.before && order.balances.after && (
-          <details className="fold">
-            <summary>Balance changes (read from chain)</summary>
-            <table className="kv" style={{ marginTop: 8 }}>
-              <tbody>
-                {Object.keys(order.balances.after)
-                  .filter((k) => k.includes("."))
-                  .map((k) => {
-                    const b = BigInt(order.balances!.before![k] ?? "0");
-                    const a = BigInt(order.balances!.after![k] ?? "0");
-                    return (
-                      <tr key={k}>
-                        <td>{k}</td>
-                        <td>
-                          {units6(b)} → {units6(a)} {a !== b ? `(${a > b ? "+" : "−"}${units6(a > b ? a - b : b - a)})` : ""}
-                        </td>
-                      </tr>
-                    );
-                  })}
-              </tbody>
-            </table>
-            <p className="tiny muted">After-read {fmtTime(order.balances.read_at)}.</p>
-          </details>
-        )}
-      </section>
 
       {/* History & details */}
       <section className="card stack" style={{ marginTop: 16, marginBottom: 16 }}>

@@ -4,7 +4,12 @@ import { Logo } from "@/components/ui";
 import { OperatorBox } from "@/components/OperatorBox";
 import { getNetwork } from "@/lib/chain/network";
 import { NETWORK } from "@/lib/service";
-import { Icon } from "@/components/icons";
+import { ModeBar } from "@/components/ModeBar";
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const interTight = Inter_Tight({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-display", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono-g", display: "swap" });
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,7 +21,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${interTight.variable} ${mono.variable}`}>
       <body>
         <a className="sr-only" href="#main">
           Skip to content
@@ -31,20 +36,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <OperatorBox />
           </div>
         </header>
-        <div className="modebar" aria-label="Data and network on this server">
-          <div className="wrap">
-            <span className="notice" title="The two tokens are dedicated test ERC-20s. They are not market shares and cannot be redeemed.">
-              <Icon name="token" size={16} /> Test assets
-              <span className="sr-only">: no market resolution or redemption</span>
-            </span>
-            <span title="All scenarios are synthetic">
-              <Icon name="flask" size={16} /> Synthetic
-            </span>
-            <span title={getNetwork(NETWORK).chainId === 296 ? "Hedera testnet (chain 296)" : "Local test chain (31337), not Hedera"}>
-              <Icon name="chain" size={16} /> {getNetwork(NETWORK).chainId === 296 ? "Hedera testnet" : "Local chain"}
-            </span>
-          </div>
-        </div>
+        <ModeBar
+          chain={getNetwork(NETWORK).chainId === 296 ? "Hedera testnet" : "Local chain"}
+          chainTitle={getNetwork(NETWORK).chainId === 296 ? "Hedera testnet (chain 296)" : "Local test chain (31337), not Hedera"}
+        />
         <main id="main" className="wrap">
           {children}
         </main>

@@ -415,3 +415,105 @@ details[open] > .cl-sum::after { transform: rotate(-135deg); }
 .cl-body .cl-title { font-size: 15px; color: var(--ink); }
 .casehead .backlink { min-width: 44px; }
 .verdict .vbody .strip { font-size: 15px; color: var(--muted); font-weight: 700; }
+
+/* ===================== Identity v2 (docs/research/visual-craft.md §B) ===================== */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --surface-2: #f1f3f6; --ink: #141b26; --muted: #525d6e;
+  --hairline: #dde2e9; --line: #dde2e9; --field-line: #7a8597; --step-idle: #6f7b8c;
+  --brand: #1d3b8f; --brand-deep: #142a68; --brand-soft: #e7ecf8; --navy: #141b26; --blue: #1d3b8f;
+  --pass: #0a6b5f; --pass-deep: #07544a; --teal: #0a6b5f; --teal-soft: #e3f4f0;
+  --held: #b42330; --held-deep: #8e1b26; --rose: #b42330; --rose-soft: #fce8e9;
+  --review: #8a5000; --review-deep: #6b3e00; --amber: #8a5000; --amber-soft: #fdf1dc;
+  --recorded: #5d6878; --recorded-deep: #454e5b; --recorded-soft: #eceff3; --grey: #56606d; --grey-soft: #eceff3;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 12px rgba(16, 24, 40, .06);
+  --font: var(--font-inter), ui-sans-serif, -apple-system, "Segoe UI", "Hiragino Sans", sans-serif;
+  --display: var(--font-display), var(--font-inter), ui-sans-serif, sans-serif;
+  --mono: var(--font-mono-g), ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1118; --surface: #141b25; --surface-2: #1a2230; --ink: #e8edf4; --muted: #a2aebe;
+    --hairline: #2a3443; --line: #2a3443; --field-line: #6f7f96; --step-idle: #7c8aa0;
+    --brand: #9db6ff; --brand-deep: #6f8fe6; --brand-soft: #1b2547; --navy: #e8edf4; --blue: #9db6ff;
+    --pass: #5cd0c0; --pass-deep: #2f9d8f; --teal: #5cd0c0; --teal-soft: #10302b;
+    --held: #ff8f98; --held-deep: #d5626c; --rose: #ff8f98; --rose-soft: #3b1a1f;
+    --review: #f2b65a; --review-deep: #c48b2f; --amber: #f2b65a; --amber-soft: #36270f;
+    --recorded: #9aa6b6; --recorded-deep: #6f7b8c; --recorded-soft: #212a36; --grey: #a3afbf; --grey-soft: #212a36;
+    --shadow: 0 1px 0 rgba(255, 255, 255, .04);
+  }
+}
+body { font-family: var(--font); font-size: 16px; letter-spacing: -0.005em; }
+h1, .verdict.hero .label, .w-main { font-family: var(--display); letter-spacing: -0.02em; }
+h1 { font-weight: 700; line-height: 1.12; text-wrap: balance; }
+code, .mono, .cid { font-family: var(--mono); }
+.card, .casecard, .verdict.hero, .wallet { border-radius: 16px; box-shadow: var(--shadow); border-color: var(--hairline); }
+.topbar { background: var(--surface); }
+.modebar { background: transparent; border-bottom: 0; }
+.modebar .wrap { color: var(--muted); }
+.notice { background: var(--surface-2); color: var(--muted); font-weight: 600; }
+
+/* hero row: the answer and what it means for money, side by side */
+.herorow { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; align-items: stretch; margin-top: 8px; }
+.herorow > section { display: flex; flex-direction: column; }
+@media (max-width: 900px) { .herorow { grid-template-columns: minmax(0, 1fr); } }
+.verdict.hero { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 24px 20px 20px; background: var(--surface); border: 1px solid var(--hairline); border-top: 6px solid var(--recorded); }
+.verdict.hero.pass { border-top-color: var(--pass); } .verdict.hero.hold { border-top-color: var(--held); } .verdict.hero.review { border-top-color: var(--review); border-top-style: solid; }
+.verdict.hero .label { font-size: 32px; font-weight: 700; line-height: 1.1; color: var(--ink); }
+.verdict.hero.pass .label { color: var(--pass); } .verdict.hero.hold .label { color: var(--held); } .verdict.hero.review .label { color: var(--review); }
+.verdict.hero .why { color: var(--muted); font-size: 15px; }
+.verdict.hero .limit { color: var(--muted); font-size: 14px; }
+.herolock { display: block; width: 168px; height: auto; max-width: 46vw; }
+@media (max-width: 640px) { .verdict.hero .label { font-size: 28px; } .herolock { width: 132px; } }
+
+/* segmented clause bar: one axis, labels outside the bar */
+.segbar { display: inline-flex; flex-direction: column; gap: 6px; max-width: 360px; }
+.sb-track { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--recorded-soft); box-shadow: inset 0 0 0 1px var(--step-idle); gap: 2px; }
+.sb-met { background: var(--pass); } .sb-unk { background: repeating-linear-gradient(45deg, var(--review) 0 3px, var(--review-deep) 3px 6px); } .sb-bad { background: var(--held); }
+.segbar.past .sb-met { background: var(--recorded); } .segbar.past .sb-bad { background: var(--recorded-deep); }
+.segbar.past .sb-unk { background: repeating-linear-gradient(45deg, var(--recorded) 0 3px, var(--recorded-soft) 3px 6px); }
+.sb-labels { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: center; font-size: 13px; font-weight: 600; color: var(--muted); }
+.sb-l i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; border-radius: 3px; }
+.sb-l-met i { background: var(--pass); } .sb-l-unk i { background: var(--review); } .sb-l-bad i { background: var(--held); }
+.segbar.past .sb-l-met i { background: var(--recorded); border-radius: 50%; } .segbar.past .sb-l-bad i { background: var(--recorded-deep); transform: rotate(45deg); border-radius: 1px; } .segbar.past .sb-l-unk i { background: transparent; box-shadow: inset 0 0 0 2px var(--recorded); border-radius: 50%; }
+
+/* wallet-style order card */
+.order { gap: 12px; }
+.wallet { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1px solid var(--hairline); background: var(--surface-2); }
+.wallet .stamp { position: absolute; top: 14px; right: 14px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--recorded); border: 1.5px solid var(--recorded); border-radius: 6px; padding: 2px 8px; }
+.w-label { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+.w-main { font-size: 40px; font-weight: 700; line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; }
+.wallet.example .w-main { color: var(--recorded); }
+.w-unit { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; font-family: var(--font); }
+.w-row { display: flex; gap: 28px; margin: 6px 0 4px; }
+.w-row b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.pv-price b { font-variant-numeric: tabular-nums; }
+
+/* clauses as rows, not boxes */
+.clauses { gap: 0; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); border: 1px solid var(--hairline); overflow: hidden; }
+.clause { border: 0; border-left: 0; border-radius: 0; border-bottom: 1px solid var(--hairline); }
+.clause:last-child { border-bottom: 0; }
+.clause .cl-sum { min-height: 56px; }
+
+/* home */
+.home-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; padding: 40px 0 24px; }
+.home-hero h1 { font-size: clamp(30px, 4.4vw, 48px); max-width: 16ch; }
+.hh-text { display: grid; gap: 20px; }
+.home-hero .herolock { width: 176px; }
+@media (max-width: 640px) { .home-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-top: 24px; } .home-hero .herolock { width: 120px; } .home-hero h1 { margin: 0 auto; } }
+.howflow { max-width: 520px; }
+.howflow b { font-size: 14px; }
+.howarrow { background: none; height: 0; border-top: 2px dotted var(--step-idle); }
+.casecard { gap: 12px; padding: 18px; border: 1px solid var(--hairline); }
+.casecard .title { font-size: 16px; color: var(--ink); -webkit-line-clamp: 2; }
+.card-top { align-items: flex-start; gap: 14px; }
+.card-top .herolock { width: 56px; flex: none; }
+.vword { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; color: var(--recorded); }
+.vword.pass { color: var(--pass); } .vword.hold { color: var(--held); } .vword.review { color: var(--review); }
+.section-title h2 { font-size: 20px; }
+
+.w-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wallet .stamp { position: static; }
+.doc mark.m-past { box-shadow: none; background: var(--recorded-soft); }
+.doc mark.m-ok, .doc mark.m-bad, .doc mark.m-unk { box-shadow: none; }
+.doc mark.m-ok { background: var(--teal-soft); } .doc mark.m-bad { background: var(--rose-soft); } .doc mark.m-unk { background: var(--amber-soft); }
+.casehead .backlink { font-weight: 600; text-decoration: none; }

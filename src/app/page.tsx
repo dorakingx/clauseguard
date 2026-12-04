@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { loadCase } from "@/lib/sources/cases";
 import { caseSummaries, currentEffective } from "@/lib/service";
-import { ClauseStrip, NotCheckedChip, VerdictChip, fmtShort, inferredClauses, pastName, storyHeadline } from "@/components/ui";
+import { ClauseStrip, NotCheckedChip, SHORT_VERDICT, inferredClauses, storyHeadline } from "@/components/ui";
 import { Icon, type IconName } from "@/components/icons";
-import { ClauseCell, Guard, guardState } from "@/components/visual";
+import { HeroLock, SegBar, heroState } from "@/components/hero";
 import { screenForInjection } from "@/lib/core/aggregate";
 
 export const dynamic = "force-dynamic";
@@ -30,20 +30,22 @@ export default function Home() {
   const groups = [...new Set(rows.map((r) => r.s.manifest.group))];
   return (
     <>
-      <section className="hero">
-        <h1>Check the clause. Guard the order.</h1>
-        <ol className="howflow" aria-label="How it works">
-          {HOW.map((h, i) => (
-            <li key={h.word}>
-              <span className={`howicon ${h.tone}`}>
-                <Icon name={h.icon} size={28} />
-              </span>
-              <b>{h.word}</b>
-              <span className="small muted">{h.sub}</span>
-              {i < HOW.length - 1 && <span className="howarrow" aria-hidden="true" />}
-            </li>
-          ))}
-        </ol>
+      <section className="hero home-hero">
+        <HeroLock state="pass" brand size={176} />
+        <div className="hh-text">
+          <h1>Check the clause. Guard the order.</h1>
+          <ol className="howflow" aria-label="How it works">
+            {HOW.map((h, i) => (
+              <li key={h.word}>
+                <span className={`howicon ${h.tone}`}>
+                  <Icon name={h.icon} size={24} />
+                </span>
+                <b>{h.word}</b>
+                {i < HOW.length - 1 && <span className="howarrow" aria-hidden="true" />}
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       {groups.map((g) => (
@@ -58,16 +60,18 @@ export default function Home() {
               .map(({ s, c, eff }) => (
                 <Link key={s.manifest.case_id} href={`/case/${s.manifest.case_id}`} className="casecard">
                   <span className="card-top">
-                    <Guard g={guardState(s.latest?.decision.verdict ?? null, !!eff?.current, eff && !eff.current ? pastName(s.latest!.origin, eff.stale_reasons) : null)} size={48} />
+                    <HeroLock state={heroState(s.latest?.decision.verdict ?? null)} past={!!s.latest && !!eff && !eff.current} size={56} />
                     <span className="card-head">
                       {s.latest && eff ? (
-                        <VerdictChip verdict={s.latest.decision.verdict} stale={!eff.current} past={eff.current ? "Stale" : pastName(s.latest.origin, eff.stale_reasons)} plain />
+                        <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>
+                          {SHORT_VERDICT[s.latest.decision.verdict]}
+                        </span>
                       ) : (
                         <NotCheckedChip />
                       )}
+                      <span className="title">{storyHeadline(c.news.text)}</span>
                     </span>
                   </span>
-                  <span className="title">{storyHeadline(c.news.text)}</span>
                   {screenForInjection(c.news.text) && (
                     <span className="inject-note tiny">
                       <Icon name="alert" size={16} /> Instruction-like text inside: screened as data
@@ -77,16 +81,13 @@ export default function Home() {
                   <span className="card-foot">
                     {s.latest && eff ? (
                       <>
-                        <span className="cells-row">
-                          {(() => {
-                            const kinds = Object.fromEntries(c.policy.clauses.map((x) => [x.id, x.kind]));
-                            const inf = inferredClauses(s.latest!.decision.clauses, kinds, c.news.published_at);
-                            return s.latest!.decision.clauses
-                              .filter((x) => x.required)
-                              .map((x) => <ClauseCell key={x.clause_id} c={{ clause_id: x.clause_id, kind: kinds[x.clause_id] ?? "", status: x.status, inferred: inf.includes(x.clause_id) }} past={!eff.current} size={30} caption />);
-                          })()}
-                        </span>
-                        <span className="card-count">
+                        <SegBar
+                          clauses={s.latest.decision.clauses.filter((x) => x.required)}
+                          inferred={inferredClauses(s.latest.decision.clauses, Object.fromEntries(c.policy.clauses.map((x) => [x.id, x.kind])), c.news.published_at)}
+                          past={!eff.current}
+                          width="100%"
+                        />
+                        <span className="sr-only">
                           <ClauseStrip
                             clauses={s.latest.decision.clauses.filter((x) => x.required)}
                             past={!eff.current}

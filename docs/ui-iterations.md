@@ -327,3 +327,36 @@ Structural simplification, words first-screen (phone, visible, measured by captu
 - Clause rows: every row starts folded (pictogram + kind + status); the "Needs:" wording, quote and reason open on tap.
 - Home: no lead paragraph and no publisher line; card count "2/5 met"; meta "Replay · expired".
 Not re-scored by critics yet. E2E 10/10 (header test now checks the short chip and the full footer sentence).
+
+| Iteration 13 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Mean | First-5-s impact |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3.1 | 2 |
+| Critic B | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 3 | 3 | 3 | 3.1 | 2 |
+| Lower of two | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | **3.0** | **2** |
+
+Simplification lifted Q10 to 3. Both critics: aesthetic impact 2/5 — no focal point (all-grey recorded cards),
+too many tiny icon tiles, no colour or depth moment, generic layout with dead space on desktop.
+
+## Iteration 14 — 2026-12-05 (human: "research world-class apps and design literature; keep improving until that
+level; icons and illustrations over text; only what is needed; overwhelming at first sight")
+
+Research added: `docs/research/aesthetics.md` (first-impression and aesthetics literature: Lindgaard 2006, Tuch 2012,
+Reinecke & Gajos 2014, aesthetic-usability effect, Rams, Laws of UX, Refactoring UI, Apple HIG, Material 3
+Expressive) and `docs/research/visual-craft.md` (17 products: Linear, Stripe, Geist, Apple Wallet/HIG, Apple Design
+Awards, Wise, Monzo, Robinhood, Duolingo, Airbnb, Raycast, Phantom, Family). Skill: rubric Q11 "Aesthetic impact
+(first 5 s)" with anchors, caps and a 7-step critic procedure (`visual-first.md` §5).
+
+Structural change — **visual identity v2**:
+- One hero object: a 2.5D padlock (face, side extrusion, highlight band, floor shadow; shape carries the verdict;
+  colour only when current; greyscale + clock badge for history) at 168 px, verdict word in display type.
+- Verdict and order side by side (hero row) on desktop; clauses and evidence below.
+- Wallet-style order card: "Max spend 50" as the primary field, receive / void after, limit-vs-cap bullet bar,
+  stamped "Example · nothing pending" whenever no current match exists.
+- Segmented clause bar (met / unclear / not met, labels outside, shapes differ in history) replaces 25 tiny tiles on
+  home cards and the count text in the verdict.
+- Inter + Inter Tight + JetBrains Mono (Google Fonts via next/font); palette refined to brand + 4 semantic hues at
+  matched lightness (measured AA); cards 16 px radius + one soft shadow; clauses as rows in one container.
+- Home hero: brand-coloured padlock illustration + 4-step flow; cards: small 2.5D padlock, verdict word, headline,
+  segmented bar.
+- Mode bar is page-aware ("Your text · Live model" on the check page).
+- Phone first-screen words: 52–57 on home and case pages (was 58–69).

@@ -25,8 +25,9 @@ test("first visit: samples are visible without wallet or sign-in, with honest la
   await expect(page.locator(".mchip", { hasText: "Replay" })).toBeVisible();
   await expect(page.locator(".modebar", { hasText: "Synthetic" })).toBeVisible();
   // A recorded (expired) match never shows a live-looking order: the preview is folded and says so.
-  await expect(page.getByText(/Would have ordered \(expired\)|What a current match would order/)).toBeVisible();
-  await expect(page.locator(".preview", { hasText: "Pay at most" })).toBeHidden();
+  // A recorded (expired) match never shows a live-looking order: the order card is an example and says so.
+  await expect(page.locator(".wallet.example .stamp")).toHaveText(/Example · nothing pending/);
+  await expect(page.locator(".swap")).toHaveCount(0);
   await expect(page.locator(".order .state-pill")).toHaveText(/Not placed — (recorded replay|needs a current match|match expired)/);
   // An expired recorded decision never shows a live verdict name or pass colour.
   if ((await page.locator(".verdict.stale").count()) > 0) {
@@ -182,7 +183,7 @@ test("phone width: no horizontal scroll and each quote sits under its clause", a
     await page.setViewportSize({ width: w, height: 800 });
     for (const u of ["/", "/case/dev-A-normal", "/check"]) {
       await page.goto(u);
-      const wide = await page.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5).length);
+      const wide = await page.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => !e.closest(".sr-only") && e.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5).length);
       expect(wide, `${u} at ${w}px`).toBe(0);
       // WCAG 2.5.8: non-inline controls are at least 24 px in both directions (skip link excepted while hidden).
       const small = await page.evaluate(() =>

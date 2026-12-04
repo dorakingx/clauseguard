@@ -1,0 +1,102 @@
+/**
+ * The one hero object: a 2.5D padlock (front face, darker side extrusion, one highlight band, soft floor shadow).
+ * Shape carries the verdict (open + check / shut + cross / dashed + question / ring = not checked);
+ * colour only on a CURRENT verdict — history is greyscale with a clock badge (docs/ui-visual-language.md).
+ */
+import type { ClauseStatus, Verdict } from "@/lib/core/types";
+
+export type HeroState = "pass" | "hold" | "review" | "none";
+
+const TONE: Record<HeroState | "past" | "brand", { face: string; side: string; glyph: string }> = {
+  brand: { face: "var(--brand)", side: "var(--brand-deep)", glyph: "var(--surface)" },
+  pass: { face: "var(--pass)", side: "var(--pass-deep)", glyph: "var(--surface)" },
+  hold: { face: "var(--held)", side: "var(--held-deep)", glyph: "var(--surface)" },
+  review: { face: "var(--review)", side: "var(--review-deep)", glyph: "var(--surface)" },
+  none: { face: "var(--recorded-soft)", side: "var(--hairline)", glyph: "var(--recorded)" },
+  past: { face: "var(--recorded)", side: "var(--recorded-deep)", glyph: "var(--surface)" },
+};
+
+export function HeroLock({ state, past = false, size = 160, title, brand = false }: { state: HeroState; past?: boolean; size?: number; title?: string; brand?: boolean }) {
+  const t = TONE[brand ? "brand" : past && state !== "none" ? "past" : state];
+  const open = state === "pass";
+  const dashed = state === "review" || state === "none";
+  return (
+    <svg className={`herolock ${brand ? "brand" : past ? "past" : state}`} width={size} height={size} viewBox="0 0 200 200" role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
+      {/* floor shadow */}
+      <ellipse cx="100" cy="182" rx="58" ry="9" fill="var(--ink)" opacity="0.10" />
+      {/* shackle: open = lifted and swung right; shut = seated */}
+      <g transform={open ? "translate(18 -14) rotate(14 128 62)" : undefined}>
+        <path
+          d="M62 92 V64 a38 38 0 0 1 76 0 V92"
+          fill="none"
+          stroke={state === "none" ? "var(--recorded)" : t.side}
+          strokeWidth="16"
+          strokeLinecap="round"
+          strokeDasharray={state === "none" ? "10 10" : undefined}
+        />
+        <path d="M62 92 V64 a38 38 0 0 1 76 0 V92" fill="none" stroke="var(--surface)" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" transform="translate(-3 -2)" />
+      </g>
+      {/* body: side extrusion then face */}
+      <rect x="40" y="88" width="126" height="92" rx="24" fill={t.side} />
+      <rect x="34" y="82" width="126" height="92" rx="24" fill={t.face} stroke={dashed ? t.glyph : "none"} strokeWidth={dashed ? 4 : 0} strokeDasharray={dashed ? "10 8" : undefined} />
+      {/* highlight band */}
+      <rect x="46" y="90" width="102" height="14" rx="7" fill="var(--surface)" opacity="0.28" />
+      {/* state glyph in the keyhole */}
+      <g transform="translate(97 128)" stroke={t.glyph} strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" fill="none">
+        {state === "pass" && <path d="M-22 0 l14 14 l30 -30" />}
+        {state === "hold" && <path d="M-17 -17 l34 34 M17 -17 l-34 34" />}
+        {state === "review" && (
+          <>
+            <path d="M-11 -10 a12 12 0 1 1 16 11 c-4 2 -5 5 -5 9" />
+            <circle cx="0" cy="24" r="2.5" fill={t.glyph} />
+          </>
+        )}
+        {state === "none" && <circle cx="0" cy="0" r="14" strokeWidth="6" />}
+      </g>
+      {/* history badge */}
+      {past && state !== "none" && (
+        <g transform="translate(158 160)">
+          <circle r="22" fill="var(--surface)" />
+          <circle r="16" fill="none" stroke="var(--recorded)" strokeWidth="5" />
+          <path d="M0 -8 V0 L6 5" stroke="var(--recorded)" strokeWidth="5" strokeLinecap="round" fill="none" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/** One axis, one bar: how the clauses came out. Segments are labelled outside the bar (never colour alone). */
+export function SegBar({ clauses, inferred = [], past = false, width = 240 }: { clauses: { clause_id: string; status: ClauseStatus }[]; inferred?: string[]; past?: boolean; width?: number | string }) {
+  const n = clauses.length || 1;
+  const met = clauses.filter((c) => c.status === "satisfied" && !inferred.includes(c.clause_id)).length;
+  const inf = clauses.filter((c) => c.status === "satisfied" && inferred.includes(c.clause_id)).length;
+  const bad = clauses.filter((c) => c.status === "not_satisfied").length;
+  const unk = clauses.length - met - inf - bad;
+  const segs = [
+    { k: "met", v: met, label: `${met} met` },
+    { k: "unk", v: unk + inf, label: `${unk + inf} unclear` },
+    { k: "bad", v: bad, label: `${bad} not met` },
+  ].filter((s) => s.v > 0);
+  return (
+    <span className={`segbar${past ? " past" : ""}`} style={{ width }}>
+      <span className="sb-track" aria-hidden="true">
+        {segs.map((s) => (
+          <span key={s.k} className={`sb-${s.k}`} style={{ width: `${(s.v / n) * 100}%` }} />
+        ))}
+      </span>
+      <span className="sb-labels">
+        {segs.map((s) => (
+          <span key={s.k} className={`sb-l sb-l-${s.k}`}>
+            <i aria-hidden="true" />
+            {s.label}
+          </span>
+        ))}
+        <span className="sr-only"> of {clauses.length} clauses{inf ? `, ${inf} inferred` : ""}</span>
+      </span>
+    </span>
+  );
+}
+
+export function heroState(verdict: Verdict | null): HeroState {
+  return verdict ?? "none";
+}
