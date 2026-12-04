@@ -594,7 +594,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                       <ClauseCell c={{ clause_id: pc.id, kind: pc.kind, status: c?.status ?? null, inferred }} past={stale} size={34} mark={false} />
                       <span className="cl-head">
                         <span className="cl-id">
-                          {KIND_WORD[pc.kind] ?? pc.kind} <span className="cid">{pc.id}</span>
+                          {KIND_WORD[pc.kind] ?? pc.kind}
                           {pc.required ? "" : " · optional"}
                           {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : null}
                         </span>
@@ -603,7 +603,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                     </summary>
                     <div className="cl-body">
                       <p className="cl-title">
-                        <span className="needs">Needs:</span> {title}
+                        <span className="cid">{pc.id}</span> <span className="needs">Needs:</span> {title}
                       </p>
                       {rest && <p className="small muted cl-full">{rest.charAt(0).toUpperCase() + rest.slice(1)}</p>}
                       {inferred && (
@@ -664,14 +664,14 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         <section className="card stack histcard">
           <h2>History and details</h2>
           {data.decisions.length === 0 && <p className="small muted">No recorded decision yet.</p>}
-          {data.decisions.length > 1 && (
+          {data.decisions.length >= 1 && (
             <ul className="history">
               {data.decisions.map((x, i) => (
                 <li key={x.decision.decision_id}>
                   <button className="linkbtn" onClick={() => setSel(i)} aria-current={i === sel}>
                     Checked {fmtShort(x.decision.evaluated_at)}
                   </button>
-                  {x.effective.current ? (
+                  {data.decisions.length === 1 ? null : x.effective.current ? (
                     <span className={`chip ${x.decision.verdict}`}>
                       <StatusIcon kind={x.decision.verdict} size={16} />
                       {VERDICT_LABEL[x.decision.verdict]}

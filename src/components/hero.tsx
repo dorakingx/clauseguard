@@ -6,6 +6,7 @@
 import type { ClauseStatus, Verdict } from "@/lib/core/types";
 import { StatusIcon } from "./ui";
 import { Icon } from "./icons";
+import type { ReactNode } from "react";
 
 export type HeroState = "pass" | "hold" | "review" | "none";
 
@@ -38,26 +39,23 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
   return (
     <svg className={`herolock ${brand ? "brand" : past ? "past" : state}`} width={size} height={size} viewBox="0 0 200 200" role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
       {/* floor shadow */}
-      <ellipse cx="100" cy="182" rx="58" ry="9" fill="var(--ink)" opacity="0.10" />
       {/* shackle: open = lifted and swung right; shut = seated */}
-      {(brand || state !== "none") && (
       <g transform={open ? "translate(18 -14) rotate(14 128 62)" : undefined}>
         <path
           d="M62 92 V64 a38 38 0 0 1 76 0 V92"
           fill="none"
-          stroke={state === "none" ? "var(--recorded)" : past ? t.face : t.side}
-          strokeWidth="16"
+          stroke={state === "none" ? "var(--step-idle)" : past ? t.face : t.side}
+          strokeWidth={state === "none" ? 10 : 16}
           strokeLinecap={past && state !== "none" ? "butt" : "round"}
           strokeDasharray={past && state !== "none" ? "34 13.8" : undefined}
         />
-        <path d="M62 92 V64 a38 38 0 0 1 76 0 V92" fill="none" stroke="var(--surface)" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" transform="translate(-3 -2)" />
+        {state !== "none" && <path d="M62 92 V64 a38 38 0 0 1 76 0 V92" fill="none" stroke="var(--surface)" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" transform="translate(-3 -2)" />}
       </g>
-      )}
       {/* body: side extrusion then face */}
-      <rect x="40" y="88" width="126" height="92" rx="24" fill={t.side} />
-      <rect x="34" y="82" width="126" height="92" rx="24" fill={t.face} stroke={outlined ? "var(--step-idle)" : "none"} strokeWidth={outlined ? 4 : 0} />
+      {!outlined && <rect x="40" y="88" width="126" height="92" rx="24" fill={t.side} />}
+      <rect x="34" y="82" width="126" height="92" rx="24" fill={outlined ? "var(--surface)" : t.face} stroke={outlined ? "var(--step-idle)" : "none"} strokeWidth={outlined ? 10 : 0} />
       {/* highlight band */}
-      <rect x="46" y="90" width="102" height="14" rx="7" fill="var(--surface)" opacity="0.28" />
+      {!outlined && <rect x="46" y="90" width="102" height="14" rx="7" fill="var(--surface)" opacity="0.28" />}
       {/* state glyph in the keyhole */}
       <g transform="translate(97 128)" stroke={t.glyph} strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" fill="none">
         {brand && (
@@ -74,7 +72,7 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
             <circle cx="0" cy="24" r="2.5" fill={t.glyph} />
           </>
         )}
-        {!brand && state === "none" && <circle cx="0" cy="0" r="14" strokeWidth="6" />}
+        {!brand && state === "none" && <path d="M-16 0 H16" stroke="var(--step-idle)" strokeWidth="10" />}
       </g>
       {/* history badge */}
       {past && state !== "none" && (
@@ -162,49 +160,35 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
   );
 }
 
-/** Home focal mass = the answer, drawn: one hero card with the sentence that matters and one padlock per scenario,
- * grouped under captions that say what they are ("Recorded", "Not checked"), so no ticked padlock reads as current. */
-export function Summary({ counts, live }: { counts: { pass: number; hold: number; review: number; none: number }; live: number }) {
+/** Home focal mass = the answer, drawn: one slot per scenario. A slot fills (brand colour) only when that scenario
+ * can order now — so "0 of 7" is seven empty slots. Inside each slot sits its recorded padlock, grey and small. */
+export function Summary({ counts, live, children }: { counts: { pass: number; hold: number; review: number; none: number }; live: number; children?: ReactNode }) {
   const total = counts.pass + counts.hold + counts.review + counts.none;
-  const rec: ("pass" | "hold" | "review")[] = [
-    ...Array<"pass">(counts.pass).fill("pass"),
-    ...Array<"hold">(counts.hold).fill("hold"),
-    ...Array<"review">(counts.review).fill("review"),
+  const slots: { k: HeroState; past: boolean }[] = [
+    ...Array.from({ length: counts.pass }, () => ({ k: "pass" as const, past: !live })),
+    ...Array.from({ length: counts.hold }, () => ({ k: "hold" as const, past: !live })),
+    ...Array.from({ length: counts.review }, () => ({ k: "review" as const, past: !live })),
+    ...Array.from({ length: counts.none }, () => ({ k: "none" as const, past: false })),
   ];
-  const words: string[] = [];
-  if (counts.pass) words.push(`${counts.pass} matched`);
-  if (counts.hold) words.push(`${counts.hold} held`);
-  if (counts.review) words.push(`${counts.review} review`);
+  const recorded = counts.pass + counts.hold + counts.review - live;
   return (
     <div className="summary">
       <h1 className="sum-lead">
         <b>{live}</b> of {total} scenarios can order now
       </h1>
-      <div className="tally">
-        {rec.length > 0 && (
-          <figure className="tg tg-rec">
-            <figcaption>
-              <Icon name="clock" size={16} /> {live ? "Results" : "Recorded"} · {rec.length}
-            </figcaption>
-            <span className="tg-locks" aria-hidden="true">
-              {rec.map((k, i) => (
-                <HeroLock key={i} state={k} past={!live} size={48} />
-              ))}
-            </span>
-            <span className="tg-word">{words.join(" · ")}</span>
-          </figure>
-        )}
-        {counts.none > 0 && (
-          <figure className="tg tg-none">
-            <figcaption>Not checked · {counts.none}</figcaption>
-            <span className="tg-locks" aria-hidden="true">
-              {Array.from({ length: counts.none }, (_, i) => (
-                <HeroLock key={i} state="none" size={48} />
-              ))}
-            </span>
-          </figure>
-        )}
-      </div>
+      <ol className="slots" aria-label={`${recorded} recorded and expired${counts.none ? `, ${counts.none} not checked` : ""}, ${live} live`}>
+        {slots.map((x, i) => (
+          <li key={i} className={`slot${i < live ? " on" : ""}`}>
+            <HeroLock state={x.k} past={x.past} size={40} />
+          </li>
+        ))}
+      </ol>
+      <p className="sum-cap">
+        <span className="chip past rec-tag">
+          <Icon name="clock" size={14} /> Recorded · {recorded}
+        </span>
+      </p>
+      {children}
     </div>
   );
 }

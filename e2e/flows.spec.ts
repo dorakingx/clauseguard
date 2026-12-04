@@ -35,7 +35,7 @@ test("first visit: samples are visible without wallet or sign-in, with honest la
     await expect(page.locator(".clauses .chip.satisfied")).toHaveCount(0);
     // The history row for the shown decision uses the same state name as the verdict box.
     const name = (await page.locator(".verdict .why").count()) && ((await page.locator(".verdict .why").textContent()) ?? "").includes("was ") ? "Stale" : "Recorded";
-    if ((await page.locator(".history li").count()) > 0) await expect(page.locator(".history li").first().locator(".chip")).toContainText(`${name}:`);
+    if ((await page.locator(".history li .chip").count()) > 0) await expect(page.locator(".history li").first().locator(".chip")).toContainText(`${name}:`);
   }
   // Public viewers get no money or model controls.
   await expect(page.getByRole("button", { name: "Place order" })).toHaveCount(0);

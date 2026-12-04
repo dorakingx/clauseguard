@@ -63,11 +63,11 @@ export default function CheckPage() {
       </ol>
       {!op && (
         <div className="gatecard">
-          <p>The AI check costs money: operator only.</p>
+          <p>Paid AI check: operator only.</p>
           <button type="button" className="btn primary" onClick={() => window.dispatchEvent(new Event("cg-open-signin"))}>
             <Icon name="key" size={18} /> Operator sign-in
           </button>
-          <p className="small muted">Pasted text is checked as a fixed snapshot (max 20,000 characters). No order is placed from this page.</p>
+          <p className="small muted">Checked as a fixed snapshot. Never places an order.</p>
         </div>
       )}
       {op && <ModePills source="Your pasted text (saved snapshot)" judge="Live AI model" exec="No order from this page" />}

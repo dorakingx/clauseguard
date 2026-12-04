@@ -687,3 +687,28 @@ history list repeats the hero; phone home 68 words; craft at 320 (chips wrapping
 | Craft: "66" quote glyph; pictograms boxed on one page; evidence underline looked like a link; anti-aliased 1.5 px dashed borders; stepper off the content edge | Glyph removed; pictograms bare everywhere; evidence = tint only; 2 px dashed borders; stepper on the edge; `text-wrap: pretty` for small text |
 
 Gate: E2E 10/10; 48 shots: 3 type sizes, 0 small targets, no overflow, 0 collisions; **phone home 58 / 59 words** (under 60).
+
+| Iteration 28 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 3 | 3 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.55 |
+| Critic B | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | 3.73 |
+| Lower of two | 3 | 4 | 3 | 3 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | **3.45** |
+
+Held at 3.45 (B 3.73 = best single). Consensus: the home picture (ticked teal padlocks) argues with "0 can order now" —
+draw the zero itself; recorded padlocks still hued (sat 0.17–0.24) → grey them; rows need their own "Recorded";
+not-checked icon reads as a keycap; empty "History and details" heading on single-decision cases; 320 px orphans.
+
+## Iteration 29 — 2026-12-05 (draw the zero)
+
+| Finding (round 28) | Change |
+|---|---|
+| The home picture (ticked padlocks) argued with "0 can order now" | **Seven slots, one per scenario; a slot fills in brand colour only when that scenario can order now** — zero filled = the answer, drawn. Each slot holds its small greyed padlock; one dashed "Recorded · 6" tag |
+| Recorded padlocks still hued (saturation 0.17–0.24) | History hue 16 % light / 22 % dark |
+| Not-checked icon read as a keycap / toggle | Outline-only padlock (same silhouette, empty body, a dash) |
+| Rows lacked their own "Recorded"; no tap cue | "Recorded · Held" on every row; a chevron on every row; group tags removed |
+| No primary action on home | "Check your own text · operator" in the hero (right column on desktop) |
+| Empty "History and details" on single-decision cases | Always one line "Checked 4 Dec 10:00 UTC · Replay data" |
+| Five disclosure headers; C-codes repeated the clause word; flat open state | C-code moved into the opened body; the opened body sits on a tint |
+| Clip-art floor shadows; check page 74 words | Shadows removed; check page cut to 63 words |
+
+Gate: E2E 10/10; 48 shots 3 sizes, 0 small targets, no overflow, 0 collisions. Phone home 55 (320) / 64 (390).

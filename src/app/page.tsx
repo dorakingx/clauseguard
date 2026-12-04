@@ -39,18 +39,17 @@ export default function Home() {
             none: rows.filter((r) => !r.s.latest).length,
           }}
           live={rows.filter((r) => r.eff?.current).length}
-        />
+        >
+          <Link className="btn hero-cta" href="/check">
+            <Icon name="clipboard" size={18} /> Check your own text <span className="muted">· operator</span>
+          </Link>
+        </Summary>
       </section>
 
       {groups.map((g) => (
         <section key={g}>
           <div className="section-title">
             <h2>{GROUPS[g] ?? g}</h2>
-            {rows.filter((r) => r.s.manifest.group === g).every((r) => r.s.latest && r.eff && !r.eff.current) && (
-              <span className="chip past rec-tag">
-                <Icon name="clock" size={14} /> Recorded
-              </span>
-            )}
             <span className="small muted">
               <Icon name="trigger" size={14} /> {[...new Set(rows.filter((r) => r.s.manifest.group === g).map((r) => r.c.policy.title))].join(" / ")}
             </span>
@@ -65,7 +64,7 @@ export default function Home() {
                     <span className="card-head">
                       {s.latest && eff ? (
                         <span className="vline">
-                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{SHORT_VERDICT[s.latest.decision.verdict]}{eff.current ? "" : <span className="sr-only"> (recorded, expired)</span>}</span>
+                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{eff.current ? "" : "Recorded · "}{SHORT_VERDICT[s.latest.decision.verdict]}</span>
 
                         </span>
                       ) : (
@@ -80,6 +79,7 @@ export default function Home() {
                     </span>
                   )}
                   <span className="sr-only">Open the evidence</span>
+                  <span className="row-chev" aria-hidden="true" />
                   <span className="card-foot">
                     {s.latest && eff ? (
                       <>
@@ -111,12 +111,7 @@ export default function Home() {
       ))}
 
 
-      <p className="own-check">
-        <Link className="btn" href="/check">
-          <Icon name="clipboard" size={18} /> Check your own text
-        </Link>
-        <span className="small muted">operator only</span>
-      </p>
+
     </>
   );
 }
