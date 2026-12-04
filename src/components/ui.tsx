@@ -69,17 +69,17 @@ export function StatusIcon({ kind, size = 18, past = false }: { kind: ClauseStat
 
 /** Exception clauses are phrased negatively ("none of the exclusions applies"); name the outcome, not a double negative. */
 function clauseWord(status: ClauseStatus, kind?: string): string {
-  if (kind === "exception") return status === "satisfied" ? "No excluded type" : status === "not_satisfied" ? "Excluded type found" : "Can't tell";
+  if (kind === "exception") return status === "satisfied" ? "None excluded" : status === "not_satisfied" ? "Excluded" : "Can't tell";
   return CLAUSE_LABEL[status];
 }
 
 /** `past`: the decision is not current, so the clause result is history: grey, clock badge, no pass/fail colour.
  *  `inferred`: met only by inference (e.g. no stated date) — its own state, never shown as a plain "Met". */
 export function ClauseChip({ status, past = false, kind, inferred = false, plain = false }: { status: ClauseStatus; past?: boolean; kind?: string; inferred?: boolean; plain?: boolean }) {
-  const label = inferred ? "Inferred: date not stated" : clauseWord(status, kind);
+  const label = inferred ? "Inferred" : clauseWord(status, kind);
   return (
     <span className={`chip ${past ? "past" : inferred ? "unknown" : status}${plain ? " plain" : ""}`}>
-      {plain ? null : past ? <PastIcon verdict={inferred ? "inferred" : status} /> : <StatusIcon kind={inferred ? "inferred" : status} />}
+      {plain ? null : <StatusIcon kind={inferred ? "inferred" : status} past={past} />}
       <span className="chip-txt">{label}</span>
       {past && <span className="sr-only"> (as recorded)</span>}
     </span>
@@ -224,8 +224,10 @@ export function short(h: string | null | undefined, n = 6): string {
 export function Logo() {
   return (
     <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M16 3l11 4v8c0 7-4.7 12-11 14C9.7 27 5 22 5 15V7z" fill="var(--navy)" />
-      <path d="M10.5 16l3.6 3.6 7.4-7.6" fill="none" stroke="var(--surface)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M10 14V10a6 6 0 0 1 12 0v4" fill="none" stroke="var(--brand-side)" strokeWidth="3.4" strokeLinecap="round" />
+      <rect x="5" y="13" width="22" height="16" rx="4.5" fill="var(--brand-face)" />
+      <circle cx="16" cy="19.5" r="2.6" fill="var(--surface)" />
+      <path d="M16 21v3.6" stroke="var(--surface)" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
   );
 }

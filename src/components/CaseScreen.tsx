@@ -244,7 +244,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             {!d || !eff
               ? "Not checked"
               : past === "Recorded"
-                ? SHORT_VERDICT[d.verdict]
+                ? `Recorded: ${SHORT_VERDICT[d.verdict]}`
                 : past === "Stale"
                   ? "Stale"
                   : VERDICT_LABEL[d.verdict]}
@@ -299,8 +299,8 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
       </section>
 
       {/* Order */}
-      <section className="card order" aria-labelledby="order-h">
-        <div className="row">
+      <section className={`card order${!showOrderDetail && d && d.verdict !== "pass" ? " one" : ""}`} aria-labelledby="order-h">
+        <div className={`row order-head${!showOrderDetail && d && d.verdict !== "pass" ? " sr-only" : ""}`}>
           <h2 id="order-h">
             <Icon name="order" size={22} /> Order
           </h2>
@@ -318,7 +318,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         {!showOrderDetail ? (
           d && d.verdict !== "pass" ? (
             <p className="noorder">
-              <Icon name="gate-closed" size={22} /> No order: {d.verdict === "hold" ? "trigger not met" : "needs a person's review"}
+              <Icon name="order-off" size={22} /> No order: {d.verdict === "hold" ? "trigger not met" : "needs a person's review"}
             </p>
           ) : (
           <details className="fold orderline">
@@ -587,7 +587,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                 : undefined;
               return (
                 <li key={pc.id} id={`clause-${pc.id}`} className={`clause ${stale ? "past" : inferred ? "unknown" : c?.status ?? ""}`}>
-                  <details open={!collapsed || undefined}>
+                  <details open={!collapsed || undefined} onToggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open && c?.source_id && c.quote_span) { setTab(c.source_id); setActive(`${c.source_id}-${c.clause_id}`); } }}>
                     <summary className="cl-sum">
                       <ClauseCell c={{ clause_id: pc.id, kind: pc.kind, status: c?.status ?? null, inferred }} past={stale} size={34} mark={false} />
                       <span className="cl-head">
@@ -603,7 +603,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                       <p className="cl-title">
                         <span className="needs">Needs:</span> {title}
                       </p>
-                      {rest && <p className="small muted cl-full">{pc.text}</p>}
+                      {rest && <p className="small muted cl-full">{rest}</p>}
                       {inferred && (
                         <p className="tiny inferred">
                           <StatusIcon kind="inferred" size={18} /> No publication date in the news: the date was inferred, not read.
@@ -825,7 +825,7 @@ function Tail({ text, ids }: { text: string; ids: string[] }) {
       {head}
       <span className="nowrap">
         {last}
-        <sup>{ids.join(",")}</sup>
+        <sup>{ids.join(", ")}</sup>
       </span>
     </>
   );

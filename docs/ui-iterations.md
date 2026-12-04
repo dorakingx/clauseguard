@@ -614,3 +614,28 @@ desktop hero bar stops mid-card.
 | Hero bar stopped mid-card; mapping fold floated; scenario note looked like a fold body; back-link focus ring tight | Bar spans the answer column; fold styled as a card; note moved under the history heading; 8 px under the back link |
 
 Gate: E2E 10/10; every screen 3 type sizes, 0 small targets, no overflow, **0 collisions** (new metric).
+
+| Iteration 25 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.27 |
+| Critic B | 4 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.45 |
+| Lower of two | 4 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | **3.27** |
+
+Regression repaired (back to the plateau; critic B's 3.45 is the best single score so far). Consensus: the history hero
+headline is the loudest word and reads as current; a padlock still means several things (brand, order card); four
+tiles compete with the hero; "no order" said three times; micro clock badges on 16 px chips are smudges; chips wrap.
+
+## Iteration 26 — 2026-12-05 (history named where it is loudest; one brand mark; one home mass)
+
+| Finding | Change |
+|---|---|
+| Hero "Trigger matched" read as current | Hero says **"Recorded: Trigger matched"** in muted ink; replay tag fitted to its words |
+| Padlock = brand, held, not checked and "no order" | Header logo = the brand keyhole padlock (the "verified" shield is gone); order line uses a receipt-with-slash pictogram |
+| Four tiles as heavy as the hero; tile numerals as big as "0" | One strip under the hero: "All recorded, expired" + small padlock, count and word per answer; hero padlock 112 px |
+| "Can't order" three times on held / review | Order card is one line, "No order: trigger not met" (header and pill hidden from sight, kept for screen readers) |
+| Micro clock badges; chips wrapping; pictograms in boxes looked like buttons | Recorded chips: dashed outline (dashes = recorded), plain grey glyph; "Inferred", "None excluded" / "Excluded"; pictograms unboxed |
+| Opening a clause changed nothing in the source panel | Opening a clause lights its evidence in the panel (no scroll jump) |
+| Stretched desktop; dark held vs review history too similar; tight focus; stepper dots | Content width 1080 px; dark history hue 38 %; quote focus offset 4 px; 44 px sign-in; solid stepper connectors; footer shortened; rule line back on phone rows (honesty) |
+
+Gate: E2E 10/10; all 48 shots 3 type sizes, 0 small targets, no overflow, 0 collisions. Phone home 63–70 words
+(over 60: the rule line per group is back because a critic flagged hiding it as an honesty gap).

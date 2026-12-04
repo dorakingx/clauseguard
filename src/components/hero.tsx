@@ -159,8 +159,8 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
   );
 }
 
-/** Home focal mass: one brand padlock with the only number that matters, then one tile per answer
- * (padlock shape + count + word inside the tile; history tiles carry the clock badge). */
+/** Home focal mass: the brand padlock with the only big number (live orders), then ONE compact strip of
+ * recorded answers (small padlock + count + word), labelled as history so "2 matched" never reads as current. */
 export function Summary({ counts, live }: { counts: { pass: number; hold: number; review: number; none: number }; live: number }) {
   const segs: { k: "pass" | "hold" | "review" | "none"; v: number; word: string }[] = [
     { k: "pass", v: counts.pass, word: "Trigger matched" },
@@ -172,27 +172,27 @@ export function Summary({ counts, live }: { counts: { pass: number; hold: number
   return (
     <div className="summary">
       <h1 className="sum-lead">
-        <HeroLock state="hold" brand size={72} />
+        <HeroLock state="hold" brand size={112} />
         <span>
           <b>{live}</b> can place orders now
         </span>
       </h1>
-      <ul className="sum-tiles" aria-label="Every scenario by answer">
-        {segs.filter((s) => s.v).map((s) => (
-          <li key={s.k} className={`st st-${s.k}${s.k !== "none" && !live ? " past" : ""}`}>
-            <HeroLock state={s.k} past={s.k !== "none" && !live} size={44} />
-            <span className="st-txt">
+      <div className="sum-strip">
+        {recorded > 0 && (
+          <p className="sum-cap">
+            <Icon name="clock" size={16} /> {live ? `${recorded} recorded` : "All recorded, expired"}
+          </p>
+        )}
+        <ul aria-label="Every scenario by answer">
+          {segs.filter((s) => s.v).map((s) => (
+            <li key={s.k} className={`st st-${s.k}`}>
+              <HeroLock state={s.k} past={s.k !== "none" && !live} size={32} />
               <b>{s.v}</b>
               <span>{s.word}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-      {recorded > 0 && (
-        <p className="sum-hist small muted">
-          <Icon name="clock" size={16} /> {recorded} recorded · all expired
-        </p>
-      )}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

@@ -10,7 +10,7 @@ export type IconName =
   | "gate-open" | "gate-closed" | "gate-unknown" | "coins" | "swap" | "flask" | "replay" | "live"
   | "chain" | "key" | "quote" | "eye" | "arrow-right" | "clock" | "calendar-off" | "shield" | "history" | "spark"
   | "token" | "order" | "trigger" | "checklist" | "info" | "megaphone" | "steps" | "list-minus" | "circle" | "alert"
-  | "lock-pass" | "lock-hold" | "lock-review" | "rocket" | "condition" | "search" | "clipboard" | "progress";
+  | "lock-pass" | "lock-hold" | "lock-review" | "rocket" | "condition" | "search" | "clipboard" | "progress" | "order-off";
 
 const P: Record<IconName, ReactNode> = {
   // documents
@@ -62,6 +62,7 @@ const P: Record<IconName, ReactNode> = {
   condition: (<><path d="M4 5h16l-6 7.5V19l-4 2v-8.5z" /></>),
   search: (<><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21" /></>),
   progress: (<><path d="M3 12h18" /><circle cx="5" cy="12" r="2.6" fill="currentColor" /><circle cx="12" cy="12" r="2.6" fill="currentColor" /><circle cx="19" cy="12" r="2.6" fill="var(--surface)" /></>),
+  "order-off": (<><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M3 3l18 18" /></>),
   clipboard: (<><rect x="5" y="4.5" width="14" height="17" rx="2" /><path d="M9 4.5V3h6v1.5" /><path d="M8.5 10h7M8.5 14h7M8.5 18h4" /></>),
 };
 

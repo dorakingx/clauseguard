@@ -44,7 +44,7 @@ test("first visit: samples are visible without wallet or sign-in, with honest la
 
 test("a time clause met without a stated publication date is shown as inferred, not as a plain Met", async ({ page }) => {
   await page.goto("/case/dev-A-unknown");
-  await expect(page.locator("#clause-C3 .chip")).toContainText("Inferred: date not stated");
+  await expect(page.locator("#clause-C3 .chip")).toContainText("Inferred");
   await expect(page.locator(".verdict .strip")).toContainText("1 inferred");
   // The home card counts the same clause the same way.
   await page.goto("/");

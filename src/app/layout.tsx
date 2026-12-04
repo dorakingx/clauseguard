@@ -44,8 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <footer className="wrap foot">
-          Test assets: no market resolution or redemption. ClauseGuard checks documents against a strategy you approved. It does not verify that news is true, does not know the final market result and does not
-          promise profit. On-chain caps limit test-token spending only (not gas or AI costs).
+          Test assets: no market resolution or redemption. Checks documents against the strategy you approved; does not verify the news, know the market result or promise profit. Caps limit test-token spending only.
         </footer>
       </body>
     </html>
