@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T01:49:40+09:00",
+  "updated": "2026-12-05T01:57:26+09:00",
   "status": "in_progress",
   "headline": {
     "en": "UI loop running without pause toward world-class (human: don't stop): 33 iterations. Round 32 back to the best, 3.73 (both critics agree on every row). Iteration 33 makes the locked sockets the home signature and gives every mark one meaning — critics scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
@@ -1576,6 +1576,11 @@
         "round": 32,
         "label": "#32",
         "mean": 3.73
+      },
+      {
+        "round": 33,
+        "label": "#33",
+        "mean": 3.36
       }
     ],
     "runs": [
@@ -1810,9 +1815,9 @@
         "file": "home-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 57,
-        "words_total": 187,
-        "pictures_first": 23,
+        "words_first": 53,
+        "words_total": 194,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -1835,7 +1840,7 @@
         "status": 200,
         "words_first": 50,
         "words_total": 124,
-        "pictures_first": 13,
+        "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -1856,9 +1861,9 @@
         "file": "case-held-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 49,
+        "words_first": 50,
         "words_total": 111,
-        "pictures_first": 15,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -1881,7 +1886,7 @@
         "status": 200,
         "words_first": 50,
         "words_total": 113,
-        "pictures_first": 15,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -1925,9 +1930,9 @@
         "file": "case-focus-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 49,
+        "words_first": 50,
         "words_total": 111,
-        "pictures_first": 15,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -1948,9 +1953,9 @@
         "file": "injection-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 48,
-        "words_total": 115,
-        "pictures_first": 12,
+        "words_first": 56,
+        "words_total": 118,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -1994,9 +1999,9 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 58,
-        "words_total": 187,
-        "pictures_first": 24,
+        "words_first": 64,
+        "words_total": 194,
+        "pictures_first": 18,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2019,7 +2024,7 @@
         "status": 200,
         "words_first": 50,
         "words_total": 124,
-        "pictures_first": 13,
+        "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2042,7 +2047,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 111,
-        "pictures_first": 18,
+        "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2065,7 +2070,7 @@
         "status": 200,
         "words_first": 55,
         "words_total": 113,
-        "pictures_first": 19,
+        "pictures_first": 20,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2088,7 +2093,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 197,
-        "pictures_first": 18,
+        "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2111,7 +2116,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 111,
-        "pictures_first": 18,
+        "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2132,8 +2137,8 @@
         "file": "injection-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 50,
-        "words_total": 115,
+        "words_first": 60,
+        "words_total": 118,
         "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
@@ -2178,9 +2183,9 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 111,
-        "words_total": 202,
-        "pictures_first": 40,
+        "words_first": 132,
+        "words_total": 209,
+        "pictures_first": 28,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2201,9 +2206,9 @@
         "file": "case-match-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 133,
+        "words_first": 136,
         "words_total": 267,
-        "pictures_first": 21,
+        "pictures_first": 24,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2226,7 +2231,7 @@
         "status": 200,
         "words_first": 153,
         "words_total": 252,
-        "pictures_first": 25,
+        "pictures_first": 26,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2249,7 +2254,7 @@
         "status": 200,
         "words_first": 176,
         "words_total": 221,
-        "pictures_first": 25,
+        "pictures_first": 26,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2272,7 +2277,7 @@
         "status": 200,
         "words_first": 232,
         "words_total": 338,
-        "pictures_first": 20,
+        "pictures_first": 21,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2295,7 +2300,7 @@
         "status": 200,
         "words_first": 153,
         "words_total": 252,
-        "pictures_first": 25,
+        "pictures_first": 26,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2316,9 +2321,9 @@
         "file": "injection-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 105,
-        "words_total": 204,
-        "pictures_first": 20,
+        "words_first": 110,
+        "words_total": 207,
+        "pictures_first": 18,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2362,9 +2367,9 @@
         "file": "home-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 57,
-        "words_total": 187,
-        "pictures_first": 23,
+        "words_first": 53,
+        "words_total": 194,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2387,7 +2392,7 @@
         "status": 200,
         "words_first": 50,
         "words_total": 124,
-        "pictures_first": 13,
+        "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2408,9 +2413,9 @@
         "file": "case-held-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 49,
+        "words_first": 50,
         "words_total": 111,
-        "pictures_first": 15,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2433,7 +2438,7 @@
         "status": 200,
         "words_first": 50,
         "words_total": 113,
-        "pictures_first": 15,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2477,9 +2482,9 @@
         "file": "case-focus-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 49,
+        "words_first": 50,
         "words_total": 111,
-        "pictures_first": 15,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2500,9 +2505,9 @@
         "file": "injection-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 48,
-        "words_total": 115,
-        "pictures_first": 12,
+        "words_first": 56,
+        "words_total": 118,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2546,9 +2551,9 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 58,
-        "words_total": 187,
-        "pictures_first": 24,
+        "words_first": 64,
+        "words_total": 194,
+        "pictures_first": 18,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2571,7 +2576,7 @@
         "status": 200,
         "words_first": 50,
         "words_total": 124,
-        "pictures_first": 13,
+        "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2594,7 +2599,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 111,
-        "pictures_first": 18,
+        "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2617,7 +2622,7 @@
         "status": 200,
         "words_first": 55,
         "words_total": 113,
-        "pictures_first": 19,
+        "pictures_first": 20,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2640,7 +2645,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 197,
-        "pictures_first": 18,
+        "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2663,7 +2668,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 111,
-        "pictures_first": 18,
+        "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2684,8 +2689,8 @@
         "file": "injection-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 50,
-        "words_total": 115,
+        "words_first": 60,
+        "words_total": 118,
         "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
@@ -2730,9 +2735,9 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 111,
-        "words_total": 202,
-        "pictures_first": 40,
+        "words_first": 132,
+        "words_total": 209,
+        "pictures_first": 28,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2753,9 +2758,9 @@
         "file": "case-match-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 133,
+        "words_first": 136,
         "words_total": 267,
-        "pictures_first": 21,
+        "pictures_first": 24,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2778,7 +2783,7 @@
         "status": 200,
         "words_first": 153,
         "words_total": 252,
-        "pictures_first": 25,
+        "pictures_first": 26,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2801,7 +2806,7 @@
         "status": 200,
         "words_first": 176,
         "words_total": 221,
-        "pictures_first": 25,
+        "pictures_first": 26,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2824,7 +2829,7 @@
         "status": 200,
         "words_first": 232,
         "words_total": 338,
-        "pictures_first": 20,
+        "pictures_first": 21,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2847,7 +2852,7 @@
         "status": 200,
         "words_first": 153,
         "words_total": 252,
-        "pictures_first": 25,
+        "pictures_first": 26,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2868,9 +2873,9 @@
         "file": "injection-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 105,
-        "words_total": 204,
-        "pictures_first": 20,
+        "words_first": 110,
+        "words_total": 207,
+        "pictures_first": 18,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2908,7 +2913,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T01:49:40+09:00",
-    "commit": "a3fa468"
+    "captured": "2026-12-05T01:57:26+09:00",
+    "commit": "ab0573b"
   }
 }

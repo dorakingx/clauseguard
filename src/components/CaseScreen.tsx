@@ -239,7 +239,20 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
       <section className="verdict-sec" aria-live="polite">
         <div className={`verdict hero ${d && eff ? (stale ? "stale" : d.verdict) : "none"}`}>
           <HeroLock state={heroState(d?.verdict ?? null)} past={stale} size={168} />
-          {past && d && <span className="eyebrow">{past === "Recorded" ? <>{d.judge_mode === "fixture" ? "Test fixture" : cur?.origin === "replay" ? "Replay data" : "Recorded"} <span className="nowrap">· {fmtShort(d.evaluated_at).replace(/ UTC$/, "")}</span> <span className="nowrap">· expired {fmtShort(d.valid_until).replace(/^\d{1,2} \w{3} /, "")}</span></> : "Stale · can't order"}</span>}
+          {past && d && (
+            <span className="eyebrow">
+              <Icon name="clock" size={14} />
+              <span className="nowrap">{past === "Stale" ? "Stale · can't order" : `${d.judge_mode === "fixture" ? "Test fixture" : cur?.origin === "replay" ? "Replay data" : "Recorded"} · expired`}</span>
+              {past !== "Stale" && <span className="nowrap muted">{fmtShort(d.evaluated_at).replace(/ UTC$/, "")}–{fmtShort(d.valid_until).replace(/^\d{1,2} \w{3} /, "")}</span>}
+            </span>
+          )}
+          {!d && (
+            <span className="eyebrow">
+              <Icon name="news" size={14} />
+              <span className="nowrap">{data.news.publisher}</span>
+              <span className="nowrap muted">{data.news.published_at ? `published ${fmtShort(data.news.published_at)}` : "date not stated"}</span>
+            </span>
+          )}
           <div className="label">
             {!d || !eff
               ? "Not checked"
@@ -572,6 +585,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             </h2>
 
           </div>
+          {!d && <p className="small muted allnc"><StatusIcon kind="none" size={16} /> {P.clauses.length} clauses, not checked</p>}
           <ul className="clauses">
             {P.clauses.map((pc, idx) => {
               const c = d?.clauses.find((x) => x.clause_id === pc.id) ?? null;
@@ -596,7 +610,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                         <span className="cl-id">
                           {KIND_WORD[pc.kind] ?? pc.kind}
                           {pc.required ? "" : " · optional"}
-                          {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : <NotCheckedChip />}
+                          {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : null}
                         </span>
 
                       </span>

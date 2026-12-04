@@ -179,30 +179,15 @@ export function Summary({ counts, live, children }: { counts: { pass: number; ho
       </h1>
       <ol className="slots" aria-hidden="true">
         {marks.map((m, i) => (
-          <li key={i} className={`slot${i < live ? " on" : ""}`}>
-            {i >= live && (
-              <svg viewBox="0 0 24 24" className="slot-key" focusable="false">
-                <circle cx="12" cy="8.5" r="4.5" fill="currentColor" />
-                <path d="M9.6 11.5 L8 20 H16 L14.4 11.5 Z" fill="currentColor" />
-              </svg>
-            )}
-            <span className="slot-mark">
-              <StatusIcon kind={m} past size={16} />
-            </span>
+          <li key={i} className={`slot${i < live ? " on" : ""}${m === "none" ? " nc" : ""}`}>
+            {i >= live && (m === "none" ? <span className="slot-dash" /> : <Icon name="clock" size={22} />)}
           </li>
         ))}
       </ol>
       <p className="legend-line">
-        <span><StatusIcon kind="pass" past size={14} /> matched</span>
-        <span><StatusIcon kind="hold" past size={14} /> held</span>
-        <span><StatusIcon kind="review" past size={14} /> review</span>
-        <span><StatusIcon kind="none" size={14} /> not checked</span>
-      </p>
-      <p className="sum-cap">
-        <span className="chip rec-tag">
-          <Icon name="clock" size={14} /> {recorded} recorded, expired
-        </span>
-        <span className="sr-only">{counts.pass} trigger matched, {counts.hold} held, {counts.review} needs review, {counts.none} not checked. None can order now.</span>
+        <span><span className="slot on key" /> can order now</span>
+        <span><Icon name="clock" size={16} /> {recorded} recorded, expired <span className="muted">({[counts.pass && `${counts.pass} matched`, counts.hold && `${counts.hold} held`, counts.review && `${counts.review} review`].filter(Boolean).join(" · ")})</span></span>
+        {counts.none > 0 && <span><span className="slot-dash key" /> {counts.none} not checked</span>}
       </p>
       {children}
     </div>

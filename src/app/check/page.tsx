@@ -48,7 +48,7 @@ export default function CheckPage() {
       <h1>Check your own text</h1>
       <ol className="howflow gate" aria-label="Steps">
         {[
-          { icon: "key" as const, word: "Sign in", on: !op },
+          { icon: "login" as const, word: "Sign in", on: !op },
           { icon: "clipboard" as const, word: "Paste", on: op },
           { icon: "search" as const, word: "Check", on: false },
         ].map((st, i, arr) => (
@@ -65,7 +65,7 @@ export default function CheckPage() {
         <div className="gatecard">
           <p>Paid AI check: operator only.</p>
           <button type="button" className="btn primary" onClick={() => window.dispatchEvent(new Event("cg-open-signin"))}>
-            <Icon name="arrow-right" size={18} /> Operator sign-in
+            <Icon name="login" size={18} /> Operator sign-in
           </button>
           <p className="small muted">Snapshot check · never orders.</p>
         </div>

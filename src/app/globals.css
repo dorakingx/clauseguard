@@ -1061,3 +1061,30 @@ details[open] > .cl-sum::after { top: calc(50% - 2px); }
 /* stack clause chips under labels at the narrowest widths, consistently */
 @media (max-width: 340px) { .cl-id { flex-direction: column; align-items: flex-start; gap: 4px; } }
 .verdict.hero > .eyebrow { text-wrap: balance; }
+
+/* ── Iteration 34: clock = recorded, dash = not checked, fill = can order; quiet inline kicker ── */
+.home-hero .slots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.home-hero .slot { max-width: none; width: auto; height: 96px; background: var(--recorded-soft); box-shadow: inset 0 0 0 3px var(--step-idle); color: var(--step-idle); display: grid; place-items: center; }
+.home-hero .slot.nc { background: transparent; }
+.slot-dash { display: block; width: 22px; height: 4px; border-radius: 2px; background: var(--step-idle); }
+.slot-dash.key { width: 16px; height: 3px; display: inline-block; }
+.legend-line .slot.key { display: inline-block; width: 16px !important; height: 16px !important; border-radius: 5px !important; background: var(--brand); box-shadow: none; }
+@media (max-width: 600px) { .home-hero .slot { height: 64px; } .home-hero .slots { gap: 6px; } }
+@media (max-width: 360px) { .home-hero .slots { grid-template-columns: repeat(4, minmax(0, 1fr)); } .home-hero .slot { height: 52px; } }
+.sum-cap { display: none !important; }
+/* kicker: sentence case, inline, no box */
+.verdict.hero > .eyebrow { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; border: 0 !important; background: none !important; padding: 0; text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--muted); }
+.verdict.hero > .eyebrow .ico { flex: none; }
+@media (max-width: 900px) { .verdict.hero > .eyebrow { justify-content: center; } }
+/* hatch: 3 px stripes ≥ 3:1 after anti-aliasing */
+.sb-bad, .segbar.past .sb-bad { background: repeating-linear-gradient(45deg, var(--step-idle) 0 3px, transparent 3px 7px), var(--surface) !important; }
+/* rows: headline in primary ink; one section rhythm; consistent card padding */
+.casecard .title { color: var(--ink); }
+.casehead .backlink { margin-top: 0; }
+.casehead { gap: 8px; }
+.casegrid .viewer { padding: 18px; }
+.allnc { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; }
+.quote .ico { vertical-align: middle; }
+.legend-line > span { white-space: normal; flex-wrap: wrap; }
+.legend-line > span .muted { white-space: nowrap; }
+@media (max-width: 360px) { .legend-line > span .muted { white-space: normal; } }

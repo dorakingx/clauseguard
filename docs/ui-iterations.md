@@ -812,3 +812,27 @@ verdict shown with two times; provenance only on one case; dark hatch 2.5:1; pho
 | Dark hatch 2.5:1; inactive steps 1.2:1; highlight tails; chips wrapping at 320 | Hatch and inactive steps 4:1+; whitespace kept outside highlights; chips stack under labels ≤ 340 px |
 
 Gate: E2E 10/10; 48 shots clean; **phone home 57 / 58 words** (under 60).
+
+| Iteration 33 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3.36 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.73 |
+| Lower of two | 4 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | **3.36** |
+
+Oscillation note: since round 25 the lower-of-two moves between 3.09 and 3.73, and the home hero has flipped between
+"marks inside the sockets" and "empty sockets" on alternating critic advice. Round 34 takes only what both critics
+said in the same round: the keyhole clashes with the padlock language; three sign-in icons; the kicker box wraps with
+an orphan "·"; no provenance on the injection case; hatch under 3:1 in light; uneven socket inset; tiny 9 px marks.
+
+## Iteration 34 — 2026-12-05 (one sign per state in the hero; only cross-critic agreements)
+
+| Finding (round 33, both critics) | Change |
+|---|---|
+| Keyhole sockets clashed with the padlock language (a matched scenario: locked keyhole in the hero, open padlock in its row) | Sockets carry the app's existing signs: **clock = recorded, expired**; **dash = not checked**; **brand fill = can order now**; tinted wells, full-width 7-column grid (4 + 3 at ≤ 360 px); legend lists all three with counts |
+| Three sign-in icons | One log-in icon in header, stepper and button |
+| Dashed all-caps kicker box; orphan "·" when wrapping | Inline sentence-case row with a clock: "Replay data · expired" + "4 Dec 10:00–10:30 UTC" as two unbreakable items |
+| Injection case had no provenance | Kicker "Nimbus Labs Newsroom · published 3 Dec 00:00 UTC" |
+| "Not checked" ×5 chips; per-group recorded pills; rows vs hero used two names | One "5 clauses, not checked" line; group pills removed; rows say "Recorded: Held" like the case hero |
+| Light hatch 2.6:1 after anti-aliasing; row headline in slate; uneven card padding / header gap | 3 px hatch stripes; headline in primary ink; one card padding; tighter case header |
+
+Gate: E2E 10/10; 48 shots clean; phone home 53 / 64 words.
