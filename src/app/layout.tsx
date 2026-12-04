@@ -4,7 +4,6 @@ import { Logo } from "@/components/ui";
 import { OperatorBox } from "@/components/OperatorBox";
 import { getNetwork } from "@/lib/chain/network";
 import { NETWORK } from "@/lib/service";
-import { chainName } from "@/components/ui";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -37,8 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Test assets; no market resolution or redemption
             </span>
             <span>Synthetic scenarios</span>
-            <span>Results marked Recorded or Live</span>
-            <span>Chain: {chainName(getNetwork(NETWORK).chainId)}</span>
+            <span>{getNetwork(NETWORK).chainId === 296 ? "Hedera testnet (chain 296)" : "Local test chain, not Hedera"}</span>
           </div>
         </div>
         <main id="main" className="wrap">

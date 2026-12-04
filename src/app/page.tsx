@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { loadCase } from "@/lib/sources/cases";
 import { caseSummaries, currentEffective } from "@/lib/service";
-import { ClauseStrip, NotCheckedChip, VerdictChip, chainName, fmtHm, pastName, storyHeadline } from "@/components/ui";
+import { ClauseStrip, NotCheckedChip, VerdictChip, chainName, fmtHm, inferredClauses, pastName, storyHeadline } from "@/components/ui";
 import { getNetwork } from "@/lib/chain/network";
 import { NETWORK } from "@/lib/service";
 
@@ -59,7 +59,7 @@ export default function Home() {
         <section key={g}>
           <div className="section-title">
             <h2>{GROUPS[g] ?? g}</h2>
-            <span className="pill">Synthetic scenario</span>
+            <span className="small muted">Strategy: {[...new Set(rows.filter((r) => r.s.manifest.group === g).map((r) => r.c.policy.title))].join(" / ")}</span>
           </div>
           <div className="cases">
             {rows
@@ -68,16 +68,18 @@ export default function Home() {
                 <Link key={s.manifest.case_id} href={`/case/${s.manifest.case_id}`} className="casecard">
                   <span className="tiny muted">{c.news.publisher}</span>
                   <span className="title">{storyHeadline(c.news.text)}</span>
-                  <span className="small muted">Strategy: {c.policy.title}</span>
                   <span className="sr-only">Open the evidence</span>
                   <span className="card-foot">
                     {s.latest && eff ? (
                       <>
                         <VerdictChip verdict={s.latest.decision.verdict} stale={!eff.current} past={eff.current ? "Stale" : pastName(s.latest.origin, eff.stale_reasons)} />
-                        <ClauseStrip clauses={s.latest.decision.clauses.filter((x) => x.required)} past={!eff.current} />
+                        <ClauseStrip
+                          clauses={s.latest.decision.clauses.filter((x) => x.required)}
+                          past={!eff.current}
+                          inferred={inferredClauses(s.latest.decision.clauses, Object.fromEntries(c.policy.clauses.map((x) => [x.id, x.kind])), c.news.published_at)}
+                        />
                         <span className="tiny muted">
-                          {s.latest.origin === "replay" ? "Recorded replay" : "Checked"} · {fmtHm(s.latest.decision.evaluated_at)}
-                          {eff.current ? "" : " · can't place an order"}
+                          {s.latest.origin === "replay" ? "Replay" : "Checked"} · {fmtHm(s.latest.decision.evaluated_at)}
                         </span>
                       </>
                     ) : (

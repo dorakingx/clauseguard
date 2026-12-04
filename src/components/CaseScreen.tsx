@@ -6,7 +6,7 @@ import type { EffectiveState } from "@/lib/core/decision";
 import type { Decision, OrderRecord, StrategyPolicy, VerifiedClause } from "@/lib/core/types";
 import type { Ledger } from "@/lib/chain/reads";
 import { operatorPost, useOperator } from "./OperatorBox";
-import { ClauseChip, ClauseStrip, EXEC_LABEL, ModePills, PastIcon, SOURCE_MODE_LABEL, StatusIcon, VERDICT_LABEL, chainName, clauseTitle, fmtHm, fmtTime, judgeLabel, pastName, short, storyHeadline, units6 } from "./ui";
+import { CLAUSE_LABEL, ClauseChip, ClauseStrip, EXEC_LABEL, ModePills, PastIcon, SOURCE_MODE_LABEL, StatusIcon, VERDICT_LABEL, chainName, clauseTitle, fmtHm, fmtTime, inferredClauses, judgeLabel, pastName, short, storyHeadline, units6 } from "./ui";
 
 export interface CaseScreenData {
   caseId: string;
@@ -148,6 +148,8 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
   const ruleText = d ? data.ruleTexts[d.rule.text_sha256] ?? null : data.ruleTexts[data.rule.v1sha] ?? "";
   const stale = !!eff && !eff.current;
   const past = eff && !eff.current ? pastName(cur?.origin ?? null, eff.stale_reasons) : null;
+  const inferredIds = d ? inferredClauses(d.clauses, Object.fromEntries(data.policy.clauses.map((x) => [x.id, x.kind])), data.news.published_at) : [];
+  const attention = d ? d.clauses.filter((c) => c.required && (c.status !== "satisfied" || inferredIds.includes(c.clause_id))) : [];
 
   const newsSegs = useMemo(() => segments(data.news.text, d?.clauses ?? [], "news"), [data.news.text, d]);
   const ruleSegs = useMemo(() => (ruleText ? segments(ruleText, d?.clauses ?? [], "rule") : []), [ruleText, d]);
@@ -210,7 +212,23 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             <span className="vicon">{stale ? <PastIcon verdict={d.verdict} size={44} /> : <StatusIcon kind={d.verdict} size={44} />}</span>
             <div className="vbody">
               <div className="label">{past === "Recorded" ? `Recorded: ${VERDICT_LABEL[d.verdict]}` : past === "Stale" ? `Stale: was ${VERDICT_LABEL[d.verdict]}` : VERDICT_LABEL[d.verdict]}</div>
-              <ClauseStrip clauses={d.clauses.filter((c) => c.required)} past={stale} />
+              <ClauseStrip clauses={d.clauses.filter((c) => c.required)} past={stale} inferred={inferredIds} />
+              {attention.length > 0 && (
+                <ul className="fails" aria-label="Clauses that did not pass">
+                  {attention.map((c) => {
+                    const inf = inferredIds.includes(c.clause_id);
+                    const kind = P.clauses.find((x) => x.id === c.clause_id)?.kind ?? "";
+                    return (
+                      <li key={c.clause_id}>
+                        <a href={`#clause-${c.clause_id}`}>
+                          <StatusIcon kind={inf ? "inferred" : c.status} size={16} past={stale} />
+                          {c.clause_id} {kind.replace("_", " ")}: {inf ? "met only by inference" : kind === "exception" && c.status === "not_satisfied" ? "an exclusion applies" : CLAUSE_LABEL[c.status].toLowerCase()}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
               <p className="why">
                 {past === "Recorded"
                   ? `Checked ${fmtHm(d.evaluated_at)}, expired ${fmtHm(d.valid_until)}: history only, it can't place an order.`
@@ -218,7 +236,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                     ? `Now ${!eff.current ? eff.stale_reasons.join(", ") : ""}: it can't place an order until the check is re-run.`
                     : `${verdictLine(d)} Valid for ${Math.max(0, Math.round((Date.parse(d.valid_until) / 1000 - nowS) / 60))} more min.`}
               </p>
-              <p className="small muted">Reads the saved documents only: not proof the news is true, not a market prediction.</p>
+              <p className="limit">Reads the saved documents only: not proof the news is true, not a market prediction.</p>
             </div>
           </div>
         ) : (
@@ -257,11 +275,16 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         <section aria-labelledby="clauses-h">
           <div className="row" style={{ marginBottom: 8 }}>
             <h2 id="clauses-h">Your trigger, clause by clause</h2>
+            {stale && <span className="pill quiet">Results as recorded</span>}
           </div>
           <ul className="clauses">
             {P.clauses.map((pc, idx) => {
               const c = d?.clauses.find((x) => x.clause_id === pc.id) ?? null;
               const issue = d?.issues.find((i) => i.clause_id === pc.id);
+              const inferred = !!c && inferredIds.includes(pc.id);
+              // Met clauses fold to one line (GitHub-checks style); anything not met, unknown or inferred stays open.
+              const collapsed = !!c && c.status === "satisfied" && !inferred && !issue;
+              const { title, rest } = clauseTitle(pc.text);
               // Same passage already shown for an earlier clause → point to it instead of repeating it.
               const sameAs = c?.quote
                 ? P.clauses.slice(0, idx).find((p2) => {
@@ -270,47 +293,44 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                   })?.id
                 : undefined;
               return (
-                <li key={pc.id} className={`clause ${stale ? "past" : c?.status ?? ""}`}>
-                  <div className="cl-left">
-                    <span className="cl-id">
-                      {pc.id} · {pc.kind.replace("_", " ")}
-                      {pc.required ? "" : " · optional"}
-                    </span>
-                    <ClauseText text={pc.text} />
-                  </div>
-                  <div className="cl-right">
-                    {c ? (
-                      <>
-                        <ClauseChip status={c.status} past={stale} kind={pc.kind} />
-                        {c.quote && c.quote_span && sameAs ? (
-                          <button className="quote" onClick={() => jump(c)} aria-label={`Show quote for ${pc.id} in the ${c.source_id === "rule" ? "market rule" : "news"}`}>
-                            <span className="srcref">Same passage as {sameAs} · show in {c.source_id === "rule" ? "rule" : "news"}</span>
-                          </button>
-                        ) : c.quote && c.quote_span ? (
-                          <button className="quote" onClick={() => jump(c)} aria-label={`Show quote for ${pc.id} in the ${c.source_id === "rule" ? "market rule" : "news"}`}>
-                            <q>{c.quote}</q> <span className="srcref nowrap">Show in {c.source_id === "rule" ? "rule" : "news"}</span>
-                          </button>
-                        ) : c.quote ? (
-                          <p className="small">
-                            <q>{c.quote}</q> <span className="alert bad tiny">quote not found in the saved text</span>
-                          </p>
-                        ) : (
-                          <p className="small muted">No quote — {c.missing ?? "nothing in the documents settles this"}</p>
-                        )}
-                        {c.status === "satisfied" ? (
-                          <details className="why-fold">
-                            <summary className="small">Why met?</summary>
-                            <p className="small muted">{c.reason}</p>
-                          </details>
-                        ) : (
+                <li key={pc.id} id={`clause-${pc.id}`} className={`clause ${stale ? "past" : inferred ? "unknown" : c?.status ?? ""}`}>
+                  <details open={!collapsed || undefined}>
+                    <summary className="cl-sum">
+                      {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : <span className="chip stale">Not checked</span>}
+                      <span className="cl-id">
+                        {pc.id} · {pc.kind.replace("_", " ")}
+                        {pc.required ? "" : " · optional"}
+                      </span>
+                      <span className="cl-title">{title}</span>
+                    </summary>
+                    <div className="cl-body">
+                      {rest && <p className="small muted">{title}: {rest}</p>}
+                      {inferred && <p className="tiny inferred">Publication date not stated in the news: the date was inferred, not read.</p>}
+                      {c ? (
+                        <>
+                          {c.quote && c.quote_span && sameAs ? (
+                            <button className="quote" onClick={() => jump(c)} aria-label={`Show quote for ${pc.id} in the ${c.source_id === "rule" ? "market rule" : "news"}`}>
+                              <span className="srcref">Same passage as {sameAs} · show in {c.source_id === "rule" ? "rule" : "news"}</span>
+                            </button>
+                          ) : c.quote && c.quote_span ? (
+                            <button className="quote" onClick={() => jump(c)} aria-label={`Show quote for ${pc.id} in the ${c.source_id === "rule" ? "market rule" : "news"}`}>
+                              <q>{c.quote}</q> <span className="srcref nowrap">Show in {c.source_id === "rule" ? "rule" : "news"}</span>
+                            </button>
+                          ) : c.quote ? (
+                            <p className="small">
+                              <q>{c.quote}</q> <span className="alert bad tiny">quote not found in the saved text</span>
+                            </p>
+                          ) : (
+                            <p className="small muted">No quote — {c.missing ?? "nothing in the documents settles this"}</p>
+                          )}
                           <p className="small muted">{c.reason}</p>
-                        )}
-                        {issue && <p className="alert bad tiny">Check failed: {issue.detail}</p>}
-                      </>
-                    ) : (
-                      <p className="small muted">{d ? "No answer for this clause." : "Not checked yet."}</p>
-                    )}
-                  </div>
+                          {issue && <p className="alert bad tiny">Check failed: {issue.detail}</p>}
+                        </>
+                      ) : (
+                        <p className="small muted">{d ? "No answer for this clause." : "Not checked yet."}</p>
+                      )}
+                    </div>
+                  </details>
                 </li>
               );
             })}
@@ -340,7 +360,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
 
         {/* Source viewer */}
         <section className={`card viewer sticky${docsOpen ? " open" : ""}`} aria-label="Saved source texts">
-          <button className="btn small docs-toggle" aria-expanded={docsOpen} onClick={() => setDocsOpen(!docsOpen)}>
+          <button className="docs-toggle" aria-expanded={docsOpen} onClick={() => setDocsOpen(!docsOpen)}>
             {docsOpen ? "Hide full news and rule text" : "Show full news and rule text"}
           </button>
           <div className="tabs" role="tablist">
@@ -493,7 +513,19 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
 
         {/* Budget: shown open only while an order can exist; otherwise folded so chain state is not read as this decision's state. */}
         <details className="budget fold" open={showOrderDetail || undefined}>
-          <summary>On-chain budget now{L ? ` · ${units6(L.spent)} of ${units6(L.policy.totalCap)} cgUSD-T spent` : ""}</summary>
+          <summary>
+            {L ? (
+              <>
+                <span className="minibar" aria-hidden="true">
+                  <span style={{ width: `${pct(L.spent)}%` }} />
+                </span>
+                Budget on {L.chainId === 296 ? "Hedera testnet" : "the local test chain"}: {units6(L.spent)} of {units6(L.policy.totalCap)} cgUSD-T spent by earlier test orders
+                <span className="tiny muted"> · read {fmtHm(L.read_at)}</span>
+              </>
+            ) : (
+              "Budget"
+            )}
+          </summary>
           {L ? (
             <>
               <div className="barwrap">
@@ -609,12 +641,23 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                 <button className="linkbtn" onClick={() => setSel(i)} aria-current={i === sel}>
                   {fmtTime(x.decision.evaluated_at)}
                 </button>
-                <span className={`chip ${x.effective.current ? x.decision.verdict : "stale"}`}>
-                  <StatusIcon kind={x.effective.current ? x.decision.verdict : "stale"} size={16} />
-                  {x.effective.current ? VERDICT_LABEL[x.decision.verdict] : `Stale (was ${VERDICT_LABEL[x.decision.verdict]})`}
+                {x.effective.current ? (
+                  <span className={`chip ${x.decision.verdict}`}>
+                    <StatusIcon kind={x.decision.verdict} size={16} />
+                    {VERDICT_LABEL[x.decision.verdict]}
+                  </span>
+                ) : (
+                  <span className="chip stale">
+                    <PastIcon verdict={x.decision.verdict} size={18} />
+                    {pastName(x.origin, x.effective.stale_reasons)}: {pastName(x.origin, x.effective.stale_reasons) === "Stale" ? "was " : ""}
+                    {VERDICT_LABEL[x.decision.verdict]}
+                  </span>
+                )}
+                {!x.effective.current && pastName(x.origin, x.effective.stale_reasons) === "Stale" && <span className="tiny muted">{x.effective.stale_reasons.join(", ")}</span>}
+                <span className="tiny muted">
+                  {judgeLabel(x.decision.judge_mode, x.origin, x.decision.model)}
+                  {i === sel ? " · shown above" : ""}
                 </span>
-                <span className="tiny muted">{judgeLabel(x.decision.judge_mode, x.origin, x.decision.model)}</span>
-                {i === sel && <span className="tiny">← shown</span>}
               </li>
             ))}
           </ul>
@@ -657,13 +700,3 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
   );
 }
 
-function ClauseText({ text }: { text: string }) {
-  const { title, rest } = clauseTitle(text);
-  if (!rest) return <span className="cl-text">{text}</span>;
-  return (
-    <details className="cl-more">
-      <summary className="cl-text">{title}</summary>
-      <span className="cl-text">{rest}</span>
-    </details>
-  );
-}

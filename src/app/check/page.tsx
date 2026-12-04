@@ -50,12 +50,13 @@ export default function CheckPage() {
       </p>
       {!op && (
         <div className="alert info row">
-          <span>The AI check costs money, so it needs operator sign-in.</span>
-          <button type="button" className="btn small" onClick={() => window.dispatchEvent(new Event("cg-open-signin"))}>
+          <span>The AI check costs money, so it needs operator sign‑in.</span>
+          <button type="button" className="btn primary small" onClick={() => window.dispatchEvent(new Event("cg-open-signin"))}>
             Operator sign-in
           </button>
         </div>
       )}
+      <ModePills source="Your pasted text (saved snapshot)" judge="Live AI model" exec="No order from this page" />
       <form onSubmit={submit} className="card stack">
         <label>
           Approved strategy
@@ -75,24 +76,25 @@ export default function CheckPage() {
           News (full text)
           <textarea value={newsText} onChange={(e) => setNewsText(e.target.value)} maxLength={20000} required />
         </label>
-        <div className="row" style={{ alignItems: "end" }}>
+        <div className="row" style={{ alignItems: "start" }}>
           <label style={{ flex: "1 1 220px" }}>
             Publisher (as you know it)
             <input type="text" value={publisher} onChange={(e) => setPublisher(e.target.value)} maxLength={120} />
           </label>
           <label style={{ flex: "1 1 220px" }}>
             Published at (optional)
-            <input type="text" value={publishedAt} onChange={(e) => setPublishedAt(e.target.value)} maxLength={40} placeholder="e.g. 2026-12-03T14:00Z" />
+            <input type="text" value={publishedAt} onChange={(e) => setPublishedAt(e.target.value)} maxLength={40} aria-describedby="pub-hint" />
+            <span id="pub-hint" className="tiny muted" style={{ fontWeight: 400 }}>UTC, like 2026-12-03T14:00Z</span>
           </label>
         </div>
         <div className="stack" style={{ gap: 6 }}>
           <div>
             <button className="btn primary" type="submit" disabled={!op || busy || !ruleText.trim() || !newsText.trim()}>
-              {busy ? "Checking…" : "Run Live AI check"}
+              {busy ? "Checking…" : "Run AI check (live model)"}
             </button>
           </div>
           {!op ? (
-            <p className="small muted">Needs operator sign-in (above).</p>
+            <p className="small muted">Needs operator sign‑in (above).</p>
           ) : !ruleText.trim() || !newsText.trim() ? (
             <p className="small muted">Paste both texts to enable the check.</p>
           ) : null}
@@ -119,14 +121,14 @@ export default function CheckPage() {
               const c = d.clauses.find((x) => x.clause_id === pc.id);
               return (
                 <li key={pc.id} className={`clause ${c?.status ?? ""}`}>
-                  <div className="cl-left">
+                  <div className="cl-sum">
+                    {c && <ClauseChip status={c.status} kind={pc.kind} />}
                     <span className="cl-id">{pc.id}</span>
-                    <span className="cl-text">{pc.text}</span>
+                    <span className="cl-title">{pc.text}</span>
                   </div>
-                  <div className="cl-right">
+                  <div className="cl-body">
                     {c ? (
                       <>
-                        <ClauseChip status={c.status} />
                         {c.quote ? (
                           <p className="small">
                             <q>{c.quote}</q> <span className="srcref">({c.source_id}{c.quote_span ? ", verified" : ", NOT found"})</span>

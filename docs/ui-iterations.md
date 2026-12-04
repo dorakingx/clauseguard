@@ -90,3 +90,93 @@ Tests: Playwright 9/9 (phone test extended to 320 and 390 px).
 
 Screenshots: each round captures 20 shots locally (`artifacts/screens/rN-*`, git-ignored to keep the repo small);
 two per round are committed: `rN-1440-light-case_dev-A-mismatch.png` and `rN-390-dark-case_dev-A-mismatch.png`.
+
+## Iteration 4 — 2026-12-04 (screenshots `artifacts/screens/r4-*`, after the structural change)
+
+| | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 4 | 3 | 3 | 3 | 3 | 3 | 3 | 3.11 |
+| Critic B | 3 | 3 | 4 | 3 | 3 | 3 | 3 | 3 | 3 | 3.11 |
+| Lower of two | 3 | 3 | 4 | 3 | 3 | 3 | 3 | 3 | 3 | **3.11** |
+
++0.33 over iteration 3 (the structural change worked; no plateau). Findings and changes:
+
+| Finding | Change |
+|---|---|
+| **Honesty:** the history row called the shown decision "Stale" while the verdict box said "Recorded" | History rows use the same naming function as the verdict box; E2E asserts the shown row and the box agree |
+| **Honesty:** C3 "time" marked Met although the news gives no publication date (relative "Thursday") | Deterministic note under any met time clause when the news has no stated date: "Publication date not stated in the news: the date was inferred." (the recorded model output itself is unchanged; the finding stays in `docs/evaluation.md`) |
+| **Honesty:** budget summary did not name the chain; "Results marked Recorded or Live" where nothing is live | "Budget on the local test chain · 50 of 120 cgUSD-T spent by earlier test orders"; strip item removed |
+| Two names for the pass verdict ("Matched" / "Trigger matched") | "Trigger matched" everywhere |
+| Strategy and replay line repeated on every home card | Strategy once under each section heading; card line "Replay · time" |
+| "was No exclusion" chips; full-width bordered chips looked like inputs | Chips are content-width; "was" dropped from each chip, one "Results as recorded" label above the list |
+| Provenance labels 3.6:1 | Label opacity removed (≈ 4.7:1) |
+| Judge pill broke inside the model name; "← shown" orphan | Model name only in the decision record; "· shown above" inline |
+| Mobile: verdict icon alone on a row; strip 3 lines | Icon inline (scaled), strip shortened on phones |
+| Check page: placeholder was the only format hint; "Live" ambiguous | Visible helper "UTC, like 2026-12-03T14:00Z"; button "Run AI check (live model)" |
+| Superscript clause refs low contrast on highlight | Ink colour, 12 px bold |
+
+## Iteration 5 — 2026-12-04 (screenshots `artifacts/screens/r5-*`)
+
+| | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 3.11 |
+| Critic B | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3.22 |
+| Lower of two | 3 | 3 | 3 | 3 | 3 | 3 | 4 | 3 | 3 | **3.11** |
+
+No gain over iteration 4 (3.11): **plateau rule triggered**. Iteration 6 is a second structural change (option a):
+the case page becomes a checks list. If that does not lift the lower-of-two mean by ≥ 0.2, the loop stops and the
+plateau is reported to the human (option c).
+
+| Finding (both critics unless noted) | Change in iteration 6 |
+|---|---|
+| **Honesty:** C3 still a plain "Met" (and counted in "3 met") although the date was inferred | New **Inferred** state: dashed check, chip "Met (inferred)", counted separately ("2 met · 1 inferred · 2 can't tell"); E2E guards it |
+| **Honesty:** Stale history row gave no reason | Stale rows list their reasons (e.g. "market rule text changed") |
+| **Honesty:** budget figure without a time | "· read <time> UTC" plus a mini bar in the folded budget line |
+| **Honesty:** on phones the per-clause chips lost the "as recorded" marker once the label scrolled away | Past clause chips carry the clock badge (and "(as recorded)" for screen readers) |
+| ✓ / ✗ / ? differ only by a tiny glyph in one grey | Past "not met" is a hollow octagon (vs filled circle); strip cells labelled C1…C5 |
+| Long transcript, no summary of what failed (GitHub / Radar pattern) | Verdict box lists each clause that did not pass ("C2 event stage: can't tell"), linked to its row |
+| Every clause expanded | Met clauses fold to one line (chip · id · title); not met / can't tell / inferred stay open |
+| Three provenance pills | One quiet line: "Source: … · Judge: … · Execution: …" |
+| Mobile strip lost "not redeemable"; lone toggle button | "Test assets; not redeemable"; the full-text toggle is a disclosure row |
+| Check page: labels misaligned; sign-in not primary | Row aligned to top; sign-in is the primary button |
+
+## Iteration 6 — 2026-12-04 (screenshots `artifacts/screens/r6-*`, second structural change: checks list)
+
+| | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 4 | 3 | 3 | 3 | 3 | 3 | 3 | 3.11 |
+| Critic B | 3 | 3 | 4 | 3 | 3 | 3 | 4 | 3 | 3 | 3.22 |
+| Lower of two | 3 | 3 | 4 | 3 | 3 | 3 | 3 | 3 | 3 | **3.11** |
+
+**Loop stopped: plateau.** Lower-of-two mean over the last three iterations: 3.11 → 3.11 → 3.11, after two
+structural changes. Following the plateau rule (option c), the plateau is reported to the human with the
+remaining defects. The confirmed honesty / accessibility defects from this round were still fixed (iteration 7
+below, not re-scored).
+
+### Iteration 7 fixes (not re-scored; screenshots `artifacts/screens/r7-*`)
+
+| Confirmed finding | Fix |
+|---|---|
+| **Honesty:** home card counted the inferred C3 as "met" while the case page said "inferred" | Home cards use the same `inferredClauses` rule; E2E asserts home and case both say "1 inferred" |
+| **Honesty:** an expired fixture decision was called "Stale" (reason "decision expired") | Naming no longer depends on origin: expired-only = "Recorded", any strategy / rule / news change = "Stale" |
+| **Honesty:** phone banner dropped "no market resolution" | Full text on every width (wraps) |
+| **Honesty:** check page showed no mode for its own result | Mode line: "Source: Your pasted text (saved snapshot) · Judge: Live AI model · Execution: No order from this page" |
+| Limit line small grey on grey | Body size, ink colour inside the verdict box |
+| Two names for sign-in; back link 16 px; "sign-/in" break | Header button reads "Operator sign-in"; back link 44 px; non-breaking hyphen |
+| Strip captions too small | 12 px |
+
+### Plateau report — what is still below 5 (from the two critics, round 6)
+
+- Q1 (3): recorded verdicts on home cards are grey by design (history must not use pass colour); critics want
+  larger verdict shapes (32–40 px) at the card's left edge.
+- Q2 / Q9 (3): the case page still carries clause definitions and reasons on the main surface for open rows;
+  the home page keeps a three-card explainer above results.
+- Q4 (3): critics count 5–6 type sizes (28/20/16/14/12 + superscripts).
+- Q6 (3): no loading / progress states captured; on phones "Show in news" opens the evidence panel below the
+  clause list instead of a bottom sheet.
+- Q8 (3): mixed timestamp formats (ISO in the source header vs "10:00 UTC"); lone card rows on desktop home.
+- All scores come from AI critics working from screenshots. **No real-user test has been run.**
+
+Options for the human: (a) ship the UI as is and move to the Hedera run / Verify; (b) a 5-person real-user test
+(needs approval: recruiting is an external action); (c) a further structural redesign (e.g. bottom-sheet evidence,
+verdict-first home grid) in the Verify phase.
