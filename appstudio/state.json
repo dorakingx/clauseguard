@@ -12,8 +12,8 @@
   "updated": "2026-12-05T00:32:50+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 24 iterations, AI score 3.27 / 5 (lower of two critics); round 24 adds answer tiles with words inside, hued history padlocks and phone reflow fixes — critics scoring now. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：24回、AI評価3.27/5（2名の低い方）。24回目は文字入りの答えタイル、色味を残した履歴の錠、スマホ折返し修正——現在採点中。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 25 iterations. Round 24 fell to 2.82 because of a desktop tile collision I missed; iteration 25 fixes it, adds an automatic collision check to the gate and prunes 64 dead CSS rules — critics scoring now. Hedera run waits for test HBAR.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：25回。24回目はデスクトップのタイル重なり（見落とし）で2.82に低下。25回目で修正し、重なりの自動検査をゲートに追加、不要CSS 64件を削除——現在採点中。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–24",
-      "ja": "Build：UI 23〜24回目"
+      "en": "Build: UI rounds 23–25",
+      "ja": "Build：UI 23〜25回目"
     },
     "date": "2026-12-05",
     "done": [
@@ -1034,6 +1034,14 @@
       {
         "en": "Gate: E2E 10/10, 3 type sizes on every screen, 0 small targets, no overflow",
         "ja": "ゲート：E2E 10/10、全画面で文字サイズ3種、小さい操作対象0、はみ出しなし"
+      },
+      {
+        "en": "Round 24 scored 2.82: both critics found tile padlocks covering their labels on desktop (an old size rule); I had only checked the phone shot",
+        "ja": "24回目は2.82：デスクトップでタイルの錠がラベルを覆う不具合（古いサイズ指定）を両批評が指摘。私はスマホ画像しか確認していなかった"
+      },
+      {
+        "en": "Iteration 25 (commit 2409d00): fix; new 'collisions' metric in the capture gate (0 on all 48 shots); brand keyhole lock for '0 can order'; dashes mean recorded only; history clause chips get the clock; 64 dead CSS rules pruned",
+        "ja": "25回目（2409d00）：修正。撮影ゲートに「重なり」指標を追加（48枚すべて0）。「0件発注可」は鍵穴のブランド錠に。破線は記録済みだけ。履歴の条項チップに時計。不要CSS 64件削除"
       }
     ],
     "not_done": [
@@ -1188,6 +1196,14 @@
       "summary": {
         "en": "Round 23 scored 3.27; iteration 24 built and committed (cebadca); round-24 critics running.",
         "ja": "23回目3.27。24回目を実装・コミット（cebadca）、24回目の批評を実行中。"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 24: 2.82 (regression: desktop tile collision). Iteration 25 fixes it and adds a collision gate (2409d00); round-25 critics running.",
+        "ja": "24回目2.82（退行：デスクトップのタイル重なり）。25回目で修正し重なりゲート追加（2409d00）、25回目の批評を実行中。"
       }
     }
   ],
