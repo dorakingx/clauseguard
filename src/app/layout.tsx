@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               ClauseGuard
             </Link>
             <span className="spacer" />
-            <OperatorBox />
+            <OperatorBox hideOn="/check" />
           </div>
         </header>
         <ModeBar

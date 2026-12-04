@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const KEY = "cg-operator-token";
 
@@ -25,11 +26,12 @@ export async function operatorPost(url: string, body: unknown): Promise<any> {
 }
 
 /** Operator sign-in. The token lives only in this tab's sessionStorage. Public viewers never need it. */
-export function OperatorBox() {
+export function OperatorBox({ hideOn }: { hideOn?: string } = {}) {
   const [open, setOpen] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [token, setToken] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
+  const path = usePathname();
 
   useEffect(() => {
     setSignedIn(!!getOperatorToken());
@@ -76,7 +78,7 @@ export function OperatorBox() {
     );
   return (
     <span style={{ position: "relative" }}>
-      <button className="btn small" aria-expanded={open} aria-label="Operator sign-in" onClick={() => setOpen(!open)}>
+      <button className={`btn small${hideOn && path === hideOn && !open ? " invisible" : ""}`} aria-expanded={open} aria-label="Operator sign-in" onClick={() => setOpen(!open)}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <circle cx="8" cy="15" r="4" />
           <path d="M11 12l8-8M16 7l2 2M14 9l2 2" />

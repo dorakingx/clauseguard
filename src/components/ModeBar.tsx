@@ -15,7 +15,7 @@ export function ModeBar({ chain, chainTitle }: { chain: string; chainTitle: stri
         </span>
         {own ? (
           <span title="Your pasted text, checked by the live AI model">
-            <Icon name="live" size={16} /> Your text · Live model
+            <Icon name="live" size={16} /> Your text
           </span>
         ) : (
           <span title="All scenarios are synthetic">

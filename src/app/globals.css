@@ -551,3 +551,19 @@ code, .mono, .cid { font-family: var(--mono); }
 .gate { max-width: 360px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .gatecard { display: grid; gap: 10px; justify-items: start; padding: 18px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); border: 1px solid var(--hairline); }
 .gatecard p:first-child { font-size: 17px; font-weight: 600; }
+
+/* ===================== iteration 16 ===================== */
+.btn.invisible { visibility: hidden; }
+body { letter-spacing: 0; }
+h1, .verdict.hero .label, .w-main, .vword { letter-spacing: -0.01em; }
+code, .mono, .cid { font-family: var(--font); font-variant-numeric: tabular-nums; font-weight: 600; }
+.vword { font-size: 20px; }
+.casecard .title { font-size: 15px; }
+.section-title h2 { font-size: 20px; }
+.cases { align-items: start; }
+.cases.single { grid-template-columns: minmax(0, 1fr); }
+.cases.single .casecard { max-width: 720px; }
+.modebar .wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.modebar .wrap > span { white-space: nowrap; flex: none; }
+.chip.past .ico, .chip.past svg { opacity: 1; }
+@media (max-width: 380px) { .modebar .wrap { flex-wrap: wrap; overflow: visible; } }

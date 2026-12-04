@@ -79,7 +79,7 @@ export function ClauseChip({ status, past = false, kind, inferred = false, plain
   const label = inferred ? "Inferred: date not stated" : clauseWord(status, kind);
   return (
     <span className={`chip ${past ? "past" : inferred ? "unknown" : status}${plain ? " plain" : ""}`}>
-      {plain ? null : past ? <PastIcon verdict={inferred ? "inferred" : status} size={18} /> : <StatusIcon kind={inferred ? "inferred" : status} />}
+      {plain ? null : <StatusIcon kind={inferred ? "inferred" : status} past={past} />}
       {label}
       {past && <span className="sr-only"> (as recorded)</span>}
     </span>

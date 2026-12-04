@@ -304,7 +304,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             <Icon name="order" size={22} /> Order
           </h2>
           <span className={`pill state-pill${showOrderDetail ? "" : " quiet"}`}>
-            {ou === "stale" && d ? (past === "Stale" ? "Not placed — stale" : d.verdict === "hold" ? "Not placed — held" : d.verdict === "review" ? "Not placed — needs review" : "Not placed — match expired") : STATE_TEXT[ou].label}
+            {ou === "stale" && d ? (past === "Stale" ? "Not placed — stale" : d.verdict === "hold" ? "Not placed — held" : d.verdict === "review" ? "Not placed — needs review" : "Not placed — expired") : STATE_TEXT[ou].label}
           </span>
           {showOrderDetail && <span className="pill">Fully funded test-token limit order</span>}
           {data.ledger && !data.strategyActive && (
@@ -437,7 +437,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             {L ? (
               <>
                 <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={96} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} />
-                <span className="budget-sum">Budget {units6(L.spent)} / {units6(L.policy.totalCap)} test tokens</span>
+                <span className="budget-sum">Spent {units6(L.spent)} of {units6(L.policy.totalCap)} test tokens (earlier orders)</span>
                 <span className="tiny muted">read {fmtShort(L.read_at)}</span>
               </>
             ) : (
@@ -559,7 +559,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         <section aria-labelledby="clauses-h">
           <div className="row" style={{ marginBottom: 8 }}>
             <h2 id="clauses-h">Your trigger</h2>
-            {stale && <span className="tag">As recorded</span>}
+
           </div>
           <ul className="clauses">
             {P.clauses.map((pc, idx) => {

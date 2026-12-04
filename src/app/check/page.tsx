@@ -50,7 +50,7 @@ export default function CheckPage() {
         {[
           { icon: "key" as const, word: "Sign in", on: !op },
           { icon: "news" as const, word: "Paste", on: op },
-          { icon: "gate-unknown" as const, word: "Check", on: false },
+          { icon: "search" as const, word: "Check", on: false },
         ].map((st, i, arr) => (
           <li key={st.word}>
             <span className={`howicon${st.on ? " brand" : ""}`}>

@@ -17,7 +17,7 @@ const GROUPS: Record<string, string> = {
 const HOW: { icon: IconName; word: string; sub: string; tone: string }[] = [
   { icon: "news", word: "News", sub: "saved as a snapshot", tone: "" },
   { icon: "checklist", word: "Clauses", sub: "each needs a quote", tone: "" },
-  { icon: "gate-open", word: "Guard", sub: "opens only on a match", tone: "brand" },
+  { icon: "shield", word: "Guard", sub: "opens only on a match", tone: "brand" },
   { icon: "order", word: "Order", sub: "capped, test tokens", tone: "" },
 ];
 
@@ -52,9 +52,11 @@ export default function Home() {
         <section key={g}>
           <div className="section-title">
             <h2>{GROUPS[g] ?? g}</h2>
-            <span className="small muted">Strategy: {[...new Set(rows.filter((r) => r.s.manifest.group === g).map((r) => r.c.policy.title))].join(" / ")}</span>
+            <span className="small muted">
+              <Icon name="trigger" size={14} /> {[...new Set(rows.filter((r) => r.s.manifest.group === g).map((r) => r.c.policy.title))].join(" / ")} · <Icon name="info" size={14} /> not proof the news is true
+            </span>
           </div>
-          <div className="cases">
+          <div className={`cases${rows.filter((r) => r.s.manifest.group === g).length === 1 ? " single" : ""}`}>
             {rows
               .filter((r) => r.s.manifest.group === g)
               .map(({ s, c, eff }) => (
@@ -97,10 +99,7 @@ export default function Home() {
                             short
                           />
                         </span>
-                        <span className="tiny muted">
-                          <Icon name={s.latest.origin === "replay" ? "replay" : "clock"} size={14} /> {s.latest.origin === "replay" ? "Replay" : "Checked"}
-                          {eff.current ? "" : " · expired"}
-                        </span>
+
                       </>
                     ) : (
                       <span className="tiny muted">No recorded result yet</span>

@@ -28,7 +28,7 @@ test("first visit: samples are visible without wallet or sign-in, with honest la
   // A recorded (expired) match never shows a live-looking order: the order card is an example and says so.
   await expect(page.locator(".wallet.example .stamp")).toHaveText(/Example · nothing pending/);
   await expect(page.locator(".swap")).toHaveCount(0);
-  await expect(page.locator(".order .state-pill")).toHaveText(/Not placed — (recorded replay|needs a current match|match expired)/);
+  await expect(page.locator(".order .state-pill")).toHaveText(/Not placed — (recorded replay|needs a current match|expired)/);
   // An expired recorded decision never shows a live verdict name or pass colour.
   if ((await page.locator(".verdict.stale").count()) > 0) {
     await expect(page.locator(".verdict .label")).toHaveText(/^(Recorded|Stale): /);
@@ -96,7 +96,7 @@ test("paused by default: a match is blocked until the owner resumes; then order 
   await expect(page.getByText(/Reserved 50/)).toBeVisible();
   await page.getByRole("button", { name: "Fill as demo maker" }).click();
   await expect(page.locator(".order .pill").first()).toHaveText("Filled");
-  await expect(page.getByText(/Spent 50/)).toBeVisible();
+  await expect(page.locator(".legend", { hasText: "Spent 50" })).toBeVisible();
   await page.getByText("Balance changes (read from chain)").click();
   await expect(page.getByRole("cell", { name: "owner.base" })).toBeVisible();
   await expect(page.getByText(/0 → 80 \(\+80\)/)).toBeVisible();

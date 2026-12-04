@@ -382,3 +382,25 @@ Q5 reached 4 in both. Q11 (new) uncapped ≈ 3; best crop to share: the phone ve
 | Status pills identical shapes | Pills carry their glyph again (✓ / ✕ / ? / ≈) |
 | Check page: no picture, editable form a visitor cannot run | 3-step picture (Sign in → Paste → Check) and a sign-in card; the form appears only after sign-in; one back-link style |
 | Hero stripe clashed with radius; off-palette dark padlock | Stripe drawn inside the radius; dark-mode brand padlock uses palette blues |
+
+| Iteration 15 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 2 | 3 | 3.09 |
+| Critic B | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.18 |
+| Lower of two | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 2 | 3 | **3.09** |
+
+Contrast caps cleared (lowest measured: text 5.31:1, non-text 3.3:1). Q7 rose to 4. Q10 held at 2 by critic A because
+padlock shapes still appeared outside verdicts (stepper "Guard", check-page "Check").
+
+## Iteration 16 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| Padlock used outside verdicts | Stepper "Guard" = shield; check-page "Check" = magnifier; padlocks only for verdicts and the closed brand mark |
+| "History" said 5–6 times | Kept: clock badge, "Recorded: …", "Expired …", the Replay mode chip. Removed: "AS RECORDED" tag, clock badges inside pills, card meta line; order tag "Not placed — expired" |
+| Budget bar ambiguous | "Spent 50 of 120 test tokens (earlier orders)" |
+| Limit not next to home verdicts | Each section line: strategy · "not proof the news is true" |
+| 6+ type sizes, mono codes, tight tracking | Inter only (tabular figures for codes); tracking −0.01 em on display only |
+| Single-card section left a hole; uneven card heights | Single card spans the row (max 720 px); cards align to top |
+| Two sign-in buttons on the check page | Header button hidden there |
+| Mode chips wrapped onto a lone line | One line (scrolls), wraps only under 380 px; check-page chip "Your text" |
