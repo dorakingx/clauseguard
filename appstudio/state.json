@@ -12,8 +12,8 @@
   "updated": "2026-12-05T02:40:33+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 39 iterations. Lower-of-two score 2.91–3.73 for 14 rounds (best 3.73); round 38: 3.27. Iteration 39 applies only same-round agreements (equal tiles with group counts, no section pills, honest not-checked copy) — scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：39回。2名の低い方の点は14回にわたり2.91〜3.73（最高3.73）、38回目は3.27。39回目は同じ回で一致した点だけを適用（等しいタイルとグループごとの件数、セクションの日付ピル削除、未チェックの正確な文言）——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 40 iterations. Lower-of-two score 2.91–3.73 for 15 rounds (best 3.73); round 39: 3.36. Iteration 40 draws the zero beside the headline and puts the history mark on the clause chips (both critics asked) — scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：40回。2名の低い方の点は15回にわたり2.91〜3.73（最高3.73）、39回目は3.36。40回目は見出しの横に「0」を図で描き、条項チップに履歴の印を付与（2名とも要望）——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–39",
-      "ja": "Build：UI 23〜39回目"
+      "en": "Build: UI rounds 23–40",
+      "ja": "Build：UI 23〜40回目"
     },
     "date": "2026-12-05",
     "done": [
@@ -1098,6 +1098,10 @@
       {
         "en": "Round 38: 3.27. Iteration 39 (commit 325a6a5): equal recorded tiles with counts under each group; section pills removed; 'Nothing recorded for this news' copy; 320/1440 layout fixes",
         "ja": "38回目：3.27。39回目（325a6a5）：記録済みのタイルを等しくしグループごとに件数、セクションのピル削除、「Nothing recorded for this news」の文言、320/1440の配置修正"
+      },
+      {
+        "en": "Round 39: 3.36. Iteration 40 (commit 0e79aaf): large shut brand mark with a '0' badge beside the headline; clock on recorded clause chips; 'cap 120 cgUSD-T' beside the order verdict; full mode labels; evidence highlight ends at its badge",
+        "ja": "39回目：3.36。40回目（0e79aaf）：見出しの横に「0」バッジ付きの大きな施錠マーク、記録済みの条項チップに時計、発注結果の横に「cap 120 cgUSD-T」、モード表示を省略しない、根拠のハイライトは番号の手前で終わる"
       }
     ],
     "not_done": [
@@ -1372,6 +1376,14 @@
       "summary": {
         "en": "Round 38: 3.27. Iteration 39 committed (325a6a5); round-39 critics running.",
         "ja": "38回目3.27。39回目をコミット（325a6a5）、39回目の批評を実行中。"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 39: 3.36. Iteration 40 committed (0e79aaf); round-40 critics running.",
+        "ja": "39回目3.36。40回目をコミット（0e79aaf）、40回目の批評を実行中。"
       }
     }
   ],
