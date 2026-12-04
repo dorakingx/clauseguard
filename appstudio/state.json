@@ -12,8 +12,8 @@
   "updated": "2026-12-05T06:39:53+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally; the UI loop is at iteration 64 (latest 3.91 lower-of-two, best 3.91; only aesthetic impact is below 4). A real 5-person recognition test is the remaining way to reach world-class and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは64回目（最新3.91・最高3.91。4未満は美的インパクトのみ）。世界水準に届く残りの手段は5人の実ユーザー認識テストで、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
+    "en": "ClauseGuard works locally; the UI loop is at iteration 65 (latest 3.82 lower-of-two, best 3.91; only aesthetic impact is below 4). A real 5-person recognition test is the remaining way to reach world-class and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは65回目（最新3.82・最高3.91。4未満は美的インパクトのみ）。世界水準に届く残りの手段は5人の実ユーザー認識テストで、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1617,6 +1617,14 @@
         "en": "Round 63: 3.91 (A 3.91, B 4.00 with every criterion at 4). Iteration 64 committed: tick bar, muted history counts, filled current step; round-64 critics running.",
         "ja": "63回目3.91（A 3.91、Bは全項目4で4.00）。64回目をコミット：目盛りバー、履歴の数字を控えめに、現在のステップを塗り。64回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 64: 3.82 (A 3.82, B 4.00). Iteration 65 committed: hero row of one recorded padlock per scenario after 0/7; round-65 critics running.",
+        "ja": "64回目3.82（A 3.82、B 4.00）。65回目をコミット：0/7の横にシナリオごとの記録南京錠を並べたヒーロー。65回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2047,6 +2055,11 @@
         "round": 63,
         "label": "#63",
         "mean": 3.91
+      },
+      {
+        "round": 64,
+        "label": "#64",
+        "mean": 3.82
       }
     ],
     "runs": [
