@@ -48,7 +48,7 @@ export function OperatorBox() {
       setOpen(false);
       setToken("");
       window.dispatchEvent(new Event("cg-operator"));
-    } else setMsg(j.enabled === false ? "Operator actions are disabled on this server." : "Token not accepted.");
+    } else setMsg(res.status === 429 ? "Too many attempts. Wait a minute." : j.enabled === false ? "Operator actions are disabled on this server." : "Token not accepted.");
   }
 
   if (signedIn)

@@ -25,7 +25,7 @@ export function isOperator(req: Request): boolean {
 
 const hits = new Map<string, { n: number; t: number }>();
 export function rateLimited(req: Request, limit = 30, windowMs = 60_000): boolean {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  const ip = `${new URL(req.url).pathname}|${req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local"}`;
   const now = Date.now();
   const h = hits.get(ip);
   if (!h || now - h.t > windowMs) {
@@ -42,7 +42,7 @@ export function jsonError(status: number, error: string, extra: Record<string, u
 
 /** Common guard for operator POST routes. Returns a response to send, or the parsed body. */
 export async function guardOperatorPost(req: Request): Promise<{ res: NextResponse } | { body: any }> {
-  if (rateLimited(req)) return { res: jsonError(429, "Too many requests. Wait a minute.") };
+  if (rateLimited(req, 60)) return { res: jsonError(429, "Too many requests. Wait a minute.") };
   if (!operatorEnabled()) return { res: jsonError(403, "Operator actions are disabled on this server (read-only demo).") };
   if (!isOperator(req)) return { res: jsonError(401, "Operator sign-in required.") };
   const len = Number(req.headers.get("content-length") ?? 0);

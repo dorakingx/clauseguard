@@ -25,3 +25,4 @@ playwright-report/
 test-results/
 .DS_Store
 contracts/lib/
+test-results/
