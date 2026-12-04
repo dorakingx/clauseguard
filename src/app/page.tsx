@@ -31,7 +31,7 @@ export default function Home() {
   return (
     <>
       <section className="hero home-hero">
-        <h1>Check the clause. Guard the order.</h1>
+        <h1 className="eyebrow-h1">Check the clause. Guard the order.</h1>
         <Summary
           counts={{
             pass: rows.filter((r) => r.s.latest?.decision.verdict === "pass").length,
@@ -47,6 +47,7 @@ export default function Home() {
         <section key={g}>
           <div className="section-title">
             <h2>{GROUPS[g] ?? g}</h2>
+            {rows.filter((r) => r.s.manifest.group === g).every((r) => r.s.latest && r.eff && !r.eff.current) && <span className="tag">Recorded</span>}
             <span className="small muted">
               <Icon name="trigger" size={14} /> {[...new Set(rows.filter((r) => r.s.manifest.group === g).map((r) => r.c.policy.title))].join(" / ")}
             </span>
@@ -62,7 +63,7 @@ export default function Home() {
                       {s.latest && eff ? (
                         <span className="vline">
                           <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{SHORT_VERDICT[s.latest.decision.verdict]}</span>
-                          {!eff.current && <span className="tag">Recorded</span>}
+
                         </span>
                       ) : (
                         <NotCheckedChip />
@@ -106,19 +107,6 @@ export default function Home() {
         </section>
       ))}
 
-      <section className="howsec" aria-label="How it works">
-        <ol className="howflow" aria-label="How it works">
-            {HOW.map((h, i) => (
-              <li key={h.word}>
-                <span className={`howicon ${h.tone}`}>
-                  <Icon name={h.icon} size={24} />
-                </span>
-                <b>{h.word}</b>
-                {i < HOW.length - 1 && <span className="howarrow" aria-hidden="true" />}
-              </li>
-            ))}
-          </ol>
-      </section>
 
       <section className="card stack" style={{ marginBottom: 24 }}>
         <h2>Check your own text</h2>

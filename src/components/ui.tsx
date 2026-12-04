@@ -234,7 +234,8 @@ const DATE_ONLY = /^(?:[A-Z][a-z]+day,? )?(?:January|February|March|April|May|Ju
 /** Story headline: first line that is not a masthead ("X — Y"), a bare date, or a label line. */
 export function storyHeadline(text: string): string {
   const lines = text.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 5);
-  return lines.find((l) => !l.includes(" — ") && !DATE_ONLY.test(l) && l.split(" ").length >= 3) ?? lines[0] ?? "";
+  const h = lines.find((l) => !l.includes(" — ") && !DATE_ONLY.test(l) && l.split(" ").length >= 3) ?? lines[0] ?? "";
+  return h.replace(/\.$/, "");
 }
 
 /** Clauses met only by inference: a time clause met while the news states no publication date. */

@@ -516,3 +516,21 @@ Both: the replay order card still said "expires in 60 min" in present tense (hon
 | **Honesty:** phone home hid the trigger line | Trigger line shown on every width again |
 | Unchecked clause badge collided with the tile | Dashed tile, no badge |
 | News panel clipped mid-sentence on desktop | Panel grows to full height |
+
+| Iteration 21 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.27 |
+| Critic B | 4 | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.36 |
+| Lower of two | 3 | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | **3.27** |
+
+## Iteration 22 — 2026-12-05
+
+| Finding (both critics) | Change |
+|---|---|
+| Summary bar too thin; slogan still the focal mass; decorative icon strip | 48 px bar with the counts inside the segments; slogan becomes a small brand-coloured eyebrow; icon strip removed |
+| **Honesty:** Held / Review showed "What a current match would have ordered" | Drawn "No order: trigger not met" / "No order: needs a person's review"; matches that expired keep "Would have ordered (expired)" |
+| Phone: order card pushed clauses below the fold | Phone order: verdict → clauses → order → evidence |
+| "Recorded" said up to four times | Case: one tag ("Replay · can't order") + "Expired …"; home: one "Recorded" tag per section instead of per row |
+| **Honesty:** empty history on the unchecked case | "No recorded decision yet." |
+| Headlines cut mid-word; four-dot ellipsis; orphan words | Full headlines on home; trailing period trimmed; "not proof the news is true" kept on one line |
+| Budget bar 95 px in a 340 px card | Bar grows with the summary row; "Budget 50 / 120 cgUSD-T used" |

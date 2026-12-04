@@ -717,3 +717,28 @@ details.fold > summary { flex-wrap: wrap; }
 @media (min-width: 901px) { .doc { max-height: none; } .casegrid .viewer.sticky { position: static; } }
 .doc mark sup { font-size: 13px; }
 .summary { width: min(820px, 100%); }
+
+/* ===================== iteration 22 ===================== */
+.eyebrow-h1 { font-size: 16px !important; font-weight: 700; color: var(--brand); letter-spacing: 0; }
+.sum-bar { height: 48px; gap: 4px; }
+.sum-bar > span { display: grid; place-items: center; border-radius: 10px; min-width: 40px; }
+.sum-bar > span b { font-family: var(--display); font-size: 20px; font-weight: 700; color: var(--ink); background: var(--surface); border-radius: 999px; min-width: 32px; height: 28px; display: grid; place-items: center; padding: 0 8px; box-shadow: 0 0 0 1.5px var(--recorded-deep); }
+.sum-pass.past b, .sum-pass:not(.past) b { color: var(--ink); }
+.noorder { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: var(--ink); }
+.noorder .ico { color: var(--recorded); }
+.casecard .title { -webkit-line-clamp: unset; display: block; }
+.newsline span, .history .chip { white-space: normal; }
+.history .chip { white-space: nowrap; }
+.section-title .small { display: inline-flex; align-items: flex-start; gap: 4px; }
+.budget summary .bbar { flex: 1 1 120px; width: auto !important; }
+.brand svg path:first-child { fill: var(--brand); }
+/* phone: hero → clauses → order → evidence */
+@media (max-width: 900px) {
+  .casegrid { display: flex; flex-direction: column; gap: 16px; }
+  .casegrid > .herorow, .casegrid > .grid2 { display: contents; }
+  .casegrid .verdict-sec { order: 1; }
+  .casegrid .grid2 > section:first-child { order: 2; }
+  .casegrid .order { order: 3; }
+  .casegrid .viewer { order: 4; }
+}
+@media (max-width: 900px) { .casegrid section, .casegrid .row, .casegrid h2 { min-width: 0; max-width: 100%; } .casegrid h2 { overflow-wrap: anywhere; } }

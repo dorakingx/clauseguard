@@ -159,7 +159,9 @@ export function Summary({ counts, live }: { counts: { pass: number; hold: number
     <div className="summary">
       <div className="sum-bar" aria-hidden="true">
         {segs.filter((s) => s.v).map((s) => (
-          <span key={s.k} className={`sum-${s.k}${live ? "" : " past"}`} style={{ width: `${(s.v / total) * 100}%` }} />
+          <span key={s.k} className={`sum-${s.k}${live ? "" : " past"}`} style={{ width: `${(s.v / total) * 100}%` }}>
+            <b>{s.v}</b>
+          </span>
         ))}
       </div>
       <ul className="sum-legend">
@@ -171,7 +173,7 @@ export function Summary({ counts, live }: { counts: { pass: number; hold: number
         ))}
       </ul>
       <p className="small muted">
-        {recorded > 0 ? `${recorded} recorded (expired) · ${live} live` : `${live} live`} · not proof the news is true
+        {recorded > 0 ? `${recorded} recorded (expired) · ${live} live` : `${live} live`} · <span className="nowrap">not proof the news is true</span>
       </p>
     </div>
   );

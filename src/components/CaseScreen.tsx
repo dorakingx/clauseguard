@@ -236,10 +236,10 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
       <div className="casegrid">
       <div className="herorow">
       {/* Verdict: one picture (the guard), one word, one line */}
-      <section aria-live="polite">
+      <section className="verdict-sec" aria-live="polite">
         <div className={`verdict hero ${d && eff ? (stale ? "stale" : d.verdict) : "none"}`}>
           <HeroLock state={heroState(d?.verdict ?? null)} past={stale} size={168} />
-          {past && <span className="eyebrow">{past === "Recorded" ? "Recorded · can't place orders" : "Stale · can't place orders"}</span>}
+          {past && <span className="eyebrow">{past === "Recorded" ? `${cur?.origin === "replay" ? "Replay" : "Recorded"} · can't order` : "Stale · can't order"}</span>}
           <div className="label">
             {!d || !eff
               ? "Not checked"
@@ -254,7 +254,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               <p className="why">
                 <Icon name="clock" size={16} />{" "}
                 {past === "Recorded"
-                  ? `${cur?.origin === "replay" ? "Replay" : "Recorded"} · expired ${fmtShort(d.valid_until)}`
+                  ? `Expired ${fmtShort(d.valid_until)}`
                   : past === "Stale"
                     ? `was ${SHORT_VERDICT[d.verdict]} · ${!eff.current ? eff.stale_reasons.join(", ") : ""} · re-run to use`
                     : `Valid ${Math.max(0, Math.round((Date.parse(d.valid_until) / 1000 - nowS) / 60))} more min`}
@@ -316,9 +316,14 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           )}
         </div>
         {!showOrderDetail ? (
+          d && d.verdict !== "pass" ? (
+            <p className="noorder">
+              <Icon name="gate-closed" size={22} /> No order: {d.verdict === "hold" ? "trigger not met" : "needs a person's review"}
+            </p>
+          ) : (
           <details className="fold orderline">
             <summary>
-              <span className="ol-main">{d ? "What a current match would have ordered" : "What a match would order"}</span>
+              <span className="ol-main">{d ? "Would have ordered (expired)" : "What a match would order"}</span>
             </summary>
             <div className="wallet example" role="group" aria-label="Example order: nothing pending">
               <span className="w-head">
@@ -345,6 +350,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               </span>
             </div>
           </details>
+          )
         ) : (
           <>
         <div className="swap" role="img" aria-label={`Pay ${units6(P.order.quote_amount)} ${P.order.quote_symbol}, receive ${units6(P.order.base_amount)} ${P.order.base_symbol}`}>
@@ -436,7 +442,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             {L ? (
               <>
                 <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={96} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} />
-                <span className="budget-sum">Budget: {units6(L.spent)} of {units6(L.policy.totalCap)} cgUSD-T used by earlier orders</span>
+                <span className="budget-sum">Budget {units6(L.spent)} / {units6(L.policy.totalCap)} cgUSD-T used</span>
                 <span className="tiny muted">live balance, read {fmtShort(L.read_at)}</span>
               </>
             ) : (
@@ -659,6 +665,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           {/* History & details */}
         <section className="card stack histcard">
           <h2>History and details</h2>
+          {data.decisions.length === 0 && <p className="small muted">No recorded decision yet.</p>}
           {data.decisions.length >= 1 && (
             <ul className="history">
               {data.decisions.map((x, i) => (
