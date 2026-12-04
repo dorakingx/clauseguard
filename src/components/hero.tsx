@@ -101,10 +101,13 @@ export function SegBar({ clauses, inferred = [], past = false, width = 240 }: { 
   ].filter((s) => s.v > 0);
   return (
     <span className={`segbar${past ? " past" : ""}`} style={{ width }}>
-      <span className="sb-track" aria-hidden="true">
-        {segs.map((s) => (
-          <span key={s.k} className={`sb-${s.k}`} style={{ width: `${(s.v / n) * 100}%` }} />
-        ))}
+      <span className="sb-row" aria-hidden="true">
+        {past && <Icon name="clock" size={14} className="sb-clock" />}
+        <span className="sb-track">
+          {segs.map((s) => (
+            <span key={s.k} className={`sb-${s.k}`} style={{ width: `${(s.v / n) * 100}%` }} />
+          ))}
+        </span>
       </span>
       <span className="sb-labels">
         {segs.map((s) => (
@@ -163,13 +166,12 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
 /** The current answer, drawn: a row of slots, one per scenario; a slot fills only when that scenario can order now.
  * Not a padlock (padlocks are verdicts). Empty slots: heavy outline in the muted ink (≥ 6:1). */
 function NowRow({ live, total }: { live: number; total: number }) {
-  const W = 26, H = 26, G = 8;
   return (
-    <svg className="nowrow" width={total * (W + G) - G + 4} height={H + 4} viewBox={`0 0 ${total * (W + G) - G + 4} ${H + 4}`} aria-hidden="true">
+    <span className="nowtrack" aria-hidden="true">
       {Array.from({ length: total }, (_, i) => (
-        <rect key={i} x={2 + i * (W + G)} y="2" width={W} height={H} rx="6" fill={i < live ? "var(--pass)" : "var(--surface)"} stroke={i < live ? "var(--pass)" : "var(--muted)"} strokeWidth="3" />
+        <span key={i} className={i < live ? "nt-cell on" : "nt-cell"} />
       ))}
-    </svg>
+    </span>
   );
 }
 
@@ -198,7 +200,7 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
       <div className="strip">
         <div className="strip-rec">
           <span className="chip rec-tag">
-            <Icon name="clock" size={14} /> Recorded{when ? <span className="rt-when"> {when}</span> : null}<span className="rt-exp"> · expired</span>
+            <Icon name="clock" size={14} /> Recorded{when ? <span className="rt-when"> {when}</span> : null}<span className="rt-exp"><span className="rt-dot"> ·</span> expired</span>
           </span>
           <ul className="strip-groups">
             {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"]] as const)

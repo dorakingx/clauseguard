@@ -1556,3 +1556,28 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 .check-page .gatecard { width: 100%; max-width: none !important; }
 @media (max-width: 600px) { .strip-nc { padding-bottom: 12px !important; } }
 @media (max-width: 360px) { .strip-nc { padding-bottom: 10px !important; } }
+
+/* ── Iteration 54: "now" as one tinted track of seven cells (≥ 48 px desktop, fills the left zone); the band starts
+   on the row-bar column; "expired" kept at 320 (own line); "Local chain" never shortened; recorded bars drawn
+   lighter (6 px) with a clock at their start ── */
+.nowtrack { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 520px; height: 48px; padding: 6px; border-radius: 14px; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--muted); box-sizing: border-box; }
+.nt-cell { border-radius: 8px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--muted); }
+.nt-cell.on { background: var(--pass); box-shadow: none; }
+.home-hero .sum-now { width: 100%; justify-items: stretch; }
+@media (max-width: 600px) { .nowtrack { height: 40px; max-width: none; padding: 5px; gap: 5px; } }
+@media (min-width: 1000px) {
+  .home-hero .summary { grid-template-columns: minmax(0, 1fr) 400px !important; column-gap: 0; align-items: start; }
+  .home-hero .summary > .strip { justify-self: start; }
+  .home-hero .sum-now { padding-right: 40px; }
+}
+@media (max-width: 360px) {
+  .modebar .mb-x { display: inline !important; }
+  .strip-rec .rec-tag { white-space: normal !important; }
+  .strip-rec .rec-tag .rt-exp { display: block !important; padding-left: 20px; }
+  .strip-rec .rec-tag .rt-dot { display: none; }
+}
+.sb-row { display: flex; align-items: center; gap: 6px; }
+.sb-row .sb-track { flex: 1 1 auto; min-width: 0; }
+.sb-clock { flex: none; color: var(--muted); }
+.casecard .segbar.past .sb-track { height: 6px; border-radius: 3px; }
+@media (min-width: 601px) { .casecard .card-foot .inject-note { margin-left: 0 !important; } }

@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T04:41:48+09:00",
+  "updated": "2026-12-05T04:49:59+09:00",
   "status": "in_progress",
   "headline": {
     "en": "ClauseGuard works locally; the UI loop is at iteration 53 (latest 3.73 lower-of-two, best so far; plateau ~3.5–3.7). A real 5-person recognition test would break the plateau and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
@@ -2138,8 +2138,8 @@
         "file": "home-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 50,
-        "words_total": 162,
+        "words_first": 49,
+        "words_total": 164,
         "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
@@ -2161,8 +2161,8 @@
         "file": "case-match-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 55,
-        "words_total": 109,
+        "words_first": 52,
+        "words_total": 110,
         "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
@@ -2184,9 +2184,9 @@
         "file": "case-held-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 52,
-        "words_total": 105,
-        "pictures_first": 15,
+        "words_first": 53,
+        "words_total": 106,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2207,9 +2207,9 @@
         "file": "case-review-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 52,
-        "words_total": 107,
-        "pictures_first": 15,
+        "words_first": 53,
+        "words_total": 108,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2230,9 +2230,9 @@
         "file": "case-open-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 188,
-        "pictures_first": 14,
+        "words_first": 123,
+        "words_total": 172,
+        "pictures_first": 9,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2253,9 +2253,9 @@
         "file": "case-focus-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 52,
-        "words_total": 105,
-        "pictures_first": 15,
+        "words_first": 53,
+        "words_total": 106,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2276,8 +2276,8 @@
         "file": "injection-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 55,
-        "words_total": 105,
+        "words_first": 56,
+        "words_total": 106,
         "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
@@ -2299,8 +2299,8 @@
         "file": "check-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 44,
-        "words_total": 44,
+        "words_first": 45,
+        "words_total": 45,
         "pictures_first": 10,
         "small_targets": 0,
         "type_sizes": [
@@ -2322,9 +2322,9 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 57,
+        "words_first": 52,
         "words_total": 164,
-        "pictures_first": 17,
+        "pictures_first": 18,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2347,7 +2347,7 @@
         "status": 200,
         "words_first": 56,
         "words_total": 110,
-        "pictures_first": 13,
+        "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2370,7 +2370,7 @@
         "status": 200,
         "words_first": 57,
         "words_total": 106,
-        "pictures_first": 16,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2393,7 +2393,7 @@
         "status": 200,
         "words_first": 60,
         "words_total": 108,
-        "pictures_first": 17,
+        "pictures_first": 18,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2416,7 +2416,7 @@
         "status": 200,
         "words_first": 57,
         "words_total": 192,
-        "pictures_first": 16,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2439,7 +2439,7 @@
         "status": 200,
         "words_first": 57,
         "words_total": 106,
-        "pictures_first": 16,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2508,7 +2508,7 @@
         "status": 200,
         "words_first": 119,
         "words_total": 181,
-        "pictures_first": 25,
+        "pictures_first": 29,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2531,7 +2531,7 @@
         "status": 200,
         "words_first": 148,
         "words_total": 253,
-        "pictures_first": 18,
+        "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2554,7 +2554,7 @@
         "status": 200,
         "words_first": 161,
         "words_total": 247,
-        "pictures_first": 20,
+        "pictures_first": 21,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2577,7 +2577,7 @@
         "status": 200,
         "words_first": 138,
         "words_total": 216,
-        "pictures_first": 20,
+        "pictures_first": 21,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2600,7 +2600,7 @@
         "status": 200,
         "words_first": 236,
         "words_total": 333,
-        "pictures_first": 18,
+        "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2623,7 +2623,7 @@
         "status": 200,
         "words_first": 161,
         "words_total": 247,
-        "pictures_first": 20,
+        "pictures_first": 21,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2690,8 +2690,8 @@
         "file": "home-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 50,
-        "words_total": 162,
+        "words_first": 49,
+        "words_total": 164,
         "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
@@ -2713,8 +2713,8 @@
         "file": "case-match-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 55,
-        "words_total": 109,
+        "words_first": 52,
+        "words_total": 110,
         "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
@@ -2736,9 +2736,9 @@
         "file": "case-held-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 52,
-        "words_total": 105,
-        "pictures_first": 15,
+        "words_first": 53,
+        "words_total": 106,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2759,9 +2759,9 @@
         "file": "case-review-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 52,
-        "words_total": 107,
-        "pictures_first": 15,
+        "words_first": 53,
+        "words_total": 108,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2782,9 +2782,9 @@
         "file": "case-open-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 188,
-        "pictures_first": 14,
+        "words_first": 123,
+        "words_total": 172,
+        "pictures_first": 9,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2805,9 +2805,9 @@
         "file": "case-focus-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 52,
-        "words_total": 105,
-        "pictures_first": 15,
+        "words_first": 53,
+        "words_total": 106,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2828,8 +2828,8 @@
         "file": "injection-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 55,
-        "words_total": 105,
+        "words_first": 56,
+        "words_total": 106,
         "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
@@ -2851,8 +2851,8 @@
         "file": "check-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 44,
-        "words_total": 44,
+        "words_first": 45,
+        "words_total": 45,
         "pictures_first": 10,
         "small_targets": 0,
         "type_sizes": [
@@ -2874,9 +2874,9 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 57,
+        "words_first": 52,
         "words_total": 164,
-        "pictures_first": 17,
+        "pictures_first": 18,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2899,7 +2899,7 @@
         "status": 200,
         "words_first": 56,
         "words_total": 110,
-        "pictures_first": 13,
+        "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2922,7 +2922,7 @@
         "status": 200,
         "words_first": 57,
         "words_total": 106,
-        "pictures_first": 16,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2945,7 +2945,7 @@
         "status": 200,
         "words_first": 60,
         "words_total": 108,
-        "pictures_first": 17,
+        "pictures_first": 18,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2968,7 +2968,7 @@
         "status": 200,
         "words_first": 57,
         "words_total": 192,
-        "pictures_first": 16,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2991,7 +2991,7 @@
         "status": 200,
         "words_first": 57,
         "words_total": 106,
-        "pictures_first": 16,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -3060,7 +3060,7 @@
         "status": 200,
         "words_first": 119,
         "words_total": 181,
-        "pictures_first": 25,
+        "pictures_first": 29,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3083,7 +3083,7 @@
         "status": 200,
         "words_first": 148,
         "words_total": 253,
-        "pictures_first": 18,
+        "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3106,7 +3106,7 @@
         "status": 200,
         "words_first": 161,
         "words_total": 247,
-        "pictures_first": 20,
+        "pictures_first": 21,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3129,7 +3129,7 @@
         "status": 200,
         "words_first": 138,
         "words_total": 216,
-        "pictures_first": 20,
+        "pictures_first": 21,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3152,7 +3152,7 @@
         "status": 200,
         "words_first": 236,
         "words_total": 333,
-        "pictures_first": 18,
+        "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3175,7 +3175,7 @@
         "status": 200,
         "words_first": 161,
         "words_total": 247,
-        "pictures_first": 20,
+        "pictures_first": 21,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3236,7 +3236,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T04:41:48+09:00",
-    "commit": "08d4caf"
+    "captured": "2026-12-05T04:49:59+09:00",
+    "commit": "91c6dfd"
   }
 }

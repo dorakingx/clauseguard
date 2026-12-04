@@ -1298,3 +1298,26 @@ open-clause quote highlight (A), injection clause chips (A).
 | Gate: one case page at 61 phone words | "Clauses as recorded 4 Dec" → "As recorded 4 Dec" (max 60) |
 
 Gate: E2E 10/10; 48 shots clean; phone first screens ≤ 60 words.
+
+| Iteration 53 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3.73 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 4 | 4 | 4.09 |
+| Lower of two | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | **3.73** |
+
+First round with one critic at all ≥ 4 (B 4.09). Same-round agreements: the slot row too light at 1440 (≥ 48 px,
+fill the left zone); dead gap between headline and band, band off the row-bar column; 320 dropped "expired";
+"Local chain" shortened at 320; recorded row bars look live. Not agreed (left): narrow check column (A; B silent),
+lighter history padlocks (A), injection clause chips (A), unchecked zone (B), group-header dates (B).
+
+## Iteration 54 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 53, both critics) | Change |
+|---|---|
+| Slots too light | One tinted track of seven cells, 48 px (40 px phone), fills the left zone up to 520 px; outlines in muted ink (6.67 / 7.69 : 1) |
+| Dead gap; band off the column | Right zone fixed at the row-bar column (x = 815 at 1440); Pre-screened chip on the same column |
+| "expired" dropped at 320 | "Recorded 4 Dec" / "expired" on two lines |
+| "Local chain" shortened | Full label at every width (chips wrap) |
+| Recorded bars look live | 6 px bars with a clock at their start on recorded rows |
+
+Gate: E2E 10/10; 48 shots clean; phone first screens ≤ 60 words (case-open counts its opened clause).
