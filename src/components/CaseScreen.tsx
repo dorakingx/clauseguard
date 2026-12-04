@@ -280,7 +280,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             </>
           ) : (
             <>
-              <p className="why muted">{data.modelConfigured ? "Nothing recorded for this news. An operator can check the saved snapshot." : "Nothing recorded for this news; no AI key on this server."}</p>
+              <p className="why muted">{data.modelConfigured ? "An operator can check the saved snapshot." : "No AI key on this server."}</p>
               {data.news.injection && (
                 <p className="inject-note">
                   <Icon name="alert" size={16} /> Pre-screened: instruction‑like text, treated as data
@@ -826,10 +826,30 @@ function Plain({ text, inject }: { text: string; inject: string | null }) {
       {text.slice(0, lineStart)}
       <mark className="inject">
         <span className="inject-tag">Screened: data only</span>
-        {text.slice(lineStart, lineEnd)}
+        <Hexwrap text={text.slice(lineStart, lineEnd)} />
       </mark>
       {text.slice(lineEnd).replace(/^\n+/, "\n")}
     </span>
+  );
+}
+
+/** Long hex strings (addresses) in monospace, breakable only between 4-character groups. */
+function Hexwrap({ text }: { text: string }) {
+  const parts = text.split(/(0x[0-9a-fA-F]{16,})/);
+  return (
+    <>
+      {parts.map((p, i) =>
+        /^0x[0-9a-fA-F]{16,}$/.test(p) ? (
+          <code key={i} className="hex">
+            {p.match(/.{1,4}/g)!.map((g, j) => (
+              <span key={j}>{j ? <wbr /> : null}{g}</span>
+            ))}
+          </code>
+        ) : (
+          <span key={i}>{p}</span>
+        ),
+      )}
+    </>
   );
 }
 

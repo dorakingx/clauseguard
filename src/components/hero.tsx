@@ -160,6 +160,21 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
   );
 }
 
+/** The current answer, drawn: one slot per scenario around a ring; a slot fills only when that scenario can order
+ * now. Not a padlock (padlocks are verdicts). Empty slots keep a ≥ 3:1 outline. */
+function NowRing({ live, total }: { live: number; total: number }) {
+  const R = 24;
+  return (
+    <svg className="nowring" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+      {Array.from({ length: total }, (_, i) => {
+        const a = (i / total) * 2 * Math.PI - Math.PI / 2;
+        const on = i < live;
+        return <circle key={i} cx={32 + R * Math.cos(a)} cy={32 + R * Math.sin(a)} r="6.2" fill={on ? "var(--pass)" : "var(--surface)"} stroke={on ? "var(--pass)" : "var(--step-idle)"} strokeWidth="2.4" />;
+      })}
+    </svg>
+  );
+}
+
 /** Home focal mass = the answer, drawn: one socket per scenario. A socket fills (brand colour) only when that scenario
  * can order now, so "0 of 7" is seven visibly empty sockets (outline ≥ 3:1). Recorded verdicts are counted underneath,
  * never drawn inside the sockets (a ticked padlock under "can order now" reads as "go"). */
@@ -175,14 +190,15 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
   return (
     <div className="summary">
       <h1 className="sum-lead">
-        <b>{live}</b> of {total} scenarios can order now
+        <NowRing live={live} total={total} />
+        <span className="sl-txt"><b>{live}</b> of {total} scenarios can order now</span>
       </h1>
       {/* One strip, one slot per scenario: recorded padlocks grouped inside the dashed band; the not-checked
           scenario as an outline lock beside it. A slot would show a live padlock only if that scenario can order now. */}
       <div className="strip">
         <div className="strip-rec">
           <span className="chip rec-tag">
-            <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
+            <Icon name="clock" size={14} /> Recorded{when ? <span className="rt-when"> {when}</span> : null} · expired
           </span>
           <ul className="strip-groups">
             {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"]] as const)
@@ -198,7 +214,7 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
         {counts.none > 0 && (
           <div className="strip-nc" aria-hidden="true">
             <span className="sg-top"><HeroLock state="none" size={56} /></span>
-            <span className="sg-w"><b>{counts.none}</b> not checked</span>
+            <span className="sg-w"><b>{counts.none}</b> unchecked</span>
           </div>
         )}
         <span className="sr-only">{counts.pass} trigger matched, {counts.hold} held, {counts.review} needs review — recorded and expired; {counts.none} not checked. None can order now.</span>

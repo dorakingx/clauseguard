@@ -1495,3 +1495,37 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
   .strip-rec .rec-tag { white-space: nowrap; font-size: 14px; }
 }
 @media (max-width: 360px) { .strip-rec .rec-tag .ico { display: none; } }
+
+/* ── Iteration 52: the current answer drawn (a ring of seven empty slots beside the headline);
+   hero locks 48 px on phones with number-over-word labels on one baseline; band sized to its content at 1440 ── */
+.sum-lead { display: flex !important; align-items: center; gap: 14px; }
+.nowring { flex: none; width: 64px; height: 64px; }
+@media (max-width: 600px) { .nowring { width: 52px; height: 52px; } .sum-lead { gap: 10px; } }
+.strip { grid-template-columns: auto auto !important; justify-content: start; }
+.strip .sg-w b { display: block; }
+.strip-nc .sg-w { max-width: none !important; white-space: nowrap !important; }
+@media (min-width: 1000px) {
+  .strip-groups { grid-auto-flow: column; grid-template-columns: none !important; grid-auto-columns: max-content; gap: 8px 48px !important; }
+  .home-hero .sg-top .herolock { width: 72px; height: 72px; }
+  .strip-rec { padding: 12px 24px !important; }
+}
+@media (max-width: 600px) { .home-hero .sg-top .herolock { width: 48px; height: 48px; } .strip-groups { gap: 4px 10px !important; } }
+@media (max-width: 360px) {
+  .home-hero .sg-top .herolock { width: 48px; height: 48px; }
+  .strip-rec { padding: 8px 10px !important; }
+  .strip-groups { gap: 4px 4px !important; }
+  .strip-rec .rec-tag .ico { display: inline-block; }
+}
+.doc code.hex { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: inherit; overflow-wrap: normal; word-break: normal; white-space: normal; }
+.doc code.hex span { white-space: nowrap; }
+.home-hero .sum-lead { flex-direction: row !important; justify-content: flex-start; }
+.home-hero .sum-lead > .sl-txt { font-size: inherit; min-width: 0; }
+@media (max-width: 360px) { .strip-rec .rec-tag .rt-when { display: none; } }
+.strip-rec .rec-tag { display: block !important; white-space: nowrap; }
+.strip-rec .rec-tag .ico { vertical-align: -2px; margin-right: 6px; }
+/* counts share one baseline: the not-checked column sits on the band's inner bottom (padding + 2 px border) */
+.strip-nc { padding-bottom: 14px !important; }
+@media (max-width: 600px) { .strip-nc { padding-bottom: 12px !important; } }
+@media (max-width: 360px) { .strip-nc { padding-bottom: 10px !important; } }
+@media (max-width: 600px) { .strip-nc { padding-bottom: 17px !important; } }
+@media (max-width: 360px) { .strip-nc { padding-bottom: 15px !important; } }

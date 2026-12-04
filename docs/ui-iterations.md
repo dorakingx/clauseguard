@@ -1247,3 +1247,27 @@ back link 12 px lower than on case pages; not-checked tile border 1.3:1. Disagre
 
 Gate: E2E 10/10; 48 shots clean (0 collisions, 3 type sizes, 0 small targets, no overflow); phone home 58 / 62 words.
 Marks keep their measured tokens (only sizes changed).
+
+| Iteration 51 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 4 | 3.82 |
+| Critic B | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3.73 |
+| Lower of two | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | **3.64** |
+
+Same-round agreements: draw the current "0" (the strip showed only history, and the open ✓ lock read as "go"); hero
+locks still small at 320 (≥ 32–48 px); "1 not checked" off the band's baseline and wrapping to three lines; band too
+wide at 1440 (locks ~210–275 px apart); phone first screens over 60 words (home 62, injection 65); address breaks
+mid-string. Not agreed this round (left): evidence underline (B), row dates (A), header Sign in (B), chip glyphs (A).
+
+## Iteration 52 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 51, both critics) | Change |
+|---|---|
+| "0 can order now" only in words | A ring of seven empty slots beside the headline (not a padlock; a slot fills only when that scenario can order now; outline 4.30 / 4.95 : 1) |
+| Hero locks small at 320 | 48 px at every phone width (72 px desktop) |
+| Not-checked count off-baseline, 3-line label | Number over word everywhere; "1 unchecked" on one line; all four counts on one baseline (measured) |
+| Band 835 px wide at 1440 | Band sized to its content, 48 px between groups |
+| Phone first screens > 60 words | Row kicker "Recorded: Matched" (same word as the band); injection hero line "An operator can check the saved snapshot."; home 57 / 50, injection 60 / 56 |
+| Address broke mid-string | Monospace, breaks only between 4-character groups |
+
+Gate: E2E 10/10; 48 shots clean.

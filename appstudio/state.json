@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T04:19:46+09:00",
+  "updated": "2026-12-05T04:30:55+09:00",
   "status": "in_progress",
   "headline": {
     "en": "ClauseGuard works locally; the UI loop is at iteration 51 (latest 3.55 lower-of-two, plateau ~3.5). A real 5-person recognition test would break the plateau and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
@@ -2112,9 +2112,9 @@
         "file": "home-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 58,
-        "words_total": 166,
-        "pictures_first": 15,
+        "words_first": 50,
+        "words_total": 162,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2250,9 +2250,9 @@
         "file": "injection-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 54,
-        "words_total": 111,
-        "pictures_first": 10,
+        "words_first": 56,
+        "words_total": 106,
+        "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2296,9 +2296,9 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 62,
-        "words_total": 166,
-        "pictures_first": 18,
+        "words_first": 57,
+        "words_total": 164,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2434,8 +2434,8 @@
         "file": "injection-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 65,
-        "words_total": 111,
+        "words_first": 60,
+        "words_total": 106,
         "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
@@ -2480,9 +2480,9 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 105,
-        "words_total": 183,
-        "pictures_first": 24,
+        "words_first": 104,
+        "words_total": 181,
+        "pictures_first": 25,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2618,8 +2618,8 @@
         "file": "injection-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 121,
-        "words_total": 200,
+        "words_first": 116,
+        "words_total": 205,
         "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
@@ -2664,9 +2664,9 @@
         "file": "home-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 58,
-        "words_total": 166,
-        "pictures_first": 15,
+        "words_first": 50,
+        "words_total": 162,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2802,9 +2802,9 @@
         "file": "injection-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 54,
-        "words_total": 111,
-        "pictures_first": 10,
+        "words_first": 56,
+        "words_total": 106,
+        "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2848,9 +2848,9 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 62,
-        "words_total": 166,
-        "pictures_first": 18,
+        "words_first": 57,
+        "words_total": 164,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2986,8 +2986,8 @@
         "file": "injection-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 65,
-        "words_total": 111,
+        "words_first": 60,
+        "words_total": 106,
         "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
@@ -3032,9 +3032,9 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 105,
-        "words_total": 183,
-        "pictures_first": 24,
+        "words_first": 104,
+        "words_total": 181,
+        "pictures_first": 25,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3170,8 +3170,8 @@
         "file": "injection-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 121,
-        "words_total": 200,
+        "words_first": 116,
+        "words_total": 205,
         "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
@@ -3210,7 +3210,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T04:19:46+09:00",
-    "commit": "a2f2a31"
+    "captured": "2026-12-05T04:30:55+09:00",
+    "commit": "e3e82c7"
   }
 }
