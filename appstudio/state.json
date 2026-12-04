@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T02:30:00+09:00",
+  "updated": "2026-12-04T22:24:12+09:00",
   "status": "awaiting_review",
   "headline": {
     "en": "Visual-first UI built from research (icons, padlock guard, drawn order preview); AI score 2.9/5 after 3 structural changes. Decide D4: real-user test, freeze, or keep looping. Hedera run still waits for test HBAR.",
@@ -1535,7 +1535,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 89,
-        "words_total": 391,
+        "words_total": 398,
         "pictures_first": 23,
         "small_targets": 0,
         "label": {
@@ -1551,7 +1551,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 89,
-        "words_total": 242,
+        "words_total": 245,
         "pictures_first": 17,
         "small_targets": 0,
         "label": {
@@ -1583,7 +1583,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 110,
-        "words_total": 374,
+        "words_total": 376,
         "pictures_first": 17,
         "small_targets": 0,
         "label": {
@@ -1631,7 +1631,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 234,
-        "words_total": 407,
+        "words_total": 414,
         "pictures_first": 60,
         "small_targets": 0,
         "label": {
@@ -1647,7 +1647,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 261,
-        "words_total": 405,
+        "words_total": 408,
         "pictures_first": 21,
         "small_targets": 0,
         "label": {
@@ -1678,8 +1678,8 @@
         "file": "case-review-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 257,
-        "words_total": 490,
+        "words_first": 259,
+        "words_total": 492,
         "pictures_first": 20,
         "small_targets": 0,
         "label": {
@@ -1727,7 +1727,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 89,
-        "words_total": 391,
+        "words_total": 398,
         "pictures_first": 23,
         "small_targets": 0,
         "label": {
@@ -1743,7 +1743,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 89,
-        "words_total": 242,
+        "words_total": 245,
         "pictures_first": 17,
         "small_targets": 0,
         "label": {
@@ -1775,7 +1775,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 110,
-        "words_total": 374,
+        "words_total": 376,
         "pictures_first": 17,
         "small_targets": 0,
         "label": {
@@ -1823,7 +1823,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 234,
-        "words_total": 407,
+        "words_total": 414,
         "pictures_first": 60,
         "small_targets": 0,
         "label": {
@@ -1839,7 +1839,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 261,
-        "words_total": 405,
+        "words_total": 408,
         "pictures_first": 21,
         "small_targets": 0,
         "label": {
@@ -1870,8 +1870,8 @@
         "file": "case-review-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 257,
-        "words_total": 490,
+        "words_first": 259,
+        "words_total": 492,
         "pictures_first": 20,
         "small_targets": 0,
         "label": {
@@ -1912,7 +1912,7 @@
         }
       }
     ],
-    "captured": "2026-12-04T22:16:12+09:00",
-    "commit": "bcd0da2"
+    "captured": "2026-12-04T22:24:12+09:00",
+    "commit": "5f82540"
   }
 }
