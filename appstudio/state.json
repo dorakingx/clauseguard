@@ -12,8 +12,8 @@
   "updated": "2026-12-05T05:48:15+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally; the UI loop is at iteration 59 (latest 3.82 lower-of-two, best 3.91; only aesthetic impact is below 4). A real 5-person recognition test is the remaining way to reach world-class and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは59回目（最新3.82・最高3.91。4未満は美的インパクトのみ）。世界水準に届く残りの手段は5人の実ユーザー認識テストで、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
+    "en": "ClauseGuard works locally; the UI loop is at iteration 60 (latest 3.73 lower-of-two, best 3.91; only aesthetic impact is below 4). A real 5-person recognition test is the remaining way to reach world-class and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは60回目（最新3.73・最高3.91。4未満は美的インパクトのみ）。世界水準に届く残りの手段は5人の実ユーザー認識テストで、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1577,6 +1577,14 @@
         "en": "Round 58: 3.82 (both 3.82). Both found the 7th slot clipped at 320 — fixed, and the capture gate now catches clipped marks. Iteration 59 committed: padlock-shaped sockets, quiet mode line; round-59 critics running.",
         "ja": "58回目3.82（両者3.82）。両者が320幅で7番目のスロット切れを指摘→修正し、撮影ゲートで切れも検出するよう改善。59回目をコミット：南京錠形の空ソケット、モード表示を1行に。59回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 59: 3.73 (A 3.73, B 4.00). Both reversed the padlock-socket idea. Iteration 60 committed: capacity segments, 0/7 heaviest, greyscale history; round-60 critics running.",
+        "ja": "59回目3.73（A 3.73、B 4.00）。両者が南京錠形ソケット案を撤回。60回目をコミット：容量セグメント、0/7を最重要に、履歴はグレー。60回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -1982,6 +1990,11 @@
         "round": 58,
         "label": "#58",
         "mean": 3.82
+      },
+      {
+        "round": 59,
+        "label": "#59",
+        "mean": 3.73
       }
     ],
     "runs": [
