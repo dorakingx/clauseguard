@@ -12,8 +12,8 @@
   "updated": "2026-12-05T03:24:04+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 44 iterations. Best lower-of-two 3.73 (rounds 30, 32, 41, 42); round 43: 3.27 on an overflow the gate missed. Iteration 44 closes that gate blind spot (aria-hidden text) and fixes it — critics scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：44回。2名の低い方の最高は3.73（30・32・41・42回目）。43回目はゲートが見逃したはみ出しで3.27。44回目でゲートの盲点（aria-hiddenの文字）を塞ぎ修正——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 45 iterations. Best lower-of-two 3.73; round 44: 3.64 (B 3.91). Iteration 45 applies the six same-round agreements (one-line clause rows, full-width slots, counts in the recorded box …) — scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：45回。2名の低い方の最高は3.73、44回目は3.64（B 3.91）。45回目は同じ回で一致した6点を適用（条項行を1行に、スロット全幅、件数を記録済みの枠内に …）——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–44",
-      "ja": "Build：UI 23〜44回目"
+      "en": "Build: UI rounds 23–45",
+      "ja": "Build：UI 23〜45回目"
     },
     "date": "2026-12-05",
     "done": [
@@ -1118,6 +1118,10 @@
       {
         "en": "Round 43: 3.27 ('0 lit' overflow at 320/390, missed by the gate). Iteration 44 (commit 5ccfd2e): collision gate now checks aria-hidden text against the content box; label removed; even slots; tag then glyph counts; full-width hero; centred check column; logo fill rule scoped (stepper icon was filled)",
         "ja": "43回目：3.27（320/390で「0 lit」がはみ出し、ゲートが見逃し）。44回目（5ccfd2e）：重なりゲートがaria-hiddenの文字も内容領域で検査、ラベル削除、スロット等間隔、タグの下に記号付き件数、ヒーロー全幅、確認ページ中央寄せ、ロゴの塗りルールの適用範囲を修正（ステップのアイコンが塗られていた）"
+      },
+      {
+        "en": "Round 44: 3.64 (B 3.91). Iteration 45 (commit 881a4f3): one-line clause rows at 320; slots span the hero; counts inside one dashed 'Recorded 4 Dec · expired' box; 'Clauses as recorded 4 Dec'; check page on the shared grid",
+        "ja": "44回目：3.64（B 3.91）。45回目（881a4f3）：320で条項行を1行に、スロットをヒーロー全幅に、件数を破線の「Recorded 4 Dec · expired」枠内に、「Clauses as recorded 4 Dec」、確認ページを共通グリッドに"
       }
     ],
     "not_done": [
@@ -1432,6 +1436,14 @@
       "summary": {
         "en": "Round 43: 3.27. Iteration 44 committed (5ccfd2e) with a gate fix; round-44 critics running.",
         "ja": "43回目3.27。44回目をゲート修正とともにコミット（5ccfd2e）、44回目の批評を実行中。"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 44: 3.64 (B 3.91). Iteration 45 committed (881a4f3); round-45 critics running.",
+        "ja": "44回目3.64（B 3.91）。45回目をコミット（881a4f3）、45回目の批評を実行中。"
       }
     }
   ],
