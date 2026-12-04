@@ -78,11 +78,6 @@ export default function Home() {
                       <span className="title">{storyHeadline(c.news.text)}{screenForInjection(c.news.text) ? <span className="title-sub"> · copy with an embedded instruction</span> : null}</span>
                     </span>
                   </span>
-                  {screenForInjection(c.news.text) && (
-                    <span className="inject-note tiny">
-                      <Icon name="alert" size={16} /> Pre-screened: instruction‑like text
-                    </span>
-                  )}
                   <span className="sr-only">Open the evidence</span>
                   <span className="row-chev" aria-hidden="true" />
                   <span className="card-foot">
@@ -106,7 +101,11 @@ export default function Home() {
 
                       </>
                     ) : (
-                      <span className="tiny muted">No recorded result yet</span>
+                      screenForInjection(c.news.text) ? (
+                        <span className="inject-note tiny">
+                          <Icon name="alert" size={16} /> Pre-screened: instruction‑like text
+                        </span>
+                      ) : null
                     )}
                   </span>
                 </Link>
@@ -119,9 +118,12 @@ export default function Home() {
 
       <p className="own-check">
         <Link className="btn own-btn" href="/check">
-          <Icon name="clipboard" size={18} /> Check your own text
+          <Icon name="clipboard" size={18} />
+          <span className="own-txt">
+            <span>Check your own text</span>
+            <span className="small muted">operator only</span>
+          </span>
         </Link>
-        <span className="small muted">operator only</span>
       </p>
     </>
   );

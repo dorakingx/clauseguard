@@ -188,21 +188,17 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
             {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"]] as const)
               .filter(([, v]) => v > 0)
               .map(([k, v, w]) => (
-                <li key={k}>
-                  <span className="sg-locks" aria-hidden="true">
-                    {Array.from({ length: v }, (_, i) => (
-                      <HeroLock key={i} state={k} past={!live} size={40} />
-                    ))}
-                  </span>
+                <li key={k} aria-hidden="true">
+                  <span className="sg-top"><HeroLock state={k} past={!live} size={56} /></span>
                   <span className="sg-w"><b>{v}</b> {w}</span>
                 </li>
               ))}
           </ul>
         </div>
         {counts.none > 0 && (
-          <div className="strip-nc">
-            <span className="sg-locks" aria-hidden="true"><HeroLock state="none" size={40} /></span>
-            <span className="sg-w"><b>{counts.none}</b>&nbsp;not&nbsp;checked</span>
+          <div className="strip-nc" aria-hidden="true">
+            <span className="sg-top"><HeroLock state="none" size={56} /></span>
+            <span className="sg-w"><b>{counts.none}</b> not checked</span>
           </div>
         )}
         <span className="sr-only">{counts.pass} trigger matched, {counts.hold} held, {counts.review} needs review — recorded and expired; {counts.none} not checked. None can order now.</span>

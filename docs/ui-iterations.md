@@ -1221,3 +1221,29 @@ rows have two left edges; stepper 20 px off the heading edge; drop "— nothing 
 | Stepper 20 px off the heading edge; "— nothing recorded" | Stepper on the edge; phrase removed |
 
 Gate: E2E 10/10; 48 shots clean; phone home 59 / 62 words.
+
+| Iteration 50 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.73 |
+| Critic B | 3 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.73 |
+| Lower of two | 3 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | **3.36** (per-criterion min; each critic's own mean 3.73) |
+
+Same-round agreements: strip padlocks too small on phones (glyphs ~6–8 px); the not-checked tile wraps under the band
+on phones, leaving dead space; strip fills only ~45 % of the hero at 1440; "No recorded result yet" repeats the
+not-checked chip; Pre-screened chip off the text column; "operator only" orphaned under its button at 320; check-page
+back link 12 px lower than on case pages; not-checked tile border 1.3:1. Disagreements left alone: A wants a stronger
+"Expired · 1 day ago" chip, B wants "Not placed · window expired" and dated row labels.
+
+## Iteration 51 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 50, both critics) | Change |
+|---|---|
+| Strip padlocks too small; one strip broke into two rows on phones | One padlock per group (80 px desktop, 44 px phone, 36 px at 320) with "2 matched" under it; three groups + not checked in **one row at every width** (number above word at 320) |
+| Hero half empty at 1440 | Strip spans the hero; each group centred in its third |
+| Not-checked tile border 1.3:1 | Box removed; the outline lock stands beside the dashed band |
+| "No recorded result yet" duplicated "Not checked"; Pre-screened chip at x=35 | Line removed; the chip takes its place on the text column (x=97 on phones) |
+| "operator only" orphaned at 320 | Now the button's second line |
+| Back link 12 px lower on the check page | Same y (123 px) on case and check pages |
+
+Gate: E2E 10/10; 48 shots clean (0 collisions, 3 type sizes, 0 small targets, no overflow); phone home 58 / 62 words.
+Marks keep their measured tokens (only sizes changed).

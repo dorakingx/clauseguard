@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T04:05:47+09:00",
+  "updated": "2026-12-05T04:19:46+09:00",
   "status": "in_progress",
   "headline": {
     "en": "UI loop running without pause toward world-class (human: don't stop): 50 iterations. AI-critic score plateaued at ≈ 3.5 ± 0.3 (best 3.73; round 49: A 3.55 / B 3.91). Critics recommend a real 5-person recognition test — your call. Iteration 50 (one padlock strip hero, both critics asked) scoring now. UI freeze 6 Dec 02:00 JST.",
@@ -2099,9 +2099,9 @@
         "file": "home-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 59,
-        "words_total": 179,
-        "pictures_first": 18,
+        "words_first": 58,
+        "words_total": 166,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2284,8 +2284,8 @@
         "overflow": false,
         "status": 200,
         "words_first": 62,
-        "words_total": 179,
-        "pictures_first": 19,
+        "words_total": 166,
+        "pictures_first": 18,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2467,9 +2467,9 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 128,
-        "words_total": 196,
-        "pictures_first": 28,
+        "words_first": 105,
+        "words_total": 183,
+        "pictures_first": 24,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2651,9 +2651,9 @@
         "file": "home-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 59,
-        "words_total": 179,
-        "pictures_first": 18,
+        "words_first": 58,
+        "words_total": 166,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2836,8 +2836,8 @@
         "overflow": false,
         "status": 200,
         "words_first": 62,
-        "words_total": 179,
-        "pictures_first": 19,
+        "words_total": 166,
+        "pictures_first": 18,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -3019,9 +3019,9 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 128,
-        "words_total": 196,
-        "pictures_first": 28,
+        "words_first": 105,
+        "words_total": 183,
+        "pictures_first": 24,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3197,7 +3197,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T04:05:47+09:00",
-    "commit": "8dec126"
+    "captured": "2026-12-05T04:19:46+09:00",
+    "commit": "a2f2a31"
   }
 }
