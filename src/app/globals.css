@@ -1168,3 +1168,26 @@ details[open] > .cl-sum::after { top: calc(50% - 2px); }
 /* stepper icon in the same outline weight as the header */
 .howicon svg { stroke-width: 1.75; }
 .cl-id .cid { font-size: 14px; font-weight: 650; color: var(--muted); }
+
+/* ── Iteration 38: revert the bar regression; hero-size recorded slots; one-line clause rows ── */
+.casecard .segbar.past .sb-met { background: var(--past-base, var(--recorded)) !important; box-shadow: none; }
+.sum-why, .hist-groups, .hist-nc { display: none !important; }
+.hist-strip { display: grid !important; grid-template-columns: 1fr !important; gap: 10px; border-top: 0; padding-top: 0; }
+.hist-slots { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; width: 100%; }
+.hs { flex: 1 1 0; min-width: 0; display: grid; place-items: center; padding: 10px 0; border-radius: 14px; background: var(--surface-2); }
+.hs.grp { margin-left: 10px; }
+.hs.nc { background: transparent; box-shadow: inset 0 0 0 1.5px var(--step-idle); }
+.home-hero .hs .herolock { width: 48px; height: 48px; }
+.hist-words { margin: 0; font-size: 14px; font-weight: 650; color: var(--muted); }
+@media (max-width: 600px) { .home-hero .hs .herolock { width: 34px; height: 34px; } .hist-slots { gap: 4px; } .hs.grp { margin-left: 6px; } .hs { padding: 6px 0; border-radius: 10px; } }
+@media (max-width: 360px) { .home-hero .hs .herolock { width: 28px; height: 28px; } .hist-slots { gap: 3px; } .hs.grp { margin-left: 4px; } }
+/* clause rows: name + C# on one line, chip may wrap below */
+.cl-id { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.cl-id > .chip { flex: none; }
+@media (max-width: 340px) { .cl-id { flex-direction: row !important; } }
+.cl-sum { padding-left: 16px; }
+@media (min-width: 401px) { .cl-body { padding-left: 16px; } }
+/* evidence: a solid underline ≥ 3:1, no leading bar */
+.doc mark.m-past, .doc mark.m-ok, .doc mark.m-bad, .doc mark.m-unk { box-shadow: inset 0 -2px 0 var(--muted) !important; padding-left: 0 !important; }
+/* focus ring stays inside the gutter */
+.backlink { margin-left: 0; padding: 0 4px; }

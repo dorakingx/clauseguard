@@ -241,7 +241,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <HeroLock state={heroState(d?.verdict ?? null)} past={stale} size={168} />
           {past && d && (
             <span className="eyebrow">
-              <span className="nowrap"><Icon name="clock" size={14} /> {past === "Stale" ? "Stale · can't order" : "Recorded"}</span>
+              <span className="nowrap"><Icon name="clock" size={14} /> {past === "Stale" ? "Stale · can't order" : "Expired"}</span>
               {past !== "Stale" && <span className="nowrap">{fmtShort(d.evaluated_at).replace(/ UTC$/, "")}–{fmtShort(d.valid_until).replace(/^\d{1,2} \w{3} /, "")}</span>}
             </span>
           )}
@@ -610,7 +610,6 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                 <li key={pc.id} id={`clause-${pc.id}`} className={`clause ${stale ? "past" : inferred ? "unknown" : c?.status ?? ""}`}>
                   <details open={!collapsed || undefined} onToggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open && c?.source_id && c.quote_span) { setTab(c.source_id); setActive(`${c.source_id}-${c.clause_id}`); } }}>
                     <summary className="cl-sum">
-                      <ClauseCell c={{ clause_id: pc.id, kind: pc.kind, status: c?.status ?? null, inferred }} past={stale} size={34} mark={false} />
                       <span className="cl-head">
                         <span className="cl-id">
                           {KIND_WORD[pc.kind] ?? pc.kind} <span className="cid">{pc.id}</span>

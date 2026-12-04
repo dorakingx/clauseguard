@@ -907,3 +907,33 @@ uses; highlight left bar repeats per wrapped line ("[").
 | Clause rows lacked the C1–C5 badges used in the news; highlight bar repeated per line ("[") | C-badges back on rows; evidence bar drawn once per quote |
 
 Gate: E2E 10/10; 48 shots clean. Phone home 63 / 75 words (case pages 45–59).
+
+| Iteration 37 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 3 | 2 | 3 | 2.91 |
+| Critic B | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.64 |
+| Lower of two | 3 | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 3 | 2 | 3 | **2.91** |
+
+Regression, mine: lightening the home history bars took the "met" fill to 1.99:1 (fails 1.4.11; A caps Q10/Q11).
+Both critics: rows need "Recorded ·" back (removed in 37 on round-36 advice — a flip); "Recorded" said three times on
+the case hero; clause-kind pictograms are nouns, not status (visual-first rule 1) — drop them; 320 px clause rows stack
+on three lines; evidence highlight bar reads as "[".
+
+Process note (37 rounds): the lower-of-two score has oscillated 2.91–3.73 for 13 rounds. Critics' advice on the home
+hero alternates round to round; several of my structural changes introduced regressions the gate could not see.
+From here: revert regressions first, change only what both critics name in the same round, measure non-text contrast
+of every changed mark before capture.
+
+## Iteration 38 — 2026-12-05 (revert the regression; only same-round agreements)
+
+| Finding (round 37, both critics unless noted) | Change |
+|---|---|
+| Home history bar "met" fill 1.99:1 (my regression, A cap) | Reverted to the hero bar colour: **5.65:1 light / 4.69:1 dark, measured before capture** |
+| Rows lacked "Recorded ·" | "Recorded · Held" on every row; group tags carry only the date ("4 Dec") |
+| "Recorded" three times on the case hero | Kicker "Expired 4 Dec 10:00–10:30 UTC"; title "Recorded: …" |
+| Clause pictograms were nouns, not status | Removed from clause rows; C-badge + status chip remain |
+| 320 px clause rows stacked on three lines | Name + C# on one line, chip wraps only when needed |
+| Hero: reason sentence repeated the strip; history padlocks small (A) | One labelled strip: dashed "Recorded 4 Dec · expired, nothing live" over seven equal slots with 48 px padlocks (grouped), one line of counts |
+| Evidence bar read as "["; focus ring outside the gutter (A) | Solid 2 px underline (≥ 3:1), no leading bar; back-link ring inside the gutter |
+
+Gate: E2E 10/10; 48 shots clean; phone home 68 / 78 words.
