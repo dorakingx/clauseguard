@@ -9,11 +9,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T08:00:00+09:00",
-  "status": "in_progress",
+  "updated": "2026-12-05T08:15:00+09:00",
+  "status": "awaiting_review",
   "headline": {
-    "en": "UI loop continuing: verdict-trio hero, one glyph per state, full-width answer band; AI score 3.18 / 5 (best so far; case pages alone ≈ 4 on first-impression impact). Next: a home page led by data. Hedera run still waits for test HBAR.",
-    "ja": "UIループ継続中：3つの南京錠のヒーロー、状態ごとに1つの記号、全幅の判定帯。AI評価3.18/5（最高値タイ、ケース画面単体は第一印象≈4）。次はデータ主導のホーム。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop stopped at the human's request after 18 rounds (AI score 3.18 / 5; no real-user test). Remaining Build item: the Hedera testnet run, which waits for test HBAR at the funder (still 0).",
+    "ja": "人間の指示でUIループを18回目で停止（AI評価3.18/5、実ユーザーテストなし）。Buildの残りはHedera testnet実行で、funderへのテストHBAR待ち（まだ0）。"
   },
   "current_phase": "build",
   "phases": [
@@ -1057,16 +1057,16 @@
   },
   "next": {
     "proposal": {
-      "en": "Iteration 19 (structural): home led by data (featured case or dense scenario list), clearer cap vs budget, history said once, trigger sentence as the clause-list heading; then re-score.",
-      "ja": "19回目（構造変更）：データ主導のホーム（注目ケースまたは一覧）、上限と予算の区別、履歴表示を1回に、トリガー文を条項一覧の見出しに。その後再採点。"
+      "en": "UI frozen as of iteration 18 (commit 3fec4ca). Next: Hedera testnet run as soon as test HBAR arrives; then hand Build to Verify/QA.",
+      "ja": "UIは18回目（3fec4ca）で凍結。次はテストHBARが届き次第Hedera testnet実行、その後BuildをVerify/QAへ。"
     },
     "needs_from_you": {
-      "en": "Nothing new for the UI. Test HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 on Hedera TESTNET (still 0).",
-      "ja": "UIについては新たなお願いなし。Hedera TESTNETで0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2へテストHBAR（まだ0）。"
+      "en": "Test HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 on Hedera TESTNET (still 0). D2 (Gemini quota) when convenient.",
+      "ja": "Hedera TESTNETで0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2へテストHBAR（まだ0）。D2（Geminiクォータ）も都合のよい時に。"
     },
     "reply": {
-      "en": "app-studio clauseguard: continue the UI loop",
-      "ja": "app-studio clauseguard: UIループを続けて"
+      "en": "app-studio clauseguard: HBAR sent to 0xDFD9…61c2 on testnet",
+      "ja": "app-studio clauseguard: testnetで0xDFD9…61c2へHBAR送付済み"
     }
   },
   "repo": {
@@ -1175,6 +1175,15 @@
         "ja": "17〜18回目：3.09→3.18。凡例の記号の退行を発見し修正。"
       },
       "human": "Continue"
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Human stopped the UI loop after round 18; UI frozen at 3fec4ca.",
+        "ja": "人間が18回目でUIループを停止。UIは3fec4caで凍結。"
+      },
+      "human": "Stop here"
     }
   ],
   "ui": {

@@ -469,3 +469,5 @@ headline, clause bar) under a small legend; one name for the matched state ("Mat
 per-order cap and the total budget named differently ("Per order ≤ 50 · Budget 50 / 120 used"); history said once;
 trigger sentence as the heading of the clause list (fills the desktop gap, fixes the orphaned phone row); distinct
 icons for Paste (clipboard) and Order; inferred as a half-filled circle.
+
+**Loop stopped by the human after iteration 18 ("Stop here", 2026-12-05).** UI frozen at commit 3fec4ca; the planned iteration 19 (data-led home) was not started.
