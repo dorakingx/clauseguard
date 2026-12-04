@@ -39,20 +39,24 @@ export default function Home() {
             none: rows.filter((r) => !r.s.latest).length,
           }}
           live={rows.filter((r) => r.eff?.current).length}
-        >
-          <Link className="btn hero-cta" href="/check">
-            <Icon name="clipboard" size={18} /> Check your text <span className="muted">· operator</span>
-          </Link>
-        </Summary>
+        />
       </section>
 
       {groups.map((g) => (
         <section key={g}>
           <div className="section-title">
             <h2>{GROUPS[g] ?? g}</h2>
-            <span className="small muted">
-              <Icon name="trigger" size={14} /> {[...new Set(rows.filter((r) => r.s.manifest.group === g).map((r) => r.c.policy.title))].join(" / ")}
-            </span>
+            {(() => {
+              // Each strategy line is shown once on the page (where it first appears).
+              const titles = [...new Set(rows.filter((r) => r.s.manifest.group === g).map((r) => r.c.policy.title))];
+              const earlier = new Set(rows.filter((r) => groups.indexOf(r.s.manifest.group) < groups.indexOf(g)).map((r) => r.c.policy.title));
+              const fresh = titles.filter((t) => !earlier.has(t));
+              return fresh.length ? (
+                <span className="small muted">
+                  <Icon name="trigger" size={14} /> {fresh.join(" / ")}
+                </span>
+              ) : null;
+            })()}
           </div>
           <div className={`cases${rows.filter((r) => r.s.manifest.group === g).length === 1 ? " single" : ""}`}>
             {rows
@@ -112,6 +116,12 @@ export default function Home() {
 
 
 
+      <p className="own-check">
+        <Link className="btn primary" href="/check">
+          <Icon name="clipboard" size={18} /> Check your own text
+        </Link>
+        <span className="small muted">operator only</span>
+      </p>
     </>
   );
 }

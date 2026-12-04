@@ -1016,3 +1016,25 @@ details[open] > .cl-sum::after { top: calc(50% - 2px); }
 .sum-cap .sum-words { white-space: nowrap; }
 .sum-cap .sum-words + .sum-words::before { content: "·"; margin: 0 8px; color: var(--muted); font-weight: 400; }
 .sum-cap .rec-tag { margin-right: 10px; }
+
+/* ── Iteration 32: locked sockets; honest tally; one date line; calmer marks ── */
+.slot { display: grid; place-items: center; color: var(--step-idle); }
+.slot-key { display: block; }
+@media (max-width: 360px) { .slot-key { width: 14px; height: 14px; } }
+.sum-key { display: none; }
+.sum-hist { font-size: 14px; font-weight: 650; color: var(--muted); }
+.sum-none { font-size: 14px; color: var(--muted); padding-left: 12px; border-left: 1px solid var(--hairline); margin-left: 4px; white-space: nowrap; }
+.home-hero .sum-cap { gap: 8px 10px; }
+.own-check { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+/* home rows: warning chip on the text column; counts start at the bar's left edge */
+@media (min-width: 601px) { .casecard .inject-note { margin-left: 62px; } }
+.casecard .sb-labels { justify-content: flex-start; }
+/* bar segments separated; not met = calm single diagonal */
+.sb-track { gap: 3px; }
+.sb-bad, .segbar.past .sb-bad { background: repeating-linear-gradient(45deg, var(--recorded-deep) 0 2px, transparent 2px 6px), var(--surface) !important; box-shadow: inset 0 0 0 1.5px var(--recorded-deep); }
+/* state labels never break inside */
+.vword { white-space: normal; }
+.vword { text-wrap: balance; }
+/* spacing under the header; symmetric focus padding on the back link */
+.modebar { padding-top: 8px; padding-bottom: 8px; }
+.backlink { padding: 0 6px; margin-left: -6px; }

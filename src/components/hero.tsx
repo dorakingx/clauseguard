@@ -173,22 +173,25 @@ export function Summary({ counts, live, children }: { counts: { pass: number; ho
       </h1>
       <ol className="slots" aria-hidden="true">
         {Array.from({ length: total }, (_, i) => (
-          <li key={i} className={`slot${i < live ? " on" : ""}`} />
+          <li key={i} className={`slot${i < live ? " on" : ""}`}>
+            {i >= live && (
+              <svg viewBox="0 0 24 24" width="18" height="18" className="slot-key" focusable="false">
+                <circle cx="12" cy="9.5" r="4" fill="none" stroke="currentColor" strokeWidth="2.4" />
+                <path d="M12 13.5v6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+              </svg>
+            )}
+          </li>
         ))}
       </ol>
-      <p className="sum-key">
-        <span className="slot on key" aria-hidden="true" /> = can order now
-      </p>
       <p className="sum-cap">
         <span className="chip rec-tag">
           <Icon name="clock" size={14} /> Recorded
         </span>
-        {[counts.pass && `${counts.pass} matched`, counts.hold && `${counts.hold} held`, counts.review && `${counts.review} review`, counts.none && `${counts.none} not checked`]
-          .filter(Boolean)
-          .map((w) => (
-            <span key={String(w)} className="sum-words">{w}</span>
-          ))}
-        <span className="sr-only"> — all expired. None can order now.</span>
+        <span className="sum-hist">
+          {[counts.pass && `${counts.pass} matched`, counts.hold && `${counts.hold} held`, counts.review && `${counts.review} review`].filter(Boolean).join(" · ")}
+        </span>
+        {counts.none > 0 && <span className="sum-none">{counts.none} not checked</span>}
+        <span className="sr-only"> Recorded results are expired. None can order now.</span>
       </p>
       {children}
     </div>

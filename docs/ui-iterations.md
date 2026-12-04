@@ -763,3 +763,28 @@ the expiry time.
 
 Gate: E2E 10/10; 48 shots clean. Phone home 64 / 65 words (still over 60: more rows fit when the hero is compact —
 the word budget is now the binding constraint on Q10).
+
+| Iteration 31 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3.45 |
+| Critic B | 4 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3.45 |
+| Lower of two | 4 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | **3.45** |
+
+Both critics identical. Honesty slip (mine): "1 not checked" sat inside the "Recorded" group. Empty sockets read as a
+loading skeleton; three dates per case (expired 10:30 / recorded 10:00 / checked 10:00); the hero button floats on a
+second axis; tally in full ink; tally separators orphaned at line starts; strategy line repeated per section; counts
+centred under left-aligned bars; 320 px breaks inside dates and state labels.
+
+## Iteration 32 — 2026-12-05 (locked sockets, an honest tally, one date line)
+
+| Finding (round 31) | Change |
+|---|---|
+| **Honesty:** "1 not checked" sat inside the "Recorded" group | Recorded tally ("2 matched · 2 held · 2 review", history ink) and "1 not checked" are separate items |
+| Empty sockets read as a loading skeleton | Each empty socket shows an outlined keyhole: empty = locked, not loading |
+| Hero button on a second axis; key repeated the headline | Key removed; "Check your own text" (primary) moved under the list with "operator only" |
+| Three dates per case | One kicker: "Replay · 4 Dec 10:00 · expired 10:30 UTC"; the clause list chip removed; reasons prefixed "At that check:"; Details lists only *other* checks ("Earlier check …"); the shown check's source sits in Decision record |
+| Strategy line repeated per section | Each strategy line shown once on the page |
+| Counts centred under left-aligned bars; segments touched; cross-hatch shimmered | Counts start at the bar's edge; 3 px between segments; "not met" a single calm diagonal |
+| Not-checked case: clause rows had no mark; internal "C2" in the open clause; tight focus padding; mode strip hugging the header | "Not checked" chip on each row; code removed; symmetric back-link padding; 8 px around the mode strip |
+
+Gate: E2E 10/10; 48 shots clean. Phone home 58 (320) / 67 (390).

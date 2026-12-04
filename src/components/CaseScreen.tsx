@@ -9,7 +9,7 @@ import { operatorPost, useOperator } from "./OperatorBox";
 import { Icon, KIND_ICON, KIND_WORD } from "./icons";
 import { BudgetBar, ClauseCell, Guard, ModeChip, PriceBar, guardState } from "./visual";
 import { HeroLock, SegBar, heroState } from "./hero";
-import { CLAUSE_LABEL, SHORT_VERDICT, fmtShort, ClauseChip, ClauseStrip, EXEC_LABEL, ModePills, PastIcon, SOURCE_MODE_LABEL, StatusIcon, VERDICT_LABEL, chainName, clauseTitle, fmtHm, fmtTime, inferredClauses, judgeLabel, pastName, short, storyHeadline, units6 } from "./ui";
+import { CLAUSE_LABEL, SHORT_VERDICT, fmtShort, ClauseChip, NotCheckedChip, ClauseStrip, EXEC_LABEL, ModePills, PastIcon, SOURCE_MODE_LABEL, StatusIcon, VERDICT_LABEL, chainName, clauseTitle, fmtHm, fmtTime, inferredClauses, judgeLabel, pastName, short, storyHeadline, units6 } from "./ui";
 
 export interface CaseScreenData {
   caseId: string;
@@ -239,7 +239,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
       <section className="verdict-sec" aria-live="polite">
         <div className={`verdict hero ${d && eff ? (stale ? "stale" : d.verdict) : "none"}`}>
           <HeroLock state={heroState(d?.verdict ?? null)} past={stale} size={168} />
-          {past && d && <span className="eyebrow">{past === "Recorded" ? <>{cur?.origin === "replay" ? "Replay" : "Recorded"} · expired {fmtShort(d.valid_until)}</> : "Stale · can't order"}</span>}
+          {past && d && <span className="eyebrow">{past === "Recorded" ? <>{cur?.origin === "replay" ? "Replay" : "Recorded"} · <span className="nowrap">{fmtShort(d.evaluated_at).replace(/ UTC$/, "")}</span> · <span className="nowrap">expired {fmtShort(d.valid_until).replace(/^\d{1,2} \w{3} /, "")}</span></> : "Stale · can't order"}</span>}
           <div className="label">
             {!d || !eff
               ? "Not checked"
@@ -570,7 +570,6 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             <h2 id="clauses-h">
               <Icon name="trigger" size={18} /> {P.title}
             </h2>
-            {stale && d && <span className="chip rec-tag"><Icon name="clock" size={14} /> As recorded {fmtShort(d.evaluated_at)}</span>}
 
           </div>
           <ul className="clauses">
@@ -597,14 +596,14 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                         <span className="cl-id">
                           {KIND_WORD[pc.kind] ?? pc.kind}
                           {pc.required ? "" : " · optional"}
-                          {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : null}
+                          {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : <NotCheckedChip />}
                         </span>
 
                       </span>
                     </summary>
                     <div className="cl-body">
                       <p className="cl-title">
-                        <span className="cid">{pc.id}</span> <span className="needs">Needs:</span> {title}
+                        <span className="needs">Needs:</span> {title}
                       </p>
                       {rest && <p className="small muted cl-full">{rest.charAt(0).toUpperCase() + rest.slice(1)}</p>}
                       {inferred && (
@@ -628,7 +627,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                           ) : (
                             <p className="small muted">No quote — {c.missing ?? "nothing in the documents settles this"}</p>
                           )}
-                          <p className="small muted">{stale && d ? <b className="asof">At the {fmtShort(d.evaluated_at)} check: </b> : null}{c.reason}</p>
+                          <p className="small muted">{stale && d ? <b className="asof">At that check: </b> : null}{c.reason}</p>
                           {issue && <p className="alert bad tiny">Check failed: {issue.detail}</p>}
                         </>
                       ) : (
@@ -653,14 +652,14 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         <section className="card stack histcard">
           <h2>Details</h2>
           {data.decisions.length === 0 && <p className="small muted">No recorded decision yet.</p>}
-          {data.decisions.length >= 1 && (
-            <ul className="history">
-              {data.decisions.map((x, i) => (
+          {data.decisions.length > 1 && (
+            <ul className="history" aria-label="Other checks">
+              {data.decisions.map((x, i) => i === sel ? null : (
                 <li key={x.decision.decision_id}>
-                  <button className="linkbtn" onClick={() => setSel(i)} aria-current={i === sel}>
-                    Checked {fmtShort(x.decision.evaluated_at)}
+                  <button className="linkbtn" onClick={() => setSel(i)}>
+                    Earlier check {fmtShort(x.decision.evaluated_at)}
                   </button>
-                  {data.decisions.length === 1 || i === sel ? null : x.effective.current ? (
+                  {x.effective.current ? (
                     <span className={`chip ${x.decision.verdict}`}>
                       <StatusIcon kind={x.decision.verdict} size={16} />
                       {VERDICT_LABEL[x.decision.verdict]}
@@ -675,7 +674,6 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                   {!x.effective.current && pastName(x.origin, x.effective.stale_reasons) === "Stale" && <span className="tiny muted">{x.effective.stale_reasons.join(", ")}</span>}
                   <span className="tiny muted">
                     {x.decision.judge_mode === "fixture" ? "Test fixture (not a model decision)" : x.origin === "replay" ? "Replay data" : judgeLabel(x.decision.judge_mode, x.origin, x.decision.model)}
-                    {i === sel && data.decisions.length > 1 ? " · shown above" : ""}
                   </span>
                 </li>
               ))}
@@ -696,7 +694,10 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           {d && (
             <details className="fold">
               <summary>Decision record</summary>
-              {data.syntheticNote && <p className="tiny muted" style={{ marginTop: 8 }}>About this scenario: {data.syntheticNote}</p>}
+              <p className="tiny muted" style={{ marginTop: 8 }}>
+                Checked {fmtShort(d.evaluated_at)} · {d.judge_mode === "fixture" ? "Test fixture (not a model decision)" : cur?.origin === "replay" ? "Replay data" : judgeLabel(d.judge_mode, cur?.origin ?? null, d.model)}
+              </p>
+              {data.syntheticNote && <p className="tiny muted">About this scenario: {data.syntheticNote}</p>}
               <table className="kv" style={{ marginTop: 8 }}>
                 <tbody>
                   <tr><td>Decision id</td><td><code>{d.decision_id}</code></td></tr>
