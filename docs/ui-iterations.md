@@ -1179,3 +1179,24 @@ B again recommends a real 5-person recognition test of the padlock set.
 | Clause chips started at ragged x positions | Fixed label column (kind + C#), chips in one column at every width |
 
 Gate: E2E 10/10; 48 shots clean; phone home 57 / 59 words.
+
+| Iteration 48 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3.45 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | 3.82 |
+| Lower of two | 3 | 3 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | **3.45** |
+
+Same-round agreements only: "1 not checked" sat inside the "Recorded … expired" box (honesty; also caused the orphan
+divider at 390); five identical "Not checked" chips on the injection case; check page on two axes. The critics
+disagree on the hero (A: shrink the "now" meter, promote the replay; B: make "now" the heavy mass, lighten the replay)
+— left unchanged.
+
+## Iteration 49 — 2026-12-05 (same-round agreements only; hero unchanged)
+
+| Finding (round 48, both critics) | Change |
+|---|---|
+| "1 not checked" inside the "Recorded … expired" box (honesty) and its orphan divider at 390 | Outside the box: "— 1 not checked — nothing recorded" with the outline lock |
+| Injection case said "not checked" six times | One line "5 clauses, not checked" (no per-row chips); the duplicate "No recorded decision yet" removed |
+| Check page on two axes | Shared 196 px left edge |
+
+Gate: E2E 10/10; 48 shots clean; phone home 59 / 61 words.

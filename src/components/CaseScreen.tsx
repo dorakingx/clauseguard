@@ -586,7 +586,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               <Icon name="clock" size={20} /> Clauses as recorded {fmtShort(d.evaluated_at).replace(/ \d{1,2}:\d{2} UTC$/, "")}
             </p>
           )}
-          {!d && <p className="small muted allnc"><StatusIcon kind="none" size={16} /> {P.clauses.length} clauses, not checked</p>}
+          {!d && <p className="small muted nc-all"><StatusIcon kind="none" size={16} /> {P.clauses.length} clauses, not checked</p>}
       </div>
       <div className="grid2">
         {/* Clause ↔ quote */}
@@ -614,7 +614,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                         <span className="cl-id">
                           <span className="cl-kind">{KIND_WORD[pc.kind] ?? pc.kind} <span className="cid">{pc.id}</span></span>
                           {pc.required ? "" : " · optional"}
-                          {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : <NotCheckedChip />}
+                          {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : null}
                         </span>
 
                       </span>
@@ -669,7 +669,6 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           {/* History & details */}
         <section className="card stack histcard">
           <h2>Details</h2>
-          {data.decisions.length === 0 && <p className="small muted">No recorded decision yet.</p>}
           <details className="fold">
             <summary>How the trigger maps to the market rule</summary>
             <p className="small" style={{ marginTop: 6 }}>

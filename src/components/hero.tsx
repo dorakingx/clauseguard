@@ -190,13 +190,13 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
           <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
         </span>
         <ul className="hist-groups2">
-          {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"], ["none", counts.none, "not checked"]] as const)
+          {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"]] as const)
             .filter(([, v]) => v > 0)
             .map(([k, v, w]) => (
-              <li key={k} className={k === "none" ? "hg2-nc" : ""}>
+              <li key={k}>
                 <span className="hg2-locks" aria-hidden="true">
                   {Array.from({ length: v }, (_, i) => (
-                    <HeroLock key={i} state={k} past={k !== "none" && !live} size={32} />
+                    <HeroLock key={i} state={k} past={!live} size={32} />
                   ))}
                 </span>
                 <span className="hg2-w"><b>{v}</b> {w}</span>
@@ -205,6 +205,11 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
           <li className="sr-only">Recorded results are expired; none can order now.</li>
         </ul>
       </div>
+      {counts.none > 0 && (
+        <p className="nc-line">
+          <HeroLock state="none" size={28} /> <b>{counts.none}</b> not checked — nothing recorded
+        </p>
+      )}
       {children}
     </div>
   );

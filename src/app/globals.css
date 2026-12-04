@@ -1411,3 +1411,11 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 @media (max-width: 360px) { .own-check { flex-direction: row; flex-wrap: wrap; } }
 .cl-id { grid-template-columns: 7.2em minmax(0, 1fr); }
 @media (max-width: 360px) { .cl-id { grid-template-columns: 6em minmax(0, 1fr); column-gap: 6px; } .cl-id > .chip { max-width: 100%; } }
+
+/* ── Iteration 49: "not checked" outside the recorded box; one not-checked line; check on the grid ── */
+.nc-line { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--muted); }
+.nc-line b { color: var(--ink); }
+.home-hero .nc-line .herolock { width: 28px; height: 28px; }
+.nc-all { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; }
+.check-page { margin-left: 0 !important; margin-right: 0 !important; }
+@media (min-width: 1000px) { .home-hero .summary > .nc-line { grid-column: 2 !important; } }
