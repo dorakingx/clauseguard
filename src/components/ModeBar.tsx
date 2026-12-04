@@ -23,7 +23,7 @@ export function ModeBar({ chain, chainTitle }: { chain: string; chainTitle: stri
           </span>
         )}
         <span title={chainTitle}>
-          <Icon name="chain" size={16} /> {chain}
+          <Icon name="steps" size={16} /> {chain}
         </span>
       </div>
     </div>

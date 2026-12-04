@@ -329,8 +329,8 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           {/* One order-row pattern for every case where nothing can be ordered */}
           <p className="noorder">
             <span className="pill state-pill quiet">Not placed</span>
-            <span className="small muted">{!d ? "Not checked yet" : d.verdict === "hold" ? (stale ? "Trigger was not met" : "Trigger not met") : d.verdict === "review" ? (stale ? "Review was needed" : "Needs a person's review") : stale ? (past === "Stale" ? "Result is stale" : "Expired before any order") : STATE_TEXT[ou].label}</span>
-            {L && <span className="small muted nowrap">· Cap {units6(L.policy.totalCap)} cgUSD-T (test)</span>}
+            {(() => { const why = !d ? "" : stale ? (past === "Stale" ? "Result is stale" : "") : d.verdict === "hold" ? "Trigger not met" : d.verdict === "review" ? "Needs a person's review" : STATE_TEXT[ou].label; return why ? <span className="small muted">{why}</span> : null; })()}
+            {L && <span className="small muted nowrap">Cap {units6(L.policy.totalCap)} cgUSD-T (test)</span>}
           </p>
           {(!d || d.verdict === "pass") && (
           <details className="fold orderline">
@@ -583,7 +583,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           </div>
           {stale && d && (
             <p className="small muted allnc rec-head">
-              <Icon name="clock" size={20} /> Recorded {fmtShort(d.evaluated_at)}
+              <Icon name="clock" size={20} /> Recorded
             </p>
           )}
           {!d && <p className="small muted allnc"><StatusIcon kind="none" size={16} /> {P.clauses.length} clauses, not checked</p>}

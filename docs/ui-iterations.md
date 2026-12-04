@@ -1008,3 +1008,27 @@ headline.
 | Desktop home: thin headline strip, void on the right | One row at ≥ 1000 px: mark + headline left, recorded tiles right |
 
 Gate: E2E 10/10; 48 shots clean; phone home 56 / 68 words.
+
+| Iteration 41 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | 3.82 |
+| Critic B | 4 | 4 | 4 | 4 | 5 | 4 | 5 | 4 | 4 | 3 | 4 | 4.09 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | **3.73** |
+
+Ties the best lower-of-two; first single score above 4 (B 4.09, Q5 and Q7 at 5). Same-round agreements: draw the
+zero (an empty live slot, apart from the recorded tiles); one time line per case and the "Not placed · Cap" outcome
+folded into the hero (removes the orphan "·"); mode chips orphan at 320; check page off-centre; home 1440 = one mass
+(tiles under the headline).
+
+## Iteration 42 — 2026-12-05 (draw the zero; one surface for the verdict and its outcome)
+
+| Finding (round 41, both critics) | Change |
+|---|---|
+| "0 of 7" carried by words alone | An empty **live well** beside the headline: outlined (4.3:1), "0 · live"; it fills in brand colour only when something can order now |
+| Time stated three ways; "· Cap" orphan; a separate outcome card | One time line (hero kicker); clause header just "Recorded" with the clock; outcome joined to the hero as its footer: "Not placed · Cap 120 cgUSD-T (test)" (reason only where it adds information) |
+| Home 1440 split into two masses; "not checked" inside the recorded group | Stacked hero at every width; "1 not checked" below a divider, outside the dashed Recorded group |
+| Mode chips orphan at 320; chain-link icon meant "hyperlink" | Chip icons hidden ≤ 360 px so the row fits; chain chip uses the blocks glyph |
+| Check page off-centre; chip glyphs ~14 px | One centred 640 px column; status glyphs on chips 20 px |
+| Phone home over 60 words | Rule line moved to the case page on phones → **home 57 / 57 words** |
+
+Gate: E2E 10/10; 48 shots clean; every phone screen ≤ 61 words.

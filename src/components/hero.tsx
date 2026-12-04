@@ -175,8 +175,9 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
   return (
     <div className="summary">
       <div className="zero">
-        <span className={`zero-mark${live ? " on" : ""}`} aria-hidden="true">
-          <HeroLock state="hold" brand size={88} />
+        <span className={`live-well${live ? " on" : ""}`} aria-hidden="true">
+          <b>{live}</b>
+          <span>live</span>
         </span>
         <h1 className="sum-lead">
           <b>{live}</b> of {total} scenarios can order now
@@ -184,17 +185,17 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
       </div>
       <div className="hist-strip">
         <span className="chip rec-tag">
-          <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired, nothing live
+          <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
         </span>
         <ul className="hist-grid" aria-label={`${recorded} recorded and expired: ${counts.pass} trigger matched, ${counts.hold} held, ${counts.review} needs review; ${counts.none} not checked`}>
-          {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"], ["none", counts.none, "not checked"]] as const)
+          {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"]] as const)
             .filter(([, v]) => v > 0)
             .map(([k, v, w]) => (
               <li key={k} className={`hg hg-${k}`}>
                 <span className="hg-tiles" aria-hidden="true">
                   {Array.from({ length: v }, (_, i) => (
                     <span key={i} className="hs">
-                      <HeroLock state={k} past={k !== "none" && !live} size={48} />
+                      <HeroLock state={k} past={!live} size={48} />
                     </span>
                   ))}
                 </span>
@@ -203,6 +204,12 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
             ))}
         </ul>
       </div>
+      {counts.none > 0 && (
+        <div className="nc-strip">
+          <span className="hs" aria-hidden="true"><HeroLock state="none" size={48} /></span>
+          <span className="hg-w"><b>{counts.none}</b> not checked</span>
+        </div>
+      )}
       {children}
     </div>
   );

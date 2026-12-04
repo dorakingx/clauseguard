@@ -40,7 +40,7 @@ export default function CheckPage() {
 
   const d = res?.decision;
   return (
-    <div className="stack" style={{ padding: "22px 0 30px" }}>
+    <div className="stack check-page" style={{ padding: "22px 0 30px" }}>
       <a href="/" className="small backlink">
         <Icon name="arrow-right" size={18} className="flip" />
         <span>Scenarios</span>
