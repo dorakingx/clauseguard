@@ -1,0 +1,44 @@
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+import { Logo } from "@/components/ui";
+import { OperatorBox } from "@/components/OperatorBox";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "ClauseGuard — Check the clause. Guard the order.",
+  description: "Checks whether news matches a trading trigger you approved, with cited evidence, and only then places a capped test-token limit order on Hedera testnet.",
+};
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <a className="sr-only" href="#main">
+          Skip to content
+        </a>
+        <header className="topbar">
+          <div className="wrap">
+            <Link href="/" className="brand" aria-label="ClauseGuard home">
+              <Logo />
+              ClauseGuard
+            </Link>
+            <span className="notice" title="The two tokens are dedicated test ERC-20s. They are not market shares and cannot be redeemed.">
+              Test assets; no market resolution or redemption
+            </span>
+            <span className="spacer" />
+            <OperatorBox />
+          </div>
+        </header>
+        <main id="main" className="wrap">
+          {children}
+        </main>
+        <footer className="wrap foot">
+          ClauseGuard checks documents against a strategy you approved. It does not verify that news is true, does not know the final market result and does not
+          promise profit. On-chain caps limit test-token spending only (not gas or AI costs).
+        </footer>
+      </body>
+    </html>
+  );
+}

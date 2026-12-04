@@ -1,0 +1,105 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+const KEY = "cg-operator-token";
+
+export function getOperatorToken(): string | null {
+  try {
+    return sessionStorage.getItem(KEY);
+  } catch {
+    return null;
+  }
+}
+
+export async function operatorPost(url: string, body: unknown): Promise<any> {
+  const token = getOperatorToken();
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) },
+    body: JSON.stringify(body),
+  });
+  const json = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+  if (!res.ok || json.ok === false) throw new Error(json.error ?? `HTTP ${res.status}`);
+  return json;
+}
+
+/** Operator sign-in. The token lives only in this tab's sessionStorage. Public viewers never need it. */
+export function OperatorBox() {
+  const [open, setOpen] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+  const [token, setToken] = useState("");
+  const [msg, setMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSignedIn(!!getOperatorToken());
+  }, []);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setMsg(null);
+    const res = await fetch("/api/operator", { method: "POST", headers: { authorization: `Bearer ${token}` } });
+    const j = await res.json().catch(() => ({}));
+    if (j.operator) {
+      try {
+        sessionStorage.setItem(KEY, token);
+      } catch {}
+      setSignedIn(true);
+      setOpen(false);
+      setToken("");
+      window.dispatchEvent(new Event("cg-operator"));
+    } else setMsg(j.enabled === false ? "Operator actions are disabled on this server." : "Token not accepted.");
+  }
+
+  if (signedIn)
+    return (
+      <span className="row small">
+        <span className="pill" style={{ background: "var(--teal-soft)", color: "var(--teal)" }}>
+          Operator
+        </span>
+        <button
+          className="linkbtn small"
+          onClick={() => {
+            try {
+              sessionStorage.removeItem(KEY);
+            } catch {}
+            setSignedIn(false);
+            window.dispatchEvent(new Event("cg-operator"));
+          }}
+        >
+          Sign out
+        </button>
+      </span>
+    );
+  return (
+    <span style={{ position: "relative" }}>
+      <button className="btn small" aria-expanded={open} onClick={() => setOpen(!open)}>
+        Operator sign-in
+      </button>
+      {open && (
+        <form onSubmit={submit} className="card stack" style={{ position: "absolute", right: 0, top: 44, width: 300, zIndex: 10 }}>
+          <label>
+            Operator token
+            <input type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} />
+          </label>
+          <p className="tiny muted">Needed only to run the AI or sign test transactions. Viewing is free and open.</p>
+          {msg && <p className="alert bad">{msg}</p>}
+          <button className="btn primary small" type="submit" disabled={token.length < 16}>
+            Sign in
+          </button>
+        </form>
+      )}
+    </span>
+  );
+}
+
+export function useOperator(): boolean {
+  const [op, setOp] = useState(false);
+  useEffect(() => {
+    const f = () => setOp(!!getOperatorToken());
+    f();
+    window.addEventListener("cg-operator", f);
+    return () => window.removeEventListener("cg-operator", f);
+  }, []);
+  return op;
+}

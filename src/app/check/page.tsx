@@ -1,0 +1,138 @@
+"use client";
+
+import { useState } from "react";
+import type { Decision } from "@/lib/core/types";
+import { operatorPost, useOperator } from "@/components/OperatorBox";
+import { ClauseChip, ModePills, StatusIcon, VERDICT_LABEL, fmtTime } from "@/components/ui";
+
+const STRATEGIES = [
+  { id: "strat-nimbus-aster2", label: "Buy when Aster 2 becomes publicly available (synthetic)" },
+  { id: "strat-nma-velorin", label: "Buy when the NMA approves Velorin for adult chronic migraine (synthetic)" },
+];
+
+export default function CheckPage() {
+  const op = useOperator();
+  const [policyId, setPolicyId] = useState(STRATEGIES[0]!.id);
+  const [ruleText, setRuleText] = useState("");
+  const [newsText, setNewsText] = useState("");
+  const [publisher, setPublisher] = useState("");
+  const [publishedAt, setPublishedAt] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [res, setRes] = useState<{ decision: Decision; policy: any } | null>(null);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setErr(null);
+    setRes(null);
+    try {
+      const r = await operatorPost("/api/check", { policyId, ruleText, newsText, publisher, publishedAt });
+      setRes({ decision: r.decision, policy: r.policy });
+    } catch (e: any) {
+      setErr(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const d = res?.decision;
+  return (
+    <div className="stack" style={{ padding: "22px 0 30px" }}>
+      <a href="/" className="small">
+        ← All scenarios
+      </a>
+      <h1>Check your own text</h1>
+      <p className="muted">
+        Paste the full market rule and the full news text. Text over 20,000 characters is refused, not cut. This page evaluates only; orders are placed only for
+        strategies whose rule version the Owner approved on-chain.
+      </p>
+      {!op && <p className="alert warn">Running the AI costs money, so it needs operator sign-in (top right). You can still read the samples without signing in.</p>}
+      <form onSubmit={submit} className="card stack">
+        <label>
+          Approved strategy
+          <select value={policyId} onChange={(e) => setPolicyId(e.target.value)}>
+            {STRATEGIES.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Market rule (full text)
+          <textarea value={ruleText} onChange={(e) => setRuleText(e.target.value)} maxLength={20000} required />
+        </label>
+        <label>
+          News (full text)
+          <textarea value={newsText} onChange={(e) => setNewsText(e.target.value)} maxLength={20000} required />
+        </label>
+        <div className="row" style={{ alignItems: "end" }}>
+          <label style={{ flex: "1 1 220px" }}>
+            Publisher (as you know it)
+            <input type="text" value={publisher} onChange={(e) => setPublisher(e.target.value)} maxLength={120} />
+          </label>
+          <label style={{ flex: "1 1 220px" }}>
+            Published at (optional)
+            <input type="text" value={publishedAt} onChange={(e) => setPublishedAt(e.target.value)} maxLength={40} placeholder="2026-12-03T14:00Z" />
+          </label>
+        </div>
+        <div>
+          <button className="btn primary" type="submit" disabled={!op || busy || !ruleText.trim() || !newsText.trim()}>
+            {busy ? "Checking…" : "Run Live AI check"}
+          </button>
+        </div>
+      </form>
+      {err && (
+        <p className="alert bad" role="alert">
+          {err}
+        </p>
+      )}
+      {d && (
+        <section className="stack" aria-live="polite">
+          <ModePills source="Saved source snapshot (pasted)" judge={`Live AI · ${d.model}`} exec="No execution" />
+          <div className={`verdict ${d.verdict}`}>
+            <StatusIcon kind={d.verdict} size={48} />
+            <div>
+              <div className="label">{VERDICT_LABEL[d.verdict]}</div>
+              <p className="why">{d.summary}</p>
+              <p className="tiny muted">Checked {fmtTime(d.evaluated_at)} · not a prediction of the market outcome</p>
+            </div>
+          </div>
+          <ul className="clauses">
+            {res!.policy.clauses.map((pc: any) => {
+              const c = d.clauses.find((x) => x.clause_id === pc.id);
+              return (
+                <li key={pc.id} className={`clause ${c?.status ?? ""}`}>
+                  <div className="cl-left">
+                    <span className="cl-id">{pc.id}</span>
+                    <span className="cl-text">{pc.text}</span>
+                  </div>
+                  <div className="cl-right">
+                    {c ? (
+                      <>
+                        <ClauseChip status={c.status} />
+                        {c.quote ? (
+                          <p className="small">
+                            <q>{c.quote}</q> <span className="srcref">({c.source_id}{c.quote_span ? ", verified" : ", NOT found"})</span>
+                          </p>
+                        ) : (
+                          <p className="small muted">No quote — {c.missing}</p>
+                        )}
+                        <p className="small muted">{c.reason}</p>
+                      </>
+                    ) : (
+                      <p className="small muted">No answer.</p>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {d.issues.length > 0 && <p className="alert warn">Checks: {d.issues.map((i) => i.detail).join("; ")}</p>}
+        </section>
+      )}
+    </div>
+  );
+}
