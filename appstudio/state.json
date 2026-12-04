@@ -12,8 +12,8 @@
   "updated": "2026-12-05T06:18:29+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally; the UI loop is at iteration 62 (latest 3.91 lower-of-two, best 3.91; only aesthetic impact is below 4). A real 5-person recognition test is the remaining way to reach world-class and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは62回目（最新3.91・最高3.91。4未満は美的インパクトのみ）。世界水準に届く残りの手段は5人の実ユーザー認識テストで、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
+    "en": "ClauseGuard works locally; the UI loop is at iteration 63 (latest 3.82 lower-of-two, best 3.91; only aesthetic impact is below 4). A real 5-person recognition test is the remaining way to reach world-class and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは63回目（最新3.82・最高3.91。4未満は美的インパクトのみ）。世界水準に届く残りの手段は5人の実ユーザー認識テストで、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1601,6 +1601,14 @@
         "en": "Round 61: 3.91 (both 3.91) — second round in a row at 3.91; only aesthetic impact below 4. Iteration 62 committed; round-62 critics running.",
         "ja": "61回目3.91（両者3.91）で2回連続3.91。4未満は美的インパクトのみ。62回目をコミット、62回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 62: 3.82 (A 3.82, B 3.91). Iteration 63 committed: quieter rows, quoted headlines, thicker small glyphs, solid-apex shackle; round-63 critics running.",
+        "ja": "62回目3.82（A 3.82、B 3.91）。63回目をコミット：行を控えめに、見出しを引用符付きに、小さな記号を太く、シャックル頂部を実線に。63回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2021,6 +2029,11 @@
         "round": 61,
         "label": "#61",
         "mean": 3.91
+      },
+      {
+        "round": 62,
+        "label": "#62",
+        "mean": 3.82
       }
     ],
     "runs": [
