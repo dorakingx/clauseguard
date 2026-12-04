@@ -1642,3 +1642,21 @@ by verdict with counts; desktop hero is a thin band — taller, true 50/50; the 
 | Small clock badge thin / crowded | Small-size badge in muted ink (6.67 : 1) with a thicker stroke; groups spaced |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 68 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3.73 |
+| Critic B | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3.73 |
+| Lower of two | 3 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | **3.55** (per-criterion min; each critic 3.73) |
+
+## Loop paused after round 68 — the AI-critic method has reached its ceiling
+
+- **Plateau:** lower-of-two between 3.55 and 3.91 for 18 rounds (51–68); best 3.91 (rounds 55, 60, 61, 63).
+- **Cycling:** round 68 asks again for designs already tried and then rejected by the same critics — a rail of seven
+  padlocks (iteration 65, A), seven empty sockets (iterations 50–52 / 57, B), and the "As recorded <date>" clause
+  heading (removed in iteration 64 at both critics' request, now requested back by both).
+- **Arithmetic:** the stop rule (every criterion ≥ 4, mean ≥ 4.5, twice) needs about half the criteria at 5. AI
+  critics may not give Q10 = 5 and have given Q11 = 4 only twice in 18 rounds, so the rule cannot be met by AI
+  critique alone.
+- **Next step that can move the score:** a 5-person recognition test (needs the user's approval — it recruits real
+  people). Until then the UI stays at iteration 68: honest, accessible, gate clean, every measured mark ≥ 3 : 1.
