@@ -12,8 +12,8 @@
   "updated": "2026-12-05T02:19:22+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 36 iterations. Lower-of-two score 3.09–3.73 since round 25 (best 3.73); round 35: 3.45. Critics kept flipping on the home hero, so iteration 36 fixes one design that meets both of their reasons (empty answer track + labelled history strip) — scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：36回。25回目以降の低い方の点は3.09〜3.73（最高3.73）、35回目は3.45。ホームのヒーローで批評が交互に逆の要求をするため、36回目は両者の理由を満たす1案に固定（空の回答トラック＋ラベル付き履歴帯）——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 37 iterations. Lower-of-two score 3.09–3.73 since round 25 (best 3.73); round 36 fell to 3.18 (partly my phone-order regression). Iteration 37 fixes it and says why nothing can order — critics scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：37回。25回目以降の低い方の点は3.09〜3.73（最高3.73）、36回目は3.18（一部はスマホの並び順の退行による）。37回目で修正し、発注できない理由を表示——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–36",
-      "ja": "Build：UI 23〜36回目"
+      "en": "Build: UI rounds 23–37",
+      "ja": "Build：UI 23〜37回目"
     },
     "date": "2026-12-05",
     "done": [
@@ -1086,6 +1086,10 @@
       {
         "en": "Round 35: 3.45. Iteration 36 (commit 9692e12): 7-segment answer track (fills only for 'can order now') + labelled 'Recorded 4 Dec' history strip; dated rows on every width; level case columns; clearer wording",
         "ja": "35回目：3.45。36回目（9692e12）：7分割の回答トラック（発注可の時だけ塗る）＋「Recorded 4 Dec」の履歴帯、全幅で行に日付、ケースの2列の上端を揃える、文言を明確に"
+      },
+      {
+        "en": "Round 36: 3.18. Iteration 37 (commit 0d86431): reason line 'Nothing is live: 6 results are recorded replays, 1 not checked'; recorded strip with not-checked apart; one history word ('Recorded <window>'); phone order fixed; C-badges on clause rows; one evidence bar per quote",
+        "ja": "36回目：3.18。37回目（0d86431）：理由の行「Nothing is live: 6 results are recorded replays, 1 not checked」、未チェックを分けた記録済みの帯、履歴の言葉を「Recorded <時間帯>」に統一、スマホの並び順を修正、条項行にC番号、根拠の線は引用ごとに1本"
       }
     ],
     "not_done": [
@@ -1336,6 +1340,14 @@
       "summary": {
         "en": "Round 35: 3.45. Iteration 36 committed (9692e12); round-36 critics running.",
         "ja": "35回目3.45。36回目をコミット（9692e12）、36回目の批評を実行中。"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 36: 3.18. Iteration 37 committed (0d86431); round-37 critics running.",
+        "ja": "36回目3.18。37回目をコミット（0d86431）、37回目の批評を実行中。"
       }
     }
   ],
