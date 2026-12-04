@@ -12,8 +12,8 @@
   "updated": "2026-12-05T04:59:30+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally; the UI loop is at iteration 54 (latest 3.73 lower-of-two, best so far; plateau ~3.5–3.7). A real 5-person recognition test would break the plateau and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは54回目（最新3.73で過去最高・3.5〜3.7で横ばい）。横ばいを破るには5人の実ユーザー認識テストが有効で、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
+    "en": "ClauseGuard works locally; the UI loop is at iteration 55 (latest 3.73 lower-of-two, best so far; plateau ~3.5–3.7). A real 5-person recognition test would break the plateau and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは55回目（最新3.73で過去最高・3.5〜3.7で横ばい）。横ばいを破るには5人の実ユーザー認識テストが有効で、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1537,6 +1537,14 @@
         "en": "Round 53: 3.73 (A 3.73, B 4.09 — first critic with every criterion ≥ 4). Iteration 54 committed: 48 px seven-cell 'now' track, aligned band, 'expired' kept at 320, recorded bars marked; round-54 critics running.",
         "ja": "53回目3.73（A 3.73、B 4.09：初めて全項目4以上）。54回目をコミット：48pxの7セル「今」トラック、帯の位置合わせ、320でも「expired」表示、記録バーに印。54回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 54: 3.73 (A 3.73, B 3.91; Q1 now 4 from both). Iteration 55 committed: tinted 0/7 rail, centred hero, spec verdict names everywhere; round-55 critics running.",
+        "ja": "54回目3.73（A 3.73、B 3.91。Q1は両者4）。55回目をコミット：0/7の色付きレール、ヒーロー中央揃え、判定名を仕様通りに統一。55回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -1916,6 +1924,11 @@
       {
         "round": 53,
         "label": "#53",
+        "mean": 3.73
+      },
+      {
+        "round": 54,
+        "label": "#54",
         "mean": 3.73
       }
     ],
