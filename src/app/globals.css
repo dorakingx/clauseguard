@@ -1419,3 +1419,23 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 .nc-all { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; }
 .check-page { margin-left: 0 !important; margin-right: 0 !important; }
 @media (min-width: 1000px) { .home-hero .summary > .nc-line { grid-column: 2 !important; } }
+
+/* ── Iteration 50: one padlock strip as the hero ── */
+.lit-row, .hist-block, .nc-line { display: none !important; }
+.strip { display: flex; align-items: stretch; gap: 14px; flex-wrap: wrap; }
+.strip-rec { flex: 1 1 auto; display: grid; gap: 10px; padding: 12px 14px; border: 2px dashed var(--step-idle); border-radius: 14px; }
+.strip-rec .rec-tag { border: 0 !important; padding: 0; justify-self: start; }
+.strip-groups { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 24px; }
+.strip-groups li, .strip-nc { display: grid; gap: 4px; justify-items: start; align-content: end; }
+.strip-nc { padding: 12px 14px; border: 1.5px solid var(--hairline); border-radius: 14px; }
+.sg-locks { display: flex; gap: 4px; }
+.home-hero .sg-locks .herolock { width: 40px; height: 40px; }
+.sg-w { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.sg-w b { color: var(--ink); }
+@media (max-width: 600px) { .home-hero .sg-locks .herolock { width: 30px; height: 30px; } .strip-groups { gap: 6px 14px; } .strip-rec, .strip-nc { padding: 10px; } }
+@media (max-width: 360px) { .home-hero .sg-locks .herolock { width: 26px; height: 26px; } .strip-groups { gap: 6px 10px; } .sg-locks { gap: 2px; } }
+@media (min-width: 1000px) { .home-hero .summary { display: grid !important; grid-template-columns: 1fr !important; } .home-hero .summary > * { grid-column: 1 !important; grid-row: auto !important; } .strip-rec { flex: 0 1 auto; } }
+/* phone rows: bar and counts start under the title (one left edge) */
+@media (max-width: 760px) { .casecard .card-foot { padding-left: 62px; } }
+/* stepper on the heading edge */
+.check-page .gate { margin-left: -20px !important; }

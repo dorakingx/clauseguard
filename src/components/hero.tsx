@@ -177,39 +177,36 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
       <h1 className="sum-lead">
         <b>{live}</b> of {total} scenarios can order now
       </h1>
-      {/* The answer, drawn: one padlock slot per scenario; a slot lights (brand) only when that scenario can order now. */}
-      <ol className="lit-row" aria-hidden="true">
-        {marks.map((m, i) => (
-          <li key={i} className={`lit${i < live ? " on" : ""}`}>
-            {i < live && <Icon name="order" size={18} />}
-          </li>
-        ))}
-      </ol>
-      <div className="hist-block">
-        <span className="chip rec-tag">
-          <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
-        </span>
-        <ul className="hist-groups2">
-          {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"]] as const)
-            .filter(([, v]) => v > 0)
-            .map(([k, v, w]) => (
-              <li key={k}>
-                <span className="hg2-locks" aria-hidden="true">
-                  {Array.from({ length: v }, (_, i) => (
-                    <HeroLock key={i} state={k} past={!live} size={32} />
-                  ))}
-                </span>
-                <span className="hg2-w"><b>{v}</b> {w}</span>
-              </li>
-            ))}
-          <li className="sr-only">Recorded results are expired; none can order now.</li>
-        </ul>
+      {/* One strip, one slot per scenario: recorded padlocks grouped inside the dashed band; the not-checked
+          scenario as an outline lock beside it. A slot would show a live padlock only if that scenario can order now. */}
+      <div className="strip">
+        <div className="strip-rec">
+          <span className="chip rec-tag">
+            <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
+          </span>
+          <ul className="strip-groups">
+            {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"]] as const)
+              .filter(([, v]) => v > 0)
+              .map(([k, v, w]) => (
+                <li key={k}>
+                  <span className="sg-locks" aria-hidden="true">
+                    {Array.from({ length: v }, (_, i) => (
+                      <HeroLock key={i} state={k} past={!live} size={40} />
+                    ))}
+                  </span>
+                  <span className="sg-w"><b>{v}</b> {w}</span>
+                </li>
+              ))}
+          </ul>
+        </div>
+        {counts.none > 0 && (
+          <div className="strip-nc">
+            <span className="sg-locks" aria-hidden="true"><HeroLock state="none" size={40} /></span>
+            <span className="sg-w"><b>{counts.none}</b>&nbsp;not&nbsp;checked</span>
+          </div>
+        )}
+        <span className="sr-only">{counts.pass} trigger matched, {counts.hold} held, {counts.review} needs review — recorded and expired; {counts.none} not checked. None can order now.</span>
       </div>
-      {counts.none > 0 && (
-        <p className="nc-line">
-          <HeroLock state="none" size={28} /> <b>{counts.none}</b> not checked — nothing recorded
-        </p>
-      )}
       {children}
     </div>
   );

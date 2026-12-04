@@ -1200,3 +1200,24 @@ disagree on the hero (A: shrink the "now" meter, promote the replay; B: make "no
 | Check page on two axes | Shared 196 px left edge |
 
 Gate: E2E 10/10; 48 shots clean; phone home 59 / 61 words.
+
+| Iteration 49 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3.55 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.91 |
+| Lower of two | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | **3.55** |
+
+Same-round agreements: one padlock strip as the hero (seven slots, recorded mini padlocks ≥ 24 px grouped with counts,
+outline lock for not checked; the empty rings duplicate the count); 320: three groups across, no orphan "1"; phone
+rows have two left edges; stepper 20 px off the heading edge; drop "— nothing recorded".
+
+## Iteration 50 — 2026-12-05 (one padlock strip — both critics, same round)
+
+| Finding (round 49, both critics) | Change |
+|---|---|
+| Empty rings repeated the "0 of 7" count and looked like placeholders; mini padlocks ~16 px | Rings removed. **One strip**: a dashed "Recorded 4 Dec · expired" band holding the six recorded padlocks (40 px desktop / 30 phone / 26 at 320) grouped as matched · held · review with counts under each group; the not-checked scenario as an outline lock in its own tile beside it |
+| 320: "2 review" wrapped alone; orphan "1" | Three groups across at every width; "1 not checked" kept together |
+| Phone rows had two left edges | Bar and counts start under the title |
+| Stepper 20 px off the heading edge; "— nothing recorded" | Stepper on the edge; phrase removed |
+
+Gate: E2E 10/10; 48 shots clean; phone home 59 / 62 words.
