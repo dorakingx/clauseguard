@@ -1435,3 +1435,27 @@ summary padlocks 24 px (B), bar pattern swatches (A), injection chips (B), check
 | Gate missed the clip | `capture-ui.mjs` now also counts a drawn mark cut off by its own container (`overflow: hidden`), under `collisions`; checked: clean page = 0, a forced 40 px socket at 320 = 1 hit. Rule added to `visual-first.md` |
 
 Gate: E2E 10/10; 48 shots clean (including the new clip check); skill tests ALL PASS.
+
+| Iteration 59 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3.73 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 4 | 3 | 4.00 (as reported) |
+| Lower of two | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | **3.73** |
+
+Both critics reversed their round-58
+"padlock sockets" advice: a shut-padlock socket reads as Held / Not checked. Same-round agreements: sockets must
+not be padlocks; the "now" answer must be the heaviest mark and history lighter; "1 Not checked" floats at 1440;
+focus ring ~3–4 px from the next line; the opened clause's quote lacks the evidence style. Not agreed (left):
+"Recorded:" in the summary (A) vs group-heading dates (B), check steps (B), dense list (A).
+
+## Iteration 60 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 59, both critics) | Change |
+|---|---|
+| Padlock-shaped sockets | Recessed capacity segments across the track (22 px tall, muted ring 6.0 : 1); never a padlock, never digit-shaped |
+| "Now" lighter than history | "0/7" is the heaviest mark (headline drops to a 16 px label); history summary padlocks greyscale |
+| "Not checked" floats | Moved into the "now" zone under the track (it is a current state); at 1440 the two zones share top and bottom |
+| Focus ring crowds | 8 px under the back link |
+| Evidence style differs in the opened clause | Same tint + dotted underline there |
+
+Gate: E2E 10/10; 48 shots clean (with the clip check).
