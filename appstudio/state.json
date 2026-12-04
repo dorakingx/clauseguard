@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T05:28:21+09:00",
+  "updated": "2026-12-05T05:37:36+09:00",
   "status": "in_progress",
   "headline": {
     "en": "ClauseGuard works locally; the UI loop is at iteration 58 (latest 3.73 lower-of-two, best 3.91; only aesthetic impact is below 4). A real 5-person recognition test is the remaining way to reach world-class and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
@@ -2205,7 +2205,7 @@
         "status": 200,
         "words_first": 51,
         "words_total": 164,
-        "pictures_first": 13,
+        "pictures_first": 23,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2228,7 +2228,7 @@
         "status": 200,
         "words_first": 56,
         "words_total": 110,
-        "pictures_first": 10,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2251,7 +2251,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 106,
-        "pictures_first": 12,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2274,7 +2274,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 108,
-        "pictures_first": 12,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2297,7 +2297,7 @@
         "status": 200,
         "words_first": 54,
         "words_total": 189,
-        "pictures_first": 11,
+        "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2320,7 +2320,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 106,
-        "pictures_first": 12,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2343,7 +2343,7 @@
         "status": 200,
         "words_first": 56,
         "words_total": 106,
-        "pictures_first": 8,
+        "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2366,7 +2366,7 @@
         "status": 200,
         "words_first": 45,
         "words_total": 45,
-        "pictures_first": 7,
+        "pictures_first": 10,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2389,7 +2389,7 @@
         "status": 200,
         "words_first": 51,
         "words_total": 164,
-        "pictures_first": 16,
+        "pictures_first": 23,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2573,7 +2573,7 @@
         "status": 200,
         "words_first": 119,
         "words_total": 181,
-        "pictures_first": 24,
+        "pictures_first": 31,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2757,7 +2757,7 @@
         "status": 200,
         "words_first": 51,
         "words_total": 164,
-        "pictures_first": 13,
+        "pictures_first": 23,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2780,7 +2780,7 @@
         "status": 200,
         "words_first": 56,
         "words_total": 110,
-        "pictures_first": 10,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2803,7 +2803,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 106,
-        "pictures_first": 12,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2826,7 +2826,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 108,
-        "pictures_first": 12,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2849,7 +2849,7 @@
         "status": 200,
         "words_first": 54,
         "words_total": 189,
-        "pictures_first": 11,
+        "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2872,7 +2872,7 @@
         "status": 200,
         "words_first": 53,
         "words_total": 106,
-        "pictures_first": 12,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2895,7 +2895,7 @@
         "status": 200,
         "words_first": 56,
         "words_total": 106,
-        "pictures_first": 8,
+        "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2918,7 +2918,7 @@
         "status": 200,
         "words_first": 45,
         "words_total": 45,
-        "pictures_first": 7,
+        "pictures_first": 10,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2941,7 +2941,7 @@
         "status": 200,
         "words_first": 51,
         "words_total": 164,
-        "pictures_first": 16,
+        "pictures_first": 23,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -3125,7 +3125,7 @@
         "status": 200,
         "words_first": 119,
         "words_total": 181,
-        "pictures_first": 24,
+        "pictures_first": 31,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3301,7 +3301,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T05:28:21+09:00",
-    "commit": "4af5813"
+    "captured": "2026-12-05T05:37:36+09:00",
+    "commit": "2a636d2"
   }
 }

@@ -1413,3 +1413,25 @@ verdict heading ink (A), check page (B), injection chips (B), mode chip styling 
 | Recorded row bars look current | Met segment at lower ink (step-idle, 4.30 : 1) |
 
 Gate: E2E 10/10; 48 shots clean; phone home 51 / 51 words.
+
+| Iteration 58 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | 3.82 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | 3.82 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | **3.82** |
+
+Both critics found the same defect: the 7th slot was cut off at 320 px, which the gate missed. Their other same-round
+agreements: the rounded squares read as checkboxes (both proposed padlock-shaped sockets), and the data-mode chips
+read as tabs (one filled pill, icons dropped at 320). Not agreed, left as is: history numerals in secondary ink (A),
+summary padlocks 24 px (B), bar pattern swatches (A), injection chips (B), check page (A).
+
+## Iteration 59 — 2026-12-05 (same-round agreements only, plus a new gate check)
+
+| Finding (round 58, both critics) | Change |
+|---|---|
+| 7th slot clipped at 320 | Sockets shrink with the track (`flex: 1 1 0`, max 40 / 30 px); all seven always show |
+| Slots read as checkboxes | Padlock-shaped empty sockets: recessed fill, 2.6 px muted outline, **no glyph** (so never a verdict); a socket fills only when that scenario can order now |
+| Mode chips read as tabs | One quiet line with three equal items, icon + word, at every width |
+| Gate missed the clip | `capture-ui.mjs` now also counts a drawn mark cut off by its own container (`overflow: hidden`), under `collisions`; checked: clean page = 0, a forced 40 px socket at 320 = 1 hit. Rule added to `visual-first.md` |
+
+Gate: E2E 10/10; 48 shots clean (including the new clip check); skill tests ALL PASS.

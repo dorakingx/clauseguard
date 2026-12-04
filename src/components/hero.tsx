@@ -165,14 +165,17 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
 /** The current answer, drawn: a row of slots, one per scenario; a slot fills only when that scenario can order now.
  * Not a padlock (padlocks are verdicts). Empty slots: heavy outline in the muted ink (≥ 6:1). */
 function NowRow({ live, total }: { live: number; total: number }) {
-  // One hollow socket per scenario on a borderless tinted track; a socket fills only when that scenario can order now.
-  // No marks inside: the band beside it says why the sockets are empty.
+  // One padlock-shaped socket per scenario (the product's metaphor, drawn as an empty recess: no glyph, so it is never a
+  // verdict). A socket fills only when that scenario can order now.
   return (
     <span className="nowtrack" aria-hidden="true">
       <b className="nt-num">{live}/{total}</b>
       <span className="nt-cells">
         {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={i < live ? "nt-cell on" : "nt-cell"} />
+          <svg key={i} className={i < live ? "nt-sock on" : "nt-sock"} viewBox="0 0 24 30" preserveAspectRatio="xMidYMid meet">
+            <path d="M7 13 V9 a5 5 0 0 1 10 0 V13" fill="none" strokeWidth="2.6" strokeLinecap="round" />
+            <rect x="2.3" y="12.3" width="19.4" height="15.4" rx="4" strokeWidth="2.6" />
+          </svg>
         ))}
       </span>
     </span>

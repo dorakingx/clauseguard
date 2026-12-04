@@ -1675,3 +1675,17 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 @media (max-width: 360px) { .nt-cell { width: 24px !important; height: 24px !important; border-radius: 6px !important; } }
 .doc mark.m-past, .doc mark.m-ok, .doc mark.m-bad, .doc mark.m-unk { text-decoration: underline dotted 2px var(--muted) !important; text-underline-offset: 4px; }
 .casecard .segbar.past .sb-met { background: var(--step-idle) !important; }
+
+/* ── Iteration 59: padlock-shaped empty sockets (recessed fill, no glyph) that always fit — they shrink with the
+   track, so all seven show at 320; the data-mode line is one quiet line of three equal items ── */
+.nt-cells { display: flex !important; align-items: center; justify-content: space-between; gap: 6px !important; min-width: 0; flex: 1 1 auto; }
+.nt-sock { flex: 1 1 0; min-width: 0; max-width: 40px; height: auto; aspect-ratio: 24 / 30; stroke: var(--muted); fill: var(--hairline); overflow: visible; }
+.nt-sock.on { stroke: var(--pass); fill: var(--pass); }
+.nt-cell { display: none !important; }
+@media (max-width: 600px) { .nt-sock { max-width: 30px; } .nt-cells { gap: 4px !important; } }
+@media (max-width: 360px) { .nowtrack { gap: 8px !important; padding: 0 10px !important; } .nt-num { font-size: 28px; } }
+/* data mode: one quiet line, three equal items with icons, no filled pill (never reads as tabs) */
+.modebar .notice, .modebar .wrap > span { background: transparent !important; border: 0 !important; box-shadow: none !important; padding-left: 0 !important; padding-right: 0 !important; font-weight: 500 !important; color: var(--muted) !important; }
+.modebar .ico { display: inline-block !important; width: 14px !important; height: 14px !important; }
+.modebar .wrap { flex-wrap: nowrap !important; gap: 2px 14px !important; }
+@media (max-width: 360px) { .modebar .wrap { gap: 2px 8px !important; } .modebar .wrap > span { font-size: 14px; } .modebar .ico { margin-right: -2px; } }
