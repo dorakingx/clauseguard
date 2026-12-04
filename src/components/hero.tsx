@@ -76,7 +76,7 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
       </g>
       {/* history badge */}
       {past && state !== "none" && (
-        <g transform={size < 80 ? "translate(166 164) scale(1.35)" : "translate(156 158)"}>
+        <g transform={size < 80 ? "translate(158 158) scale(1.7)" : "translate(156 158)"}>
           <circle r="22" fill="var(--surface)" />
           <circle r="16" fill="none" stroke="var(--recorded)" strokeWidth="5" />
           <path d="M0 -8 V0 L6 5" stroke="var(--recorded)" strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -174,9 +174,15 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
   ];
   return (
     <div className="summary">
-      <h1 className="sum-lead">
-        <b>{live}</b> of {total} scenarios can order now
-      </h1>
+      <div className="zero">
+        <span className={`zero-mark${live ? " on" : ""}`} aria-hidden="true">
+          <HeroLock state="hold" brand size={88} />
+          <span className="zero-n">{live}</span>
+        </span>
+        <h1 className="sum-lead">
+          <b>{live}</b> of {total} scenarios can order now
+        </h1>
+      </div>
       <div className="hist-strip">
         <span className="chip rec-tag">
           <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired, nothing live

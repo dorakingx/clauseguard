@@ -1218,3 +1218,16 @@ details[open] > .cl-sum::after { top: calc(50% - 2px); }
 .inject-note .ico { margin-top: 2px; flex: none; }
 /* check page: one centred column */
 main:has(> .gate), .check-page { max-width: 640px; margin-left: auto; margin-right: auto; }
+
+/* ── Iteration 40: the zero drawn as one big shut mark; history on the chips ── */
+.zero { display: flex; align-items: center; gap: 18px; }
+.zero-mark { position: relative; flex: none; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 24px; background: var(--brand-soft); }
+.zero-mark .herolock { width: 72px; height: 72px; }
+.zero-n { position: absolute; right: -6px; bottom: -6px; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 999px; background: var(--brand); color: var(--surface); font-size: 16px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--surface); }
+@media (max-width: 600px) { .zero { gap: 12px; } .zero-mark { width: 72px; height: 72px; border-radius: 18px; } .zero-mark .herolock { width: 54px; height: 54px; } }
+@media (max-width: 360px) { .zero-mark { width: 60px; height: 60px; } .zero-mark .herolock { width: 44px; height: 44px; } }
+.home-hero .hist-grid .hs .herolock { width: 44px; height: 44px; }
+.chip-clock { flex: none; opacity: 0.9; }
+.cbadge { margin-left: 3px; }
+.own-btn { flex-wrap: wrap; height: auto; padding-top: 8px; padding-bottom: 8px; }
+.own-sub { font-weight: 500; }

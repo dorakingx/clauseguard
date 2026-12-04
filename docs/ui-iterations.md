@@ -959,3 +959,27 @@ and bars at 1440.
 | "Local chain" orphan at 320; dead gap between titles and bars at 1440; amber chip icon centred on two lines; check page mostly empty | "Local" at ≤ 360 px; bar column next to the title (560 + 280 px); chip icon on the first line; check page one centred column |
 
 Gate: E2E 10/10; 48 shots clean; phone home 65 / 68 words.
+
+| Iteration 39 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3.36 |
+| Critic B | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.64 |
+| Lower of two | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | **3.36** |
+
+Same-round agreements: draw the zero as one large shut "nothing live" mark beside the headline (tiles become the
+breakdown); history mark on the clause chips themselves; a one-line cap beside the verdict; never shorten the
+"Local chain" mode label; "operator only" orphaned at 320; evidence underline runs past the C-badges; clock badges
+too small on tiles.
+
+## Iteration 40 — 2026-12-05 (the zero as a picture; history on the chips)
+
+| Finding (round 39, both critics) | Change |
+|---|---|
+| The answer "0 can order" was only a sentence | One large shut brand mark (padlock with keyhole in a brand well, "0" badge) beside the headline; the recorded tiles below are the breakdown |
+| Clause chips looked current; caption "Recorded clauses" repeated history | Each recorded chip carries a clock; the caption is gone |
+| Limits folded away from the verdict | One line on the order row: "cap 120 cgUSD-T · test tokens" |
+| "Local chain" shortened to "Local" at 320 (honesty); "operator only" orphaned | Mode label never shortened (wraps); "· operator only" inside the button |
+| Evidence underline ran under the C-badges; clock badges ~10 px on tiles | Highlight covers the quoted words only, badge after it; tile clock badge ≈ 17 px |
+| "Your text" used the news icon on the check page; long footer | Clipboard icon (same as the home button); footer shortened |
+
+Gate: E2E 10/10; 48 shots clean; phone home 56 / 68 words.

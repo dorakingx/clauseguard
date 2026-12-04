@@ -118,10 +118,9 @@ export default function Home() {
 
 
       <p className="own-check">
-        <Link className="btn" href="/check">
-          <Icon name="clipboard" size={18} /> Check your own text
+        <Link className="btn own-btn" href="/check">
+          <Icon name="clipboard" size={18} /> Check your own text <span className="muted own-sub">· operator only</span>
         </Link>
-        <span className="small muted">operator only</span>
       </p>
     </>
   );

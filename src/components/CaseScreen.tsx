@@ -331,6 +331,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             <Icon name="order-off" size={22} />
             <span className="pill state-pill quiet">Not placed</span>
             <span className="small muted">{!d ? "Not checked yet" : d.verdict === "hold" ? (stale ? "Trigger was not met" : "Trigger not met") : d.verdict === "review" ? (stale ? "Review was needed" : "Needs a person's review") : stale ? (past === "Stale" ? "Result is stale" : "Expired before any order") : STATE_TEXT[ou].label}</span>
+            {L && <span className="small muted nowrap">cap {units6(L.policy.totalCap)} cgUSD-T · test tokens</span>}
           </p>
           {(!d || d.verdict === "pass") && (
           <details className="fold orderline">
@@ -581,11 +582,6 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             </h2>
 
           </div>
-          {stale && d && (
-            <p className="small muted allnc">
-              <Icon name="clock" size={16} /> Recorded clauses
-            </p>
-          )}
           {!d && <p className="small muted allnc"><StatusIcon kind="none" size={16} /> {P.clauses.length} clauses, not checked</p>}
       </div>
       <div className="grid2">
@@ -834,16 +830,11 @@ function Plain({ text, inject }: { text: string; inject: string | null }) {
 
 /** Keep the evidence number glued to the last word of its quote (it never wraps onto the next sentence). */
 function Tail({ text, ids }: { text: string; ids: string[] }) {
-  const m = text.match(/^([\s\S]*?)(\S+\s*)$/);
-  const head = m ? m[1] : "";
-  const last = m ? m[2] : text;
+  // The highlight covers the quoted words only; the C-badge sits after it (no tail under the badge).
   return (
     <>
-      {head}
-      <span className="nowrap">
-        {last}
-        <sup>{ids.join(", ")}</sup>
-      </span>
+      {text}
+      <sup className="cbadge">{ids.join(", ")}</sup>
     </>
   );
 }
