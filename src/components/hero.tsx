@@ -62,7 +62,7 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
       </g>
       {/* history badge */}
       {past && state !== "none" && (
-        <g transform="translate(158 160)">
+        <g transform={`translate(156 158) scale(${size < 80 ? 1.5 : 1})`}>
           <circle r="22" fill="var(--surface)" />
           <circle r="16" fill="none" stroke="var(--recorded)" strokeWidth="5" />
           <path d="M0 -8 V0 L6 5" stroke="var(--recorded)" strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -127,9 +127,9 @@ export function HeroShield({ size = 176 }: { size?: number }) {
 }
 
 /** Home hero: the verdict vocabulary itself — three padlocks, each with its word. */
-export function HeroTrio() {
+export function HeroTrio({ size = 104 }: { size?: number }) {
   const items: { state: HeroState; word: string }[] = [
-    { state: "pass", word: "Matched" },
+    { state: "pass", word: "Trigger matched" },
     { state: "hold", word: "Held" },
     { state: "review", word: "Needs review" },
   ];
@@ -137,7 +137,7 @@ export function HeroTrio() {
     <ul className="trio" aria-label="The three answers">
       {items.map((it) => (
         <li key={it.state} className={`trio-${it.state}`}>
-          <HeroLock state={it.state} size={104} />
+          <HeroLock state={it.state} size={size} />
           <b>{it.word}</b>
         </li>
       ))}

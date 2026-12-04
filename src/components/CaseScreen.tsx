@@ -223,12 +223,12 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         </h1>
         <div className="mchips" aria-label="Data and execution modes">
           {!data.synthetic && <ModeChip icon="flask" word="Saved snapshot" title={`Source: ${sourceLabel}`} />}
-          <ModeChip
+          {!(cur?.origin === "replay" && stale) && <ModeChip
             icon={cur?.origin === "replay" || d?.judge_mode === "recorded" ? "replay" : d?.judge_mode === "fixture" ? "rule" : d ? "live" : "circle"}
             word={!d ? "Not checked" : cur?.origin === "replay" || d.judge_mode === "recorded" ? "Replay" : d.judge_mode === "fixture" ? "Fixture" : "Live AI"}
             title={`Judge: ${judgeLabel(d?.judge_mode ?? "none", cur?.origin ?? null, d?.model)}`}
             tone={d && d.judge_mode === "live_ai" && cur?.origin !== "replay" ? "live" : undefined}
-          />
+          />}
           {order && <ModeChip icon="chain" word={order.execution_mode === "hedera_testnet" ? "Hedera testnet" : "Local chain"} title={`Execution: ${execLabel}`} />}
         </div>
       </section>
@@ -253,7 +253,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               <p className="why">
                 <Icon name="clock" size={16} />{" "}
                 {past === "Recorded"
-                  ? `Recorded · expired ${fmtShort(d.valid_until)}`
+                  ? `${cur?.origin === "replay" ? "Replay" : "Recorded"} · expired ${fmtShort(d.valid_until)}`
                   : past === "Stale"
                     ? `was ${SHORT_VERDICT[d.verdict]} · ${!eff.current ? eff.stale_reasons.join(", ") : ""} · re-run to use`
                     : `Valid ${Math.max(0, Math.round((Date.parse(d.valid_until) / 1000 - nowS) / 60))} more min`}
@@ -318,7 +318,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <details className="fold orderline">
             <summary>
               <span className="ol-main">
-                Cap <b>{units6(P.order.quote_amount)}</b> {P.order.quote_symbol} · limit ≤ {priceMax.toFixed(2)} · {Number(P.limits.max_ttl_seconds) / 60} min
+                ≤ <b>{units6(P.order.quote_amount)}</b> {P.order.quote_symbol} per order · ≤ {priceMax.toFixed(2)} · {Number(P.limits.max_ttl_seconds) / 60} min
               </span>
             </summary>
             <div className="wallet example" role="group" aria-label="Example order: nothing pending">
@@ -436,8 +436,8 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <summary>
             {L ? (
               <>
-                <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={96} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} capLabel={`cap ${units6(L.policy.totalCap)}`} />
-                <span className="budget-sum">Spent {units6(L.spent)} of {units6(L.policy.totalCap)} test tokens (earlier orders)</span>
+                <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={96} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} />
+                <span className="budget-sum">Budget {units6(L.spent)} / {units6(L.policy.totalCap)} used</span>
                 <span className="tiny muted">balance checked {fmtShort(L.read_at)}</span>
               </>
             ) : (
@@ -454,7 +454,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                   width={260}
                   planned={showOrderDetail ? 0 : Number(P.order.quote_amount)}
                   label={`Spent ${units6(L.spent)}, reserved ${units6(L.reserved)} of a ${units6(L.policy.totalCap)} cap`}
-                  capLabel={`cap ${units6(L.policy.totalCap)}`}
+                  capLabel={`budget ${units6(L.policy.totalCap)}`}
                 />
               <div className="legend">
                 <span>
@@ -558,7 +558,9 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         {/* Clause ↔ quote */}
         <section aria-labelledby="clauses-h">
           <div className="row" style={{ marginBottom: 8 }}>
-            <h2 id="clauses-h">Your trigger</h2>
+            <h2 id="clauses-h">
+              <Icon name="trigger" size={18} /> {P.title}
+            </h2>
 
           </div>
           <ul className="clauses">
@@ -585,7 +587,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                         <span className="cl-id">
                           {KIND_WORD[pc.kind] ?? pc.kind} <span className="cid">{pc.id}</span>
                           {pc.required ? "" : " · optional"}
-                          {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : <span className="chip stale plain">Not checked</span>}
+                          {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : null}
                         </span>
 
                       </span>
@@ -644,9 +646,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             </div>
           )}
           <details className="fold" style={{ marginTop: 14 }}>
-            <summary>
-              <Icon name="trigger" size={16} /> {P.title}
-            </summary>
+            <summary>How the trigger maps to the market rule</summary>
             <p className="small" style={{ marginTop: 6 }}>
               {P.trigger_summary}
             </p>

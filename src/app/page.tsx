@@ -18,7 +18,7 @@ const HOW: { icon: IconName; word: string; sub: string; tone: string }[] = [
   { icon: "news", word: "News", sub: "saved as a snapshot", tone: "" },
   { icon: "checklist", word: "Clauses", sub: "each needs a quote", tone: "" },
   { icon: "shield", word: "Guard", sub: "opens only on a match", tone: "" },
-  { icon: "order", word: "Order", sub: "capped, test tokens", tone: "" },
+  { icon: "swap", word: "Order", sub: "capped, test tokens", tone: "" },
 ];
 
 export default function Home() {
@@ -31,24 +31,11 @@ export default function Home() {
   return (
     <>
       <section className="hero home-hero">
-        <HeroTrio />
-        <div className="hh-text">
-          <h1>Check the clause. Guard the order.</h1>
-          <ol className="howflow" aria-label="How it works">
-            {HOW.map((h, i) => (
-              <li key={h.word}>
-                <span className={`howicon ${h.tone}`}>
-                  <Icon name={h.icon} size={24} />
-                </span>
-                <b>{h.word}</b>
-                {i < HOW.length - 1 && <span className="howarrow" aria-hidden="true" />}
-              </li>
-            ))}
-          </ol>
-          <p className="small muted">
-            <Icon name="info" size={14} /> Reads saved text only: not proof the news is true
-          </p>
-        </div>
+        <h1>Check the clause. Guard the order.</h1>
+        <HeroTrio size={56} />
+        <p className="small muted">
+          <Icon name="info" size={14} /> Reads saved text only: not proof the news is true
+        </p>
       </section>
 
       {groups.map((g) => (
@@ -113,6 +100,20 @@ export default function Home() {
           </div>
         </section>
       ))}
+
+      <section className="howsec" aria-label="How it works">
+        <ol className="howflow" aria-label="How it works">
+            {HOW.map((h, i) => (
+              <li key={h.word}>
+                <span className={`howicon ${h.tone}`}>
+                  <Icon name={h.icon} size={24} />
+                </span>
+                <b>{h.word}</b>
+                {i < HOW.length - 1 && <span className="howarrow" aria-hidden="true" />}
+              </li>
+            ))}
+          </ol>
+      </section>
 
       <section className="card stack" style={{ marginBottom: 24 }}>
         <h2>Check your own text</h2>

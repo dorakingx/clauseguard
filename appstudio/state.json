@@ -9,8 +9,8 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T08:15:00+09:00",
-  "status": "awaiting_review",
+  "updated": "2026-12-04T23:39:56+09:00",
+  "status": "in_progress",
   "headline": {
     "en": "UI loop stopped at the human's request after 18 rounds (AI score 3.18 / 5; no real-user test). Remaining Build item: the Hedera testnet run, which waits for test HBAR at the funder (still 0).",
     "ja": "人間の指示でUIループを18回目で停止（AI評価3.18/5、実ユーザーテストなし）。Buildの残りはHedera testnet実行で、funderへのテストHBAR待ち（まだ0）。"
@@ -1184,6 +1184,15 @@
         "ja": "人間が18回目でUIループを停止。UIは3fec4caで凍結。"
       },
       "human": "Stop here"
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Human resumed the UI loop: iteration 19 (data-led home).",
+        "ja": "人間がUIループを再開：19回目（データ主導のホーム）。"
+      },
+      "human": "やっぱり、19回目を進んで"
     }
   ],
   "ui": {
@@ -1596,9 +1605,9 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 68,
-        "words_total": 252,
-        "pictures_first": 18,
+        "words_first": 82,
+        "words_total": 242,
+        "pictures_first": 19,
         "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
@@ -1612,8 +1621,8 @@
         "file": "case-match-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 60,
-        "words_total": 189,
+        "words_first": 62,
+        "words_total": 190,
         "pictures_first": 13,
         "small_targets": 0,
         "label": {
@@ -1628,8 +1637,8 @@
         "file": "case-held-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 57,
-        "words_total": 176,
+        "words_first": 59,
+        "words_total": 177,
         "pictures_first": 14,
         "small_targets": 0,
         "label": {
@@ -1644,8 +1653,8 @@
         "file": "case-review-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 60,
-        "words_total": 179,
+        "words_first": 62,
+        "words_total": 180,
         "pictures_first": 15,
         "small_targets": 0,
         "label": {
@@ -1660,9 +1669,9 @@
         "file": "injection-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 56,
-        "words_total": 169,
-        "pictures_first": 11,
+        "words_first": 59,
+        "words_total": 161,
+        "pictures_first": 12,
         "small_targets": 0,
         "label": {
           "en": "Case: news that tries to instruct the agent",
@@ -1692,9 +1701,9 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 145,
-        "words_total": 255,
-        "pictures_first": 27,
+        "words_first": 159,
+        "words_total": 266,
+        "pictures_first": 26,
         "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
@@ -1708,9 +1717,9 @@
         "file": "case-match-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 221,
-        "words_total": 331,
-        "pictures_first": 24,
+        "words_first": 222,
+        "words_total": 332,
+        "pictures_first": 23,
         "small_targets": 0,
         "label": {
           "en": "Case: trigger matched",
@@ -1724,9 +1733,9 @@
         "file": "case-held-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 233,
-        "words_total": 316,
-        "pictures_first": 26,
+        "words_first": 234,
+        "words_total": 317,
+        "pictures_first": 25,
         "small_targets": 1,
         "label": {
           "en": "Case: held (mismatch)",
@@ -1740,9 +1749,9 @@
         "file": "case-review-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 202,
-        "words_total": 284,
-        "pictures_first": 26,
+        "words_first": 203,
+        "words_total": 285,
+        "pictures_first": 25,
         "small_targets": 0,
         "label": {
           "en": "Case: needs review",
@@ -1756,8 +1765,8 @@
         "file": "injection-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 183,
-        "words_total": 271,
+        "words_first": 175,
+        "words_total": 263,
         "pictures_first": 18,
         "small_targets": 0,
         "label": {
@@ -1788,9 +1797,9 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 68,
-        "words_total": 252,
-        "pictures_first": 18,
+        "words_first": 82,
+        "words_total": 242,
+        "pictures_first": 19,
         "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
@@ -1804,8 +1813,8 @@
         "file": "case-match-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 60,
-        "words_total": 189,
+        "words_first": 62,
+        "words_total": 190,
         "pictures_first": 13,
         "small_targets": 0,
         "label": {
@@ -1820,8 +1829,8 @@
         "file": "case-held-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 57,
-        "words_total": 176,
+        "words_first": 59,
+        "words_total": 177,
         "pictures_first": 14,
         "small_targets": 0,
         "label": {
@@ -1836,8 +1845,8 @@
         "file": "case-review-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 60,
-        "words_total": 179,
+        "words_first": 62,
+        "words_total": 180,
         "pictures_first": 15,
         "small_targets": 0,
         "label": {
@@ -1852,9 +1861,9 @@
         "file": "injection-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 56,
-        "words_total": 169,
-        "pictures_first": 11,
+        "words_first": 59,
+        "words_total": 161,
+        "pictures_first": 12,
         "small_targets": 0,
         "label": {
           "en": "Case: news that tries to instruct the agent",
@@ -1884,9 +1893,9 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 145,
-        "words_total": 255,
-        "pictures_first": 27,
+        "words_first": 159,
+        "words_total": 266,
+        "pictures_first": 26,
         "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
@@ -1900,9 +1909,9 @@
         "file": "case-match-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 221,
-        "words_total": 331,
-        "pictures_first": 24,
+        "words_first": 222,
+        "words_total": 332,
+        "pictures_first": 23,
         "small_targets": 0,
         "label": {
           "en": "Case: trigger matched",
@@ -1916,9 +1925,9 @@
         "file": "case-held-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 233,
-        "words_total": 316,
-        "pictures_first": 26,
+        "words_first": 234,
+        "words_total": 317,
+        "pictures_first": 25,
         "small_targets": 1,
         "label": {
           "en": "Case: held (mismatch)",
@@ -1932,9 +1941,9 @@
         "file": "case-review-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 202,
-        "words_total": 284,
-        "pictures_first": 26,
+        "words_first": 203,
+        "words_total": 285,
+        "pictures_first": 25,
         "small_targets": 0,
         "label": {
           "en": "Case: needs review",
@@ -1948,8 +1957,8 @@
         "file": "injection-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 183,
-        "words_total": 271,
+        "words_first": 175,
+        "words_total": 263,
         "pictures_first": 18,
         "small_targets": 0,
         "label": {
@@ -1974,7 +1983,7 @@
         }
       }
     ],
-    "captured": "2026-12-04T23:20:04+09:00",
-    "commit": "45132ed"
+    "captured": "2026-12-04T23:39:56+09:00",
+    "commit": "38ff13f"
   }
 }

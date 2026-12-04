@@ -471,3 +471,5 @@ trigger sentence as the heading of the clause list (fills the desktop gap, fixes
 icons for Paste (clipboard) and Order; inferred as a half-filled circle.
 
 **Loop stopped by the human after iteration 18 ("Stop here", 2026-12-05).** UI frozen at commit 3fec4ca; the planned iteration 19 (data-led home) was not started.
+
+**Loop resumed by the human ("やっぱり、19回目を進んで", 2026-12-05).**

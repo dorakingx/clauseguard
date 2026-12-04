@@ -45,8 +45,8 @@ export function StatusIcon({ kind, size = 18, past = false }: { kind: ClauseStat
       )}
       {k === "inf" && (
         <>
-          <circle cx="12" cy="12" r="9.6" fill="var(--surface)" stroke={color} strokeWidth="2.4" strokeDasharray="3.5 2.4" />
-          <path d="M7.5 10.2c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0M7.5 14.6c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="12" cy="12" r="9.6" fill="var(--surface)" stroke={color} strokeWidth="2.4" />
+          <path d="M12 2.4 A9.6 9.6 0 0 0 12 21.6 Z" fill={color} />
         </>
       )}
       {k === "unk" && (

@@ -641,3 +641,28 @@ details.fold > summary { flex-wrap: wrap; }
 .budgetrow .bbar { max-width: 100%; flex: 1 1 200px; }
 .order, .order > *, .herorow > section, .budget, .budget > summary { min-width: 0; max-width: 100%; }
 .order { grid-template-columns: minmax(0, 1fr); }
+
+/* ===================== iteration 19: data-led home ===================== */
+.home-hero { padding: 28px 0 8px; gap: 12px; }
+.home-hero h1 { max-width: none; }
+.home-hero .trio { gap: 18px; }
+.home-hero .trio b { font-size: 14px; }
+.home-hero .trio .herolock { width: 56px; }
+/* scenarios as one list per section, one dense row per case */
+.cases { display: block; background: var(--surface); border: 1px solid var(--hairline); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; margin: 10px 0 24px; }
+.cases.single .casecard { max-width: none; }
+.casecard { display: grid; grid-template-columns: minmax(0, 1fr) 280px; grid-template-areas: "top foot" "note foot"; gap: 4px 24px; align-items: center; height: auto; border: 0; border-bottom: 1px solid var(--hairline); border-radius: 0; box-shadow: none; padding: 14px 18px; min-height: 0; }
+.casecard:last-child { border-bottom: 0; }
+.casecard:hover { background: var(--surface-2); border-color: var(--hairline); }
+.casecard .card-top { grid-area: top; align-items: center; }
+.casecard .inject-note { grid-area: note; }
+.casecard .card-foot { grid-area: foot; margin: 0; padding: 0; }
+.casecard .card-top .herolock { width: 48px; }
+.casecard .title { -webkit-line-clamp: 2; }
+@media (max-width: 760px) {
+  .casecard { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "note" "foot"; gap: 10px; }
+}
+.howsec { margin: 8px 0 24px; display: grid; justify-items: center; }
+
+.orderline > summary { flex-wrap: nowrap; }
+.orderline .ol-main { min-width: 0; }

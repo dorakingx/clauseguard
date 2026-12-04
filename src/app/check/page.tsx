@@ -49,7 +49,7 @@ export default function CheckPage() {
       <ol className="howflow gate" aria-label="Steps">
         {[
           { icon: "key" as const, word: "Sign in", on: !op },
-          { icon: "news" as const, word: "Paste", on: op },
+          { icon: "clipboard" as const, word: "Paste", on: op },
           { icon: "search" as const, word: "Check", on: false },
         ].map((st, i, arr) => (
           <li key={st.word}>
