@@ -856,3 +856,50 @@ details[open] > .cl-sum::after { top: calc(50% - 2px); }
 /* stepper: solid connectors */
 .howarrow { border-top-style: solid; }
 @media (max-width: 600px) { .sum-strip .st span { white-space: normal; line-height: 1.2; } .sum-strip .st { padding-right: 6px; } }
+
+/* ── Iteration 27: the answer drawn as a tally; dashes = recorded, both ways ── */
+.home-hero { justify-items: start; text-align: left; }
+.home-hero .summary { width: 100%; justify-items: start; gap: 14px; }
+.home-hero .sum-lead { display: block; font-family: var(--display); font-size: 34px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; margin: 0; }
+.home-hero .sum-lead b { font-size: inherit; }
+.tally { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 36px; align-items: flex-end; }
+.tg { display: grid; gap: 6px; }
+.tg-locks { display: flex; gap: 2px; }
+.home-hero .tg .herolock { width: 56px; height: 56px; flex: none; }
+.tg-word { font-size: 14px; color: var(--ink); white-space: nowrap; }
+.tg-word b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.home-hero .sum-cap { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 14px; color: var(--muted); }
+@media (max-width: 600px) {
+  .home-hero .sum-lead { font-size: 28px; }
+  .home-hero .tg .herolock { width: 40px; height: 40px; }
+  .tally { gap: 12px 20px; }
+}
+/* home rows: history named and muted, same words as the case hero; excerpts at most two lines */
+.vword.past { color: var(--muted); }
+.casecard .title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.own-check { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+
+/* dashes only for recorded: history chips dashed; evidence, can't-tell and stepper solid */
+.history .chip.stale { background: transparent; border: 1.5px dashed var(--step-idle); }
+.doc mark.m-past, .doc mark.m-ok, .doc mark.m-bad, .doc mark.m-unk { text-decoration: none; box-shadow: inset 0 -2px 0 var(--step-idle); }
+.doc mark.m-past { background: var(--recorded-soft); }
+.doc mark.active { background: var(--brand-soft); outline: 0; box-shadow: inset 0 0 0 2px var(--brand); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.doc mark { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sb-unk, .segbar.past .sb-unk { background: var(--surface); box-shadow: inset 0 0 0 2px var(--recorded); }
+.sb-unk:not(.segbar.past *) { box-shadow: inset 0 0 0 2px var(--review); }
+.howarrow { border-top: 2px solid var(--step-idle); right: calc(-50% + 30px); width: calc(100% - 60px); }
+
+/* one order-row pattern */
+.noorder { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.noorder .state-pill { font-weight: 650; }
+.order.one .orderline { margin-top: 4px; }
+
+/* history entries are full rows */
+.history li { min-height: 44px; }
+.history .linkbtn { min-height: 44px; display: inline-flex; align-items: center; }
+.verdict.hero .label { text-wrap: balance; }
+.sb-l .sb-n { font-weight: 650; }
+/* phone home rows: the legend is glyph + count (words stay on the case page and in the screen-reader strip) */
+@media (max-width: 600px) { .casecard .sb-l .sb-w { display: none; } .casecard .sb-labels { gap: 4px 14px; } }
+.casecard .title { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.home-hero .sum-lead b { font-family: inherit; vertical-align: baseline; margin: 0; font-variant-numeric: lining-nums tabular-nums; }

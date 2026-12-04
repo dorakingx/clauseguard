@@ -639,3 +639,28 @@ tiles compete with the hero; "no order" said three times; micro clock badges on 
 
 Gate: E2E 10/10; all 48 shots 3 type sizes, 0 small targets, no overflow, 0 collisions. Phone home 63–70 words
 (over 60: the rule line per group is back because a critic flagged hiding it as an honesty gap).
+
+| Iteration 26 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3.27 |
+| Critic B | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.64 |
+| Lower of two | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | **3.27** |
+
+Case pages now ≈ 4 for both critics; **home is the bottleneck**: its focal element is the brand lock, not the answer.
+"Dashes = recorded" broken both ways (dotted evidence / can't-tell / stepper; solid history chips). Home rows show
+history in full ink without "Recorded:". Three order-row patterns. Strip header "All recorded" above "1 Not checked".
+
+## Iteration 27 — 2026-12-05 (structural: the home answer drawn as a tally; dashes = recorded both ways)
+
+| Finding (round 26) | Change |
+|---|---|
+| Home focal element was the brand lock, not the answer; "0 can place orders" had no noun | h1 **"0 of 7 scenarios can order now"** (display size), then one padlock per scenario grouped by verdict — a tally you can count; brand lock removed from the hero |
+| Brand padlock looked like Held / Not checked | Brand = shield with keyhole (header only); padlocks are verdicts only |
+| Home rows showed history in full ink without "Recorded:" | Rows say "Recorded: Held" in muted ink — the same words as the case hero |
+| Dashes broken both ways | History chips dashed; evidence = solid underline + tint (active = navy outline, cloned across line breaks); can't-tell = solid "?" circle and empty-outline bar segment; stepper connectors solid and spanning |
+| Three order-row patterns | One row everywhere nothing can be ordered: receipt-with-slash + "Not placed" + reason (expired / stale / trigger not met / needs review / not checked yet); example order folded below where a match is possible |
+| Excerpt 5 lines; clause text began lower-case; small history links; scenario note open on every page | Headline = first sentence (no mid-word cut); capitalised; history rows 44 px; note moved into "Decision record"; "Check your own text" is one button, not a card |
+| Phone words over budget | Phone home rows: bar legend as glyph + count (words remain on the case page and for screen readers); redundant caption removed → home 60 (320) / 68 (390) |
+
+Capture metric fix: collisions now clip text to ancestors that hide overflow (a deliberate clamp is not a spill).
+Gate: E2E 10/10; all 48 shots 3 type sizes, 0 small targets, no overflow, 0 collisions.

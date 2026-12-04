@@ -60,7 +60,7 @@ export default function Home() {
                     <span className="card-head">
                       {s.latest && eff ? (
                         <span className="vline">
-                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{SHORT_VERDICT[s.latest.decision.verdict]}</span>
+                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{eff.current ? "" : "Recorded: "}{SHORT_VERDICT[s.latest.decision.verdict]}</span>
 
                         </span>
                       ) : (
@@ -106,15 +106,12 @@ export default function Home() {
       ))}
 
 
-      <section className="card stack" style={{ marginBottom: 24 }}>
-        <h2>Check your own text</h2>
-        <p className="small muted">Your own rule and news, checked as a fixed snapshot (operator only).</p>
-        <div>
-          <Link className="btn" href="/check">
-            <Icon name="key" size={18} /> Paste rule and news (operator)
-          </Link>
-        </div>
-      </section>
+      <p className="own-check">
+        <Link className="btn" href="/check">
+          <Icon name="clipboard" size={18} /> Check your own text
+        </Link>
+        <span className="small muted">operator only</span>
+      </p>
     </>
   );
 }

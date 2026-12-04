@@ -299,14 +299,12 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
       </section>
 
       {/* Order */}
-      <section className={`card order${!showOrderDetail && d && d.verdict !== "pass" ? " one" : ""}`} aria-labelledby="order-h">
-        <div className={`row order-head${!showOrderDetail && d && d.verdict !== "pass" ? " sr-only" : ""}`}>
+      <section className={`card order${!showOrderDetail ? " one" : ""}`} aria-labelledby="order-h">
+        <div className={`row order-head${!showOrderDetail ? " sr-only" : ""}`}>
           <h2 id="order-h">
             <Icon name="order" size={22} /> Order
           </h2>
-          <span className={`pill state-pill${showOrderDetail ? "" : " quiet"}`}>
-            {ou === "stale" ? "Not placed" : STATE_TEXT[ou].label}
-          </span>
+          {showOrderDetail && <span className="pill state-pill">{STATE_TEXT[ou].label}</span>}
           {showOrderDetail && <span className="pill">Fully funded test-token limit order</span>}
           {data.ledger && !data.strategyActive && (
             <span className="chip review">
@@ -316,11 +314,14 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           )}
         </div>
         {!showOrderDetail ? (
-          d && d.verdict !== "pass" ? (
-            <p className="noorder">
-              <Icon name="order-off" size={22} /> No order: {d.verdict === "hold" ? "trigger not met" : "needs a person's review"}
-            </p>
-          ) : (
+          <>
+          {/* One order-row pattern for every case where nothing can be ordered */}
+          <p className="noorder">
+            <Icon name="order-off" size={22} />
+            <span className="pill state-pill quiet">Not placed</span>
+            <span className="small muted">{!d ? "not checked yet" : d.verdict === "hold" ? "trigger not met" : d.verdict === "review" ? "needs a person's review" : stale ? (past === "Stale" ? "result is stale" : "result expired") : STATE_TEXT[ou].label}</span>
+          </p>
+          {(!d || d.verdict === "pass") && (
           <details className="fold orderline">
             <summary>
               <span className="ol-main">{d ? "Would have ordered" : "What a match would order"}</span>
@@ -350,7 +351,8 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               </span>
             </div>
           </details>
-          )
+          )}
+          </>
         ) : (
           <>
         <div className="swap" role="img" aria-label={`Pay ${units6(P.order.quote_amount)} ${P.order.quote_symbol}, receive ${units6(P.order.base_amount)} ${P.order.base_symbol}`}>
@@ -603,7 +605,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                       <p className="cl-title">
                         <span className="needs">Needs:</span> {title}
                       </p>
-                      {rest && <p className="small muted cl-full">{rest}</p>}
+                      {rest && <p className="small muted cl-full">{rest.charAt(0).toUpperCase() + rest.slice(1)}</p>}
                       {inferred && (
                         <p className="tiny inferred">
                           <StatusIcon kind="inferred" size={18} /> No publication date in the news: the date was inferred, not read.
@@ -663,7 +665,6 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         <section className="card stack histcard">
           <h2>History and details</h2>
           {data.decisions.length === 0 && <p className="small muted">No recorded decision yet.</p>}
-          {data.syntheticNote && <p className="tiny muted">About this scenario: {data.syntheticNote}</p>}
           {data.decisions.length >= 1 && (
             <ul className="history">
               {data.decisions.map((x, i) => (
@@ -695,6 +696,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           {d && (
             <details className="fold">
               <summary>Decision record</summary>
+              {data.syntheticNote && <p className="tiny muted" style={{ marginTop: 8 }}>About this scenario: {data.syntheticNote}</p>}
               <table className="kv" style={{ marginTop: 8 }}>
                 <tbody>
                   <tr><td>Decision id</td><td><code>{d.decision_id}</code></td></tr>

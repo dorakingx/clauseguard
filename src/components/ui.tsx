@@ -51,7 +51,7 @@ export function StatusIcon({ kind, size = 18, past = false }: { kind: ClauseStat
       )}
       {k === "unk" && (
         <>
-          <circle cx="12" cy="12" r="10" fill="none" stroke={color} strokeWidth="2.4" strokeDasharray="4 2.2" />
+          <circle cx="12" cy="12" r="10" fill="none" stroke={color} strokeWidth="2.4" />
           <path d="M9.4 9.3a2.7 2.7 0 1 1 3.7 2.5c-.7.3-1.1.9-1.1 1.6v.6" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
           <circle cx="12" cy="17.3" r="1.3" fill={color} />
         </>
@@ -224,10 +224,9 @@ export function short(h: string | null | undefined, n = 6): string {
 export function Logo() {
   return (
     <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M10 14V10a6 6 0 0 1 12 0v4" fill="none" stroke="var(--brand-side)" strokeWidth="3.4" strokeLinecap="round" />
-      <rect x="5" y="13" width="22" height="16" rx="4.5" fill="var(--brand-face)" />
-      <circle cx="16" cy="19.5" r="2.6" fill="var(--surface)" />
-      <path d="M16 21v3.6" stroke="var(--surface)" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M16 3l11 4v8c0 7-4.7 12-11 14C9.7 27 5 22 5 15V7z" fill="var(--brand-face)" />
+      <circle cx="16" cy="14" r="3" fill="var(--surface)" />
+      <path d="M16 15.5v5" stroke="var(--surface)" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
 }
@@ -237,7 +236,9 @@ const DATE_ONLY = /^(?:[A-Z][a-z]+day,? )?(?:January|February|March|April|May|Ju
 export function storyHeadline(text: string): string {
   const lines = text.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 5);
   const h = lines.find((l) => !l.includes(" — ") && !DATE_ONLY.test(l) && l.split(" ").length >= 3) ?? lines[0] ?? "";
-  return h.replace(/\.$/, "");
+  // A body line used as a headline: its first sentence only (whole words, no mid-word cut).
+  const first = h.match(/^(.+?[.!?])\s/);
+  return (first?.[1] && h.length > 90 ? first[1] : h).replace(/\.$/, "");
 }
 
 /** Clauses met only by inference: a time clause met while the news states no publication date. */

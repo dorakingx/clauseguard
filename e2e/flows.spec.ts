@@ -15,7 +15,7 @@ test.describe.configure({ mode: "serial" });
 
 test("first visit: samples are visible without wallet or sign-in, with honest labels", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /can place orders now$/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /scenarios can order now$/ })).toBeVisible();
   await expect(page.locator(".modebar", { hasText: "Test assets" })).toBeVisible();
   // The full limit stays on every page (footer) and in the header for screen readers.
   await expect(page.locator("footer", { hasText: "Test assets: no market resolution or redemption" })).toBeVisible();
@@ -63,7 +63,8 @@ test("mismatch: held, no order possible", async ({ page }) => {
   await signIn(page);
   await page.getByRole("button", { name: "Run deterministic fixture" }).click();
   await expect(page.locator(".verdict .label")).toHaveText("Held — trigger mismatch");
-  await expect(page.getByText("Not placed — held by the trigger check")).toBeVisible();
+  await expect(page.locator(".order .state-pill")).toHaveText("Not placed");
+  await expect(page.locator(".order .noorder")).toContainText("trigger not met");
   await expect(page.getByRole("button", { name: "Place order" })).toHaveCount(0);
   await expect(page.locator(".mchip", { hasText: "Fixture" })).toBeVisible();
 });
