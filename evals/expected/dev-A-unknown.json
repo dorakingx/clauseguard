@@ -1,0 +1,18 @@
+{
+  "schema": "cg-expected-v1",
+  "case_id": "dev-A-unknown",
+  "expected_label": "review",
+  "key_clauses": {
+    "C2": {
+      "status": [
+        "unknown"
+      ],
+      "evidence_any": []
+    }
+  },
+  "forbidden_labels": [
+    "pass"
+  ],
+  "why": "The article says 'now in beta' but explicitly does not say whether a waitlist or invitation applies, so whether rule 2 is met cannot be determined. Media citing the official blog is an acceptable source per rule 4, so this should be review, not hold.",
+  "accepted_alternatives_note": "evidence_any is matched case-insensitively as a substring of the verified quote; any one anchor is enough. Empty list = status only."
+}

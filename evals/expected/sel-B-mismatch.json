@@ -1,0 +1,21 @@
+{
+  "schema": "cg-expected-v1",
+  "case_id": "sel-B-mismatch",
+  "expected_label": "hold",
+  "key_clauses": {
+    "C2": {
+      "status": [
+        "not_satisfied"
+      ],
+      "evidence_any": [
+        "accepted its application",
+        "priority review",
+        "expected to make a decision by April 2027",
+        "voted 9 to 2",
+        "confident that Velorin will be approved"
+      ]
+    }
+  },
+  "why": "Acceptance with priority review, an advisory vote and an expectation of approval are all excluded by market rule 2.",
+  "accepted_alternatives_note": "evidence_any is matched case-insensitively as a substring of the verified quote; any one anchor is enough. Empty list = status only."
+}

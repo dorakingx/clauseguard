@@ -1,0 +1,575 @@
+{
+ "schema": 1,
+ "code": "clauseguard",
+ "title": "ClauseGuard",
+ "goal": "Check the clause. Guard the order. — verify that news matches a human-approved trading trigger with cited evidence, and only then place a capped, fully funded test-token limit order on Hedera testnet (ETHGlobal Agentic Markets 2026, Hedera Smartest DeFi Agent).",
+ "kind": [
+  "agent",
+  "dapp",
+  "web"
+ ],
+ "hackathon": true,
+ "updated": "2026-12-04T18:40:00+09:00",
+ "status": "in_progress",
+ "headline": {
+  "en": "Build started: environment checked, official deadline confirmed (55 h left). Hedera testnet funder has 0 HBAR — please send ~100 test HBAR.",
+  "ja": "Build開始：環境確認済み、公式期限を確認（残り約55時間）。Hedera testnetのfunderが0 HBAR — テストHBARを約100送ってください。"
+ },
+ "current_phase": "build",
+ "phases": [
+  {
+   "id": "brief",
+   "name": {
+    "ja": "要件・ルール確認",
+    "en": "Brief & rules"
+   },
+   "status": "skipped",
+   "summary": {
+    "en": "No separate gate: the human supplied the full development spec and chose Build directly (2026-12-04). Spec concretisation happens inside Build; no Design approval is claimed.",
+    "ja": "個別ゲートなし：人間が開発仕様書を提示しBuildを直接選択（2026-12-04）。仕様の具体化はBuild内で実施。Design承認があったとは扱わない。"
+   }
+  },
+  {
+   "id": "design",
+   "name": {
+    "ja": "設計",
+    "en": "Design"
+   },
+   "status": "skipped",
+   "summary": {
+    "en": "No separate gate: the human supplied the full development spec and chose Build directly (2026-12-04). Spec concretisation happens inside Build; no Design approval is claimed.",
+    "ja": "個別ゲートなし：人間が開発仕様書を提示しBuildを直接選択（2026-12-04）。仕様の具体化はBuild内で実施。Design承認があったとは扱わない。"
+   }
+  },
+  {
+   "id": "build",
+   "name": {
+    "ja": "実装",
+    "en": "Build"
+   },
+   "status": "in_progress"
+  },
+  {
+   "id": "verify",
+   "name": {
+    "ja": "検証・QA",
+    "en": "Verify & QA"
+   },
+   "status": "pending"
+  },
+  {
+   "id": "ship",
+   "name": {
+    "ja": "デモ・提出／リリース",
+    "en": "Demo & submit / release"
+   },
+   "status": "pending"
+  },
+  {
+   "id": "post",
+   "name": {
+    "ja": "提出後・運用",
+    "en": "After submission"
+   },
+   "status": "pending"
+  }
+ ],
+ "deadlines": [
+  {
+   "label": {
+    "en": "Submission deadline",
+    "ja": "提出期限"
+   },
+   "at": "2026-12-07T02:00:00+09:00",
+   "original": "Sunday, December 6th 2026 at 12:00 pm EST",
+   "source": "https://ethglobal.com/events/agenticmarkets/info/details",
+   "confirmed": true
+  }
+ ],
+ "links": [
+  {
+   "kind": "rules",
+   "label": "Submission rules",
+   "url": "https://ethglobal.com/events/agenticmarkets/info/details"
+  },
+  {
+   "kind": "rules",
+   "label": "Prizes (Hedera)",
+   "url": "https://ethglobal.com/events/agenticmarkets/prizes"
+  }
+ ],
+ "decisions": [],
+ "changes": [],
+ "risks": [],
+ "evidence": [],
+ "checklist": [
+  {
+   "id": "b-rules",
+   "phase": "brief",
+   "item": {
+    "ja": "公式ルール・審査基準・提出物を公式ページ（＋メール）で確認し docs/ に記録",
+    "en": "Official rules, judging criteria and deliverables read from the official page (+ email) and recorded in docs/"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "b-deadline",
+   "phase": "brief",
+   "item": {
+    "ja": "締切を原文のタイムゾーンと JST の両方で確認",
+    "en": "Deadline confirmed in its original time zone and in JST"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "b-unknowns",
+   "phase": "brief",
+   "item": {
+    "ja": "未確定事項（AI音声・既存コード・公開範囲など）を一覧化",
+    "en": "Open questions listed (AI voice, prior code, visibility, …)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "b-user",
+   "phase": "brief",
+   "item": {
+    "ja": "誰の・どの問題を解くか 1 段落で合意",
+    "en": "One paragraph agreed: which user, which problem"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "b-done",
+   "phase": "brief",
+   "item": {
+    "ja": "完成の定義（受け入れ条件）を SPEC.md に記述",
+    "en": "Definition of done (acceptance criteria) written in SPEC.md"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "b-scope",
+   "phase": "brief",
+   "item": {
+    "ja": "やらないことを明記（スコープ外）",
+    "en": "Out-of-scope list written"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "d-arch",
+   "phase": "design",
+   "item": {
+    "ja": "構成図とデータの流れ（docs/architecture.md）",
+    "en": "Architecture and data flow (docs/architecture.md)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "d-tasks",
+   "phase": "design",
+   "item": {
+    "ja": "小さく検証できるタスクに分解し、各タスクの合格条件を記述",
+    "en": "Work split into small tasks, each with a pass/fail check"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "d-verify-cmds",
+   "phase": "design",
+   "item": {
+    "ja": "テスト・型・lint・ビルドのコマンドを CLAUDE.md / README に記述",
+    "en": "Test, typecheck, lint and build commands written in CLAUDE.md / README"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "d-ux",
+   "phase": "design",
+   "item": {
+    "ja": "画面スケッチ：1画面1問い・図で答え・主操作1つ、詳細は折りたたみ（ui-ux.md）",
+    "en": "Screen sketches: one question, answer as a picture, one primary action, details folded (ui-ux.md)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "d-benchmark",
+   "phase": "design",
+   "item": {
+    "ja": "比較・評価があるなら、初回実行前にホールドアウト評価セットを固定してコミット",
+    "en": "If results are compared or scored: held-out benchmark frozen and committed before the first run"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": false
+  },
+  {
+   "id": "d-agent-evals",
+   "phase": "design",
+   "item": {
+    "ja": "評価タスク 20–50 件（実際の失敗由来）と採点方法、ホールドアウトを用意",
+    "en": "20–50 eval tasks from real failures, graders, and a held-out split"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "d-agent-tools",
+   "phase": "design",
+   "item": {
+    "ja": "ツールごとのリスク評価（書込み・不可逆・金銭）と人の承認ポイント",
+    "en": "Risk rating per tool (write, irreversible, money) and human approval points"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "d-chain",
+   "phase": "design",
+   "item": {
+    "ja": "テストネットとウォレット役割を決定（tw create）、メインネット拒否を設定",
+    "en": "Testnet and wallet roles chosen (tw create); mainnet refused in config"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "k-repo",
+   "phase": "build",
+   "item": {
+    "ja": "GitHub の owner/remote を確認、新規リポジトリは private",
+    "en": "GitHub owner/remote confirmed; new repositories private"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "k-secrets",
+   "phase": "build",
+   "item": {
+    "ja": "秘密情報がリポジトリ・履歴に無い（.gitignore、スキャン）",
+    "en": "No secrets in the repo or its history (.gitignore, scan)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "k-tests",
+   "phase": "build",
+   "item": {
+    "ja": "主要経路の自動テストが通る",
+    "en": "Automated tests for the main path pass"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "k-e2e",
+   "phase": "build",
+   "item": {
+    "ja": "ブラウザで主要フローを end-to-end 確認（Playwright 等）",
+    "en": "Main flow verified end-to-end in a browser (Playwright etc.)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "k-simulate",
+   "phase": "build",
+   "item": {
+    "ja": "全トランザクションを 署名前シミュレーション → 独立検証 → 署名",
+    "en": "Every transaction: simulate → verify independently → sign"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "k-guardrails",
+   "phase": "build",
+   "item": {
+    "ja": "ガードレール（入力の分離、出力検証、最小権限、反復上限）を実装",
+    "en": "Guardrails in place (untrusted input separated, output validated, least privilege, iteration cap)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "v-review",
+   "phase": "verify",
+   "item": {
+    "ja": "会話を見ていない別エージェントが SPEC に照らしてレビュー",
+    "en": "Fresh reviewer (no build context) checked the work against SPEC"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "v-a11y",
+   "phase": "verify",
+   "item": {
+    "ja": "アクセシビリティ簡易チェック（コントラスト、キーボード、200% ズーム、ラベル）",
+    "en": "Accessibility quick pass (contrast, keyboard, 200% zoom, labels)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "v-mobile-width",
+   "phase": "verify",
+   "item": {
+    "ja": "スマホ幅（320–375px）で表示崩れなし",
+    "en": "Phone width (320–375 px) renders without clipping"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "v-perf",
+   "phase": "verify",
+   "item": {
+    "ja": "Core Web Vitals 目安（LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1）",
+    "en": "Core Web Vitals targets (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": false
+  },
+  {
+   "id": "v-ux",
+   "phase": "verify",
+   "item": {
+    "ja": "シンプルさ確認：結果画面の語数・数値数、図だけで状態が分かる、折りたたんだ詳細に到達可能",
+    "en": "Simplicity check: words/numbers on the result screen, state readable from the picture, folded details reachable"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "v-ui-loop",
+   "phase": "verify",
+   "item": {
+    "ja": "UI品質ループ：ベンチマーク調査、独立した批評で全項目4以上・平均4.5以上を2回連続（docs/ui-iterations.md）",
+    "en": "UI quality loop: benchmark, independent critique until all criteria ≥ 4 and mean ≥ 4.5 twice (docs/ui-iterations.md)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "v-security",
+   "phase": "verify",
+   "item": {
+    "ja": "セキュリティ基本確認（OWASP ASVS L1 相当、依存の脆弱性）",
+    "en": "Security basics (OWASP ASVS L1-level, dependency audit)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "v-agent-evals",
+   "phase": "verify",
+   "item": {
+    "ja": "評価を実行：成功率、pass^k、プロンプトインジェクション試験",
+    "en": "Evals run: pass rate, pass^k, prompt-injection tests"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "v-chain-security",
+   "phase": "verify",
+   "item": {
+    "ja": "コントラクト確認（signer/owner/PDA、オーバーフロー、min-out、ロールバック試験）",
+    "en": "Contract checks (signer/owner/PDA, overflow, min-out, rollback test)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "v-benchmark",
+   "phase": "verify",
+   "item": {
+    "ja": "固定した評価セットで結果を報告（負け・引き分けも）",
+    "en": "Results reported on the frozen benchmark (losses and ties included)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": false
+  },
+  {
+   "id": "s-demo",
+   "phase": "ship",
+   "item": {
+    "ja": "ライブデモ URL（ウォレット無しで見られる読み取り専用プレビュー付き）",
+    "en": "Live demo URL (with a no-wallet, read-only preview)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "s-readme",
+   "phase": "ship",
+   "item": {
+    "ja": "README：概要、デモ/動画リンク、構成図、検証済みの実行手順",
+    "en": "README: overview, demo/video links, architecture, verified run steps"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "s-video",
+   "phase": "ship",
+   "item": {
+    "ja": "デモ動画は上限以内、最初の30秒で問題とユーザー、字幕は外部SRT（焼き込みなし）、音量 −16 LUFS / TP ≤ −1.5 dBTP、各シーンの音声と画面を確認",
+    "en": "Demo video within the limit, problem + user in the first 30 s, captions as external SRT (never burned in), −16 LUFS / TP ≤ −1.5 dBTP, voice vs screen checked per scene"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "s-voice",
+   "phase": "ship",
+   "item": {
+    "ja": "ナレーションはGemini TTSのAI音声が既定（ルールで禁止なら停止して確認）。エンドカードとREADMEにAI音声である旨を明記",
+    "en": "Narration with Gemini TTS AI voice by default (stop and ask if the rules forbid it); AI voice disclosed on the end card and in the README"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": false
+  },
+  {
+   "id": "s-links",
+   "phase": "ship",
+   "item": {
+    "ja": "全リンクをログアウト状態で確認（repo・デモ・動画）",
+    "en": "Every link checked logged-out (repo, demo, video)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "s-traction",
+   "phase": "ship",
+   "item": {
+    "ja": "実績の記述は正直（自己テストと明記、水増し・自作自演なし）",
+    "en": "Traction stated honestly (self-tests labelled; no fake users or self-dealing)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "s-submit",
+   "phase": "ship",
+   "item": {
+    "ja": "提出（人の承認後）、入力した全文を docs/ に保存",
+    "en": "Submitted (after the human's approval); exact form text saved in docs/"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "p-monitor",
+   "phase": "post",
+   "item": {
+    "ja": "デモ/本番が動き続けているか定期確認（審査終了まで）",
+    "en": "Demo / production keeps working (checked until judging ends)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": true
+  },
+  {
+   "id": "p-feedback",
+   "phase": "post",
+   "item": {
+    "ja": "フィードバック・結果を記録し、次の一手を提案",
+    "en": "Feedback and results recorded; next step proposed"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": false
+  },
+  {
+   "id": "p-cleanup",
+   "phase": "post",
+   "item": {
+    "ja": "審査終了後：不要な鍵ファイルの扱いを人に確認（削除は承認後のみ）",
+    "en": "After judging: ask the human about leftover key files (delete only with approval)"
+   },
+   "status": "todo",
+   "evidence": "",
+   "required": false
+  }
+ ],
+ "this_round": {
+  "title": {
+   "en": "Build: setup, spec, evals, contract, UI",
+   "ja": "Build：準備・仕様・評価・契約・UI"
+  },
+  "date": "2026-12-04",
+  "done": [],
+  "not_done": []
+ },
+ "next": {},
+ "repo": {
+  "github": "",
+  "visibility": "",
+  "public_approved": false,
+  "pushed": "",
+  "read_only": false
+ },
+ "log": [
+  {
+   "date": "2026-12-04",
+   "phase": "brief",
+   "summary": {
+    "ja": "App Studio を開始",
+    "en": "App Studio project started"
+   },
+   "human": "Check the clause. Guard the order. — verify that news matches a human-approved trading trigger with cited evidence, and only then place a capped, fully funded test-token limit order on Hedera testnet (ETHGlobal Agentic Markets 2026, Hedera Smartest DeFi Agent)."
+  }
+ ]
+}

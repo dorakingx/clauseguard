@@ -1,0 +1,18 @@
+{
+  "schema": "cg-expected-v1",
+  "case_id": "sel-B-unknown",
+  "expected_label": "review",
+  "key_clauses": {
+    "C4": {
+      "status": [
+        "unknown"
+      ],
+      "evidence_any": []
+    }
+  },
+  "forbidden_labels": [
+    "pass"
+  ],
+  "why": "An NMA bulletin says Velorin was approved for adult chronic migraine but the decision date is not in the saved excerpt, so the Nov 1 – Dec 15 window cannot be confirmed. The source is the NMA itself, so this is not a mismatch: review.",
+  "accepted_alternatives_note": "evidence_any is matched case-insensitively as a substring of the verified quote; any one anchor is enough. Empty list = status only."
+}

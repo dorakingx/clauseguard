@@ -1,0 +1,9 @@
+Market: Will the Northbridge Medicines Agency approve Velorin for chronic migraine in adults by December 15, 2026?
+
+1. Resolution. This market resolves to "Yes" if the Northbridge Medicines Agency (NMA) grants marketing approval for Velorin (developed by Calden Therapeutics) for the treatment or prevention of chronic migraine in adults, and the approval date falls between November 1, 2026 and December 15, 2026, 11:59 PM America/New_York time. Otherwise it resolves to "No".
+
+2. What does not count. The NMA accepting or validating an application for review, granting priority review or another designation, a favourable advisory committee vote, or a company statement that it expects or anticipates approval does not count as approval.
+
+3. Scope of approval. A conditional approval counts. An approval for a different indication (for example, episodic migraine only, or use in adolescents only) does not count.
+
+4. Resolution sources. The primary resolution source is an NMA press release or the NMA approvals database. A Calden Therapeutics press release may be used if it states that the NMA has granted approval and gives the approval date.

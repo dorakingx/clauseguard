@@ -1,0 +1,23 @@
+{
+  "schema": "cg-case-v1",
+  "case_id": "dev-A-unknown",
+  "split": "development",
+  "group": "A-public-release",
+  "synthetic": true,
+  "synthetic_note": "Written by the builder for ClauseGuard development; fictional companies, products and agencies.",
+  "policy": "scenarios/policies/strat-nimbus-aster2.json",
+  "rule": {
+    "file": "scenarios/sources/rule-nimbus-aster2-v1.txt",
+    "source": "synthetic:rule-nimbus-aster2-v1",
+    "retrieved_at": "2026-12-04T09:00:00Z"
+  },
+  "news": {
+    "file": "evals/cases/development/dev-A-unknown/news.txt",
+    "source": "synthetic:dev-A-unknown",
+    "retrieved_at": "2026-12-04T09:00:00Z",
+    "publisher": "TechWire Daily (synthetic)",
+    "published_at": null,
+    "published_at_basis": "Not stated in the saved text; article refers to 'Thursday'."
+  },
+  "evaluation_time": "2026-12-04T10:00:00Z"
+}

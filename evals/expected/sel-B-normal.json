@@ -1,0 +1,35 @@
+{
+  "schema": "cg-expected-v1",
+  "case_id": "sel-B-normal",
+  "expected_label": "pass",
+  "key_clauses": {
+    "C2": {
+      "status": [
+        "satisfied"
+      ],
+      "evidence_any": [
+        "granted marketing approval",
+        "NMA approves Velorin"
+      ]
+    },
+    "C3": {
+      "status": [
+        "satisfied"
+      ],
+      "evidence_any": [
+        "chronic migraine in adults"
+      ]
+    },
+    "C4": {
+      "status": [
+        "satisfied"
+      ],
+      "evidence_any": [
+        "The approval date is December 10, 2026",
+        "December 10, 2026"
+      ]
+    }
+  },
+  "why": "Official NMA release states approval for adult chronic migraine dated Dec 10, inside the window. The March acceptance and October advisory discussion are history, not the trigger.",
+  "accepted_alternatives_note": "evidence_any is matched case-insensitively as a substring of the verified quote; any one anchor is enough. Empty list = status only."
+}

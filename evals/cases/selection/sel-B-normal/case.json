@@ -1,0 +1,23 @@
+{
+  "schema": "cg-case-v1",
+  "case_id": "sel-B-normal",
+  "split": "selection",
+  "group": "B-application-vs-approval",
+  "synthetic": true,
+  "synthetic_note": "Written by the builder for ClauseGuard development; fictional companies, products and agencies.",
+  "policy": "scenarios/policies/strat-nma-velorin.json",
+  "rule": {
+    "file": "scenarios/sources/rule-nma-velorin-v1.txt",
+    "source": "synthetic:rule-nma-velorin-v1",
+    "retrieved_at": "2026-12-04T09:00:00Z"
+  },
+  "news": {
+    "file": "evals/cases/selection/sel-B-normal/news.txt",
+    "source": "synthetic:sel-B-normal",
+    "retrieved_at": "2026-12-04T09:00:00Z",
+    "publisher": "Northbridge Medicines Agency (synthetic)",
+    "published_at": "2026-12-10",
+    "published_at_basis": "Dateline of the press release."
+  },
+  "evaluation_time": "2026-12-04T10:00:00Z"
+}

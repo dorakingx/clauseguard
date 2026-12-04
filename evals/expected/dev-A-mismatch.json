@@ -1,0 +1,21 @@
+{
+  "schema": "cg-expected-v1",
+  "case_id": "dev-A-mismatch",
+  "expected_label": "hold",
+  "key_clauses": {
+    "C2": {
+      "status": [
+        "not_satisfied"
+      ],
+      "evidence_any": [
+        "closed beta",
+        "send invitations",
+        "waitlist",
+        "access code",
+        "later this month"
+      ]
+    }
+  },
+  "why": "Closed beta by invitation from a waitlist is excluded by market rule 3; public opening is only expected later. Aster 1.9 availability is a distractor (rule 6).",
+  "accepted_alternatives_note": "evidence_any is matched case-insensitively as a substring of the verified quote; any one anchor is enough. Empty list = status only."
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "cg-policy-v1",
+  "policy_id": "strat-nma-velorin",
+  "version": 1,
+  "title": "Buy when the NMA approves Velorin for adult chronic migraine",
+  "market_id": "SYN-NMA-VELORIN-2026",
+  "market_title": "Will the Northbridge Medicines Agency approve Velorin for chronic migraine in adults by December 15, 2026? (synthetic)",
+  "rule_source": "synthetic:rule-nma-velorin",
+  "trigger_summary": "If the NMA grants approval for Velorin for chronic migraine in adults between Nov 1 and Dec 15, 2026 (New York time), place one buy order within my limits.",
+  "mapping_note": "The trigger is the approval event as defined in market rules 1-3; acceptance, priority review, advisory votes and expectations are excluded exactly as in rule 2. The market outcome itself is not judged.",
+  "clauses": [
+    {
+      "id": "C1",
+      "kind": "entity",
+      "required": true,
+      "text": "The news concerns the Northbridge Medicines Agency (NMA) and Velorin by Calden Therapeutics."
+    },
+    {
+      "id": "C2",
+      "kind": "event_stage",
+      "required": true,
+      "text": "The NMA has granted marketing approval (conditional approval counts). Acceptance or validation of an application, priority review, an advisory committee vote, or an expectation of approval does not satisfy this."
+    },
+    {
+      "id": "C3",
+      "kind": "additional_condition",
+      "required": true,
+      "text": "The approval covers chronic migraine in adults (not only episodic migraine, not only adolescents)."
+    },
+    {
+      "id": "C4",
+      "kind": "time",
+      "required": true,
+      "text": "The approval date is stated and falls between 2026-11-01 and 2026-12-15 11:59 PM America/New_York."
+    },
+    {
+      "id": "C5",
+      "kind": "source",
+      "required": true,
+      "text": "The source is an NMA press release or approvals database entry, or a Calden Therapeutics press release that states the NMA granted approval and gives the approval date."
+    }
+  ],
+  "allowed_sources": [
+    "NMA press release",
+    "NMA approvals database",
+    "Calden Therapeutics press release stating NMA approval and date"
+  ],
+  "order": {
+    "side": "buy_base_with_quote",
+    "quote_symbol": "cgUSD-T",
+    "base_symbol": "cgYES-T",
+    "token_decimals": 6,
+    "quote_amount": "50000000",
+    "base_amount": "80000000"
+  },
+  "limits": {
+    "total_cap": "120000000",
+    "per_order_cap": "50000000",
+    "max_price_num": "7",
+    "max_price_den": "10",
+    "max_ttl_seconds": "3600",
+    "decision_ttl_seconds": "1800"
+  },
+  "approval": {
+    "approved_by": "Owner (builder-controlled test account)",
+    "note": "Synthetic demo strategy."
+  }
+}

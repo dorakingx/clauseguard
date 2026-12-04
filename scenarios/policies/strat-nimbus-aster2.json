@@ -1,0 +1,68 @@
+{
+  "schema": "cg-policy-v1",
+  "policy_id": "strat-nimbus-aster2",
+  "version": 1,
+  "title": "Buy when Aster 2 becomes publicly available",
+  "market_id": "SYN-NIMBUS-ASTER2-2026",
+  "market_title": "Will Nimbus Labs make Aster 2 publicly available by December 31, 2026? (synthetic)",
+  "rule_source": "synthetic:rule-nimbus-aster2",
+  "trigger_summary": "If Nimbus Labs officially makes Aster 2 publicly available in December 2026 (GA or an open beta anyone can join), place one buy order within my limits.",
+  "mapping_note": "The trigger reuses the market's definition of 'publicly available' (rules 2, 3, 6) and its primary source (rule 4). The market outcome itself is not judged; only whether the triggering event in the news meets these clauses.",
+  "clauses": [
+    {
+      "id": "C1",
+      "kind": "entity",
+      "required": true,
+      "text": "The news is about Nimbus Labs and its Aster 2 product (not Aster 1.x or another product)."
+    },
+    {
+      "id": "C2",
+      "kind": "event_stage",
+      "required": true,
+      "text": "Aster 2 is publicly available now: anyone in at least one country can sign up and use it without an invitation, waitlist approval or enterprise contract (GA, or an open beta meeting market rule 2). A future date, closed beta, private preview, waitlist or enterprise-only release does not satisfy this."
+    },
+    {
+      "id": "C3",
+      "kind": "time",
+      "required": true,
+      "text": "The public availability starts between 2026-12-01 00:00 UTC and 2026-12-31 23:59 UTC."
+    },
+    {
+      "id": "C4",
+      "kind": "source",
+      "required": true,
+      "text": "The news is an official Nimbus Labs announcement (newsroom or official blog), or credible media reporting that cites such an announcement."
+    },
+    {
+      "id": "C5",
+      "kind": "exception",
+      "required": true,
+      "text": "None of the market rule's exclusions (rule 3 and the December 2 clarification about Aster 1.x) applies to the reported release."
+    }
+  ],
+  "allowed_sources": [
+    "Nimbus Labs newsroom",
+    "Nimbus Labs official blog",
+    "media citing an official Nimbus Labs announcement"
+  ],
+  "order": {
+    "side": "buy_base_with_quote",
+    "quote_symbol": "cgUSD-T",
+    "base_symbol": "cgYES-T",
+    "token_decimals": 6,
+    "quote_amount": "50000000",
+    "base_amount": "80000000"
+  },
+  "limits": {
+    "total_cap": "120000000",
+    "per_order_cap": "50000000",
+    "max_price_num": "7",
+    "max_price_den": "10",
+    "max_ttl_seconds": "3600",
+    "decision_ttl_seconds": "1800"
+  },
+  "approval": {
+    "approved_by": "Owner (builder-controlled test account)",
+    "note": "Synthetic demo strategy."
+  }
+}

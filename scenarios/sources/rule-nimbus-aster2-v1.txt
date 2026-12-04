@@ -1,0 +1,13 @@
+Market: Will Nimbus Labs make Aster 2 publicly available by December 31, 2026?
+
+1. Resolution. This market resolves to "Yes" if Nimbus Labs makes its Aster 2 assistant publicly available at any time between December 1, 2026, 00:00 UTC and December 31, 2026, 23:59 UTC. Otherwise it resolves to "No".
+
+2. What counts as publicly available. "Publicly available" means that any member of the public in at least one country can create an account and use Aster 2 without an invitation, waitlist approval or enterprise contract. A general availability (GA) release counts. An open beta counts if it meets the same conditions.
+
+3. What does not count. A closed beta, a private preview, an invite-only or waitlist program, a release limited to enterprise customers or selected partners, a demo, or an announcement of a future release date does not count, even if it is described as a "launch".
+
+4. Primary resolution source. The primary resolution source is an official announcement from Nimbus Labs (the Nimbus Labs newsroom or the official Nimbus Labs blog). Credible media reporting may be used only if it cites such an announcement.
+
+5. Pricing. A paid-only release counts if the conditions in rule 2 are met.
+
+6. Clarification added December 2, 2026: releases of the older Aster 1.x line, including "Aster 1.9", do not count.
