@@ -1131,3 +1131,28 @@ words; check card floats in an empty canvas.
 | Check card floated in an empty canvas; "instruction-/like" broke at its hyphen | Centred column; non-breaking hyphen |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 46 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 3 | 3 | 3 | 3 | 3.18 |
+| Critic B | 3 | 4 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 3 | 3 | 3.55 |
+| Lower of two | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 3 | 3 | 3 | 3 | **3.18** |
+
+**Plateau note (46 rounds).** Rounds 41–46 lower-of-two: 3.73, 3.73, 3.27, 3.64, 3.36, 3.18 — no trend. The critics now
+reverse their own advice between rounds (B asked to remove the per-row "Recorded ·" in round 45 and to restore it in
+round 46; the check page moved centre → left → centre → left on alternating advice). With AI critics only, Q10 cannot
+exceed 4 and the 4.5 mean needs most criteria at 5, which no critic has given except Q5/Q7 once. The honest reading:
+the AI-critic loop has converged to ≈ 3.5 ± 0.3; the next real step is a test with real people (needs approval).
+
+## Iteration 47 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 46, both critics) | Change |
+|---|---|
+| Navy rings holding ✓ glyphs read as "2 done" under "0 of 7" | Empty rings are quiet grey outlines (4.3:1 / 4.95:1) with nothing inside; only a filled brand ring (with the order mark) would mean "can order now"; the counts live once, in the dashed Recorded box |
+| Home rows lacked "Recorded:" | "Recorded: Held" on every row, same words as the case hero |
+| Check page on two axes | Shared 196 px left edge |
+| "Exclude C5" chip wrapped at 320 | Chip "None found" |
+| Mode chips wrapped at 320 leaving "Local chain" alone | At ≤ 360 px the chips show their icons in one row; the words stay for screen readers (and in the title) |
+| ~70 px gap above "← Scenarios" on phones | Tightened |
+
+Gate: E2E 10/10; 48 shots clean; phone home 67 words.

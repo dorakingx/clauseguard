@@ -1370,3 +1370,14 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 .check-page { margin-left: auto !important; margin-right: auto !important; max-width: 560px; }
 /* no hyphen break inside "instruction-like" */
 .inject-note { hyphens: none; }
+
+/* ── Iteration 47: quiet empty rings; one counts legend; Recorded on rows; check on the left edge ── */
+.home-hero .lit { box-shadow: inset 0 0 0 2px var(--step-idle) !important; color: var(--surface); }
+.home-hero .lit.on { box-shadow: none !important; background: var(--brand) !important; }
+.check-page { margin-left: 0 !important; margin-right: 0 !important; }
+.casehead { margin-top: -12px; }
+/* 320: mode chips as icons with their words kept for screen readers (one row) */
+@media (max-width: 360px) {
+  .modebar .ml { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .modebar .wrap { flex-wrap: nowrap !important; gap: 4px 14px !important; }
+}

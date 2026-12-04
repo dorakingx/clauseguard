@@ -69,7 +69,7 @@ export default function Home() {
                     <span className="card-head">
                       {s.latest && eff ? (
                         <span className="vline">
-                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{SHORT_VERDICT[s.latest.decision.verdict]}{eff.current ? "" : <span className="sr-only"> (recorded, expired)</span>}</span>
+                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{eff.current ? "" : "Recorded: "}{SHORT_VERDICT[s.latest.decision.verdict]}</span>
 
                         </span>
                       ) : (
