@@ -179,15 +179,15 @@ export function Summary({ counts, live, children }: { counts: { pass: number; ho
       </h1>
       <ol className="slots" aria-hidden="true">
         {marks.map((m, i) => (
-          <li key={i} className={`slot${i < live ? " on" : ""}${m === "none" ? " nc" : ""}`}>
-            {i >= live && (m === "none" ? <span className="slot-dash" /> : <Icon name="clock" size={22} />)}
+          <li key={i} className={`slot${i < live ? " on" : ""}${m === "none" ? " nc" : ""}${i > 0 && marks[i - 1] !== m ? " grp" : ""}`}>
+            <HeroLock state={m} past={m !== "none" && i >= live} size={40} />
           </li>
         ))}
       </ol>
       <p className="legend-line">
         <span><span className="slot on key" /> can order now</span>
-        <span><Icon name="clock" size={16} /> {recorded} recorded, expired <span className="muted">({[counts.pass && `${counts.pass} matched`, counts.hold && `${counts.hold} held`, counts.review && `${counts.review} review`].filter(Boolean).join(" · ")})</span></span>
-        {counts.none > 0 && <span><span className="slot-dash key" /> {counts.none} not checked</span>}
+        <span><Icon name="clock" size={16} /> {recorded} recorded, expired</span>
+        {counts.none > 0 && <span><StatusIcon kind="none" size={16} /> {counts.none} not checked</span>}
       </p>
       {children}
     </div>

@@ -1088,3 +1088,23 @@ details[open] > .cl-sum::after { top: calc(50% - 2px); }
 .legend-line > span { white-space: normal; flex-wrap: wrap; }
 .legend-line > span .muted { white-space: nowrap; }
 @media (max-width: 360px) { .legend-line > span .muted { white-space: normal; } }
+
+/* ── Iteration 35: the recorded split drawn in the sockets; bars ≥ 3:1 ── */
+.home-hero .slots { display: flex; flex-wrap: nowrap; gap: 8px; }
+.home-hero .slot { flex: 1 1 0; min-width: 0; height: 88px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--muted); }
+.home-hero .slot.grp { margin-left: 12px; }
+.home-hero .slot .herolock { width: 52%; height: auto; max-width: 56px; }
+.home-hero .slot.nc { background: transparent; box-shadow: inset 0 0 0 2px var(--step-idle); }
+@media (max-width: 600px) { .home-hero .slot { height: 60px; } .home-hero .slots { gap: 4px; } .home-hero .slot.grp { margin-left: 8px; } .home-hero .slot .herolock { width: 70%; } }
+@media (max-width: 360px) { .home-hero .slots { display: flex; } .home-hero .slot { height: 52px; border-radius: 8px; } .home-hero .slot.grp { margin-left: 6px; } .home-hero .slots { gap: 3px; } }
+/* bars: wide dark stripes and a ≥ 3:1 outline per segment, 3 px gaps */
+.sb-bad, .segbar.past .sb-bad { background: repeating-linear-gradient(45deg, var(--muted) 0 4px, var(--surface) 4px 8px) !important; box-shadow: inset 0 0 0 1.5px var(--muted) !important; }
+.sb-track { gap: 3px; }
+/* check page: primary in the brand colour; active step outlined, not filled */
+.gatecard .btn.primary { background: var(--brand); border-color: var(--brand); }
+.howicon.brand { background: transparent; }
+/* desktop: both columns start at the same height */
+@media (min-width: 901px) { .casegrid .grid2 > .viewer { margin-top: 36px; } }
+/* phone counts keep their words where they fit */
+@media (min-width: 375px) and (max-width: 600px) { .casecard .sb-l .sb-w { display: inline; } }
+@media (max-width: 600px) { .rdate { display: none; } }

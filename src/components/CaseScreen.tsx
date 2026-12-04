@@ -241,15 +241,13 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <HeroLock state={heroState(d?.verdict ?? null)} past={stale} size={168} />
           {past && d && (
             <span className="eyebrow">
-              <Icon name="clock" size={14} />
-              <span className="nowrap">{past === "Stale" ? "Stale · can't order" : `${d.judge_mode === "fixture" ? "Test fixture" : cur?.origin === "replay" ? "Replay data" : "Recorded"} · expired`}</span>
+              <span className="nowrap"><Icon name="clock" size={14} /> {past === "Stale" ? "Stale · can't order" : `${d.judge_mode === "fixture" ? "Test fixture" : cur?.origin === "replay" ? "Replay data" : "Recorded"} · expired`}</span>
               {past !== "Stale" && <span className="nowrap muted">{fmtShort(d.evaluated_at).replace(/ UTC$/, "")}–{fmtShort(d.valid_until).replace(/^\d{1,2} \w{3} /, "")}</span>}
             </span>
           )}
           {!d && (
             <span className="eyebrow">
-              <Icon name="news" size={14} />
-              <span className="nowrap">{data.news.publisher}</span>
+              <span className="nowrap"><Icon name="news" size={14} /> {data.news.publisher}</span>
               <span className="nowrap muted">{data.news.published_at ? `published ${fmtShort(data.news.published_at)}` : "date not stated"}</span>
             </span>
           )}
@@ -332,7 +330,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <p className="noorder">
             <Icon name="order-off" size={22} />
             <span className="pill state-pill quiet">Not placed</span>
-            <span className="small muted">{!d ? "Not checked yet" : d.verdict === "hold" ? (stale ? "Trigger was not met" : "Trigger not met") : d.verdict === "review" ? (stale ? "Review was needed" : "Needs a person's review") : stale ? (past === "Stale" ? "Result is stale" : "") : STATE_TEXT[ou].label}</span>
+            <span className="small muted">{!d ? "Not checked yet" : d.verdict === "hold" ? (stale ? "Trigger was not met" : "Trigger not met") : d.verdict === "review" ? (stale ? "Review was needed" : "Needs a person's review") : stale ? (past === "Stale" ? "Result is stale" : "Window expired · replay, no order") : STATE_TEXT[ou].label}</span>
           </p>
           {(!d || d.verdict === "pass") && (
           <details className="fold orderline">
@@ -585,6 +583,11 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             </h2>
 
           </div>
+          {stale && d && (
+            <p className="small muted allnc">
+              <Icon name="clock" size={16} /> Recorded clauses · {fmtShort(d.evaluated_at).replace(/ UTC$/, "")}–{fmtShort(d.valid_until).replace(/^\d{1,2} \w{3} /, "")}
+            </p>
+          )}
           {!d && <p className="small muted allnc"><StatusIcon kind="none" size={16} /> {P.clauses.length} clauses, not checked</p>}
           <ul className="clauses">
             {P.clauses.map((pc, idx) => {
@@ -666,21 +669,6 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         <section className="card stack histcard">
           <h2>Details</h2>
           {data.decisions.length === 0 && <p className="small muted">No recorded decision yet.</p>}
-          {data.decisions.length > 1 && (
-            <ul className="history" aria-label="Other checks">
-              {data.decisions.map((x, i) => i === sel ? null : (
-                <li key={x.decision.decision_id}>
-                  <button className="linkbtn" onClick={() => setSel(i)}>
-                    {i > sel ? "Prior" : "Newer"} check {fmtShort(x.decision.evaluated_at)}
-                  </button>
-                  {!x.effective.current && pastName(x.origin, x.effective.stale_reasons) === "Stale" && <span className="tiny muted">{x.effective.stale_reasons.join(", ")}</span>}
-                  <span className="tiny muted">
-                    {x.decision.judge_mode === "fixture" ? "Test fixture (not a model decision)" : x.origin === "replay" ? "Replay data" : judgeLabel(x.decision.judge_mode, x.origin, x.decision.model)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
           <details className="fold">
             <summary>How the trigger maps to the market rule</summary>
             <p className="small" style={{ marginTop: 6 }}>
@@ -700,6 +688,21 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                 Checked {fmtShort(d.evaluated_at)} · {d.judge_mode === "fixture" ? "Test fixture (not a model decision)" : cur?.origin === "replay" ? "Replay data" : judgeLabel(d.judge_mode, cur?.origin ?? null, d.model)}
               </p>
               {data.syntheticNote && <p className="tiny muted">About this scenario: {data.syntheticNote}</p>}
+          {data.decisions.length > 1 && (
+            <ul className="history" aria-label="Other checks" style={{ marginTop: 8 }}>
+              {data.decisions.map((x, i) => i === sel ? null : (
+                <li key={x.decision.decision_id}>
+                  <button className="linkbtn" onClick={() => setSel(i)}>
+                    {i > sel ? "Earlier" : "Newer"} check (not shown above) {fmtShort(x.decision.evaluated_at)}
+                  </button>
+                  {!x.effective.current && pastName(x.origin, x.effective.stale_reasons) === "Stale" && <span className="tiny muted">{x.effective.stale_reasons.join(", ")}</span>}
+                  <span className="tiny muted">
+                    {x.decision.judge_mode === "fixture" ? "Test fixture (not a model decision)" : x.origin === "replay" ? "Replay data" : judgeLabel(x.decision.judge_mode, x.origin, x.decision.model)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
               <table className="kv" style={{ marginTop: 8 }}>
                 <tbody>
                   <tr><td>Decision id</td><td><code>{d.decision_id}</code></td></tr>

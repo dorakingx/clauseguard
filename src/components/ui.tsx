@@ -56,7 +56,7 @@ export function StatusIcon({ kind, size = 18, past = false }: { kind: ClauseStat
           <circle cx="12" cy="17.3" r="1.3" fill={color} />
         </>
       )}
-      {k === "none" && <circle cx="12" cy="12" r="9.5" fill="none" stroke={color} strokeWidth="2.2" />}
+      {k === "none" && <path d="M6 12h12" stroke={color} strokeWidth="3" strokeLinecap="round" />}
       {k === "stale" && (
         <>
           <circle cx="12" cy="12" r="10" fill="none" stroke={color} strokeWidth="2.2" />

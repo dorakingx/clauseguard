@@ -836,3 +836,28 @@ an orphan "·"; no provenance on the injection case; hatch under 3:1 in light; u
 | Light hatch 2.6:1 after anti-aliasing; row headline in slate; uneven card padding / header gap | 3 px hatch stripes; headline in primary ink; one card padding; tighter case header |
 
 Gate: E2E 10/10; 48 shots clean; phone home 53 / 64 words.
+
+| Iteration 34 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.64 |
+| Critic B | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3 | 3.64 |
+| Lower of two | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | **3.55** |
+
+Both critics now ask (same round) for mini recorded padlocks inside the sockets, grouped by verdict — the round-29
+objection was the invisible slot outline, which is fixed (≥ 4.3:1). Also both: ○ vs — for "not checked"; light hatch
+stripe-to-gap 2.62:1 (A caps Q11); "Not placed" without a reason on the matched case; clause chips need a recorded
+header; the "Prior check 09:47" line contradicts the 10:00–10:30 window.
+
+## Iteration 35 — 2026-12-05 (the recorded split drawn in the sockets — both critics, same round)
+
+| Finding (round 34, both critics) | Change |
+|---|---|
+| Sockets hid the 2 / 2 / 2 / 1 split; looked like a skeleton | Each socket holds its scenario's greyed recorded padlock (clock badge, faint hue; outline lock for not checked), grouped by verdict with wider gaps; socket outline 6.7:1; only a brand-filled socket would mean "can order now" |
+| "Not checked" drawn as ○ and as — | A dash everywhere (status glyph, chip, legend, padlock) |
+| Light hatch stripe-to-gap 2.62:1 (cap) | 4 px stripes in muted ink with a 1.5 px outline per segment (≥ 4:1) and 3 px gaps |
+| Matched case: "Not placed" with no reason | "Window expired · replay, no order" |
+| Clause chips read as live; "Prior check 09:47" contradicted the 10:00–10:30 window | "Recorded clauses · 4 Dec 10:00–10:30 UTC" above the list; other checks moved into Decision record, labelled "Earlier check (not shown above)" |
+| Home rows without a time; phone counts without words; kicker icon alone at 320; columns misaligned at 1440; black operator button | "Recorded 4 Dec · Held" on desktop rows; "2 met · 3 not met" on phones ≥ 375 px; icon kept with its text; columns share a top; brand-blue primary on the check page |
+
+Gate: E2E 10/10; 48 shots clean. Phone home 57 (320) / 70 (390): words came back on the phone counts — rule 2
+("icon + word, always") was chosen over the 60-word heuristic, as both critics asked for words there.
