@@ -12,8 +12,8 @@
   "updated": "2026-12-05T04:05:47+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 49 iterations. AI-critic score plateaued at ≈ 3.5 ± 0.3 (best 3.73; round 48: A 3.45 / B 3.82); critics recommend a real 5-person recognition test — your call. Iteration 49 scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：49回。AI批評の点は約3.5±0.3で頭打ち（最高3.73、48回目はA 3.45／B 3.82）。批評は実ユーザー5人での認識テストを推奨——判断はあなたに。49回目を採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 50 iterations. AI-critic score plateaued at ≈ 3.5 ± 0.3 (best 3.73; round 49: A 3.55 / B 3.91). Critics recommend a real 5-person recognition test — your call. Iteration 50 (one padlock strip hero, both critics asked) scoring now. UI freeze 6 Dec 02:00 JST.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：50回。AI批評の点は約3.5±0.3で頭打ち（最高3.73、49回目はA 3.55／B 3.91）。批評は実ユーザー5人での認識テストを推奨——判断はあなたに。50回目（錠の帯1本のヒーロー、2名とも要望）を採点中。UI凍結は12/6 02:00 JST。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–49",
-      "ja": "Build：UI 23〜49回目"
+      "en": "Build: UI rounds 23–50",
+      "ja": "Build：UI 23〜50回目"
     },
     "date": "2026-12-05",
     "done": [
@@ -1138,6 +1138,10 @@
       {
         "en": "Round 48: 3.45 (B 3.82). Iteration 49 (commit 39dd0db): 'not checked' outside the recorded box; one not-checked line on the injection case; check page on the grid",
         "ja": "48回目：3.45（B 3.82）。49回目（39dd0db）：未チェックを記録済みの枠の外へ、注入ケースの未チェック表示を1行に、確認ページをグリッドに"
+      },
+      {
+        "en": "Round 49: 3.55 (B 3.91). Iteration 50: one padlock strip hero (recorded band + not-checked tile), three groups at 320, one left edge per row, stepper aligned",
+        "ja": "49回目：3.55（B 3.91）。50回目：錠の帯1本のヒーロー（記録済みの帯＋未チェックのタイル）、320で3グループ横並び、行の左端を1本に、ステップを揃える"
       }
     ],
     "not_done": [
@@ -1492,6 +1496,14 @@
       "summary": {
         "en": "Round 48: 3.45 (B 3.82). Iteration 49 committed (39dd0db); round-49 critics running.",
         "ja": "48回目3.45（B 3.82）。49回目をコミット（39dd0db）、49回目の批評を実行中。"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 49: 3.55 (B 3.91). Iteration 50 committed; round-50 critics running.",
+        "ja": "49回目3.55（B 3.91）。50回目をコミット、50回目の批評を実行中。"
       }
     }
   ],
