@@ -12,8 +12,8 @@
   "updated": "2026-12-05T04:41:48+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally; the UI loop is at iteration 52 (latest 3.64 lower-of-two, plateau ~3.5–3.7). A real 5-person recognition test would break the plateau and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは52回目（最新3.64・3.5〜3.7で横ばい）。横ばいを破るには5人の実ユーザー認識テストが有効で、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
+    "en": "ClauseGuard works locally; the UI loop is at iteration 53 (latest 3.73 lower-of-two, best so far; plateau ~3.5–3.7). A real 5-person recognition test would break the plateau and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは53回目（最新3.73で過去最高・3.5〜3.7で横ばい）。横ばいを破るには5人の実ユーザー認識テストが有効で、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1521,6 +1521,14 @@
         "en": "Round 51: 3.64 (A 3.82, B 3.73). Iteration 52 committed: drawn 0-of-7 ring, 48 px phone locks, one baseline, band sized to content, ≤60 phone words; round-52 critics running.",
         "ja": "51回目3.64（A 3.82、B 3.73）。52回目をコミット：0/7のリング、スマホで48pxの南京錠、ベースライン統一、帯を内容幅に、スマホ初画面60語以下。52回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 52: 3.73 (A 3.73, B 3.91), ties the best lower-of-two. Iteration 53 committed: slot row for 'now', two-zone desktop hero, check card full column, ≤60 phone words; round-53 critics running.",
+        "ja": "52回目3.73（A 3.73、B 3.91）で過去最高タイ。53回目をコミット：「今」を空スロット列で表示、デスクトップは2ゾーン、チェック画面は列幅いっぱい、スマホ初画面60語以下。53回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -1891,6 +1899,11 @@
         "round": 51,
         "label": "#51",
         "mean": 3.64
+      },
+      {
+        "round": 52,
+        "label": "#52",
+        "mean": 3.73
       }
     ],
     "runs": [
