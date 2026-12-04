@@ -163,7 +163,7 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
 /** Home focal mass = the answer, drawn: one socket per scenario. A socket fills (brand colour) only when that scenario
  * can order now, so "0 of 7" is seven visibly empty sockets (outline ≥ 3:1). Recorded verdicts are counted underneath,
  * never drawn inside the sockets (a ticked padlock under "can order now" reads as "go"). */
-export function Summary({ counts, live, children }: { counts: { pass: number; hold: number; review: number; none: number }; live: number; children?: ReactNode }) {
+export function Summary({ counts, live, when, children }: { counts: { pass: number; hold: number; review: number; none: number }; live: number; when?: string; children?: ReactNode }) {
   const total = counts.pass + counts.hold + counts.review + counts.none;
   const recorded = counts.pass + counts.hold + counts.review - live;
   const marks: ("pass" | "hold" | "review" | "none")[] = [
@@ -177,18 +177,31 @@ export function Summary({ counts, live, children }: { counts: { pass: number; ho
       <h1 className="sum-lead">
         <b>{live}</b> of {total} scenarios can order now
       </h1>
-      <ol className="slots" aria-hidden="true">
-        {marks.map((m, i) => (
-          <li key={i} className={`slot${i < live ? " on" : ""}${m === "none" ? " nc" : ""}${i > 0 && marks[i - 1] !== m ? " grp" : ""}`}>
-            <HeroLock state={m} past={m !== "none" && i >= live} size={40} />
-          </li>
+      <div className="track" role="img" aria-label={`${live} of ${total} can order now`}>
+        {marks.map((_, i) => (
+          <span key={i} className={`track-seg${i < live ? " on" : ""}`} />
         ))}
-      </ol>
-      <p className="legend-line">
-        <span><span className="slot on key" /> can order now</span>
-        <span><Icon name="clock" size={16} /> {recorded} recorded, expired</span>
-        {counts.none > 0 && <span><StatusIcon kind="none" size={16} /> {counts.none} not checked</span>}
-      </p>
+        <b className="track-n">{live} / {total}</b>
+      </div>
+      <div className="hist-strip">
+        <span className="chip rec-tag">
+          <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""}
+        </span>
+        <ul className="hist-groups" aria-label="Recorded results by answer">
+          {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"], ["none", counts.none, "not checked"]] as const)
+            .filter(([, v]) => v > 0)
+            .map(([k, v, w]) => (
+              <li key={k}>
+                <span className="hg-locks" aria-hidden="true">
+                  {Array.from({ length: v }, (_, i) => (
+                    <HeroLock key={i} state={k} past={k !== "none" && !live} size={30} />
+                  ))}
+                </span>
+                <span className="hg-w"><b>{v}</b> {w}</span>
+              </li>
+            ))}
+        </ul>
+      </div>
       {children}
     </div>
   );

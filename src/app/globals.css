@@ -1108,3 +1108,39 @@ details[open] > .cl-sum::after { top: calc(50% - 2px); }
 /* phone counts keep their words where they fit */
 @media (min-width: 375px) and (max-width: 600px) { .casecard .sb-l .sb-w { display: inline; } }
 @media (max-width: 600px) { .rdate { display: none; } }
+
+/* ── Iteration 36: answer track (fills only for "can order now") + labelled history strip ── */
+.home-hero .slots, .home-hero .legend-line { display: none !important; }
+.track { display: flex; align-items: center; gap: 4px; width: 100%; }
+.track-seg { flex: 1 1 0; height: 20px; border-radius: 6px; background: var(--recorded-soft); box-shadow: inset 0 0 0 1.5px var(--step-idle); }
+.track-seg.on { background: var(--brand); box-shadow: none; }
+.track-n { margin-left: 10px; font-size: 16px; font-weight: 700; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hist-strip { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--hairline); }
+.hist-strip .rec-tag { justify-self: start; }
+.hist-groups { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.hist-groups li { display: grid; gap: 4px; }
+.hg-locks { display: flex; gap: 2px; }
+.home-hero .hg-locks .herolock { width: 30px; height: 30px; }
+.hg-w { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.hg-w b { color: var(--ink); }
+@media (max-width: 360px) { .hist-groups { gap: 10px 16px; } .home-hero .hg-locks .herolock { width: 28px; height: 28px; } }
+/* home rows: the date stays on every width; the kicker is a lighter line above the title */
+.rdate { display: inline !important; }
+.vword { font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+.vword .nowrap, .vword { white-space: nowrap; }
+@media (max-width: 360px) { .vword { white-space: normal; } }
+/* counts keep their words at every width */
+.casecard .sb-l .sb-w { display: inline !important; }
+.casecard .sb-labels { flex-wrap: wrap; row-gap: 2px; }
+/* case: heading spans both columns so the two columns start level */
+.clauses-head { margin-top: 16px; }
+.clauses-head .allnc { margin-top: 4px; }
+@media (min-width: 901px) { .casegrid .grid2 > .viewer { margin-top: 0; } .casegrid .grid2 { margin-top: 8px; } }
+/* order card is quieter: "Would have ordered" is not a next step */
+.orderline > summary, .orderline .ol-main { font-weight: 500; color: var(--muted); }
+/* evidence: soft tint + left edge per line (not an underline) */
+.doc mark.m-past, .doc mark.m-ok, .doc mark.m-bad, .doc mark.m-unk { box-shadow: inset 3px 0 0 var(--step-idle); padding-left: 4px; }
+/* not checked heading is quiet, like recorded ones */
+.verdict.hero.none .label { color: var(--muted); }
+/* the operator note sits under its button on small phones */
+@media (max-width: 360px) { .own-check { flex-direction: column; align-items: flex-start; gap: 4px; } }

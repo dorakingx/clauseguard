@@ -283,7 +283,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               <p className="why muted">{data.modelConfigured ? "An operator can run the AI check." : "No AI key on this server: recorded results only."}</p>
               {data.news.injection && (
                 <p className="inject-note">
-                  <Icon name="alert" size={16} /> Instruction-like text inside: screened, treated as data
+                  <Icon name="alert" size={16} /> Pre-screened: instruction-like text, treated as data
                 </p>
               )}
             </>
@@ -330,7 +330,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <p className="noorder">
             <Icon name="order-off" size={22} />
             <span className="pill state-pill quiet">Not placed</span>
-            <span className="small muted">{!d ? "Not checked yet" : d.verdict === "hold" ? (stale ? "Trigger was not met" : "Trigger not met") : d.verdict === "review" ? (stale ? "Review was needed" : "Needs a person's review") : stale ? (past === "Stale" ? "Result is stale" : "Window expired · replay, no order") : STATE_TEXT[ou].label}</span>
+            <span className="small muted">{!d ? "Not checked yet" : d.verdict === "hold" ? (stale ? "Trigger was not met" : "Trigger not met") : d.verdict === "review" ? (stale ? "Review was needed" : "Needs a person's review") : stale ? (past === "Stale" ? "Result is stale" : "Expired before any order") : STATE_TEXT[ou].label}</span>
           </p>
           {(!d || d.verdict === "pass") && (
           <details className="fold orderline">
@@ -574,9 +574,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
 
       </div>
 
-      <div className="grid2">
-        {/* Clause ↔ quote */}
-        <section aria-labelledby="clauses-h">
+      <div className="clauses-head">
           <div className="row" style={{ marginBottom: 8 }}>
             <h2 id="clauses-h">
               <Icon name="trigger" size={18} /> {P.title}
@@ -585,10 +583,14 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           </div>
           {stale && d && (
             <p className="small muted allnc">
-              <Icon name="clock" size={16} /> Recorded clauses · {fmtShort(d.evaluated_at).replace(/ UTC$/, "")}–{fmtShort(d.valid_until).replace(/^\d{1,2} \w{3} /, "")}
+              <Icon name="clock" size={16} /> Recorded clauses
             </p>
           )}
           {!d && <p className="small muted allnc"><StatusIcon kind="none" size={16} /> {P.clauses.length} clauses, not checked</p>}
+      </div>
+      <div className="grid2">
+        {/* Clause ↔ quote */}
+        <section aria-labelledby="clauses-h">
           <ul className="clauses">
             {P.clauses.map((pc, idx) => {
               const c = d?.clauses.find((x) => x.clause_id === pc.id) ?? null;

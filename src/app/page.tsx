@@ -39,6 +39,7 @@ export default function Home() {
             none: rows.filter((r) => !r.s.latest).length,
           }}
           live={rows.filter((r) => r.eff?.current).length}
+          when={(() => { const t = rows.map((r) => r.s.latest?.decision.evaluated_at).filter(Boolean).sort().pop(); return t ? fmtShort(t).replace(/ \d{1,2}:\d{2} UTC$/, "") : undefined; })()}
         />
       </section>
 
@@ -79,7 +80,7 @@ export default function Home() {
                   </span>
                   {screenForInjection(c.news.text) && (
                     <span className="inject-note tiny">
-                      <Icon name="alert" size={16} /> Instruction-like text inside: screened as data
+                      <Icon name="alert" size={16} /> Pre-screened: instruction-like text
                     </span>
                   )}
                   <span className="sr-only">Open the evidence</span>

@@ -861,3 +861,25 @@ header; the "Prior check 09:47" line contradicts the 10:00–10:30 window.
 
 Gate: E2E 10/10; 48 shots clean. Phone home 57 (320) / 70 (390): words came back on the phone counts — rule 2
 ("icon + word, always") was chosen over the 60-word heuristic, as both critics asked for words there.
+
+| Iteration 35 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.73 |
+| Critic B | 3 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3.45 |
+| Lower of two | 3 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | **3.45** |
+
+**Decision to end the hero oscillation** (rounds 28–35 alternated between "marks inside the sockets" and "empty
+sockets"): satisfy both stated reasons at once — an *answer track* that fills only for "can order now" (so it is
+empty and cannot read as "go"), and a separate *labelled history strip* of recorded padlocks large enough to read
+(≥ 28 px, clock badge ≥ 10 px). This design is now fixed; later rounds tune it rather than flip it.
+
+## Iteration 36 — 2026-12-05 (answer track + history strip; level columns)
+
+| Finding (round 35) | Change |
+|---|---|
+| Ticked padlocks inside "can order now" sockets read as "go" (B); glyphs too small to read on phones (A) | **Answer track**: 7 segments that fill (brand) only for "can order now", with "0 / 7"; **history strip** below a rule: dashed "Recorded 4 Dec" + padlocks at 30 px grouped with "2 matched · 2 held · 2 review · 1 not checked" |
+| Phone rows dropped the date; kicker heavier than the title; counts lost words at 320 | "Recorded 4 Dec · Held" on every width, as a 14 px line above the title; count words at every width (wrapping) |
+| Case columns started ~22 px apart; window printed twice; "Would have ordered" read as a next step | Strategy heading + "Recorded clauses" span both columns, so they start level; window only in the kicker; order fold muted; reason "Expired before any order" |
+| "Excluded" read as "skipped"; evidence underlines looked like links; "Not checked" heading loudest; injection note contradicted "Not checked" | "Exclusion hit"; evidence = tint + left edge per line; quiet not-checked heading; "Pre-screened: instruction-like text" |
+
+Gate: E2E 10/10; 48 shots clean. Phone home 69 / 71 words (count words and dates restored on request of both critics).
