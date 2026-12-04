@@ -12,8 +12,8 @@
   "updated": "2026-12-05T00:41:18+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 25 iterations. Round 24 fell to 2.82 because of a desktop tile collision I missed; iteration 25 fixes it, adds an automatic collision check to the gate and prunes 64 dead CSS rules — critics scoring now. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：25回。24回目はデスクトップのタイル重なり（見落とし）で2.82に低下。25回目で修正し、重なりの自動検査をゲートに追加、不要CSS 64件を削除——現在採点中。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 26 iterations. Round 25 back to 3.27 after the tile regression (one critic 3.45, best yet); iteration 26 names history on the hero, uses one brand mark and one home strip — critics scoring now. Hedera run waits for test HBAR.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：26回。25回目はタイル退行から3.27に回復（批評1名は過去最高3.45）。26回目はヒーローで「記録済み」を明示、ブランド記号を1つに、ホームを1本の帯に——採点中。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–25",
-      "ja": "Build：UI 23〜25回目"
+      "en": "Build: UI rounds 23–26",
+      "ja": "Build：UI 23〜26回目"
     },
     "date": "2026-12-05",
     "done": [
@@ -1042,6 +1042,10 @@
       {
         "en": "Iteration 25 (commit 2409d00): fix; new 'collisions' metric in the capture gate (0 on all 48 shots); brand keyhole lock for '0 can order'; dashes mean recorded only; history clause chips get the clock; 64 dead CSS rules pruned",
         "ja": "25回目（2409d00）：修正。撮影ゲートに「重なり」指標を追加（48枚すべて0）。「0件発注可」は鍵穴のブランド錠に。破線は記録済みだけ。履歴の条項チップに時計。不要CSS 64件削除"
+      },
+      {
+        "en": "Iteration 26 (commit c396493): hero says 'Recorded: …' in muted ink; keyhole padlock is the only brand mark; home = brand lock + one strip of recorded answers; one-line 'No order'; dashed recorded chips; opening a clause lights its evidence",
+        "ja": "26回目（c396493）：ヒーローは「Recorded: …」を控えめな色で表示。鍵穴の錠だけをブランド記号に。ホームはブランド錠＋記録済みの答えの帯1本。「No order」は1行。記録済みチップは破線。条項を開くと根拠がハイライト"
       }
     ],
     "not_done": [
@@ -1204,6 +1208,14 @@
       "summary": {
         "en": "Round 24: 2.82 (regression: desktop tile collision). Iteration 25 fixes it and adds a collision gate (2409d00); round-25 critics running.",
         "ja": "24回目2.82（退行：デスクトップのタイル重なり）。25回目で修正し重なりゲート追加（2409d00）、25回目の批評を実行中。"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 25: 3.27 (B 3.45). Iteration 26 committed (c396493); round-26 critics running.",
+        "ja": "25回目3.27（B 3.45）。26回目をコミット（c396493）、26回目の批評を実行中。"
       }
     }
   ],
