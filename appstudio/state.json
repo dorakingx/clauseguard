@@ -9,11 +9,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-04T23:01:18+09:00",
+  "updated": "2026-12-05T05:30:00+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "Screens simplified (≈ 60 words on the phone's first case screen, was ≈ 110); visual-first UI scored 2.9/5 by AI critics before this change. Decide D4. Hedera run still waits for test HBAR.",
-    "ja": "画面を簡素化（スマホのケース最初の画面 約110語→約60語）。この変更前のAI評価は2.9/5。D4をご判断ください。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop continuing toward world-class: new visual identity (2.5D padlock hero, wallet-style order, segmented clause bar), AI score rising 3.00 → 3.18 / 5 over three rounds. Hedera run still waits for test HBAR.",
+    "ja": "世界水準に向けUIループ継続中：新しいビジュアル（2.5D南京錠、ウォレット風の注文、分割バー）、AI評価は3ラウンド連続上昇 3.00→3.18/5。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,55 +1018,55 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: visual-first redesign, rounds 8–12",
-      "ja": "Build：ビジュアル優先の再設計 8〜12回目"
+      "en": "Build: visual identity v2 and rounds 13–16",
+      "ja": "Build：ビジュアル刷新と13〜16回目"
     },
     "date": "2026-12-05",
     "done": [
       {
-        "en": "Research: 19 products + ≈35 evidence sources (docs/research/)",
-        "ja": "調査：19製品＋約35の根拠資料（docs/research/）"
+        "en": "Research: first-impression and aesthetics literature + visual craft of 17 award-winning products (docs/research/)",
+        "ja": "調査：第一印象と美学の文献＋受賞製品17件のビジュアル手法（docs/research/）"
       },
       {
-        "en": "Skill: visual-first.md (rules, measured text budget, Q10), loop continues through plateaus with structural changes, capture measures words/pictures/targets",
-        "ja": "スキル：visual-first.md（規則・語数計測・Q10）、頭打ちでも構造変更して継続、撮影で語数・図・操作サイズを計測"
+        "en": "Skill: rubric Q11 (aesthetic impact, first 5 s) with caps and a critic procedure",
+        "ja": "スキル：評価基準Q11（最初の5秒の美的インパクト）と上限・批評手順"
       },
       {
-        "en": "Product: own icon set, padlock guard with verdict glyphs, clause pictograms, honest order preview with price/budget bars, injection boxed in place",
-        "ja": "プロダクト：独自アイコン、判定記号入りの南京錠、条項ピクトグラム、価格・予算バー付きの正直な注文プレビュー、注入文をその場で囲む"
+        "en": "Product: 2.5D padlock hero, answer column + detail column, one-line order with wallet card behind it, segmented clause bar, Inter type, refined palette, contrast-safe patterns",
+        "ja": "プロダクト：2.5D南京錠、答えの列＋詳細の列、1行の注文と裏のウォレット風カード、分割バー、Interフォント、配色の整理、コントラストを満たす模様"
       },
       {
-        "en": "E2E 10/10 with new honesty guards",
-        "ja": "E2E 10/10（新しい正直さの検査を含む）"
+        "en": "Phone first screen 52–60 words; E2E 10/10",
+        "ja": "スマホ最初の画面52〜60語、E2E 10/10"
       }
     ],
     "not_done": [
       {
-        "en": "Stop rule not met (2.9 vs 4.5); no real-user test",
-        "ja": "停止条件未達（2.9、目標4.5）。実ユーザーテストなし"
+        "en": "Stop rule not met (3.18 vs 4.5); no real-user test",
+        "ja": "停止条件未達（3.18、目標4.5）、実ユーザーテストなし"
       },
       {
-        "en": "Phone first screen still ≈ 90–105 words (target 60)",
-        "ja": "スマホ最初の画面はまだ約90〜105語（目標60）"
+        "en": "Next: non-padlock brand mark, full-width desktop verdict band, 3 type sizes, equal cards",
+        "ja": "次：南京錠以外のブランド表示、PCの全幅判定帯、文字サイズ3種、カードの高さ統一"
       },
       {
-        "en": "Hedera testnet run (funder 0 HBAR); Gemini 429",
-        "ja": "Hedera testnet実行（funder 0 HBAR）、Gemini 429"
+        "en": "Hedera run (funder 0 HBAR); Gemini 429",
+        "ja": "Hedera実行（funder 0 HBAR）、Gemini 429"
       }
     ]
   },
   "next": {
     "proposal": {
-      "en": "Answer D4 (recommended A). Meanwhile the Hedera run starts as soon as test HBAR arrives.",
-      "ja": "D4に回答（推奨A）。テストHBARが届き次第Hedera実行を開始。"
+      "en": "Continue the loop with iteration 17 (fixes agreed by both critics), then re-score; the Hedera run starts when test HBAR arrives.",
+      "ja": "両批評家が一致した修正で17回目を続け再採点。テストHBAR到着でHedera実行を開始。"
     },
     "needs_from_you": {
-      "en": "D4. Test HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 on Hedera TESTNET (still 0).",
-      "ja": "D4。Hedera TESTNETで0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2へテストHBAR（まだ0）。"
+      "en": "Nothing new for the UI. Test HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 on Hedera TESTNET (still 0).",
+      "ja": "UIについては新たなお願いなし。Hedera TESTNETで0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2へテストHBAR（まだ0）。"
     },
     "reply": {
-      "en": "app-studio clauseguard: D4 A",
-      "ja": "app-studio clauseguard: D4 A"
+      "en": "app-studio clauseguard: continue the UI loop",
+      "ja": "app-studio clauseguard: UIループを続けて"
     }
   },
   "repo": {
@@ -1158,6 +1158,14 @@
         "ja": "人間がD4に回答：世界水準まで調査と自己改善を続け、アイコン・イラスト中心、本当に必要なUIだけ、見た瞬間に圧倒されるデザインに。"
       },
       "human": "世界的に使われているアプリのUI/UX…誰もが見た瞬間に圧倒されるデザインでお願いします。"
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Visual identity v2 from new research; rounds 13–16: 3.00 → 3.18 (Q1–Q11).",
+        "ja": "新しい調査に基づくビジュアル刷新。13〜16回目：3.00→3.18（Q1–Q11）。"
+      }
     }
   ],
   "ui": {
@@ -1253,8 +1261,8 @@
     },
     "score_goal": 4.5,
     "score_note": {
-      "en": "Lower of two independent AI critics per round (screenshots only). From #8 the rubric adds Q10 (visual-first), so means are not directly comparable. No real-user test.",
-      "ja": "各ラウンド独立AI批評2名の低い方（画面のみ）。#8からQ10（ビジュアル優先）を追加したため平均は単純比較できない。実ユーザーテストなし。"
+      "en": "Lower of two independent AI critics per round (screenshots only). From #8 the rubric adds Q10 (visual-first), from #14 Q11 (aesthetic impact, first 5 s). No real-user test.",
+      "ja": "各ラウンド独立AI批評2名の低い方（画面のみ）。#8からQ10（ビジュアル優先）、#14からQ11（第一印象の美的インパクト）を追加。実ユーザーテストなし。"
     },
     "scores": [
       {
@@ -1306,6 +1314,26 @@
         "round": 11,
         "label": "#11",
         "mean": 2.9
+      },
+      {
+        "round": 13,
+        "label": "#13",
+        "mean": 3.0
+      },
+      {
+        "round": 14,
+        "label": "#14 (Q1–Q11)",
+        "mean": 3.0
+      },
+      {
+        "round": 15,
+        "label": "#15",
+        "mean": 3.09
+      },
+      {
+        "round": 16,
+        "label": "#16",
+        "mean": 3.18
       }
     ],
     "runs": [

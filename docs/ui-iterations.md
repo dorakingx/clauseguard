@@ -404,3 +404,15 @@ padlock shapes still appeared outside verdicts (stepper "Guard", check-page "Che
 | Single-card section left a hole; uneven card heights | Single card spans the row (max 720 px); cards align to top |
 | Two sign-in buttons on the check page | Header button hidden there |
 | Mode chips wrapped onto a lone line | One line (scrolls), wraps only under 380 px; check-page chip "Your text" |
+
+| Iteration 16 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.27 |
+| Critic B | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.18 |
+| Lower of two | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | **3.18** |
+
+Rising for three rounds (3.00 → 3.09 → 3.18 on Q1–Q11); no contrast failures measured (lowest text 5.53:1, evidence
+rule 4.3:1). Next (iteration 17, both critics): the home brand image must not be a padlock (padlocks = verdicts only);
+desktop case pages need one dominant mass (full-width verdict band, details below); three type sizes; equal-height
+home cards with bars pinned to the bottom; one word per state ("can't tell" vs "unclear"); a visible marker for
+evidence quoted from the market rule (C5 on the held case); recorded "inferred" in greyscale.
