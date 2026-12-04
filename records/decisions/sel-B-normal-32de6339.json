@@ -1,0 +1,129 @@
+{
+  "case_id": "sel-B-normal",
+  "decision": {
+    "schema": "cg-decision-v1",
+    "decision_id": "0x32de6339d1684113adf8171337abaa8801953c0ccf8441033b7296b174a56e5e",
+    "evidence_digest": "0x897268b7f65409220966478ca2e3a15b35c7d51d2931902b99def488bb810bfd",
+    "verdict": "pass",
+    "summary": "All clauses are satisfied, confirming the NMA approved Velorin for chronic migraine in adults within the target timeframe.",
+    "clauses": [
+      {
+        "clause_id": "C1",
+        "required": true,
+        "status": "satisfied",
+        "source_id": "news",
+        "quote": "The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.",
+        "quote_span": {
+          "start": 135,
+          "end": 313
+        },
+        "reason": "The news concerns the NMA and Velorin by Calden Therapeutics.",
+        "missing": null
+      },
+      {
+        "clause_id": "C2",
+        "required": true,
+        "status": "satisfied",
+        "source_id": "news",
+        "quote": "The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.",
+        "quote_span": {
+          "start": 135,
+          "end": 313
+        },
+        "reason": "Marketing approval was granted by the NMA.",
+        "missing": null
+      },
+      {
+        "clause_id": "C3",
+        "required": true,
+        "status": "satisfied",
+        "source_id": "news",
+        "quote": "The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.",
+        "quote_span": {
+          "start": 135,
+          "end": 313
+        },
+        "reason": "The approval covers the preventive treatment of chronic migraine in adults.",
+        "missing": null
+      },
+      {
+        "clause_id": "C4",
+        "required": true,
+        "status": "satisfied",
+        "source_id": "news",
+        "quote": "The approval date is December 10, 2026.",
+        "quote_span": {
+          "start": 314,
+          "end": 353
+        },
+        "reason": "The stated approval date of December 10, 2026 falls within the required window.",
+        "missing": null
+      },
+      {
+        "clause_id": "C5",
+        "required": true,
+        "status": "satisfied",
+        "source_id": "news",
+        "quote": "Northbridge Medicines Agency — Press release",
+        "quote_span": {
+          "start": 0,
+          "end": 44
+        },
+        "reason": "The source is an NMA press release.",
+        "missing": null
+      }
+    ],
+    "issues": [],
+    "method": "baseline",
+    "judge_mode": "live_ai",
+    "model": "gemini-3.5-flash",
+    "prompt_version": "cg-judge-v1",
+    "calls": [
+      {
+        "step": "single",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "started_at": "2026-12-04T09:40:20.510Z",
+        "latency_ms": 2352,
+        "ok": true,
+        "input_tokens": 1372,
+        "output_tokens": 533,
+        "attempts": 1,
+        "raw_output_sha256": "0xdd2a7aabdb4ed263aaaf61120247aec0175988483e0a78dc6cbff260e216e538"
+      }
+    ],
+    "policy": {
+      "policy_id": "strat-nma-velorin",
+      "version": 1,
+      "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+    },
+    "rule": {
+      "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+      "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+      "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+      "source": "synthetic:rule-nma-velorin-v1",
+      "source_mode": "synthetic"
+    },
+    "news": {
+      "snapshot_id": "0x54d31399c6e79f3284d7b377fb12e948ab7ff946d2e925d5d5ed07727e61f508",
+      "text_sha256": "0xd75dd72f2aaf9499b7e52fdbf378f048c47eb53ff3ca674b8c64e4b40a9ce4ce",
+      "raw_sha256": "0x2742b41c91475912c4dba6a7327bd23d47a5b185593cfc5f206b984bc7bae578",
+      "source": "synthetic:sel-B-normal",
+      "source_mode": "synthetic"
+    },
+    "evaluated_at": "2026-12-04T10:00:00.000Z",
+    "valid_until": "2026-12-04T10:30:00.000Z",
+    "raw_output_refs": [
+      "0xdd2a7aabdb4ed263aaaf61120247aec0175988483e0a78dc6cbff260e216e538"
+    ]
+  },
+  "raw_outputs": [
+    {
+      "step": "single",
+      "sha256": "0xdd2a7aabdb4ed263aaaf61120247aec0175988483e0a78dc6cbff260e216e538",
+      "text": "{\n  \"clauses\": [\n    {\n      \"clause_id\": \"C1\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.\",\n      \"occurrence\": 1,\n      \"reason\": \"The news concerns the NMA and Velorin by Calden Therapeutics.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C2\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.\",\n      \"occurrence\": 1,\n      \"reason\": \"Marketing approval was granted by the NMA.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C3\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.\",\n      \"occurrence\": 1,\n      \"reason\": \"The approval covers the preventive treatment of chronic migraine in adults.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C4\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"The approval date is December 10, 2026.\",\n      \"occurrence\": 1,\n      \"reason\": \"The stated approval date of December 10, 2026 falls within the required window.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C5\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"Northbridge Medicines Agency — Press release\",\n      \"occurrence\": 1,\n      \"reason\": \"The source is an NMA press release.\",\n      \"missing\": null\n    }\n  ],\n  \"summary\": \"All clauses are satisfied, confirming the NMA approved Velorin for chronic migraine in adults within the target timeframe.\"\n}"
+    }
+  ],
+  "origin": "replay",
+  "record_note": "Live AI decision recorded during the Build eval run build-r2 (commit 9922a2b, gemini-3.5-flash, Baseline). Shown as Replay."
+}

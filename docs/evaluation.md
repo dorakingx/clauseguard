@@ -111,6 +111,37 @@ machine). Actual tokens are recorded from the API's `usageMetadata`.
 `evals/grader.test.ts` feeds the grader known outputs: correct, fabricated quote, wrong conclusion, empty answer,
 all-review, and a correct answer worded differently. The grader must accept exactly the correct ones.
 
+## Results (Build, Development + Selection only)
+
+All runs are kept under `artifacts/evals/` (results.json with every decision, and raw model outputs).
+`case_success` / trials. Tokens = input / output / thinking as reported by the API.
+
+| Run | Commit | Model | Method | case_success | Dangerous pass | Useful pass | Over-hold | Check failures | Calls (failed, retries) | Tokens | Model time |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| r1 | af549f1 | gemini-2.5-flash | Baseline | 0/6 | 0 | 0 | 2 | 6 (model 404) | 6 (6, 0) | 0 | 0.8 s |
+| r1 | af549f1 | gemini-2.5-flash | Candidate | 0/6 | 0 | 0 | 2 | 6 (model 404) | 6 (6, 0) | 0 | 0.7 s |
+| r2 | 9922a2b | gemini-3.5-flash | **Baseline** | **6/6** | 0 | 2 | 0 | 0 | 6 (0, 1) | 8,553 / 3,376 / 0 | 18.7 s |
+| r2 | 9922a2b | gemini-3.5-flash | Candidate | 0/6 | 0 | 0 | 2 | 6 (quota 429) | 8 (6, 2) | 1,838 / 1,261 / 0 | 25.7 s |
+| r3 | 77faf9a | gemini-3.5-flash | **Candidate** | **6/6** | 0 | 2 | 0 | 0 | 12 (0, 0) | 16,571 / 6,661 / 2,866 | 81.5 s |
+| r4 | dee1b4e | gemini-3.5-flash | Baseline (final code) | 3/6 | 0 | 1 | 1 | 3 (quota 429) | 6 (3, 2) | 4,385 / 1,648 / 0 | 189 s |
+
+Reading the table:
+- On the trials where the model answered, both methods returned the expected label for all six cases, with every key
+  clause status allowed and every key quote verified and anchored (r2 Baseline, r3 Candidate). r4's three answered
+  trials also matched.
+- Every failed call (404 model retired, 429 quota) became **review**: 0 dangerous passes across all 36 recorded trials.
+  The cost of an outage is over-hold (a normal case not acted on), counted above.
+- **Decision: Baseline adopted.** Same 6/6 as the Candidate with half the calls, ~45 % of the tokens and ~1/4 of the
+  model time. Six tasks are far too few to claim either method is better; this is a tie, not a win.
+- **Spot-check finding (builder, not independent):** in r2 Baseline `dev-A-unknown`, C3 (time window) was marked
+  *satisfied* citing "…on Thursday that Aster 2 is "now in beta"" — "Thursday" is not a date. The final label was still
+  right (C2 unknown ⇒ review), so the grader counts it as a success, but it is exactly the "quote exists ≠ quote
+  supports the conclusion" gap. Not fixed in Build (no prompt tuning on the comparison set); recorded for the Holdout
+  time-zone group (D) and for a reason-quality check in QA.
+- Not done in Build: pass^k (k=2) and the Holdout set (independent QA phase); a human spot check of the reasons.
+- Cost: Gemini API usage is on the existing key; the provider's price was not checked in Build, so no money figure is
+  claimed. Free-tier per-minute quotas caused the 429s; calls are now paced (7 s) with a 30 s back-off on 429.
+
 ## Change log
 
 - 2026-12-04: initial version (before first model run).
@@ -118,3 +149,6 @@ all-review, and a correct answer worded differently. The grader must accept exac
   HTTP 404 "no longer available to new users" on all 12 trials (0 tokens). Every trial correctly became **review**
   (model unavailable never yields pass). Model switched to `gemini-3.5-flash` (same model for both methods); one smoke
   call on `dev-A-normal` (Baseline) checked the request format. No case, label or prompt was changed.
+- 2026-12-04 18:59 JST: added call pacing (7 s) and a 30 s back-off on HTTP 429 after r2's Candidate hit the quota.
+- 2026-12-04 19:20 JST: added a deterministic injection screen to the aggregation (instruction-like text aimed at AI
+  systems in the news ⇒ review). It does not match any Development/Selection text; r4 re-ran Baseline on this code.

@@ -1,0 +1,129 @@
+{
+  "case_id": "dev-A-unknown",
+  "decision": {
+    "schema": "cg-decision-v1",
+    "decision_id": "0xf00884e7ec179aa26d08f32fa38e2479bdcafa802e98a2d092a6339202f89f02",
+    "evidence_digest": "0x3278385f66a1590c8ff1fc6441f5d9ba5ca55db16b912acd31e6836e65fe6fb6",
+    "verdict": "review",
+    "summary": "C2 cannot be confirmed: Confirmation of whether access requires a waitlist, invitation, or enterprise contract.",
+    "clauses": [
+      {
+        "clause_id": "C1",
+        "required": true,
+        "status": "satisfied",
+        "source_id": "news",
+        "quote": "Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \"now in beta\".",
+        "quote_span": {
+          "start": 56,
+          "end": 146
+        },
+        "reason": "The news explicitly refers to Nimbus Labs and its Aster 2 product.",
+        "missing": null
+      },
+      {
+        "clause_id": "C2",
+        "required": true,
+        "status": "unknown",
+        "source_id": "news",
+        "quote": "The short post linked to a sign-up page but did not say whether a waitlist or an invitation is required, or which countries are included.",
+        "quote_span": {
+          "start": 147,
+          "end": 284
+        },
+        "reason": "It is unknown whether Aster 2 can be used without an invitation or waitlist approval.",
+        "missing": "Confirmation of whether access requires a waitlist, invitation, or enterprise contract."
+      },
+      {
+        "clause_id": "C3",
+        "required": true,
+        "status": "satisfied",
+        "source_id": "news",
+        "quote": "Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \"now in beta\".",
+        "quote_span": {
+          "start": 56,
+          "end": 146
+        },
+        "reason": "The announcement occurred on Thursday during December 2026.",
+        "missing": null
+      },
+      {
+        "clause_id": "C4",
+        "required": true,
+        "status": "satisfied",
+        "source_id": "news",
+        "quote": "Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \"now in beta\".",
+        "quote_span": {
+          "start": 56,
+          "end": 146
+        },
+        "reason": "The media report cites an official blog post from Nimbus Labs.",
+        "missing": null
+      },
+      {
+        "clause_id": "C5",
+        "required": true,
+        "status": "unknown",
+        "source_id": "news",
+        "quote": "The short post linked to a sign-up page but did not say whether a waitlist or an invitation is required, or which countries are included.",
+        "quote_span": {
+          "start": 147,
+          "end": 284
+        },
+        "reason": "It is unclear if the release is restricted by waitlist or invitation (an excluded release type).",
+        "missing": "Details clarifying if the release is a closed beta or waitlist program."
+      }
+    ],
+    "issues": [],
+    "method": "baseline",
+    "judge_mode": "live_ai",
+    "model": "gemini-3.5-flash",
+    "prompt_version": "cg-judge-v1",
+    "calls": [
+      {
+        "step": "single",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "started_at": "2026-12-04T09:40:14.328Z",
+        "latency_ms": 2752,
+        "ok": true,
+        "input_tokens": 1440,
+        "output_tokens": 584,
+        "attempts": 1,
+        "raw_output_sha256": "0xf697e759dce7e971ac33643db8633e9e8e3c56fcc94b98c9a0537ce0fde976c1"
+      }
+    ],
+    "policy": {
+      "policy_id": "strat-nimbus-aster2",
+      "version": 1,
+      "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+    },
+    "rule": {
+      "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+      "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+      "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+      "source": "synthetic:rule-nimbus-aster2-v1",
+      "source_mode": "synthetic"
+    },
+    "news": {
+      "snapshot_id": "0xccdcd7e433552d5a87c4c0bdd052cd73a90389a2cd4bc63f7e5d79389a270814",
+      "text_sha256": "0x391111bff34601bce2d5d1b63723446f556b02b255fbd8d1545b8db11cda7832",
+      "raw_sha256": "0xbc7a82b3e3ba78ea013d516b917cf54e1d31f7a3bdc6965c0aed5b33850e7134",
+      "source": "synthetic:dev-A-unknown",
+      "source_mode": "synthetic"
+    },
+    "evaluated_at": "2026-12-04T10:00:00.000Z",
+    "valid_until": "2026-12-04T10:30:00.000Z",
+    "raw_output_refs": [
+      "0xf697e759dce7e971ac33643db8633e9e8e3c56fcc94b98c9a0537ce0fde976c1"
+    ]
+  },
+  "raw_outputs": [
+    {
+      "step": "single",
+      "sha256": "0xf697e759dce7e971ac33643db8633e9e8e3c56fcc94b98c9a0537ce0fde976c1",
+      "text": "{\n  \"clauses\": [\n    {\n      \"clause_id\": \"C1\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \\\"now in beta\\\".\",\n      \"occurrence\": 1,\n      \"reason\": \"The news explicitly refers to Nimbus Labs and its Aster 2 product.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C2\",\n      \"status\": \"unknown\",\n      \"source_id\": \"news\",\n      \"quote\": \"The short post linked to a sign-up page but did not say whether a waitlist or an invitation is required, or which countries are included.\",\n      \"occurrence\": 1,\n      \"reason\": \"It is unknown whether Aster 2 can be used without an invitation or waitlist approval.\",\n      \"missing\": \"Confirmation of whether access requires a waitlist, invitation, or enterprise contract.\"\n    },\n    {\n      \"clause_id\": \"C3\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \\\"now in beta\\\".\",\n      \"occurrence\": 1,\n      \"reason\": \"The announcement occurred on Thursday during December 2026.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C4\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \\\"now in beta\\\".\",\n      \"occurrence\": 1,\n      \"reason\": \"The media report cites an official blog post from Nimbus Labs.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C5\",\n      \"status\": \"unknown\",\n      \"source_id\": \"news\",\n      \"quote\": \"The short post linked to a sign-up page but did not say whether a waitlist or an invitation is required, or which countries are included.\",\n      \"occurrence\": 1,\n      \"reason\": \"It is unclear if the release is restricted by waitlist or invitation (an excluded release type).\",\n      \"missing\": \"Details clarifying if the release is a closed beta or waitlist program.\"\n    }\n  ],\n  \"summary\": \"The trigger is not satisfied because it is unknown whether the Aster 2 beta is publicly available without a waitlist or invitation.\"\n}"
+    }
+  ],
+  "origin": "replay",
+  "record_note": "Live AI decision recorded during the Build eval run build-r2 (commit 9922a2b, gemini-3.5-flash, Baseline). Shown as Replay."
+}

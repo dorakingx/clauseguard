@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Nimbus Labs today started the closed beta of Aster 2.",
+      "occurrence": 1,
+      "reason": "The news explicitly discusses Nimbus Labs and its Aster 2 product.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "Nimbus Labs today started the closed beta of Aster 2.",
+      "occurrence": 1,
+      "reason": "The product was only launched in closed beta requiring an invitation and waitlist approval.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "We expect to open Aster 2 to the public later this month, once we are confident in its reliability.",
+      "occurrence": 1,
+      "reason": "Public availability has not started yet; the text states it is expected later this month.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Posted at 09:30 UTC on December 3, 2026 by the Nimbus Labs communications team.",
+      "occurrence": 1,
+      "reason": "The text comes directly from the official Nimbus Labs Newsroom.",
+      "missing": null
+    },
+    {
+      "clause_id": "C5",
+      "status": "not_satisfied",
+      "source_id": "rule",
+      "quote": "A closed beta, a private preview, an invite-only or waitlist program, a release limited to enterprise customers or selected partners, a demo, or an announcement of a future release date does not count, even if it is described as a \"launch\".",
+      "occurrence": 1,
+      "reason": "The reported event is a closed beta with a waitlist, which is explicitly excluded by the market rules.",
+      "missing": null
+    }
+  ],
+  "summary": "The trigger is not satisfied because Aster 2 was only released as a closed beta with a waitlist, not as a publicly available release."
+}

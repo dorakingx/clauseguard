@@ -5,7 +5,9 @@
   "description": "Check the clause. Guard the order. News-trigger verification with cited evidence and capped test-token limit orders on Hedera testnet.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=20.9" },
+  "engines": {
+    "node": ">=20.9"
+  },
   "scripts": {
     "dev": "next dev -p 3210",
     "build": "next build",
@@ -20,7 +22,8 @@
     "deploy": "tsx scripts/deploy.ts",
     "owner": "tsx scripts/owner.ts",
     "agent": "tsx scripts/agent.ts",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "test:chain": "CG_LOCAL_CHAIN=1 vitest run tests/chain.local.test.ts"
   },
   "dependencies": {
     "next": "15.5.29",

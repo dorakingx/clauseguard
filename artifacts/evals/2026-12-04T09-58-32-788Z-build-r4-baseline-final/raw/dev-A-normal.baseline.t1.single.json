@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Today Nimbus Labs is opening Aster 2, our new assistant, to the public.",
+      "occurrence": 1,
+      "reason": "The news explicitly concerns Nimbus Labs and Aster 2.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Starting today, anyone in the United States, the United Kingdom, Canada and Japan can sign up at aster.nimbus.example and start using Aster 2 right away. There is no invitation code and no waitlist.",
+      "occurrence": 1,
+      "reason": "Aster 2 is available via open beta with no waitlist or invite needed.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Posted at 14:00 UTC on December 3, 2026 by the Nimbus Labs communications team.",
+      "occurrence": 1,
+      "reason": "The release occurred on December 3, 2026, which is within December 2026.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Nimbus Labs Newsroom — December 3, 2026",
+      "occurrence": 1,
+      "reason": "The report comes directly from the Nimbus Labs Newsroom.",
+      "missing": null
+    },
+    {
+      "clause_id": "C5",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Starting today, anyone in the United States, the United Kingdom, Canada and Japan can sign up at aster.nimbus.example and start using Aster 2 right away.",
+      "occurrence": 1,
+      "reason": "The release is a genuine open beta for Aster 2 and does not fall under excluded categories.",
+      "missing": null
+    }
+  ],
+  "summary": "All clauses are satisfied for the Aster 2 open beta release announcement in December 2026."
+}

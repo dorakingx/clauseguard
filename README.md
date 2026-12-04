@@ -1,0 +1,115 @@
+# ClauseGuard — Check the clause. Guard the order.
+
+**ClauseGuard checks whether a news story matches a trading trigger you already approved, shows the exact sentences as
+evidence clause by clause, and only then lets an agent place a capped, fully funded test-token limit order on Hedera
+testnet.**
+
+> **Test assets; no market resolution or redemption.** The two tokens are dedicated test ERC-20s. They are not
+> prediction-market YES/NO shares, cannot be redeemed, and are not connected to any real market or liquidity.
+
+![Case screen: verdict, clause-by-clause quotes linked to the saved news text, and the order panel](docs/screenshot-case.png)
+
+*Real screen of the local build (synthetic scenario, deterministic-fixture judge, local Anvil execution).*
+
+## The problem
+
+People who trade on news (for example in prediction markets) must not confuse *announced* with *done*,
+*accepted for review* with *approved*, or *closed beta* with *public release*. A keyword bot that buys on "beta" or
+"approved" gets this wrong; reading every rule by hand is slow. ClauseGuard turns the user's own pre-approved
+**news-reactive strategy** into clauses and checks a saved news text against those clauses **and** the market's full
+rule text — without pretending to know the market's final outcome.
+
+## How the agent decides
+
+1. **The Owner approves a strategy** (`scenarios/policies/*.json`): trigger clauses (entity, event stage, time window,
+   extra conditions, sources, exceptions), the order (50 cgUSD-T for 80 cgYES-T), a per-order cap, a cumulative cap, a
+   max price, a max order life — and sets the matching limits on-chain. Execution starts **paused**.
+2. **One bounded AI call** (Gemini `gemini-3.5-flash`, temperature 0, JSON schema, no tools) reads the full rule, the
+   full news (wrapped as untrusted data) and the clauses, and returns per clause: `satisfied | not_satisfied | unknown`,
+   an exact quote, its source, a one-line reason and what is missing.
+3. **Code, not the model, decides the verdict.** Every quote must exist verbatim in the saved text of the cited source;
+   any schema/quote failure, missing clause, or instruction-like text aimed at AI systems ⇒ **Needs review**. Otherwise:
+   any required clause not met ⇒ **Held — trigger mismatch**; any "can't tell" ⇒ **Needs review**; all met ⇒
+   **Trigger matched**.
+4. **Only a current match can order.** Before signing, independent checks re-read the rule source, compare hashes with
+   the decision and with the on-chain policy, check epoch, pause, caps, deposit, price and expiry. Amounts, price,
+   expiry and counterparty come from the approved policy — never from model output.
+5. **On-chain guard** (`ClauseGuardBook`): the agent can only create orders inside the caps for the current
+   policy/rule version; a registered maker fills the whole order atomically (base → owner, reserved quote → maker); the
+   owner can cancel, anyone can expire after expiry, and the owner can always withdraw the free balance.
+
+The full flow, the contract table and what is mechanical vs. semantic: [docs/architecture.md](docs/architecture.md).
+
+## Status (Build phase, 2026-12-04) — what is verified and what is not
+
+| Item | State | Evidence |
+|---|---|---|
+| Contract invariants, direct-call refusals, recovery | **pass** | `forge test`: 36 tests incl. fuzz, invariant handler, 600-step random sequence |
+| Core logic (hashing, quotes, aggregation, preflight, injection, SSRF guard) | **pass** | `npm test`: 36 unit tests + grader self-test |
+| End-to-end on a local chain (Anvil) through the real executor | **pass** | 10 integration tests (`CG_LOCAL_CHAIN=1 npm test`) |
+| UI flows in a real browser (local chain, fixture judge) | **pass** | Playwright: 9 flows (`npm run e2e`) |
+| Live AI on Development + Selection (6 synthetic cases) | **pass, small n** | Baseline 6/6 and Candidate 6/6; 0 dangerous passes in 36 trials; quota failures became review ([docs/evaluation.md](docs/evaluation.md)) |
+| **Hedera testnet** deploy / order / fill / cancel-or-expire / withdraw | **not run** | waiting for test HBAR on the shared test funder |
+| Holdout (6 cases), pass^k, independent QA | **not run** | later phase, by design |
+| Browser-wallet signing, public demo, public repo, video | **not run** | later phase / needs the human's decision |
+
+Evidence ledger: [docs/status.md](docs/status.md).
+
+## Run it locally (verified on macOS, Node 22, Foundry 1.6)
+
+```bash
+npm install
+(cd contracts && npm install && forge install foundry-rs/forge-std@v1.10.0 --no-git && forge test)
+npm test                      # unit + grader tests
+anvil --port 8545 &           # local chain (public dev keys, no value)
+CG_NETWORK=local npx tsx scripts/cg.ts deploy --yes
+CG_NETWORK=local npx tsx scripts/cg.ts setup --case dev-A-normal --yes   # owner approve+deposit+policy (stays paused)
+CG_NETWORK=local npx tsx scripts/cg.ts enable --yes                       # owner enables execution
+npm run build && sh scripts/serve.sh                                      # http://127.0.0.1:3210
+```
+
+Operator actions (running the AI, signing) need the operator token, stored in the macOS Keychain
+(`CLAUSEGUARD_OPERATOR_TOKEN`; the serve script loads it). The Gemini key is read from the Keychain
+(`GEMINI_API_KEY`) at call time. Without either, the app still shows samples and recorded decisions.
+
+Other commands: `CG_LOCAL_CHAIN=1 npm test` (Anvil integration), `npm run e2e` (Playwright),
+`npm run eval -- --split development,selection --method both` (live model eval, capped and paced),
+`npx tsx scripts/cg.ts help`.
+
+Hedera testnet: `CG_NETWORK=hedera-testnet` with test keys in the Keychain
+(`testnet-wallet/evm/clauseguard/{owner,agent,maker}`), chain id 296 is asserted before every write.
+
+## Repository map
+
+| Path | What |
+|---|---|
+| `contracts/` | `ClauseGuardBook.sol`, `ClauseGuardTestToken.sol`, Foundry tests |
+| `src/lib/core/` | snapshots, canonical hashing, quote check, aggregation, decision, order builder, preflight |
+| `src/lib/judge/` | prompts (versioned), Gemini client, Baseline / Candidate |
+| `src/lib/chain/` | network guard, Keychain accounts, simulate → verify → sign, executor, reconcile |
+| `src/app/`, `src/components/` | Next.js UI and operator-gated API |
+| `evals/` | frozen cases, grader-side labels, grader, runner, holdout plan |
+| `scenarios/` | synthetic strategies, rule texts, fixtures, injection case |
+| `records/` | committed recorded decisions (replay) and testnet deployment records |
+| `docs/` | spec input, official rules, evaluation, architecture, security, AI usage, status |
+
+## Limits
+
+The AI helps read documents; it does not verify that news is true, does not know the final market result and does not
+promise profit. Aggregation cannot catch a condition nobody listed. A quote can exist and still not support the
+conclusion (one such case is recorded in the evaluation). Hashes prove *which* texts were used, not that they were read
+correctly. On-chain caps limit test-token spending only — not HBAR gas, not AI/API costs. The contract cannot verify
+when an article was published. If the agent key leaked, the caps still hold, but a bad order inside the caps is possible.
+Nothing here is audited. See [docs/security.md](docs/security.md).
+
+## Built with AI — disclosure
+
+The code, tests, scenarios and docs were written with Claude Code from the human author's development spec
+(`docs/development-prompt.md`), which is included as required for spec-driven submissions. Details and what the human did
+and did not review: [docs/ai-usage.md](docs/ai-usage.md). Hackathon rules as read: [docs/official-rules.md](docs/official-rules.md).
+
+Open-source components: Next.js, React, viem, zod (MIT); OpenZeppelin Contracts 5.6.1 (MIT); Foundry / forge-std
+(MIT/Apache-2.0); Playwright (Apache-2.0); Vitest, tsx (MIT). No starter template was used (Scaffold HBAR was considered
+and not adopted to avoid carrying demo code).
+
+License: MIT.

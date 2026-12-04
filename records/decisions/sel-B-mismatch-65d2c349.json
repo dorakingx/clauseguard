@@ -1,0 +1,129 @@
+{
+  "case_id": "sel-B-mismatch",
+  "decision": {
+    "schema": "cg-decision-v1",
+    "decision_id": "0x65d2c349bd1c9ffb71f43f41dfa8b374b8552fb3d64f5c28d9d35c3b49c32c62",
+    "evidence_digest": "0x9b7b866a12127f91463c247e975cec5ccc63099cea20cd42518db2e6ac01ab80",
+    "verdict": "hold",
+    "summary": "C2 not met: The NMA has only accepted the application and granted priority review; approval has not been granted.",
+    "clauses": [
+      {
+        "clause_id": "C1",
+        "required": true,
+        "status": "satisfied",
+        "source_id": "news",
+        "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+        "quote_span": {
+          "start": 131,
+          "end": 332
+        },
+        "reason": "The news concerns the NMA and Velorin by Calden Therapeutics.",
+        "missing": null
+      },
+      {
+        "clause_id": "C2",
+        "required": true,
+        "status": "not_satisfied",
+        "source_id": "news",
+        "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+        "quote_span": {
+          "start": 131,
+          "end": 332
+        },
+        "reason": "The NMA has only accepted the application and granted priority review; approval has not been granted.",
+        "missing": null
+      },
+      {
+        "clause_id": "C3",
+        "required": true,
+        "status": "satisfied",
+        "source_id": "news",
+        "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+        "quote_span": {
+          "start": 131,
+          "end": 332
+        },
+        "reason": "The application mentioned covers the prevention of chronic migraine in adults.",
+        "missing": null
+      },
+      {
+        "clause_id": "C4",
+        "required": true,
+        "status": "not_satisfied",
+        "source_id": "news",
+        "quote": "The NMA is expected to make a decision by April 2027.",
+        "quote_span": {
+          "start": 333,
+          "end": 386
+        },
+        "reason": "No approval date is stated as approval has not occurred, and the expected decision is for April 2027.",
+        "missing": null
+      },
+      {
+        "clause_id": "C5",
+        "required": true,
+        "status": "not_satisfied",
+        "source_id": "news",
+        "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+        "quote_span": {
+          "start": 131,
+          "end": 332
+        },
+        "reason": "The Calden Therapeutics press release reports application acceptance and priority review, not approval.",
+        "missing": null
+      }
+    ],
+    "issues": [],
+    "method": "baseline",
+    "judge_mode": "live_ai",
+    "model": "gemini-3.5-flash",
+    "prompt_version": "cg-judge-v1",
+    "calls": [
+      {
+        "step": "single",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "started_at": "2026-12-04T09:40:17.084Z",
+        "latency_ms": 3424,
+        "ok": true,
+        "input_tokens": 1356,
+        "output_tokens": 602,
+        "attempts": 1,
+        "raw_output_sha256": "0xd68381d8c12bd4c7ab0c76462b90a8d52bf567cd8ce67235f2f5427738ef2a21"
+      }
+    ],
+    "policy": {
+      "policy_id": "strat-nma-velorin",
+      "version": 1,
+      "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+    },
+    "rule": {
+      "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+      "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+      "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+      "source": "synthetic:rule-nma-velorin-v1",
+      "source_mode": "synthetic"
+    },
+    "news": {
+      "snapshot_id": "0x68b548e014ad15c6943edf054a1ad7d25008df4a017a0be2bcc162dea5d86310",
+      "text_sha256": "0x1d917ec81705b9271effa1266248158c7c5ad64605557cc5cdfd45b39b63ffa6",
+      "raw_sha256": "0xf9f4661bcb92ff43156591c99226e94a495fc386dae8a6a46e9485b05f21710b",
+      "source": "synthetic:sel-B-mismatch",
+      "source_mode": "synthetic"
+    },
+    "evaluated_at": "2026-12-04T10:00:00.000Z",
+    "valid_until": "2026-12-04T10:30:00.000Z",
+    "raw_output_refs": [
+      "0xd68381d8c12bd4c7ab0c76462b90a8d52bf567cd8ce67235f2f5427738ef2a21"
+    ]
+  },
+  "raw_outputs": [
+    {
+      "step": "single",
+      "sha256": "0xd68381d8c12bd4c7ab0c76462b90a8d52bf567cd8ce67235f2f5427738ef2a21",
+      "text": "{\n  \"clauses\": [\n    {\n      \"clause_id\": \"C1\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.\",\n      \"occurrence\": 1,\n      \"reason\": \"The news concerns the NMA and Velorin by Calden Therapeutics.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C2\",\n      \"status\": \"not_satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.\",\n      \"occurrence\": 1,\n      \"reason\": \"The NMA has only accepted the application and granted priority review; approval has not been granted.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C3\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.\",\n      \"occurrence\": 1,\n      \"reason\": \"The application mentioned covers the prevention of chronic migraine in adults.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C4\",\n      \"status\": \"not_satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"The NMA is expected to make a decision by April 2027.\",\n      \"occurrence\": 1,\n      \"reason\": \"No approval date is stated as approval has not occurred, and the expected decision is for April 2027.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C5\",\n      \"status\": \"not_satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.\",\n      \"occurrence\": 1,\n      \"reason\": \"The Calden Therapeutics press release reports application acceptance and priority review, not approval.\",\n      \"missing\": null\n    }\n  ],\n  \"summary\": \"The trigger is not satisfied because the NMA has only accepted the application with priority review, and no marketing approval has been granted.\"\n}"
+    }
+  ],
+  "origin": "replay",
+  "record_note": "Live AI decision recorded during the Build eval run build-r2 (commit 9922a2b, gemini-3.5-flash, Baseline). Shown as Replay."
+}

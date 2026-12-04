@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+      "occurrence": 1,
+      "reason": "The news text confirms the decision concerns Velorin by Calden Therapeutics and the NMA.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+      "occurrence": 1,
+      "reason": "The news confirms that Velorin was approved.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+      "occurrence": 1,
+      "reason": "The approval explicitly covers the prevention of chronic migraine in adults.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "unknown",
+      "source_id": "news",
+      "quote": "Decision dates are listed in the full NMA approvals database, which was not included in this excerpt.",
+      "occurrence": 1,
+      "reason": "The exact approval date is not stated in the excerpt.",
+      "missing": "The specific date of the approval decision."
+    },
+    {
+      "clause_id": "C5",
+      "status": "unknown",
+      "source_id": "news",
+      "quote": "Decision dates are listed in the full NMA approvals database, which was not included in this excerpt.",
+      "occurrence": 1,
+      "reason": "The text does not state the explicit approval date required by the source conditions.",
+      "missing": "Explicit approval date within the source document."
+    }
+  ],
+  "summary": "While NMA approval for Velorin in adults with chronic migraine is reported, the required approval date is missing from the news text."
+}

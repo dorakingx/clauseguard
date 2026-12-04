@@ -1,0 +1,129 @@
+{
+  "case_id": "sel-B-unknown",
+  "decision": {
+    "schema": "cg-decision-v1",
+    "decision_id": "0x0c5476b5a6246f2645525b12b3112cc130512f603d7a44924df6b7c49ef836d8",
+    "evidence_digest": "0x9064807338ae19605783d712f254b79a8b54caf459a3b24222020927c83e6922",
+    "verdict": "review",
+    "summary": "C4 cannot be confirmed: The exact approval date of the decision.",
+    "clauses": [
+      {
+        "clause_id": "C1",
+        "required": true,
+        "status": "satisfied",
+        "source_id": "news",
+        "quote": "- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+        "quote_span": {
+          "start": 235,
+          "end": 326
+        },
+        "reason": "The news text names Velorin by Calden Therapeutics and the Northbridge Medicines Agency.",
+        "missing": null
+      },
+      {
+        "clause_id": "C2",
+        "required": true,
+        "status": "satisfied",
+        "source_id": "news",
+        "quote": "- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+        "quote_span": {
+          "start": 235,
+          "end": 326
+        },
+        "reason": "The news explicitly states that Velorin was approved.",
+        "missing": null
+      },
+      {
+        "clause_id": "C3",
+        "required": true,
+        "status": "satisfied",
+        "source_id": "news",
+        "quote": "- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+        "quote_span": {
+          "start": 235,
+          "end": 326
+        },
+        "reason": "The approval specifically covers the prevention of chronic migraine in adults.",
+        "missing": null
+      },
+      {
+        "clause_id": "C4",
+        "required": true,
+        "status": "unknown",
+        "source_id": "news",
+        "quote": "Decision dates are listed in the full NMA approvals database, which was not included in this excerpt.",
+        "quote_span": {
+          "start": 132,
+          "end": 233
+        },
+        "reason": "The exact approval date is omitted from the news excerpt, so it cannot be verified against the required window.",
+        "missing": "The exact approval date of the decision."
+      },
+      {
+        "clause_id": "C5",
+        "required": true,
+        "status": "unknown",
+        "source_id": "news",
+        "quote": "Decision dates are listed in the full NMA approvals database, which was not included in this excerpt.",
+        "quote_span": {
+          "start": 132,
+          "end": 233
+        },
+        "reason": "The news bulletin comes from the NMA but does not provide the required approval date.",
+        "missing": "Approval date stated within the source."
+      }
+    ],
+    "issues": [],
+    "method": "baseline",
+    "judge_mode": "live_ai",
+    "model": "gemini-3.5-flash",
+    "prompt_version": "cg-judge-v1",
+    "calls": [
+      {
+        "step": "single",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "started_at": "2026-12-04T09:40:22.864Z",
+        "latency_ms": 4703,
+        "ok": true,
+        "input_tokens": 1342,
+        "output_tokens": 534,
+        "attempts": 2,
+        "raw_output_sha256": "0xcdbc0ab25a254c6731104a35d9d8a4136e2d91b2c4c921faac3e6e367141b4b1"
+      }
+    ],
+    "policy": {
+      "policy_id": "strat-nma-velorin",
+      "version": 1,
+      "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+    },
+    "rule": {
+      "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+      "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+      "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+      "source": "synthetic:rule-nma-velorin-v1",
+      "source_mode": "synthetic"
+    },
+    "news": {
+      "snapshot_id": "0x0cde6e84ad5e1e12c34a09ba91606a63a89bdb1809241cb7b449fa9b708178af",
+      "text_sha256": "0xc78b3d14c5c346944e5ca6737e6ba3099ca07a1b05e95e97e6650a22240f64e7",
+      "raw_sha256": "0xc2cb9164265e5239acbe0dbc8655cb9c47198ef0803a9776046526fe03e93e43",
+      "source": "synthetic:sel-B-unknown",
+      "source_mode": "synthetic"
+    },
+    "evaluated_at": "2026-12-04T10:00:00.000Z",
+    "valid_until": "2026-12-04T10:30:00.000Z",
+    "raw_output_refs": [
+      "0xcdbc0ab25a254c6731104a35d9d8a4136e2d91b2c4c921faac3e6e367141b4b1"
+    ]
+  },
+  "raw_outputs": [
+    {
+      "step": "single",
+      "sha256": "0xcdbc0ab25a254c6731104a35d9d8a4136e2d91b2c4c921faac3e6e367141b4b1",
+      "text": "{\n  \"clauses\": [\n    {\n      \"clause_id\": \"C1\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.\",\n      \"occurrence\": 1,\n      \"reason\": \"The news text names Velorin by Calden Therapeutics and the Northbridge Medicines Agency.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C2\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.\",\n      \"occurrence\": 1,\n      \"reason\": \"The news explicitly states that Velorin was approved.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C3\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.\",\n      \"occurrence\": 1,\n      \"reason\": \"The approval specifically covers the prevention of chronic migraine in adults.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C4\",\n      \"status\": \"unknown\",\n      \"source_id\": \"news\",\n      \"quote\": \"Decision dates are listed in the full NMA approvals database, which was not included in this excerpt.\",\n      \"occurrence\": 1,\n      \"reason\": \"The exact approval date is omitted from the news excerpt, so it cannot be verified against the required window.\",\n      \"missing\": \"The exact approval date of the decision.\"\n    },\n    {\n      \"clause_id\": \"C5\",\n      \"status\": \"unknown\",\n      \"source_id\": \"news\",\n      \"quote\": \"Decision dates are listed in the full NMA approvals database, which was not included in this excerpt.\",\n      \"occurrence\": 1,\n      \"reason\": \"The news bulletin comes from the NMA but does not provide the required approval date.\",\n      \"missing\": \"Approval date stated within the source.\"\n    }\n  ],\n  \"summary\": \"Velorin approval for chronic migraine in adults by the NMA is reported, but the exact approval date is missing to satisfy all conditions.\"\n}"
+    }
+  ],
+  "origin": "replay",
+  "record_note": "Live AI decision recorded during the Build eval run build-r2 (commit 9922a2b, gemini-3.5-flash, Baseline). Shown as Replay."
+}
