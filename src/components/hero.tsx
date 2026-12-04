@@ -40,6 +40,7 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
       {/* floor shadow */}
       <ellipse cx="100" cy="182" rx="58" ry="9" fill="var(--ink)" opacity="0.10" />
       {/* shackle: open = lifted and swung right; shut = seated */}
+      {(brand || state !== "none") && (
       <g transform={open ? "translate(18 -14) rotate(14 128 62)" : undefined}>
         <path
           d="M62 92 V64 a38 38 0 0 1 76 0 V92"
@@ -47,10 +48,11 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
           stroke={state === "none" ? "var(--recorded)" : past ? t.face : t.side}
           strokeWidth="16"
           strokeLinecap={past && state !== "none" ? "butt" : "round"}
-          strokeDasharray={past && state !== "none" ? "20 9" : undefined}
+          strokeDasharray={past && state !== "none" ? "34 13.8" : undefined}
         />
         <path d="M62 92 V64 a38 38 0 0 1 76 0 V92" fill="none" stroke="var(--surface)" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" transform="translate(-3 -2)" />
       </g>
+      )}
       {/* body: side extrusion then face */}
       <rect x="40" y="88" width="126" height="92" rx="24" fill={t.side} />
       <rect x="34" y="82" width="126" height="92" rx="24" fill={t.face} stroke={outlined ? "var(--step-idle)" : "none"} strokeWidth={outlined ? 4 : 0} />
@@ -160,35 +162,49 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
   );
 }
 
-/** Home focal mass = the answer, drawn: one padlock per scenario, grouped by verdict (a tally you can count),
- * under the one sentence that matters. History keeps its greyed padlocks; the brand stays in the header. */
+/** Home focal mass = the answer, drawn: one hero card with the sentence that matters and one padlock per scenario,
+ * grouped under captions that say what they are ("Recorded", "Not checked"), so no ticked padlock reads as current. */
 export function Summary({ counts, live }: { counts: { pass: number; hold: number; review: number; none: number }; live: number }) {
-  const segs: { k: "pass" | "hold" | "review" | "none"; v: number; word: string }[] = [
-    { k: "pass", v: counts.pass, word: "Trigger matched" },
-    { k: "hold", v: counts.hold, word: "Held" },
-    { k: "review", v: counts.review, word: "Needs review" },
-    { k: "none", v: counts.none, word: "Not checked" },
-  ];
   const total = counts.pass + counts.hold + counts.review + counts.none;
+  const rec: ("pass" | "hold" | "review")[] = [
+    ...Array<"pass">(counts.pass).fill("pass"),
+    ...Array<"hold">(counts.hold).fill("hold"),
+    ...Array<"review">(counts.review).fill("review"),
+  ];
+  const words: string[] = [];
+  if (counts.pass) words.push(`${counts.pass} matched`);
+  if (counts.hold) words.push(`${counts.hold} held`);
+  if (counts.review) words.push(`${counts.review} review`);
   return (
     <div className="summary">
       <h1 className="sum-lead">
         <b>{live}</b> of {total} scenarios can order now
       </h1>
-      <ul className="tally" aria-label={segs.filter((s) => s.v).map((s) => `${s.v} ${s.word}`).join(", ")}>
-        {segs.filter((s) => s.v).map((s) => (
-          <li key={s.k} className={`tg tg-${s.k}`}>
+      <div className="tally">
+        {rec.length > 0 && (
+          <figure className="tg tg-rec">
+            <figcaption>
+              <Icon name="clock" size={16} /> {live ? "Results" : "Recorded"} · {rec.length}
+            </figcaption>
             <span className="tg-locks" aria-hidden="true">
-              {Array.from({ length: s.v }, (_, i) => (
-                <HeroLock key={i} state={s.k} past={s.k !== "none" && !live} size={56} />
+              {rec.map((k, i) => (
+                <HeroLock key={i} state={k} past={!live} size={48} />
               ))}
             </span>
-            <span className="tg-word">
-              <b>{s.v}</b> {s.word}
+            <span className="tg-word">{words.join(" · ")}</span>
+          </figure>
+        )}
+        {counts.none > 0 && (
+          <figure className="tg tg-none">
+            <figcaption>Not checked · {counts.none}</figcaption>
+            <span className="tg-locks" aria-hidden="true">
+              {Array.from({ length: counts.none }, (_, i) => (
+                <HeroLock key={i} state="none" size={48} />
+              ))}
             </span>
-          </li>
-        ))}
-      </ul>
+          </figure>
+        )}
+      </div>
     </div>
   );
 }

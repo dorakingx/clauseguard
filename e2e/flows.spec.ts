@@ -22,7 +22,7 @@ test("first visit: samples are visible without wallet or sign-in, with honest la
   await expect(page.locator(".modebar", { hasText: "Synthetic" })).toBeVisible();
   await page.getByRole("link", { name: /Aster 2 is now open to everyone/ }).click();
   // A recorded live-AI decision is shown as Replay, never as a fresh run, and cannot place an order.
-  await expect(page.locator(".verdict .eyebrow")).toContainText("Replay · can't order");
+  await expect(page.locator(".verdict .eyebrow")).toContainText("Replay · expired");
   await expect(page.locator(".modebar", { hasText: "Synthetic" })).toBeVisible();
   // A recorded (expired) match never shows a live-looking order: the preview is folded and says so.
   // A recorded (expired) match never shows a live-looking order: the order card is an example and says so.
@@ -31,10 +31,10 @@ test("first visit: samples are visible without wallet or sign-in, with honest la
   await expect(page.locator(".order .state-pill")).toHaveText(/^Not placed/);
   // An expired recorded decision never shows a live verdict name or pass colour.
   if ((await page.locator(".verdict.stale").count()) > 0) {
-    await expect(page.locator(".verdict .eyebrow")).toHaveText(/^(Replay|Recorded|Stale) · can't order$/);
+    await expect(page.locator(".verdict .eyebrow")).toHaveText(/^((Replay|Recorded) · expired .+|Stale · can't order)$/);
     await expect(page.locator(".clauses .chip.satisfied")).toHaveCount(0);
     // The history row for the shown decision uses the same state name as the verdict box.
-    const name = ((await page.locator(".verdict .why").textContent()) ?? "").includes("was ") ? "Stale" : "Recorded";
+    const name = (await page.locator(".verdict .why").count()) && ((await page.locator(".verdict .why").textContent()) ?? "").includes("was ") ? "Stale" : "Recorded";
     if ((await page.locator(".history li").count()) > 0) await expect(page.locator(".history li").first().locator(".chip")).toContainText(`${name}:`);
   }
   // Public viewers get no money or model controls.

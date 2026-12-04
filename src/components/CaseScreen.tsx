@@ -239,7 +239,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
       <section className="verdict-sec" aria-live="polite">
         <div className={`verdict hero ${d && eff ? (stale ? "stale" : d.verdict) : "none"}`}>
           <HeroLock state={heroState(d?.verdict ?? null)} past={stale} size={168} />
-          {past && <span className="eyebrow">{past === "Recorded" ? `${cur?.origin === "replay" ? "Replay" : "Recorded"} · can't order` : "Stale · can't order"}</span>}
+          {past && d && <span className="eyebrow">{past === "Recorded" ? `${cur?.origin === "replay" ? "Replay" : "Recorded"} · expired ${fmtShort(d.valid_until)}` : "Stale · can't order"}</span>}
           <div className="label">
             {!d || !eff
               ? "Not checked"
@@ -251,14 +251,14 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           </div>
           {d && eff ? (
             <>
+              {past !== "Recorded" && (
               <p className="why">
                 <Icon name="clock" size={16} />{" "}
-                {past === "Recorded"
-                  ? `Expired ${fmtShort(d.valid_until)}`
-                  : past === "Stale"
+                {past === "Stale"
                     ? `was ${SHORT_VERDICT[d.verdict]} · ${!eff.current ? eff.stale_reasons.join(", ") : ""} · re-run to use`
                     : `Valid ${Math.max(0, Math.round((Date.parse(d.valid_until) / 1000 - nowS) / 60))} more min`}
               </p>
+              )}
               <SegBar clauses={d.clauses.filter((c) => c.required)} inferred={inferredIds} past={stale} width="100%" />
               <span className="sr-only">
                 <ClauseStrip clauses={d.clauses.filter((c) => c.required)} past={stale} inferred={inferredIds} cells={false} />
@@ -319,7 +319,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <p className="noorder">
             <Icon name="order-off" size={22} />
             <span className="pill state-pill quiet">Not placed</span>
-            <span className="small muted">{!d ? "not checked yet" : d.verdict === "hold" ? "trigger not met" : d.verdict === "review" ? "needs a person's review" : stale ? (past === "Stale" ? "result is stale" : "result expired") : STATE_TEXT[ou].label}</span>
+            <span className="small muted">{!d ? "not checked yet" : d.verdict === "hold" ? (stale ? "trigger was not met" : "trigger not met") : d.verdict === "review" ? (stale ? "review was needed" : "needs a person's review") : stale ? (past === "Stale" ? "result is stale" : "") : STATE_TEXT[ou].label}</span>
           </p>
           {(!d || d.verdict === "pass") && (
           <details className="fold orderline">
@@ -615,7 +615,6 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                         <>
                           {c.quote && c.quote_span ? (
                             <button className="quote" onClick={() => jump(c)} aria-label={`Show quote for ${pc.id} in the ${c.source_id === "rule" ? "market rule" : "news"}`}>
-                              <Icon name="quote" size={18} className="qmark" />
                             <q>{c.quote}</q>{" "}
                             <span className="srcref nowrap">
                               <Icon name={c.source_id === "rule" ? "rule" : "news"} size={16} /> in {c.source_id === "rule" ? "rule" : "news"}
@@ -665,12 +664,12 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         <section className="card stack histcard">
           <h2>History and details</h2>
           {data.decisions.length === 0 && <p className="small muted">No recorded decision yet.</p>}
-          {data.decisions.length >= 1 && (
+          {data.decisions.length > 1 && (
             <ul className="history">
               {data.decisions.map((x, i) => (
                 <li key={x.decision.decision_id}>
                   <button className="linkbtn" onClick={() => setSel(i)} aria-current={i === sel}>
-                    {fmtShort(x.decision.evaluated_at)}
+                    Checked {fmtShort(x.decision.evaluated_at)}
                   </button>
                   {x.effective.current ? (
                     <span className={`chip ${x.decision.verdict}`}>
@@ -681,7 +680,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                     <span className="chip stale">
                       <Icon name="clock" size={16} />
                       {pastName(x.origin, x.effective.stale_reasons)}: {pastName(x.origin, x.effective.stale_reasons) === "Stale" ? "was " : ""}
-                      {VERDICT_LABEL[x.decision.verdict]}
+                      {SHORT_VERDICT[x.decision.verdict]}
                     </span>
                   )}
                   {!x.effective.current && pastName(x.origin, x.effective.stale_reasons) === "Stale" && <span className="tiny muted">{x.effective.stale_reasons.join(", ")}</span>}

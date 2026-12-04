@@ -903,3 +903,34 @@ details[open] > .cl-sum::after { top: calc(50% - 2px); }
 @media (max-width: 600px) { .casecard .sb-l .sb-w { display: none; } .casecard .sb-labels { gap: 4px 14px; } }
 .casecard .title { display: block; -webkit-line-clamp: unset; overflow: visible; }
 .home-hero .sum-lead b { font-family: inherit; vertical-align: baseline; margin: 0; font-variant-numeric: lining-nums tabular-nums; }
+
+/* ── Iteration 28: one hero card on home; history said once; craft at 320 ── */
+.home-hero { padding-top: 20px; }
+.home-hero .summary { background: var(--surface); border: 1px solid var(--hairline); border-radius: 20px; box-shadow: var(--shadow); padding: 24px 28px; gap: 18px; }
+.tally { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-start; }
+.tg { margin: 0; display: grid; gap: 8px; justify-items: start; }
+.tg figcaption { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 650; color: var(--muted); }
+.tg-rec figcaption { border: 2px dashed var(--step-idle); border-radius: 999px; padding: 2px 10px; }
+.tg-locks { display: flex; gap: 4px; flex-wrap: nowrap; }
+.home-hero .tg .herolock { width: 48px; height: 48px; }
+.tg-word { font-size: 14px; color: var(--muted); white-space: normal; }
+@media (max-width: 600px) {
+  .home-hero .summary { padding: 18px 16px; }
+  .home-hero .tg .herolock { width: 36px; height: 36px; }
+  .tally { gap: 12px 20px; }
+}
+@media (max-width: 360px) { .home-hero .tg .herolock { width: 32px; height: 32px; } .tg-locks { gap: 2px; } }
+.rec-tag { font-size: 14px; }
+.vword.past { color: var(--muted); }
+
+/* clause pictograms: bare everywhere */
+.cl-sum .ccell-box { background: transparent !important; }
+/* evidence: tint only (no underline that looks like a link) */
+.doc mark.m-past, .doc mark.m-ok, .doc mark.m-bad, .doc mark.m-unk { box-shadow: none; }
+/* dashed chips: whole-pixel border */
+.chip.past, .history .chip.stale { border-width: 2px; }
+.doc p, .tiny, .small { text-wrap: pretty; }
+/* check page: stepper on the content edge */
+.gate { grid-template-columns: repeat(3, 96px); margin-left: -18px; }
+@media (max-width: 600px) { .home-hero .tg .herolock { width: 44px; height: 44px; } }
+@media (max-width: 360px) { .home-hero .tg .herolock { width: 38px; height: 38px; } }

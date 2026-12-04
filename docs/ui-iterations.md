@@ -664,3 +664,26 @@ history in full ink without "Recorded:". Three order-row patterns. Strip header 
 
 Capture metric fix: collisions now clip text to ancestors that hide overflow (a deliberate clamp is not a spill).
 Gate: E2E 10/10; all 48 shots 3 type sizes, 0 small targets, no overflow, 0 collisions.
+
+| Iteration 27 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.64 |
+| Critic B | 3 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.55 |
+| Lower of two | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | **3.45** |
+
+First rise off the 3.27 plateau (best lower-of-two so far). Both critics: the tally's labels lack "Recorded" next to open,
+ticked padlocks (honesty); not-checked padlock has the Held silhouette; case pages state expiry 3–5 times and the
+history list repeats the hero; phone home 68 words; craft at 320 (chips wrapping, tally orphans); spinner-like dashes.
+
+## Iteration 28 — 2026-12-05 (history said once, where it counts)
+
+| Finding (round 27) | Change |
+|---|---|
+| Tally showed "2 Trigger matched" beside ticked padlocks with no "Recorded" (honesty) | Home hero is one card: h1 + a **dashed "Recorded · 6" caption** over the six greyed padlocks (+ "2 matched · 2 held · 2 review" muted), then "Not checked · 1" |
+| Not-checked padlock had the Held silhouette | Not checked = padlock body with **no shackle** + ring |
+| "Recorded:" six times on home rows | One dashed "Recorded" tag per group heading (dashes = recorded, now with its word); row words muted, "(recorded, expired)" for screen readers |
+| Expiry said 3–5 times on a case; history list repeated the hero | Hero tag "Replay · expired 4 Dec 10:30 UTC" replaces both the "can't order" tag and the "Expired …" line; history list only when there is more than one decision, each "Checked …"; past tense in the order row ("trigger was not met", "review was needed") |
+| Spinner-like dashes with a stray fragment | Shackle dashes divide its length evenly (4 dashes, 3 gaps) |
+| Craft: "66" quote glyph; pictograms boxed on one page; evidence underline looked like a link; anti-aliased 1.5 px dashed borders; stepper off the content edge | Glyph removed; pictograms bare everywhere; evidence = tint only; 2 px dashed borders; stepper on the edge; `text-wrap: pretty` for small text |
+
+Gate: E2E 10/10; 48 shots: 3 type sizes, 0 small targets, no overflow, 0 collisions; **phone home 58 / 59 words** (under 60).
