@@ -1481,3 +1481,26 @@ history out of the card (B), check steps (A), phone gutter (B), chevron edge (B)
 | Injection rows unmarked | Each row carries the "– Not checked" chip (the group line removed) |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 61 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.91 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.91 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | **3.91** (second round in a row) |
+
+Same-round agreements: history zone takes half the hero for 9 words; dashed shackle reads as a spinner / broken
+lock (A: ≥ 8 finer dashes; B: solid apex); segments read as empty form fields (A: flat, no inner shade; B: one bar on
+phones, no grey pill). A also measured my 1.5 px history frame at 2.2 : 1 — a regression, restored to 2 px. Not
+agreed (left): "None now" caption (A), history summary in muted ink (B), case-hero "Not placed" (A), stepper (both,
+different fixes).
+
+## Iteration 62 — 2026-12-05 (same-round agreements only, plus a contrast regression fix)
+
+| Finding | Change |
+|---|---|
+| History zone too big | Now zone ≈ 2/3, history frame sized to its words and top-aligned |
+| Dashed shackle reads as spinner / broken | Hero size (≥ 80 px): 12+ fine dashes with one centred on the apex; small sizes: coarse dashes with a solid apex |
+| Segments read as form fields | No grey pill; flat segments (no inner shade); phones: one continuous bar with six ticks |
+| History frame 2.2 : 1 (my regression) | Back to a 2 px dash (4.30 / 4.95 : 1) |
+
+Gate: E2E 10/10; 48 shots clean.

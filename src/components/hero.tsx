@@ -47,7 +47,8 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
           stroke={state === "none" ? "var(--step-idle)" : past ? t.face : t.side}
           strokeWidth={state === "none" ? 10 : 16}
           strokeLinecap={past && state !== "none" ? "butt" : "round"}
-          strokeDasharray={past && state !== "none" ? "34 13.8" : undefined}
+          strokeDasharray={past && state !== "none" ? (size >= 80 ? "9 5" : "30 12") : undefined}
+          strokeDashoffset={past && state !== "none" ? (size >= 80 ? 0.81 : 11.31) : undefined}
         />
         {state !== "none" && <path d="M62 92 V64 a38 38 0 0 1 76 0 V92" fill="none" stroke="var(--surface)" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" transform="translate(-3 -2)" />}
       </g>

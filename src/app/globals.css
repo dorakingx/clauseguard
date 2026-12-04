@@ -1736,3 +1736,21 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 .cl-body .quote q { background: var(--recorded-soft) !important; }
 .cl-body .quote q { background: color-mix(in oklab, var(--brand) 12%, var(--surface)) !important; }
 @media (max-width: 600px) { .nt-slot { height: 22px !important; border-radius: 5px !important; } .nowtrack { height: 52px !important; } }
+
+/* ── Iteration 62: now zone ≈ 2/3, history sized to its words and top-aligned; no grey pill; flat segments (no inner
+   shade); phones: one continuous bar with six ticks; history frame back to a 2 px dash (≥ 3:1) ── */
+.nowtrack { background: transparent !important; padding-left: 0 !important; padding-right: 0 !important; }
+.nt-slot { box-shadow: inset 0 0 0 3px var(--muted) !important; background: var(--surface) !important; }
+.strip-rec { border-width: 2px !important; }
+@media (min-width: 1000px) {
+  .home-hero .summary { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) !important; column-gap: 40px !important; align-items: start !important; }
+  .home-hero .summary > .strip { align-self: start !important; }
+  .home-hero .summary > .strip > .strip-rec { flex: none !important; }
+}
+@media (max-width: 600px) {
+  .nt-cells { gap: 0 !important; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 2.5px var(--muted); overflow: hidden; }
+  .nt-slot { border-radius: 0 !important; box-shadow: none !important; background: transparent !important; height: 100% !important; border-left: 2px solid var(--muted); }
+  .nt-slot:first-child { border-left: 0; }
+  .nt-slot.on { background: var(--pass) !important; }
+}
+@media (max-width: 600px) { .nt-cells { align-self: center !important; box-sizing: border-box; min-width: 0; flex: 1 1 auto; } .nt-slot { min-width: 0 !important; } }
