@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T06:57:14+09:00",
+  "updated": "2026-12-05T07:06:56+09:00",
   "status": "in_progress",
   "headline": {
     "en": "ClauseGuard works locally; the UI loop is at iteration 67. The lower-of-two score has stayed at 3.73–3.91 for 11 rounds and the AI critics now circle back to earlier designs, so a real 5-person recognition test is the remaining way to reach world-class — it needs your OK. The Hedera testnet run still needs HBAR in the shared funder.",
@@ -2322,7 +2322,7 @@
         "status": 200,
         "words_first": 46,
         "words_total": 141,
-        "pictures_first": 19,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2504,9 +2504,9 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 49,
+        "words_first": 46,
         "words_total": 141,
-        "pictures_first": 22,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2688,9 +2688,9 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 127,
+        "words_first": 111,
         "words_total": 173,
-        "pictures_first": 30,
+        "pictures_first": 24,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2874,7 +2874,7 @@
         "status": 200,
         "words_first": 46,
         "words_total": 141,
-        "pictures_first": 19,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3056,9 +3056,9 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 49,
+        "words_first": 46,
         "words_total": 141,
-        "pictures_first": 22,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3240,9 +3240,9 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 127,
+        "words_first": 111,
         "words_total": 173,
-        "pictures_first": 30,
+        "pictures_first": 24,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3418,7 +3418,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T06:57:14+09:00",
-    "commit": "0aa2e06"
+    "captured": "2026-12-05T07:06:56+09:00",
+    "commit": "87497f8"
   }
 }

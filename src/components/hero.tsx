@@ -85,8 +85,8 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
       {past && state !== "none" && (
         <g transform={size < 80 ? "translate(166 166) scale(1.6)" : "translate(156 158)"}>
           <circle r="22" fill="var(--surface)" />
-          <circle r="16" fill="none" stroke="var(--recorded)" strokeWidth="5" />
-          <path d="M0 -8 V0 L6 5" stroke="var(--recorded)" strokeWidth="5" strokeLinecap="round" fill="none" />
+          <circle r="16" fill="none" stroke={size < 80 ? "var(--muted)" : "var(--recorded)"} strokeWidth={size < 80 ? 6 : 5} />
+          <path d="M0 -8 V0 L6 5" stroke={size < 80 ? "var(--muted)" : "var(--recorded)"} strokeWidth={size < 80 ? 6 : 5} strokeLinecap="round" fill="none" />
         </g>
       )}
     </svg>
@@ -213,10 +213,15 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
         <span className="chip rec-tag lr-tag">
           <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
         </span>
-        <span className="lr-locks">
-          {marks.filter((k) => k !== "none").map((k, i) => (
-            <HeroLock key={i} state={k} past={!live} size={56} />
-          ))}
+        <span className="lr-locks lr-groups">
+          {([["pass", counts.pass, "Trigger matched"], ["hold", counts.hold, "Held"], ["review", counts.review, "Needs review"]] as const)
+            .filter(([, v]) => v > 0)
+            .map(([k, v, w]) => (
+              <span key={k} className="lr-g">
+                <HeroLock state={k} past={!live} size={56} />
+                <span className="sg-w"><b>{v}</b> {w}</span>
+              </span>
+            ))}
         </span>
         {counts.none > 0 && (
           <span className="lr-nc">

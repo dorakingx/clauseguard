@@ -1621,3 +1621,24 @@ also flagged that the never-checked scenario sat inside the "Recorded" strip (it
 | Strip clock badges tiny | Small-size badge ≈ 12 px |
 
 Gate: E2E 10/10; 48 shots clean; strip padlock bodies 3.32 / 3.49 : 1.
+
+| Iteration 67 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3.82 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3.82 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | **3.82** |
+
+Regression cleared (no contrast failures). Same-round agreements: the six hero padlocks carry no words — group them
+by verdict with counts; desktop hero is a thin band — taller, true 50/50; the small clock badge (the main
+"history" cue) is thin and crowded. Not agreed (left): seven empty slots (B, again), shortened row kicker (A),
+"0/7" denominator wording (B), clause-list history header (A), Can't-tell glyph (A) vs ✓/✕ reuse (B).
+
+## Iteration 68 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 67, both critics) | Change |
+|---|---|
+| Hero padlocks without words | Grouped by verdict: one recorded padlock + "2 Trigger matched" · "2 Held" · "2 Needs review" (counts in secondary ink); "1 Not checked" after them |
+| Desktop hero a thin band | True 50/50 at ≥ 1000 px, 150 px minimum height; label and "0/7" meet at the centre line; strip stacked in the right half |
+| Small clock badge thin / crowded | Small-size badge in muted ink (6.67 : 1) with a thicker stroke; groups spaced |
+
+Gate: E2E 10/10; 48 shots clean.

@@ -1817,3 +1817,21 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
   .home-hero .summary.one-row > .hist-row { grid-column: 2 !important; grid-row: 1 / span 2 !important; border-top: 0; margin-top: 0; padding-top: 0; padding-left: 32px; border-left: 1px solid var(--hairline); align-self: stretch; align-content: center; }
 }
 @media (max-width: 600px) { .lr-nc { border-left: 0; padding-left: 0; flex-basis: 100%; } }
+
+/* ── Iteration 68: history strip grouped by verdict (one padlock + count + word per group); stronger clock badge on
+   small padlocks (muted ink, thicker); taller 50/50 desktop hero ── */
+.lr-groups { display: flex; flex-wrap: wrap; gap: 8px 18px !important; }
+.lr-g { display: inline-flex; align-items: center; gap: 6px; }
+.lr-g .sg-w { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.lr-g .sg-w b { color: var(--muted); font-weight: 700; }
+.home-hero .hist-row .lr-g .herolock { width: 36px !important; height: 36px !important; }
+@media (max-width: 600px) { .home-hero .hist-row .lr-g .herolock { width: 32px !important; height: 32px !important; } .lr-groups { gap: 6px 14px !important; } }
+@media (min-width: 1000px) {
+  .home-hero .summary.one-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; min-height: 150px; }
+  .home-hero .summary.one-row > .hist-row { flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; }
+}
+@media (min-width: 1000px) {
+  .home-hero .summary.one-row > .sum-lead { align-self: end !important; }
+  .home-hero .summary.one-row > .big-num { align-self: start !important; margin-top: 6px; }
+  .home-hero .summary.one-row .lr-nc { border-left: 0; padding-left: 0; }
+}
