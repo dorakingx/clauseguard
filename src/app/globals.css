@@ -1790,3 +1790,14 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 @media (max-width: 600px) { .casecard .sb-labels .sb-w { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .sb-sr { display: none; }
 @media (max-width: 600px) { .casecard .sb-labels .sb-w { display: none !important; } .casecard .sb-labels .sb-sr { display: inline; } }
+
+/* ── Iteration 66: "0/7" stands alone under "Can order now"; recorded padlocks move to their own strip headed by the
+   "Recorded 4 Dec · expired" tag, drawn lighter (≈ 3.4 : 1, still ≥ 3 : 1); padlocks larger at 320; check card capped ── */
+.big-num { display: block; font-size: 34px !important; line-height: 1; }
+.hist-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--hairline); width: 100%; }
+.hist-row .lr-locks .herolock { opacity: .62; }
+.home-hero .hist-row .lr-locks .herolock { width: 40px !important; height: 40px !important; }
+@media (max-width: 600px) { .home-hero .hist-row .lr-locks .herolock { width: 34px !important; height: 34px !important; } .hist-row .lr-locks { gap: 4px; } }
+@media (max-width: 360px) { .home-hero .hist-row .lr-locks .herolock { width: 32px !important; height: 32px !important; } .hist-row .lr-locks { gap: 3px; } }
+.check-page .gatecard { max-width: 560px !important; }
+.hist-row .lr-locks .herolock { opacity: .74 !important; }

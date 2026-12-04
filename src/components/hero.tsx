@@ -207,17 +207,18 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
         <span className="sr-only">{live} of {total} scenarios </span>
         <span className="sl-txt">Can order now</span>
       </h1>
-      <div className="lockrow" aria-hidden="true">
-        <b className="nt-num">{live}/{total}</b>
+      <b className="nt-num big-num" aria-hidden="true">{live}/{total}</b>
+      {/* History has its own labelled strip, apart from "Can order now": recorded padlocks are greyed and lighter. */}
+      <div className="hist-row" aria-hidden="true">
+        <span className="chip rec-tag lr-tag">
+          <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
+        </span>
         <span className="lr-locks">
           {marks.map((k, i) => (
             <HeroLock key={i} state={k} past={k !== "none" && !live} size={56} />
           ))}
         </span>
       </div>
-      <span className="chip rec-tag lr-tag">
-        <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
-      </span>
       <span className="sr-only">{counts.pass} trigger matched, {counts.hold} held, {counts.review} needs review — recorded and expired; {counts.none} not checked. None can order now.</span>
       {children}
     </div>

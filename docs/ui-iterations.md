@@ -1576,3 +1576,25 @@ recorded verdict padlock (the case-page vocabulary), not an empty socket. Risk o
 | (gate) phone home rose to 69 words | Phone rows show bar counts as glyph + number (words kept for screen readers); hero label "Can order now" (screen reader: "0 of 7 scenarios can order now"); group heading "Approved, or only accepted?" — home 57 / 59 |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 65 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.91 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 3 | 3 | 3.91 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | **3.82** |
+
+Same-round agreements: open ✓ history padlocks directly under "Can order now" can read as "2 can order" (A: lighten to
+≈ 3.3 : 1 + a separator; B: a separate labelled "Recorded" strip); hero padlocks too small at 320; check card full
+width. **Cycling note:** B now proposes "7 empty sockets + a separate recorded strip", the design of rounds 50–52
+that both critics moved away from. Advice has been circling since about round 55; the lower-of-two has stayed at
+3.73–3.91 for 11 rounds. Further AI-only rounds are unlikely to reach the 4.5 stop rule.
+
+## Iteration 66 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 65, both critics) | Change |
+|---|---|
+| History padlocks under "Can order now" | "0/7" stands alone under the label; the padlocks move to their own strip below a hairline, headed by the "Recorded 4 Dec · expired" tag, drawn lighter (measured body 3.32 : 1 light / 3.49 : 1 dark, still ≥ 3 : 1) |
+| Hero padlocks too small at 320 | Own row: 40 px desktop, 34 px at 390, 32 px at 320 |
+| Check card full width | Capped at 560 px |
+
+Gate: E2E 10/10; 48 shots clean.
