@@ -12,8 +12,8 @@
   "updated": "2026-12-05T00:55:10+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 26 iterations. Round 25 back to 3.27 after the tile regression (one critic 3.45, best yet); iteration 26 names history on the hero, uses one brand mark and one home strip — critics scoring now. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：26回。25回目はタイル退行から3.27に回復（批評1名は過去最高3.45）。26回目はヒーローで「記録済み」を明示、ブランド記号を1つに、ホームを1本の帯に——採点中。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 27 iterations. Round 26: 3.27 lower / 3.64 best single critic; case pages ≈ 4, home was the bottleneck. Iteration 27 draws the home answer as a padlock tally and enforces one meaning per mark — critics scoring now. Hedera run waits for test HBAR.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：27回。26回目は低い方3.27／高い方3.64。ケース画面は約4、ボトルネックはホーム。27回目はホームの答えを錠の集計図で描き、1記号1意味を徹底——採点中。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–26",
-      "ja": "Build：UI 23〜26回目"
+      "en": "Build: UI rounds 23–27",
+      "ja": "Build：UI 23〜27回目"
     },
     "date": "2026-12-05",
     "done": [
@@ -1046,6 +1046,10 @@
       {
         "en": "Iteration 26 (commit c396493): hero says 'Recorded: …' in muted ink; keyhole padlock is the only brand mark; home = brand lock + one strip of recorded answers; one-line 'No order'; dashed recorded chips; opening a clause lights its evidence",
         "ja": "26回目（c396493）：ヒーローは「Recorded: …」を控えめな色で表示。鍵穴の錠だけをブランド記号に。ホームはブランド錠＋記録済みの答えの帯1本。「No order」は1行。記録済みチップは破線。条項を開くと根拠がハイライト"
+      },
+      {
+        "en": "Iteration 27 (commit ac2639c): home = '0 of 7 scenarios can order now' + one padlock per scenario grouped by verdict; brand = shield-keyhole in the header; rows say 'Recorded: …'; dashes only for recorded; one order-row pattern",
+        "ja": "27回目（ac2639c）：ホームは「0 of 7 scenarios can order now」＋シナリオごとの錠を判定別に並べた集計図。ブランドは盾＋鍵穴（ヘッダーのみ）。行は「Recorded: …」。破線は記録済みだけ。発注行は1パターン"
       }
     ],
     "not_done": [
@@ -1216,6 +1220,14 @@
       "summary": {
         "en": "Round 25: 3.27 (B 3.45). Iteration 26 committed (c396493); round-26 critics running.",
         "ja": "25回目3.27（B 3.45）。26回目をコミット（c396493）、26回目の批評を実行中。"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 26: 3.27 (B 3.64). Iteration 27 committed (ac2639c); round-27 critics running.",
+        "ja": "26回目3.27（B 3.64）。27回目をコミット（ac2639c）、27回目の批評を実行中。"
       }
     }
   ],
