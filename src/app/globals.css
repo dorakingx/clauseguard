@@ -1339,3 +1339,22 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 @media (max-width: 360px) { .cl-id { display: grid !important; grid-template-columns: auto; justify-items: start; } }
 /* toggles share one style */
 .orderline > summary, .orderline .ol-main { font-weight: 650 !important; color: var(--ink) !important; }
+
+/* ── Iteration 45: one-line clause rows; slots span the hero; history ink for the counts ── */
+@media (max-width: 360px) {
+  .cl-id { display: flex !important; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 4px; }
+  .cl-id > .chip { flex-basis: auto; }
+}
+.home-hero .lit-row { justify-content: space-between !important; gap: 8px !important; }
+.home-hero .lit { flex: 1 1 0 !important; max-width: none !important; height: 64px; width: auto; }
+.home-hero .lit .herolock { width: 40px; height: 40px; }
+@media (max-width: 600px) { .home-hero .lit { height: 48px; } .home-hero .lit .herolock { width: 30px; height: 30px; } .home-hero .lit-row { gap: 5px !important; } }
+@media (max-width: 360px) { .home-hero .lit { height: 44px; } .home-hero .lit .herolock { width: 26px; height: 26px; } .home-hero .lit-row { gap: 4px !important; } }
+.hist-counts { color: var(--muted) !important; }
+.hist-block { padding: 10px 12px; border: 2px dashed var(--step-idle); border-radius: 14px; width: 100%; box-sizing: border-box; }
+.hist-block .rec-tag { border: 0 !important; padding: 0; }
+/* check page on the shared left edge */
+.check-page { margin-left: 0 !important; margin-right: 0 !important; }
+/* 320: mode chips on one line; operator note under its button */
+@media (max-width: 360px) { .modebar .wrap { flex-wrap: nowrap !important; gap: 2px 6px !important; } .modebar .mchip, .modebar .wrap > span { font-size: 14px; padding-left: 4px; padding-right: 6px; } .modebar .ico { width: 14px; height: 14px; } .own-check { flex-direction: column; align-items: flex-start; gap: 4px; } }
+@media (max-width: 360px) { .modebar .wrap { flex-wrap: wrap !important; } }

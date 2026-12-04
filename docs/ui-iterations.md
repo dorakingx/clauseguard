@@ -1085,3 +1085,26 @@ checks all visible text against the box's content area. Lesson recorded in the s
 | "Would have ordered" toggle styled unlike the others; chips wrapping at 320 | One toggle style; at ≤ 360 px the chip always sits on its own line |
 
 Gate: E2E 10/10; 48 shots clean (with the stricter collision check); phone home 67 words.
+
+| Iteration 44 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3.55 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 3 | 4 | 4 | 3 | 3.91 |
+| Lower of two | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | **3.64** |
+
+Same-round agreements: my ≤ 360 px grid put label, ID and chip on three lines (regression); check page on two axes
+(centred column vs the 196 px grid); slot row too small and the hero's right half empty at 1440; counts in full ink
+read as current; clause chips need "as recorded" in their heading; 320 px "Local chain" and "operator only" wraps.
+
+## Iteration 45 — 2026-12-05 (same-round agreements)
+
+| Finding (round 44, both critics) | Change |
+|---|---|
+| ≤ 360 px clause rows stacked label / ID / chip on three lines (my regression) | Label + C# on one line, chip inline (wraps only if needed) |
+| Slot row too small; hero right half empty at 1440 | Seven slots span the hero (64 px tall desktop, 48 phone) |
+| Counts in full ink read as current | Counts in history ink inside one dashed "Recorded 4 Dec · expired" box |
+| Clause chips lacked a history cue in their heading | "Clauses as recorded 4 Dec" with the clock |
+| Check page on two axes | Shared 196 px left edge |
+| "operator only" orphan at 320 | Sits under its button on small phones (mode chips still wrap: their labels are never shortened) |
+
+Gate: E2E 10/10; 48 shots clean; phone home 62 / 67 words.

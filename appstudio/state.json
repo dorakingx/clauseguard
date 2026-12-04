@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T03:17:33+09:00",
+  "updated": "2026-12-05T03:24:04+09:00",
   "status": "in_progress",
   "headline": {
     "en": "UI loop running without pause toward world-class (human: don't stop): 44 iterations. Best lower-of-two 3.73 (rounds 30, 32, 41, 42); round 43: 3.27 on an overflow the gate missed. Iteration 44 closes that gate blind spot (aria-hidden text) and fixes it — critics scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
@@ -1763,6 +1763,11 @@
         "round": 43,
         "label": "#43",
         "mean": 3.27
+      },
+      {
+        "round": 44,
+        "label": "#44",
+        "mean": 3.64
       }
     ],
     "runs": [
@@ -1997,7 +2002,7 @@
         "file": "home-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 67,
+        "words_first": 62,
         "words_total": 174,
         "pictures_first": 23,
         "small_targets": 0,
@@ -2043,9 +2048,9 @@
         "file": "case-held-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 48,
+        "words_first": 49,
         "words_total": 102,
-        "pictures_first": 13,
+        "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2089,9 +2094,9 @@
         "file": "case-open-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 117,
-        "words_total": 166,
-        "pictures_first": 7,
+        "words_first": 50,
+        "words_total": 185,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2112,9 +2117,9 @@
         "file": "case-focus-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 48,
+        "words_first": 49,
         "words_total": 102,
-        "pictures_first": 13,
+        "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2367,7 +2372,7 @@
         "status": 200,
         "words_first": 117,
         "words_total": 191,
-        "pictures_first": 32,
+        "pictures_first": 31,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2549,7 +2554,7 @@
         "file": "home-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 67,
+        "words_first": 62,
         "words_total": 174,
         "pictures_first": 23,
         "small_targets": 0,
@@ -2595,9 +2600,9 @@
         "file": "case-held-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 48,
+        "words_first": 49,
         "words_total": 102,
-        "pictures_first": 13,
+        "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2641,9 +2646,9 @@
         "file": "case-open-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 117,
-        "words_total": 166,
-        "pictures_first": 7,
+        "words_first": 50,
+        "words_total": 185,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2664,9 +2669,9 @@
         "file": "case-focus-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 48,
+        "words_first": 49,
         "words_total": 102,
-        "pictures_first": 13,
+        "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2919,7 +2924,7 @@
         "status": 200,
         "words_first": 117,
         "words_total": 191,
-        "pictures_first": 32,
+        "pictures_first": 31,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3095,7 +3100,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T03:17:33+09:00",
-    "commit": "e09748c"
+    "captured": "2026-12-05T03:24:04+09:00",
+    "commit": "8f88768"
   }
 }
