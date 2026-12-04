@@ -695,3 +695,4 @@ details.fold > summary { flex-wrap: wrap; }
 .viewer.open .docs-toggle::after { transform: rotate(-135deg); }
 .home-hero .trio b { white-space: nowrap; }
 @media (max-width: 640px) { .home-hero .trio { gap: 10px; } .home-hero .trio .herolock { width: 26px; } .home-hero .trio li { gap: 4px; } }
+.home-hero .trio { flex-wrap: wrap; }
