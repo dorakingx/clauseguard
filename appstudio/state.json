@@ -12,8 +12,8 @@
   "updated": "2026-12-05T03:07:47+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 42 iterations. Round 41 tied the best, 3.73 (critic B 4.09 — first single score above 4). Iteration 42 draws the zero as an empty live well, joins the outcome to the case hero and brings every phone screen to ~60 words or fewer — scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：42回。41回目は最高タイの3.73（批評Bは4.09で初めて4超え）。42回目は「0」を空のライブ枠で描き、結果行をケースのヒーローに統合し、スマホの全画面を約60語以下に——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 43 iterations. Rounds 41–42 tied the best, 3.73 (B 4.09 / 3.91). Iteration 43 draws the zero as seven unlit lock slots (measured 6.0 / 7.1:1) — scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：43回。41〜42回目は最高タイの3.73（Bは4.09/3.91）。43回目は「0」を点灯していない7つの錠スロットで描く（実測6.0/7.1:1）——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–42",
-      "ja": "Build：UI 23〜42回目"
+      "en": "Build: UI rounds 23–43",
+      "ja": "Build：UI 23〜43回目"
     },
     "date": "2026-12-05",
     "done": [
@@ -1110,6 +1110,10 @@
       {
         "en": "Round 41: 3.73 (= best; B 4.09). Iteration 42 (commit 1b72b18): empty 'live' well draws the zero; outcome 'Not placed · Cap …' joined to the case hero; one time line; stacked home hero; 'not checked' apart; 320 mode chips; centred check page; home 57 words",
         "ja": "41回目：3.73（最高タイ、B 4.09）。42回目（1b72b18）：空の「live」枠で0を描く、「Not placed · Cap …」をケースのヒーローに統合、時刻は1行、ホームのヒーローを縦積み、未チェックを分離、320でモード表示を1行に、確認ページを中央に、ホーム57語"
+      },
+      {
+        "en": "Round 42: 3.73 (= best; B 3.91). Iteration 43 (commit c3bd76e): seven unlit lock slots with '0 lit'; one-line history; compact desktop hero; check page on the shared edge; chip icons at every width; verdict word at full ink; not-checked chip on every row",
+        "ja": "42回目：3.73（最高タイ、B 3.91）。43回目（c3bd76e）：点灯なしの錠スロット7つと「0 lit」、履歴は1行、デスクトップのヒーローをコンパクトに、確認ページを共通の左端に、全幅でチップのアイコン表示、判定語は濃い文字色、全行に未チェックのチップ"
       }
     ],
     "not_done": [
@@ -1408,6 +1412,14 @@
       "summary": {
         "en": "Round 41: 3.73 (B 4.09). Iteration 42 committed (1b72b18); round-42 critics running.",
         "ja": "41回目3.73（B 4.09）。42回目をコミット（1b72b18）、42回目の批評を実行中。"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 42: 3.73 (B 3.91). Iteration 43 committed (c3bd76e); round-43 critics running.",
+        "ja": "42回目3.73（B 3.91）。43回目をコミット（c3bd76e）、43回目の批評を実行中。"
       }
     }
   ],
