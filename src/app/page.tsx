@@ -47,11 +47,6 @@ export default function Home() {
         <section key={g}>
           <div className="section-title">
             <h2>{GROUPS[g] ?? g}</h2>
-            {rows.filter((r) => r.s.manifest.group === g).every((r) => r.s.latest && r.eff && !r.eff.current) && (
-              <span className="chip rec-tag">
-                <Icon name="clock" size={14} /> {fmtShort(rows.find((r) => r.s.manifest.group === g)?.s.latest?.decision.evaluated_at ?? "").replace(/ \d{1,2}:\d{2} UTC$/, "")}
-              </span>
-            )}
             {(() => {
               // Each strategy line is shown once on the page (where it first appears).
               const titles = [...new Set(rows.filter((r) => r.s.manifest.group === g).map((r) => r.c.policy.title))];

@@ -181,17 +181,22 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
         <span className="chip rec-tag">
           <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired, nothing live
         </span>
-        <ol className="hist-slots" aria-label={`${recorded} recorded and expired: ${counts.pass} trigger matched, ${counts.hold} held, ${counts.review} needs review; ${counts.none} not checked`}>
-          {marks.map((m, i) => (
-            <li key={i} className={`hs${m === "none" ? " nc" : ""}${i > 0 && marks[i - 1] !== m ? " grp" : ""}`} aria-hidden="true">
-              <HeroLock state={m} past={m !== "none" && !live} size={48} />
-            </li>
-          ))}
-        </ol>
-        <p className="hist-words">
-          {[counts.pass && `${counts.pass} matched`, counts.hold && `${counts.hold} held`, counts.review && `${counts.review} review`].filter(Boolean).join(" · ")}
-          {counts.none ? <span className="hw-nc"> · {counts.none} not checked</span> : null}
-        </p>
+        <ul className="hist-grid" aria-label={`${recorded} recorded and expired: ${counts.pass} trigger matched, ${counts.hold} held, ${counts.review} needs review; ${counts.none} not checked`}>
+          {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"], ["none", counts.none, "not checked"]] as const)
+            .filter(([, v]) => v > 0)
+            .map(([k, v, w]) => (
+              <li key={k} className={`hg hg-${k}`}>
+                <span className="hg-tiles" aria-hidden="true">
+                  {Array.from({ length: v }, (_, i) => (
+                    <span key={i} className="hs">
+                      <HeroLock state={k} past={k !== "none" && !live} size={48} />
+                    </span>
+                  ))}
+                </span>
+                <span className="hg-w"><b>{v}</b> {w}</span>
+              </li>
+            ))}
+        </ul>
       </div>
       {children}
     </div>

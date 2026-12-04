@@ -937,3 +937,25 @@ of every changed mark before capture.
 | Evidence bar read as "["; focus ring outside the gutter (A) | Solid 2 px underline (≥ 3:1), no leading bar; back-link ring inside the gutter |
 
 Gate: E2E 10/10; 48 shots clean; phone home 68 / 78 words.
+
+| Iteration 38 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3.27 |
+| Critic B | 3 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3.64 |
+| Lower of two | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | **3.27** |
+
+Regression repaired (2.91 → 3.27). Same-round agreements: section date pills redundant and inconsistently placed; the
+not-checked slot is the heaviest item; counts belong under the groups (the count line breaks at 320); 320 px needs a
+4 + 3 grid with ≥ 36 px tiles; the injection case reads as live; "Local chain" orphan at 320; dead gap between titles
+and bars at 1440.
+
+## Iteration 39 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 38, both critics) | Change |
+|---|---|
+| Not-checked slot the heaviest; separate count line broke at 320 | Equal 64 px tiles for every scenario, counts under each group ("2 matched", "2 held", "2 review", "1 not checked"); 2-column group grid on phones (tiles 52 / 46 px) |
+| Section date pills redundant, inconsistently placed | Removed (the hero tag carries the date; rows say "Recorded ·") |
+| Injection case read as live | "Nothing recorded for this news. An operator can check the saved snapshot." |
+| "Local chain" orphan at 320; dead gap between titles and bars at 1440; amber chip icon centred on two lines; check page mostly empty | "Local" at ≤ 360 px; bar column next to the title (560 + 280 px); chip icon on the first line; check page one centred column |
+
+Gate: E2E 10/10; 48 shots clean; phone home 65 / 68 words.

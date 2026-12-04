@@ -280,7 +280,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             </>
           ) : (
             <>
-              <p className="why muted">{data.modelConfigured ? "An operator can run the AI check." : "No AI key on this server: recorded results only."}</p>
+              <p className="why muted">{data.modelConfigured ? "Nothing recorded for this news. An operator can check the saved snapshot." : "Nothing recorded for this news; no AI key on this server."}</p>
               {data.news.injection && (
                 <p className="inject-note">
                   <Icon name="alert" size={16} /> Pre-screened: instruction-like text, treated as data
