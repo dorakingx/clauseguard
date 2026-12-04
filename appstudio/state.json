@@ -12,8 +12,8 @@
   "updated": "2026-12-05T05:37:36+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally; the UI loop is at iteration 58 (latest 3.73 lower-of-two, best 3.91; only aesthetic impact is below 4). A real 5-person recognition test is the remaining way to reach world-class and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは58回目（最新3.73・最高3.91。4未満は美的インパクトのみ）。世界水準に届く残りの手段は5人の実ユーザー認識テストで、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
+    "en": "ClauseGuard works locally; the UI loop is at iteration 59 (latest 3.82 lower-of-two, best 3.91; only aesthetic impact is below 4). A real 5-person recognition test is the remaining way to reach world-class and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは59回目（最新3.82・最高3.91。4未満は美的インパクトのみ）。世界水準に届く残りの手段は5人の実ユーザー認識テストで、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1569,6 +1569,14 @@
         "en": "Round 57: 3.73 (A 3.82, B 3.91). Iteration 58 committed: quiet history summary, heavy 'now' slots, dotted evidence underline; round-58 critics running.",
         "ja": "57回目3.73（A 3.82、B 3.91）。58回目をコミット：履歴を控えめな1行要約に、「今」のスロットを重く、根拠に点線下線。58回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 58: 3.82 (both 3.82). Both found the 7th slot clipped at 320 — fixed, and the capture gate now catches clipped marks. Iteration 59 committed: padlock-shaped sockets, quiet mode line; round-59 critics running.",
+        "ja": "58回目3.82（両者3.82）。両者が320幅で7番目のスロット切れを指摘→修正し、撮影ゲートで切れも検出するよう改善。59回目をコミット：南京錠形の空ソケット、モード表示を1行に。59回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -1969,6 +1977,11 @@
         "round": 57,
         "label": "#57",
         "mean": 3.73
+      },
+      {
+        "round": 58,
+        "label": "#58",
+        "mean": 3.82
       }
     ],
     "runs": [
