@@ -1358,3 +1358,15 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 /* 320: mode chips on one line; operator note under its button */
 @media (max-width: 360px) { .modebar .wrap { flex-wrap: nowrap !important; gap: 2px 6px !important; } .modebar .mchip, .modebar .wrap > span { font-size: 14px; padding-left: 4px; padding-right: 6px; } .modebar .ico { width: 14px; height: 14px; } .own-check { flex-direction: column; align-items: flex-start; gap: 4px; } }
 @media (max-width: 360px) { .modebar .wrap { flex-wrap: wrap !important; } }
+
+/* ── Iteration 46: rings, not padlocks, in the hero; the recorded clause heading actually shows ── */
+.rec-head { display: flex !important; align-items: center; gap: 6px; }
+.home-hero .lit { border-radius: 999px !important; background: transparent !important; box-shadow: inset 0 0 0 3px var(--brand) !important; aspect-ratio: 1 / 1; height: auto !important; flex: 0 0 auto !important; width: 56px !important; color: var(--muted); }
+.home-hero .lit.on { background: var(--brand) !important; color: var(--surface); }
+.home-hero .lit-row { justify-content: flex-start !important; gap: 12px !important; }
+@media (max-width: 600px) { .home-hero .lit { width: 38px !important; } .home-hero .lit-row { gap: 6px !important; } }
+@media (max-width: 360px) { .home-hero .lit { width: 33px !important; } .home-hero .lit-row { gap: 4px !important; } }
+/* check page: one centred column */
+.check-page { margin-left: auto !important; margin-right: auto !important; max-width: 560px; }
+/* no hyphen break inside "instruction-like" */
+.inject-note { hyphens: none; }

@@ -1108,3 +1108,26 @@ read as current; clause chips need "as recorded" in their heading; 320 px "Local
 | "operator only" orphan at 320 | Sits under its button on small phones (mode chips still wrap: their labels are never shortened) |
 
 Gate: E2E 10/10; 48 shots clean; phone home 62 / 67 words.
+
+| Iteration 45 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 3 | 3 | 2 | 3 | 3.36 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 3 | 4 | 4.00 |
+| Lower of two | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 3 | 3 | 2 | 3 | **3.36** |
+
+B reaches 4.00 (first single mean of 4). Same-round agreements: the "Clauses as recorded" heading never rendered — an
+iteration-43 rule (`.allnc { display: none }`) hid it (my bug); the hero slots reuse a shut padlock, which already
+means "held" (one icon, two meanings → A gives Q10 = 2); "Exclusions C5" wraps at 320; home first screen over 60
+words; check card floats in an empty canvas.
+
+## Iteration 46 — 2026-12-05 (one meaning for the padlock; the recorded heading actually shows)
+
+| Finding (round 45, both critics) | Change |
+|---|---|
+| "Clauses as recorded" heading never rendered (my bug: a hidden-class rule caught it) | Shown on every recorded case at every width; recorded clause bodies say "Needed:" |
+| Hero slots reused a shut padlock (= held) — one icon, two meanings | Padlocks are verdicts only. The hero row is seven brand-outlined **rings**, one per scenario; a ring fills only when its scenario can order now; inside each empty ring the scenario's small recorded glyph (✓ ✕ ? —) |
+| "Exclusions C5" wrapped at 320 | Kind word "Exclude" |
+| Home first screen over 60 words | Per-row "Recorded ·" removed (dashed box, clock badges and the screen-reader label carry it) → 59 / 64 |
+| Check card floated in an empty canvas; "instruction-/like" broke at its hyphen | Centred column; non-breaking hyphen |
+
+Gate: E2E 10/10; 48 shots clean.

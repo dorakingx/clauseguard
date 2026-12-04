@@ -91,4 +91,4 @@ export function Icon({ name, size = 20, title, className, strokeWidth = 2 }: { n
 
 /** Clause kind → pictogram (one meaning each). */
 export const KIND_ICON: Record<string, IconName> = { entity: "entity", event_stage: "steps", time: "time", source: "megaphone", exception: "list-minus", additional_condition: "condition" };
-export const KIND_WORD: Record<string, string> = { entity: "Who", event_stage: "Stage", time: "When", source: "Source", exception: "Exclusions", additional_condition: "Condition" };
+export const KIND_WORD: Record<string, string> = { entity: "Who", event_stage: "Stage", time: "When", source: "Source", exception: "Exclude", additional_condition: "Condition" };

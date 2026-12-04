@@ -283,7 +283,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               <p className="why muted">{data.modelConfigured ? "Nothing recorded for this news. An operator can check the saved snapshot." : "Nothing recorded for this news; no AI key on this server."}</p>
               {data.news.injection && (
                 <p className="inject-note">
-                  <Icon name="alert" size={16} /> Pre-screened: instruction-like text, treated as data
+                  <Icon name="alert" size={16} /> Pre-screened: instruction‑like text, treated as data
                 </p>
               )}
             </>
@@ -621,7 +621,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                     </summary>
                     <div className="cl-body">
                       <p className="cl-title">
-                        <span className="needs">Needs:</span> {title}
+                        <span className="needs">{stale ? "Needed:" : "Needs:"}</span> {title}
                       </p>
                       {rest && <p className="small muted cl-full">{rest.charAt(0).toUpperCase() + rest.slice(1)}</p>}
                       {inferred && (

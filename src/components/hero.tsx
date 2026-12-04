@@ -181,7 +181,7 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
       <ol className="lit-row" aria-hidden="true">
         {marks.map((m, i) => (
           <li key={i} className={`lit${i < live ? " on" : ""}`}>
-            <HeroLock state="hold" brand size={40} />
+            {i >= live && <StatusIcon kind={m === "none" ? "none" : m} past size={18} />}
           </li>
         ))}
       </ol>

@@ -69,7 +69,7 @@ export default function Home() {
                     <span className="card-head">
                       {s.latest && eff ? (
                         <span className="vline">
-                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{eff.current ? "" : "Recorded · "}{SHORT_VERDICT[s.latest.decision.verdict]}</span>
+                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{SHORT_VERDICT[s.latest.decision.verdict]}{eff.current ? "" : <span className="sr-only"> (recorded, expired)</span>}</span>
 
                         </span>
                       ) : (
@@ -80,7 +80,7 @@ export default function Home() {
                   </span>
                   {screenForInjection(c.news.text) && (
                     <span className="inject-note tiny">
-                      <Icon name="alert" size={16} /> Pre-screened: instruction-like text
+                      <Icon name="alert" size={16} /> Pre-screened: instruction‑like text
                     </span>
                   )}
                   <span className="sr-only">Open the evidence</span>
