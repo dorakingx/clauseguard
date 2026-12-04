@@ -31,7 +31,7 @@ test("first visit: samples are visible without wallet or sign-in, with honest la
   await expect(page.locator(".order .state-pill")).toHaveText(/^Not placed/);
   // An expired recorded decision never shows a live verdict name or pass colour.
   if ((await page.locator(".verdict.stale").count()) > 0) {
-    await expect(page.locator(".verdict")).toContainText(/Recorded|Stale/);
+    await expect(page.locator(".verdict .eyebrow")).toHaveText(/^(Replay|Recorded|Stale) · can't order$/);
     await expect(page.locator(".clauses .chip.satisfied")).toHaveCount(0);
     // The history row for the shown decision uses the same state name as the verdict box.
     const name = ((await page.locator(".verdict .why").textContent()) ?? "").includes("was ") ? "Stale" : "Recorded";
