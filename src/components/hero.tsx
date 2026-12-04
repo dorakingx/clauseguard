@@ -83,7 +83,7 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
       </g>
       {/* history badge */}
       {past && state !== "none" && (
-        <g transform={size < 80 ? "translate(158 158) scale(1.7)" : "translate(156 158)"}>
+        <g transform={size < 80 ? "translate(170 170) scale(1.35)" : "translate(156 158)"}>
           <circle r="22" fill="var(--surface)" />
           <circle r="16" fill="none" stroke="var(--recorded)" strokeWidth="5" />
           <path d="M0 -8 V0 L6 5" stroke="var(--recorded)" strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -121,6 +121,7 @@ export function SegBar({ clauses, inferred = [], past = false, width = 240 }: { 
             <StatusIcon kind={s.k === "met" ? "satisfied" : s.k === "inf" ? "inferred" : s.k === "unk" ? "unknown" : "not_satisfied"} size={16} past={past} />
             <b className="sb-n">{s.v}</b>
             <span className="sb-w"> {s.label.replace(/^\d+ /, "")}</span>
+            <span className="sr-only sb-sr"> {s.label.replace(/^\d+ /, "")}</span>
           </span>
         ))}
         <span className="sr-only"> of {clauses.length} clauses{inf ? ` (${inf} inferred)` : ""}</span>
@@ -191,7 +192,9 @@ function NowRow({ live, total }: { live: number; total: number }) {
  * never drawn inside the sockets (a ticked padlock under "can order now" reads as "go"). */
 export function Summary({ counts, live, when, children }: { counts: { pass: number; hold: number; review: number; none: number }; live: number; when?: string; children?: ReactNode }) {
   const total = counts.pass + counts.hold + counts.review + counts.none;
-  const recorded = counts.pass + counts.hold + counts.review - live;
+  // One padlock per scenario, in the case-page vocabulary: a recorded result is a greyed padlock with a clock badge
+  // (history, not "go"); never checked is the outline padlock with a dash. A scenario that could order now would be the
+  // only full-colour padlock in the row.
   const marks: ("pass" | "hold" | "review" | "none")[] = [
     ...Array<"pass">(counts.pass).fill("pass"),
     ...Array<"hold">(counts.hold).fill("hold"),
@@ -199,39 +202,23 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
     ...Array<"none">(counts.none).fill("none"),
   ];
   return (
-    <div className="summary">
-      <div className="sum-now">
-        <h1 className="sum-lead">
-          <span className="sr-only">{live} of {total} </span>
-          <span className="sl-txt">Scenarios that can order now</span>
-        </h1>
-        <NowRow live={live} total={total} />
-          {counts.none > 0 && (
-            <div className="strip-nc" aria-hidden="true">
-              <HeroLock state="none" size={24} />
-              <span className="sg-w"><b>{counts.none}</b> Not checked</span>
-            </div>
-          )}
+    <div className="summary one-row">
+      <h1 className="sum-lead">
+        <span className="sr-only">{live} of {total} scenarios </span>
+        <span className="sl-txt">Can order now</span>
+      </h1>
+      <div className="lockrow" aria-hidden="true">
+        <b className="nt-num">{live}/{total}</b>
+        <span className="lr-locks">
+          {marks.map((k, i) => (
+            <HeroLock key={i} state={k} past={k !== "none" && !live} size={56} />
+          ))}
+        </span>
       </div>
-      {/* One strip, one slot per scenario: recorded padlocks grouped inside the dashed band; the not-checked
-          scenario as an outline lock beside it. A slot would show a live padlock only if that scenario can order now. */}
-      <div className="strip">
-        <div className="strip-rec">
-          <span className="chip rec-tag">
-            <Icon name="clock" size={14} /> <span className="rt-rec">Recorded </span>{when ? <span className="rt-when">{when}</span> : null}<span className="rt-exp"><span className="rt-dot"> ·</span> expired</span>
-          </span>
-          <ul className="strip-groups">
-            {([["pass", counts.pass, "Trigger matched"], ["hold", counts.hold, "Held"], ["review", counts.review, "Needs review"]] as const)
-              .filter(([, v]) => v > 0)
-              .map(([k, v, w]) => (
-                <li key={k} aria-hidden="true">
-                  <span className="sg-w"><b>{v}</b> {w}</span>
-                </li>
-              ))}
-          </ul>
-        </div>
-        <span className="sr-only">{counts.pass} trigger matched, {counts.hold} held, {counts.review} needs review — recorded and expired; {counts.none} not checked. None can order now.</span>
-      </div>
+      <span className="chip rec-tag lr-tag">
+        <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
+      </span>
+      <span className="sr-only">{counts.pass} trigger matched, {counts.hold} held, {counts.review} needs review — recorded and expired; {counts.none} not checked. None can order now.</span>
       {children}
     </div>
   );

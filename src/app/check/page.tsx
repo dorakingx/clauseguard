@@ -56,7 +56,7 @@ export default function CheckPage() {
             <span className={`howicon${st.on ? " brand now" : " later"}`} aria-current={st.on ? "step" : undefined}>
               <Icon name={st.icon} size={24} />
             </span>
-            <b>{st.word}</b>
+            <b className={st.on ? undefined : "later-w"}>{st.word}</b>
             {i < arr.length - 1 && <span className="howarrow" aria-hidden="true" />}
           </li>
         ))}

@@ -1772,3 +1772,21 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 @media (min-width: 1000px) { .home-hero .summary { grid-template-columns: minmax(0, 1fr) 400px !important; column-gap: 0 !important; } .home-hero .sum-now { padding-right: 40px; } }
 .gate .howicon.now { background: var(--brand) !important; color: var(--surface) !important; box-shadow: none !important; }
 .gate .howicon.later { background: transparent !important; box-shadow: none !important; color: var(--muted) !important; }
+
+/* ── Iteration 65: the hero row is one padlock per scenario (greyed history padlocks with clock badges + the outline
+   Not-checked padlock), led by "0/7"; history is one tag under it; row padlocks larger with the badge clear of the glyph;
+   later check steps muted ── */
+.home-hero .summary.one-row { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; justify-items: start; }
+.home-hero .summary.one-row > * { grid-column: 1 !important; grid-row: auto !important; }
+.lockrow { display: flex; align-items: center; gap: 20px; max-width: 100%; }
+.lr-locks { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.home-hero .lr-locks .herolock { width: 56px !important; height: 56px !important; flex: 0 1 auto; min-width: 0; }
+.lr-tag { border: 2px dashed var(--step-idle) !important; background: transparent !important; color: var(--muted) !important; }
+@media (max-width: 600px) { .lockrow { gap: 10px; } .lr-locks { gap: 4px; } .home-hero .lr-locks .herolock { width: 36px !important; height: 36px !important; } }
+@media (max-width: 360px) { .home-hero .lr-locks .herolock { width: 30px !important; height: 30px !important; } .lr-locks { gap: 2px; } }
+.casecard .card-top .herolock, .casecard .herolock { width: 40px !important; height: 40px !important; }
+.gate b.later-w { color: var(--muted) !important; font-weight: 600; }
+/* phone home rows: bar counts as glyph + number (words stay for screen readers and on the case page) */
+@media (max-width: 600px) { .casecard .sb-labels .sb-w { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+.sb-sr { display: none; }
+@media (max-width: 600px) { .casecard .sb-labels .sb-w { display: none !important; } .casecard .sb-labels .sb-sr { display: inline; } }

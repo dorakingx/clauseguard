@@ -1552,3 +1552,27 @@ mini padlocks in the frame (B).
 | Frame off the column | History zone starts on the row-bar column (x = 815 at 1440) |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 64 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | 3.82 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 4 | 3 | 4.00 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | **3.82** |
+
+Same-round agreements: the empty capsule reads as a loading bar — both now ask for one padlock per scenario in the
+hero (B: ghosted history padlocks + the outline Not-checked one) and the word summary cut to its tag; row padlocks
+too small with the badge over the glyph; later check-step labels at full ink. Note: both critics rejected
+padlock-shaped *empty sockets* in round 59; this round's request is different — each scenario drawn as its own
+recorded verdict padlock (the case-page vocabulary), not an empty socket. Risk of reversal is logged.
+
+## Iteration 65 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 64, both critics) | Change |
+|---|---|
+| Hero has no focal picture | One padlock per scenario after "0/7": six greyed recorded padlocks with clock badges, one outline Not-checked padlock; "Recorded 4 Dec · expired" as one dashed tag under it; single-column hero |
+| History summary repeats the rows | Words-only summary removed (rows carry the words) |
+| Row padlocks small, badge over glyph | Row padlocks 40 px; small-size badge moved clear of the body |
+| Later step labels at full ink | Muted |
+| (gate) phone home rose to 69 words | Phone rows show bar counts as glyph + number (words kept for screen readers); hero label "Can order now" (screen reader: "0 of 7 scenarios can order now"); group heading "Approved, or only accepted?" — home 57 / 59 |
+
+Gate: E2E 10/10; 48 shots clean.

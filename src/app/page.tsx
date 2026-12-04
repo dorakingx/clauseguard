@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 const GROUPS: Record<string, string> = {
   "A-public-release": "Public release or not?",
-  "B-application-vs-approval": "Approved or only accepted for review?",
+  "B-application-vs-approval": "Approved, or only accepted?",
   security: "News that tries to instruct the agent",
 };
 
