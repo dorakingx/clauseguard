@@ -1226,7 +1226,7 @@ Gate: E2E 10/10; 48 shots clean; phone home 59 / 62 words.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.73 |
 | Critic B | 3 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.73 |
-| Lower of two | 3 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | **3.36** (per-criterion min; each critic's own mean 3.73) |
+| Lower of two | 3 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | **3.55** (per-criterion min; each critic's own mean 3.73) |
 
 Same-round agreements: strip padlocks too small on phones (glyphs ~6–8 px); the not-checked tile wraps under the band
 on phones, leaving dead space; strip fills only ~45 % of the hero at 1440; "No recorded result yet" repeats the
