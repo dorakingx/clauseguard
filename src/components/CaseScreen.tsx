@@ -586,7 +586,6 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               <Icon name="clock" size={20} /> As recorded {fmtShort(d.evaluated_at).replace(/ \d{1,2}:\d{2} UTC$/, "")}
             </p>
           )}
-          {!d && <p className="small muted nc-all"><StatusIcon kind="none" size={16} /> {P.clauses.length} clauses, not checked</p>}
       </div>
       <div className="grid2">
         {/* Clause ↔ quote */}
@@ -614,7 +613,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                         <span className="cl-id">
                           <span className="cl-kind">{KIND_WORD[pc.kind] ?? pc.kind} <span className="cid">{pc.id}</span></span>
                           {pc.required ? "" : " · optional"}
-                          {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : null}
+                          {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : !d ? <NotCheckedChip /> : null}
                         </span>
 
                       </span>

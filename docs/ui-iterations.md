@@ -1459,3 +1459,25 @@ focus ring ~3–4 px from the next line; the opened clause's quote lacks the evi
 | Evidence style differs in the opened clause | Same tint + dotted underline there |
 
 Gate: E2E 10/10; 48 shots clean (with the clip check).
+
+| Iteration 60 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.91 |
+| Critic B | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 3 | 4.00 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | **3.91** (ties best) |
+
+Only Q11 below 4 (both critics: home has no dominant mass). Same-round agreements: segments too light/short;
+19 px summary padlocks unreadable (both: enlarge or drop); opened-clause quote has no visible tint (1.00 : 1
+against its panel); injection clause rows carry no state mark. Not agreed (left): group-heading dates (A), phone
+history out of the card (B), check steps (A), phone gutter (B), chevron edge (B).
+
+## Iteration 61 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 60, both critics) | Change |
+|---|---|
+| Segments light | 40 px tall at desktop with a 3 px muted ring (22 px on phones so they stay bar-like) |
+| Summary padlocks unreadable | Dropped: the summary is words and counts only |
+| Opened-clause quote untinted | Brand-tinted (visible against the grey panel) + dotted underline |
+| Injection rows unmarked | Each row carries the "– Not checked" chip (the group line removed) |
+
+Gate: E2E 10/10; 48 shots clean.

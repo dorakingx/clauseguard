@@ -1725,3 +1725,14 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 .sum-now .strip-nc { display: flex !important; align-items: center; gap: 6px; }
 .sum-now .strip-nc .sg-w { font-size: 14px; color: var(--muted); }
 .sum-now .strip-nc .sg-w b { color: var(--ink); }
+
+/* ── Iteration 61: heavier, taller "now" segments; history summary as words only (no tiny padlocks); the opened
+   clause's quote carries the evidence tint; every unchecked clause row shows "Not checked" ── */
+.nt-slot { height: 40px !important; border-radius: 8px !important; box-shadow: inset 0 0 0 3px var(--muted), inset 0 5px 0 3px color-mix(in oklab, var(--muted) 30%, transparent) !important; }
+.nowtrack { height: 72px !important; }
+@media (max-width: 600px) { .nt-slot { height: 30px !important; border-radius: 6px !important; box-shadow: inset 0 0 0 2.5px var(--muted) !important; } .nowtrack { height: 56px !important; } }
+.strip-groups li { gap: 0 !important; }
+.strip-groups { gap: 2px 14px !important; }
+.cl-body .quote q { background: var(--recorded-soft) !important; }
+.cl-body .quote q { background: color-mix(in oklab, var(--brand) 12%, var(--surface)) !important; }
+@media (max-width: 600px) { .nt-slot { height: 22px !important; border-radius: 5px !important; } .nowtrack { height: 52px !important; } }

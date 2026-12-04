@@ -218,7 +218,6 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
               .filter(([, v]) => v > 0)
               .map(([k, v, w]) => (
                 <li key={k} aria-hidden="true">
-                  <HeroLock state={k} past={!live} size={24} />
                   <span className="sg-w"><b>{v}</b> {w}</span>
                 </li>
               ))}

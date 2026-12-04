@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T05:48:15+09:00",
+  "updated": "2026-12-05T05:59:31+09:00",
   "status": "in_progress",
   "headline": {
     "en": "ClauseGuard works locally; the UI loop is at iteration 60 (latest 3.73 lower-of-two, best 3.91; only aesthetic impact is below 4). A real 5-person recognition test is the remaining way to reach world-class and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
@@ -2231,7 +2231,7 @@
         "status": 200,
         "words_first": 56,
         "words_total": 164,
-        "pictures_first": 16,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2368,7 +2368,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 56,
-        "words_total": 106,
+        "words_total": 112,
         "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
@@ -2415,7 +2415,7 @@
         "status": 200,
         "words_first": 56,
         "words_total": 164,
-        "pictures_first": 16,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2551,9 +2551,9 @@
         "file": "injection-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 60,
-        "words_total": 106,
-        "pictures_first": 12,
+        "words_first": 56,
+        "words_total": 112,
+        "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2599,7 +2599,7 @@
         "status": 200,
         "words_first": 119,
         "words_total": 181,
-        "pictures_first": 24,
+        "pictures_first": 21,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2735,9 +2735,9 @@
         "file": "injection-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 116,
-        "words_total": 205,
-        "pictures_first": 12,
+        "words_first": 122,
+        "words_total": 211,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2783,7 +2783,7 @@
         "status": 200,
         "words_first": 56,
         "words_total": 164,
-        "pictures_first": 16,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2920,7 +2920,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 56,
-        "words_total": 106,
+        "words_total": 112,
         "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
@@ -2967,7 +2967,7 @@
         "status": 200,
         "words_first": 56,
         "words_total": 164,
-        "pictures_first": 16,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -3103,9 +3103,9 @@
         "file": "injection-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 60,
-        "words_total": 106,
-        "pictures_first": 12,
+        "words_first": 56,
+        "words_total": 112,
+        "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -3151,7 +3151,7 @@
         "status": 200,
         "words_first": 119,
         "words_total": 181,
-        "pictures_first": 24,
+        "pictures_first": 21,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3287,9 +3287,9 @@
         "file": "injection-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 116,
-        "words_total": 205,
-        "pictures_first": 12,
+        "words_first": 122,
+        "words_total": 211,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3327,7 +3327,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T05:48:15+09:00",
-    "commit": "eb6682e"
+    "captured": "2026-12-05T05:59:31+09:00",
+    "commit": "08f6a27"
   }
 }
