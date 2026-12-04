@@ -180,6 +180,14 @@ test("phone width: no horizontal scroll and each quote sits under its clause", a
       await page.goto(u);
       const wide = await page.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5).length);
       expect(wide, `${u} at ${w}px`).toBe(0);
+      // WCAG 2.5.8: non-inline controls are at least 24 px in both directions (skip link excepted while hidden).
+      const small = await page.evaluate(() =>
+        [...document.querySelectorAll("a, button, summary, select, input, textarea")].filter((e) => {
+          const r = e.getBoundingClientRect();
+          return r.width > 0 && !e.classList.contains("sr-only") && getComputedStyle(e).display !== "inline" && (r.height < 24 || r.width < 24);
+        }).length,
+      );
+      expect(small, `${u} at ${w}px: controls under 24 px`).toBe(0);
     }
   }
 });

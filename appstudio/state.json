@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-04T21:40:00+09:00",
+  "updated": "2026-12-04T21:23:24+09:00",
   "status": "awaiting_review",
   "headline": {
     "en": "UI loop resumed: 6 more critique rounds, honest Recorded/Stale/Inferred states, mean 2.67 → 3.11 then a plateau (AI critics, no user test). Hedera run still waits for test HBAR (funder balance 0).",
@@ -1720,7 +1720,7 @@
         }
       }
     ],
-    "captured": "2026-12-04T21:16:07+09:00",
-    "commit": "1d19eb1"
+    "captured": "2026-12-04T21:23:24+09:00",
+    "commit": "d4e5a19"
   }
 }

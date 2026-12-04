@@ -40,7 +40,7 @@ export default function CheckPage() {
   const d = res?.decision;
   return (
     <div className="stack" style={{ padding: "22px 0 30px" }}>
-      <a href="/" className="small">
+      <a href="/" className="small backlink">
         ← All scenarios
       </a>
       <h1>Check your own text</h1>

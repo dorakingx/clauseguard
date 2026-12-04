@@ -180,3 +180,15 @@ below, not re-scored).
 Options for the human: (a) ship the UI as is and move to the Hedera run / Verify; (b) a 5-person real-user test
 (needs approval: recruiting is an external action); (c) a further structural redesign (e.g. bottom-sheet evidence,
 verdict-first home grid) in the Verify phase.
+
+## Lessons check from CashRun (2026-12-04, shared by the CashRun session)
+
+Checked ClauseGuard against the CashRun UI lessons. Already in place: one state vocabulary with E2E guards
+(Recorded / Stale / Inferred), unknown never in pass colour, data mode always labelled, 320/390 px reflow test,
+two critics + lower score + plateau rule, AI-only scores labelled. Measured now:
+- Status-colour contrast from the CSS tokens: all pass in light and dark (lowest text pair 4.7:1; graphics ≥ 3:1).
+- Targets: history date buttons and the check page's back link were 22 px tall, and the skip link stayed invisible
+  on focus → fixed (32 px / 44 px; skip link visible on focus) and guarded by an E2E check (no non-inline control
+  under 24 px at 320 / 390 px).
+Not applicable: CashRun's default TTS narration — this hackathon's official rules forbid TTS / AI voice
+(`docs/official-rules.md`). Open: loading skeletons with result geometry (no loading states yet; Verify phase).

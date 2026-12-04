@@ -63,6 +63,9 @@ code, .mono { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhe
 button { font: inherit; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+a.sr-only:focus { width: auto; height: auto; clip: auto; z-index: 20; top: 8px; left: 8px; padding: 10px 14px; background: var(--surface); border: 2px solid var(--blue); border-radius: 8px; }
+.history .linkbtn { min-height: 32px; }
+.backlink { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; }
 
 /* header */
 .topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
