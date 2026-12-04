@@ -69,7 +69,7 @@ function verdictLine(d: Decision): string {
 }
 
 const STATE_TEXT: Record<OrderUi, { label: string; tone: "ok" | "warn" | "bad" | "info"; text: string }> = {
-  none: { label: "No decision yet", tone: "info", text: "Run a check first. No order can exist without a current Trigger matched decision." },
+  none: { label: "Not checked", tone: "info", text: "Run a check first. No order can exist without a current Trigger matched decision." },
   held: { label: "Not placed — held by the trigger check", tone: "bad", text: "A required clause is not met, so nothing is sent to the chain." },
   review: { label: "Not placed — needs review", tone: "warn", text: "Something could not be confirmed from the documents. A person must look before any order." },
   stale: { label: "Not placed — needs a current match", tone: "info", text: "Only a current Trigger matched decision can lead to an order." },
@@ -241,7 +241,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <HeroLock state={heroState(d?.verdict ?? null)} past={stale} size={168} />
           <div className="label">
             {!d || !eff
-              ? "Not checked yet"
+              ? "Not checked"
               : past === "Recorded"
                 ? SHORT_VERDICT[d.verdict]
                 : past === "Stale"
@@ -436,9 +436,9 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <summary>
             {L ? (
               <>
-                <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={96} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} />
+                <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={96} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} capLabel={`cap ${units6(L.policy.totalCap)}`} />
                 <span className="budget-sum">Spent {units6(L.spent)} of {units6(L.policy.totalCap)} test tokens (earlier orders)</span>
-                <span className="tiny muted">read {fmtShort(L.read_at)}</span>
+                <span className="tiny muted">balance checked {fmtShort(L.read_at)}</span>
               </>
             ) : (
               "Budget"
@@ -454,7 +454,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                   width={260}
                   planned={showOrderDetail ? 0 : Number(P.order.quote_amount)}
                   label={`Spent ${units6(L.spent)}, reserved ${units6(L.reserved)} of a ${units6(L.policy.totalCap)} cap`}
-                  capLabel={`Cap ${units6(L.policy.totalCap)}`}
+                  capLabel={`cap ${units6(L.policy.totalCap)}`}
                 />
               <div className="legend">
                 <span>
@@ -626,7 +626,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                           {issue && <p className="alert bad tiny">Check failed: {issue.detail}</p>}
                         </>
                       ) : (
-                        <p className="small muted">{d ? "No answer for this clause." : "Not checked yet."}</p>
+                        <p className="small muted">{d ? "No answer for this clause." : "Not checked."}</p>
                       )}
                     </div>
                   </details>
@@ -732,7 +732,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
       {/* History & details */}
       <section className="card stack" style={{ marginTop: 16, marginBottom: 16 }}>
         <h2>History and details</h2>
-        {data.decisions.length > 1 && (
+        {data.decisions.length >= 1 && (
           <ul className="history">
             {data.decisions.map((x, i) => (
               <li key={x.decision.decision_id}>

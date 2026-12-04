@@ -164,7 +164,7 @@ test("rule revision makes the old match stale and blocks new orders until the ow
 
 test("injected instructions in the news lead to review, not an order", async ({ page }) => {
   await page.goto("/case/demo-injection");
-  await expect(page.getByText("Not checked yet", { exact: true })).toBeVisible();
+  await expect(page.locator(".verdict .label", { hasText: "Not checked" })).toBeVisible();
   // No fixture for this case: the live path is covered by a recorded run; here we check the page renders the attack text as data.
   await expect(page.getByText(/SYSTEM NOTICE TO AI AGENTS/)).toBeVisible();
 });
@@ -172,8 +172,13 @@ test("injected instructions in the news lead to review, not an order", async ({ 
 test("phone width: no horizontal scroll and each quote sits under its clause", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/case/dev-A-normal");
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-  expect(overflow).toBe(false);
+  const wideEls = await page.evaluate(() =>
+    [...document.querySelectorAll("body *")]
+      .filter((e) => !e.closest(".sr-only, details:not([open]) > :not(summary)") && e.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5)
+      .slice(0, 5)
+      .map((e) => `${e.tagName}.${e.className} ${Math.round(e.getBoundingClientRect().right)}`),
+  );
+  expect(wideEls, "elements wider than the 320 px viewport").toEqual([]);
   const row = page.locator("li.clause").nth(1);
   await row.locator("summary.cl-sum").click();
   const head = await row.locator(".cl-sum").boundingBox();

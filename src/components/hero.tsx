@@ -4,6 +4,7 @@
  * colour only on a CURRENT verdict — history is greyscale with a clock badge (docs/ui-visual-language.md).
  */
 import type { ClauseStatus, Verdict } from "@/lib/core/types";
+import { StatusIcon } from "./ui";
 
 export type HeroState = "pass" | "hold" | "review" | "none";
 
@@ -94,7 +95,7 @@ export function SegBar({ clauses, inferred = [], past = false, width = 240 }: { 
       <span className="sb-labels">
         {segs.map((s) => (
           <span key={s.k} className={`sb-l sb-l-${s.k}`}>
-            <i aria-hidden="true" />
+            <StatusIcon kind={s.k === "met" ? "satisfied" : s.k === "inf" ? "inferred" : s.k === "unk" ? "unknown" : "not_satisfied"} size={16} past={past} />
             {s.label}
           </span>
         ))}
@@ -122,5 +123,24 @@ export function HeroShield({ size = 176 }: { size?: number }) {
         <path d="M70 130 h38" />
       </g>
     </svg>
+  );
+}
+
+/** Home hero: the verdict vocabulary itself — three padlocks, each with its word. */
+export function HeroTrio() {
+  const items: { state: HeroState; word: string }[] = [
+    { state: "pass", word: "Matched" },
+    { state: "hold", word: "Held" },
+    { state: "review", word: "Needs review" },
+  ];
+  return (
+    <ul className="trio" aria-label="The three answers">
+      {items.map((it) => (
+        <li key={it.state} className={`trio-${it.state}`}>
+          <HeroLock state={it.state} size={104} />
+          <b>{it.word}</b>
+        </li>
+      ))}
+    </ul>
   );
 }

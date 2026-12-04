@@ -134,7 +134,7 @@ export function NotCheckedChip() {
   return (
     <span className="chip stale">
       <StatusIcon kind="none" size={16} />
-      Not checked yet
+      Not checked
     </span>
   );
 }

@@ -432,3 +432,26 @@ evidence quoted from the market rule (C5 on the held case); recorded "inferred" 
 | Order reason differed between recorded cases | Tag "Not placed" for every non-live decision |
 | Held case looked like C5 had no evidence | News panel notes "C5 quoted from the market rule: open rule" |
 | History chip icon unreadable | Plain clock |
+
+| Iteration 17 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 2 | 3 | 3.18 |
+| Critic B | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 2 | 3 | 3.09 |
+| Lower of two | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 2 | 3 | **3.09** |
+
+Regression from 3.18: the legend drew "inferred", "can't tell" and "not checked" all as a hollow ○ — one icon,
+three meanings (caps Q10 at 2). Lesson: every legend swatch must be the state's own glyph.
+
+## Iteration 18 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| ○ meant three things in the legend | Legend entries use the chips' own glyphs (✓ / ≈ / ? / ×); hollow ring only for "Not checked" |
+| Three names for the unchecked state | "Not checked" everywhere |
+| Evidence underline read as links; boxed C-tags jumped the line height | Dotted annotation underline in the state colour; clause numbers as plain superscripts |
+| Two different column splits on desktop | One 7/5 split for the answer band and the details; evidence panel capped at 440 px with its own scroll |
+| Home hero carried no answer (brand shield) | Hero shows the vocabulary itself: three padlocks — Matched ✓ / Held ✕ / Needs review ? — each labelled; one "not proof" line under it |
+| Budget tick unlabelled; "read …" unclear | "cap 120" on the bar; "balance checked …" |
+| History rows missing on held / review | History shown for every decided case |
+| "Your text" used the broadcast icon | Document icon |
+| Desktop grid leaked to phones (found by the stronger E2E) | Two-column rules scoped to ≥ 901 px; the phone test now names any element wider than the viewport |

@@ -3,7 +3,7 @@ import { loadCase } from "@/lib/sources/cases";
 import { caseSummaries, currentEffective } from "@/lib/service";
 import { ClauseStrip, NotCheckedChip, SHORT_VERDICT, inferredClauses, storyHeadline } from "@/components/ui";
 import { Icon, type IconName } from "@/components/icons";
-import { HeroLock, HeroShield, SegBar, heroState } from "@/components/hero";
+import { HeroLock, HeroTrio, SegBar, heroState } from "@/components/hero";
 import { screenForInjection } from "@/lib/core/aggregate";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +31,7 @@ export default function Home() {
   return (
     <>
       <section className="hero home-hero">
-        <HeroShield size={176} />
+        <HeroTrio />
         <div className="hh-text">
           <h1>Check the clause. Guard the order.</h1>
           <ol className="howflow" aria-label="How it works">
@@ -45,6 +45,9 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          <p className="small muted">
+            <Icon name="info" size={14} /> Reads saved text only: not proof the news is true
+          </p>
         </div>
       </section>
 
@@ -53,7 +56,7 @@ export default function Home() {
           <div className="section-title">
             <h2>{GROUPS[g] ?? g}</h2>
             <span className="small muted">
-              <Icon name="trigger" size={14} /> {[...new Set(rows.filter((r) => r.s.manifest.group === g).map((r) => r.c.policy.title))].join(" / ")} · <Icon name="info" size={14} /> not proof the news is true
+              <Icon name="trigger" size={14} /> {[...new Set(rows.filter((r) => r.s.manifest.group === g).map((r) => r.c.policy.title))].join(" / ")}
             </span>
           </div>
           <div className={`cases${rows.filter((r) => r.s.manifest.group === g).length === 1 ? " single" : ""}`}>

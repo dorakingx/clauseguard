@@ -604,3 +604,40 @@ h3 { font-size: 16px; }
 .segbar.past .sb-l-inf i { box-shadow: inset 0 0 0 2px var(--recorded); }
 .rule-note { margin-bottom: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 @media (min-width: 901px) { .verdict.hero > .inject-note { grid-column: 2; } }
+
+/* ===================== iteration 18 ===================== */
+/* legend uses the chips' own glyphs */
+.sb-l { display: inline-flex; align-items: center; gap: 5px; }
+.sb-l i { display: none; }
+/* evidence: annotation look (dotted underline), plain superscript numbers */
+.doc mark.m-past, .doc mark.m-ok, .doc mark.m-bad, .doc mark.m-unk { box-shadow: none; text-decoration-line: underline; text-decoration-style: dotted; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.doc mark.m-past { text-decoration-color: var(--step-idle); } .doc mark.m-ok { text-decoration-color: var(--pass); } .doc mark.m-bad { text-decoration-color: var(--held); } .doc mark.m-unk { text-decoration-color: var(--review); }
+.doc mark sup { box-shadow: none; background: none; padding: 0 0 0 2px; font-size: 12px; font-weight: 700; color: var(--muted); vertical-align: super; line-height: 0; }
+/* one shared column split for both rows; evidence panel never taller than the screen */
+@media (min-width: 901px) { .casegrid > .herorow, .casegrid > .grid2 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+@media (min-width: 901px) { .doc { max-height: 440px; } }
+/* recorded hero: no meaningless stripe */
+.verdict.hero.stale, .verdict.hero.none { box-shadow: var(--shadow); }
+.chip.stale.plain, .chip.stale { width: fit-content; }
+/* home hero: the three answers */
+.home-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 20px; }
+.home-hero h1 { margin: 0 auto; max-width: 18ch; }
+.hh-text { justify-items: center; }
+.trio { list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; justify-content: center; }
+.trio li { display: grid; justify-items: center; gap: 6px; }
+.trio b { font-size: 16px; }
+.trio-pass b { color: var(--pass); } .trio-hold b { color: var(--held); } .trio-review b { color: var(--review); }
+.trio .herolock { width: 104px; }
+@media (max-width: 640px) { .trio { gap: 10px; } .trio .herolock { width: 84px; } }
+.pricebar { width: auto; flex: 0 1 180px; min-width: 80px; }
+.pv-price .pricebar { flex-basis: 110px; }
+.swap { grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); }
+.amount { min-width: 0; }
+.amount .v { overflow-wrap: anywhere; }
+.amount .tiny { overflow-wrap: anywhere; }
+details.fold > summary { flex-wrap: wrap; }
+.budget-sum { min-width: 0; overflow-wrap: anywhere; }
+.budgetrow { min-width: 0; }
+.budgetrow .bbar { max-width: 100%; flex: 1 1 200px; }
+.order, .order > *, .herorow > section, .budget, .budget > summary { min-width: 0; max-width: 100%; }
+.order { grid-template-columns: minmax(0, 1fr); }
