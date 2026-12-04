@@ -534,3 +534,25 @@ Both: the replay order card still said "expires in 60 min" in present tense (hon
 | **Honesty:** empty history on the unchecked case | "No recorded decision yet." |
 | Headlines cut mid-word; four-dot ellipsis; orphan words | Full headlines on home; trailing period trimmed; "not proof the news is true" kept on one line |
 | Budget bar 95 px in a 340 px card | Bar grows with the summary row; "Budget 50 / 120 cgUSD-T used" |
+
+| Iteration 22 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.27 |
+| Critic B | 4 | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.36 |
+| Lower of two | 3 | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | **3.27** |
+
+Flat for three rounds at ≈ 3.27. Both critics: Q6 / Q7 cannot be judged from still screens (no interaction, focus or
+320 px evidence); type sizes still counted at ~6.
+
+## Iteration 23 — 2026-12-05 (structural: evidence for Q6/Q7, enforced type scale, one focal mass)
+
+- Capture now also shoots **320 px**, an **opened clause** (click) and **keyboard focus** (Tab ×4), and records the
+  **distinct type sizes** of visible text per screen. Result after the fixes: every screen uses exactly three sizes
+  (34 or 28 / 16 / 14).
+- Desktop case page: the verdict is one full-width hero; the order sits under it as a short card.
+- History padlocks draw a **dashed shackle** (neither open nor shut) so a recorded match never reads as "unlocked".
+- Home summary leads with "**0** can place orders now" (closed padlock); the bar tiles carry padlock shapes and the only
+  counts; words under the bar without numbers.
+- Budget shown only where an order is or was possible ("Budget used by earlier test orders: 50 / 120 cgUSD-T").
+- Unchecked case: order tag "No order"; one injection warning in the hero plus the screened block (banner removed).
+- Stage pictogram: a three-step progress line. Phone: hero full width, chevron spacing, chips wrap.

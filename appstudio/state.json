@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T00:01:39+09:00",
+  "updated": "2026-12-05T00:10:49+09:00",
   "status": "in_progress",
   "headline": {
     "en": "UI loop stopped at the human's request after 18 rounds (AI score 3.18 / 5; no real-user test). Remaining Build item: the Hedera testnet run, which waits for test HBAR at the funder (still 0).",
@@ -1200,6 +1200,7 @@
       "url": "http://127.0.0.1:3210",
       "start": "sh scripts/serve.sh (local server, test data)",
       "widths": [
+        320,
         390,
         1440
       ],
@@ -1254,6 +1255,32 @@
           "caption": {
             "en": "Can't-tell and inferred clauses",
             "ja": "判断できない・推測のみの条項"
+          }
+        },
+        {
+          "id": "case-open",
+          "path": "/case/dev-A-mismatch",
+          "click": "#clause-C2 summary.cl-sum",
+          "label": {
+            "en": "Case: a clause opened",
+            "ja": "ケース：条項を開いた状態"
+          },
+          "caption": {
+            "en": "Quote and reason after one tap",
+            "ja": "1タップで引用と理由"
+          }
+        },
+        {
+          "id": "case-focus",
+          "path": "/case/dev-A-mismatch",
+          "tab": 4,
+          "label": {
+            "en": "Case: keyboard focus",
+            "ja": "ケース：キーボードフォーカス"
+          },
+          "caption": {
+            "en": "Visible focus ring after Tab",
+            "ja": "Tab後のフォーカス表示"
           }
         },
         {
@@ -1600,15 +1627,188 @@
     "shots": [
       {
         "id": "home",
+        "width": 320,
+        "scheme": "light",
+        "file": "home-320-light.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 67,
+        "words_total": 261,
+        "pictures_first": 11,
+        "small_targets": 0,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Home: scenarios",
+          "ja": "ホーム：シナリオ一覧"
+        }
+      },
+      {
+        "id": "case-match",
+        "width": 320,
+        "scheme": "light",
+        "file": "case-match-320-light.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 50,
+        "words_total": 195,
+        "pictures_first": 16,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: trigger matched",
+          "ja": "ケース：トリガー一致"
+        }
+      },
+      {
+        "id": "case-held",
+        "width": 320,
+        "scheme": "light",
+        "file": "case-held-320-light.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 52,
+        "words_total": 165,
+        "pictures_first": 19,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: held (mismatch)",
+          "ja": "ケース：保留（不一致）"
+        }
+      },
+      {
+        "id": "case-review",
+        "width": 320,
+        "scheme": "light",
+        "file": "case-review-320-light.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 51,
+        "words_total": 169,
+        "pictures_first": 18,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: needs review",
+          "ja": "ケース：要確認"
+        }
+      },
+      {
+        "id": "case-open",
+        "width": 320,
+        "scheme": "light",
+        "file": "case-open-320-light.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 55,
+        "words_total": 204,
+        "pictures_first": 17,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: a clause opened",
+          "ja": "ケース：条項を開いた状態"
+        }
+      },
+      {
+        "id": "case-focus",
+        "width": 320,
+        "scheme": "light",
+        "file": "case-focus-320-light.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 52,
+        "words_total": 165,
+        "pictures_first": 19,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: keyboard focus",
+          "ja": "ケース：キーボードフォーカス"
+        }
+      },
+      {
+        "id": "injection",
+        "width": 320,
+        "scheme": "light",
+        "file": "injection-320-light.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 45,
+        "words_total": 151,
+        "pictures_first": 13,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: news that tries to instruct the agent",
+          "ja": "ケース：エージェントへ指示しようとするニュース"
+        }
+      },
+      {
+        "id": "check",
+        "width": 320,
+        "scheme": "light",
+        "file": "check-320-light.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 89,
+        "words_total": 89,
+        "pictures_first": 10,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Check your own text",
+          "ja": "自分の文章を判定"
+        }
+      },
+      {
+        "id": "home",
         "width": 390,
         "scheme": "light",
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 80,
-        "words_total": 265,
-        "pictures_first": 16,
+        "words_first": 71,
+        "words_total": 261,
+        "pictures_first": 13,
         "small_targets": 0,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
         "label": {
           "en": "Home: scenarios",
           "ja": "ホーム：シナリオ一覧"
@@ -1622,9 +1822,14 @@
         "overflow": false,
         "status": 200,
         "words_first": 55,
-        "words_total": 191,
+        "words_total": 195,
         "pictures_first": 18,
         "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: trigger matched",
           "ja": "ケース：トリガー一致"
@@ -1638,9 +1843,14 @@
         "overflow": false,
         "status": 200,
         "words_first": 54,
-        "words_total": 177,
+        "words_total": 165,
         "pictures_first": 19,
         "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: held (mismatch)",
           "ja": "ケース：保留（不一致）"
@@ -1654,12 +1864,59 @@
         "overflow": false,
         "status": 200,
         "words_first": 59,
-        "words_total": 181,
+        "words_total": 169,
         "pictures_first": 20,
         "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: needs review",
           "ja": "ケース：要確認"
+        }
+      },
+      {
+        "id": "case-open",
+        "width": 390,
+        "scheme": "light",
+        "file": "case-open-390-light.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 57,
+        "words_total": 204,
+        "pictures_first": 18,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: a clause opened",
+          "ja": "ケース：条項を開いた状態"
+        }
+      },
+      {
+        "id": "case-focus",
+        "width": 390,
+        "scheme": "light",
+        "file": "case-focus-390-light.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 54,
+        "words_total": 165,
+        "pictures_first": 19,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: keyboard focus",
+          "ja": "ケース：キーボードフォーカス"
         }
       },
       {
@@ -1670,9 +1927,14 @@
         "overflow": false,
         "status": 200,
         "words_first": 47,
-        "words_total": 163,
+        "words_total": 151,
         "pictures_first": 14,
         "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: news that tries to instruct the agent",
           "ja": "ケース：エージェントへ指示しようとするニュース"
@@ -1689,6 +1951,11 @@
         "words_total": 89,
         "pictures_first": 10,
         "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
         "label": {
           "en": "Check your own text",
           "ja": "自分の文章を判定"
@@ -1701,10 +1968,15 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 167,
-        "words_total": 265,
-        "pictures_first": 28,
+        "words_first": 116,
+        "words_total": 261,
+        "pictures_first": 24,
         "small_targets": 0,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
         "label": {
           "en": "Home: scenarios",
           "ja": "ホーム：シナリオ一覧"
@@ -1717,10 +1989,15 @@
         "file": "case-match-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 226,
-        "words_total": 333,
-        "pictures_first": 23,
+        "words_first": 156,
+        "words_total": 337,
+        "pictures_first": 21,
         "small_targets": 0,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: trigger matched",
           "ja": "ケース：トリガー一致"
@@ -1733,10 +2010,15 @@
         "file": "case-held-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 239,
-        "words_total": 317,
+        "words_first": 162,
+        "words_total": 305,
         "pictures_first": 26,
         "small_targets": 1,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: held (mismatch)",
           "ja": "ケース：保留（不一致）"
@@ -1749,13 +2031,60 @@
         "file": "case-review-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 209,
-        "words_total": 286,
+        "words_first": 186,
+        "words_total": 274,
         "pictures_first": 26,
         "small_targets": 0,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: needs review",
           "ja": "ケース：要確認"
+        }
+      },
+      {
+        "id": "case-open",
+        "width": 1440,
+        "scheme": "light",
+        "file": "case-open-1440-light.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 189,
+        "words_total": 344,
+        "pictures_first": 22,
+        "small_targets": 1,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: a clause opened",
+          "ja": "ケース：条項を開いた状態"
+        }
+      },
+      {
+        "id": "case-focus",
+        "width": 1440,
+        "scheme": "light",
+        "file": "case-focus-1440-light.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 162,
+        "words_total": 305,
+        "pictures_first": 26,
+        "small_targets": 1,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: keyboard focus",
+          "ja": "ケース：キーボードフォーカス"
         }
       },
       {
@@ -1765,10 +2094,15 @@
         "file": "injection-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 180,
-        "words_total": 265,
-        "pictures_first": 17,
+        "words_first": 140,
+        "words_total": 240,
+        "pictures_first": 16,
         "small_targets": 0,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: news that tries to instruct the agent",
           "ja": "ケース：エージェントへ指示しようとするニュース"
@@ -1785,6 +2119,179 @@
         "words_total": 89,
         "pictures_first": 10,
         "small_targets": 0,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Check your own text",
+          "ja": "自分の文章を判定"
+        }
+      },
+      {
+        "id": "home",
+        "width": 320,
+        "scheme": "dark",
+        "file": "home-320-dark.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 67,
+        "words_total": 261,
+        "pictures_first": 11,
+        "small_targets": 0,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Home: scenarios",
+          "ja": "ホーム：シナリオ一覧"
+        }
+      },
+      {
+        "id": "case-match",
+        "width": 320,
+        "scheme": "dark",
+        "file": "case-match-320-dark.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 50,
+        "words_total": 195,
+        "pictures_first": 16,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: trigger matched",
+          "ja": "ケース：トリガー一致"
+        }
+      },
+      {
+        "id": "case-held",
+        "width": 320,
+        "scheme": "dark",
+        "file": "case-held-320-dark.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 52,
+        "words_total": 165,
+        "pictures_first": 19,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: held (mismatch)",
+          "ja": "ケース：保留（不一致）"
+        }
+      },
+      {
+        "id": "case-review",
+        "width": 320,
+        "scheme": "dark",
+        "file": "case-review-320-dark.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 51,
+        "words_total": 169,
+        "pictures_first": 18,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: needs review",
+          "ja": "ケース：要確認"
+        }
+      },
+      {
+        "id": "case-open",
+        "width": 320,
+        "scheme": "dark",
+        "file": "case-open-320-dark.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 55,
+        "words_total": 204,
+        "pictures_first": 17,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: a clause opened",
+          "ja": "ケース：条項を開いた状態"
+        }
+      },
+      {
+        "id": "case-focus",
+        "width": 320,
+        "scheme": "dark",
+        "file": "case-focus-320-dark.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 52,
+        "words_total": 165,
+        "pictures_first": 19,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: keyboard focus",
+          "ja": "ケース：キーボードフォーカス"
+        }
+      },
+      {
+        "id": "injection",
+        "width": 320,
+        "scheme": "dark",
+        "file": "injection-320-dark.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 45,
+        "words_total": 151,
+        "pictures_first": 13,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: news that tries to instruct the agent",
+          "ja": "ケース：エージェントへ指示しようとするニュース"
+        }
+      },
+      {
+        "id": "check",
+        "width": 320,
+        "scheme": "dark",
+        "file": "check-320-dark.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 89,
+        "words_total": 89,
+        "pictures_first": 10,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
         "label": {
           "en": "Check your own text",
           "ja": "自分の文章を判定"
@@ -1797,10 +2304,15 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 80,
-        "words_total": 265,
-        "pictures_first": 16,
+        "words_first": 71,
+        "words_total": 261,
+        "pictures_first": 13,
         "small_targets": 0,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
         "label": {
           "en": "Home: scenarios",
           "ja": "ホーム：シナリオ一覧"
@@ -1814,9 +2326,14 @@
         "overflow": false,
         "status": 200,
         "words_first": 55,
-        "words_total": 191,
+        "words_total": 195,
         "pictures_first": 18,
         "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: trigger matched",
           "ja": "ケース：トリガー一致"
@@ -1830,9 +2347,14 @@
         "overflow": false,
         "status": 200,
         "words_first": 54,
-        "words_total": 177,
+        "words_total": 165,
         "pictures_first": 19,
         "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: held (mismatch)",
           "ja": "ケース：保留（不一致）"
@@ -1846,12 +2368,59 @@
         "overflow": false,
         "status": 200,
         "words_first": 59,
-        "words_total": 181,
+        "words_total": 169,
         "pictures_first": 20,
         "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: needs review",
           "ja": "ケース：要確認"
+        }
+      },
+      {
+        "id": "case-open",
+        "width": 390,
+        "scheme": "dark",
+        "file": "case-open-390-dark.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 57,
+        "words_total": 204,
+        "pictures_first": 18,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: a clause opened",
+          "ja": "ケース：条項を開いた状態"
+        }
+      },
+      {
+        "id": "case-focus",
+        "width": 390,
+        "scheme": "dark",
+        "file": "case-focus-390-dark.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 54,
+        "words_total": 165,
+        "pictures_first": 19,
+        "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: keyboard focus",
+          "ja": "ケース：キーボードフォーカス"
         }
       },
       {
@@ -1862,9 +2431,14 @@
         "overflow": false,
         "status": 200,
         "words_first": 47,
-        "words_total": 163,
+        "words_total": 151,
         "pictures_first": 14,
         "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: news that tries to instruct the agent",
           "ja": "ケース：エージェントへ指示しようとするニュース"
@@ -1881,6 +2455,11 @@
         "words_total": 89,
         "pictures_first": 10,
         "small_targets": 0,
+        "type_sizes": [
+          28,
+          16,
+          14
+        ],
         "label": {
           "en": "Check your own text",
           "ja": "自分の文章を判定"
@@ -1893,10 +2472,15 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 167,
-        "words_total": 265,
-        "pictures_first": 28,
+        "words_first": 116,
+        "words_total": 261,
+        "pictures_first": 24,
         "small_targets": 0,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
         "label": {
           "en": "Home: scenarios",
           "ja": "ホーム：シナリオ一覧"
@@ -1909,10 +2493,15 @@
         "file": "case-match-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 226,
-        "words_total": 333,
-        "pictures_first": 23,
+        "words_first": 156,
+        "words_total": 337,
+        "pictures_first": 21,
         "small_targets": 0,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: trigger matched",
           "ja": "ケース：トリガー一致"
@@ -1925,10 +2514,15 @@
         "file": "case-held-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 239,
-        "words_total": 317,
+        "words_first": 162,
+        "words_total": 305,
         "pictures_first": 26,
         "small_targets": 1,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: held (mismatch)",
           "ja": "ケース：保留（不一致）"
@@ -1941,13 +2535,60 @@
         "file": "case-review-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 209,
-        "words_total": 286,
+        "words_first": 186,
+        "words_total": 274,
         "pictures_first": 26,
         "small_targets": 0,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: needs review",
           "ja": "ケース：要確認"
+        }
+      },
+      {
+        "id": "case-open",
+        "width": 1440,
+        "scheme": "dark",
+        "file": "case-open-1440-dark.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 189,
+        "words_total": 344,
+        "pictures_first": 22,
+        "small_targets": 1,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: a clause opened",
+          "ja": "ケース：条項を開いた状態"
+        }
+      },
+      {
+        "id": "case-focus",
+        "width": 1440,
+        "scheme": "dark",
+        "file": "case-focus-1440-dark.png",
+        "overflow": false,
+        "status": 200,
+        "words_first": 162,
+        "words_total": 305,
+        "pictures_first": 26,
+        "small_targets": 1,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
+        "label": {
+          "en": "Case: keyboard focus",
+          "ja": "ケース：キーボードフォーカス"
         }
       },
       {
@@ -1957,10 +2598,15 @@
         "file": "injection-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 180,
-        "words_total": 265,
-        "pictures_first": 17,
+        "words_first": 140,
+        "words_total": 240,
+        "pictures_first": 16,
         "small_targets": 0,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
         "label": {
           "en": "Case: news that tries to instruct the agent",
           "ja": "ケース：エージェントへ指示しようとするニュース"
@@ -1977,13 +2623,18 @@
         "words_total": 89,
         "pictures_first": 10,
         "small_targets": 0,
+        "type_sizes": [
+          34,
+          16,
+          14
+        ],
         "label": {
           "en": "Check your own text",
           "ja": "自分の文章を判定"
         }
       }
     ],
-    "captured": "2026-12-05T00:01:39+09:00",
-    "commit": "1a815c0"
+    "captured": "2026-12-05T00:10:49+09:00",
+    "commit": "646e1d7"
   }
 }

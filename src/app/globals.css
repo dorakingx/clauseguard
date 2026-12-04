@@ -742,3 +742,34 @@ details.fold > summary { flex-wrap: wrap; }
   .casegrid .viewer { order: 4; }
 }
 @media (max-width: 900px) { .casegrid section, .casegrid .row, .casegrid h2 { min-width: 0; max-width: 100%; } .casegrid h2 { overflow-wrap: anywhere; } }
+
+/* ===================== iteration 23 ===================== */
+/* exactly three type sizes outside the display numbers: 34 (28 phone) / 16 / 14 */
+.cl-body .cl-title, .gatecard p:first-child, .orderline > summary, .ol-main { font-size: 16px; }
+.inject-tag, .tag, .eyebrow, .doc mark sup, .sum-legend, .stamp { font-size: 14px; }
+.sum-legend b, .sum-bar > span b { font-size: 16px; }
+/* one focal mass on desktop: hero full width, order line under it */
+@media (min-width: 901px) { .casegrid > .herorow { grid-template-columns: minmax(0, 1fr); } }
+.herorow { align-items: start; }
+.verdict-sec, .verdict.hero { width: 100%; }
+.order { align-self: start; }
+/* phone craft */
+.docs-toggle { gap: 12px; }
+.docs-toggle::after { margin-left: auto; flex: none; }
+.history .chip { white-space: normal; }
+/* home summary */
+.sum-lead { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 16px; }
+.sum-lead b { font-family: var(--display); font-size: 34px; font-weight: 700; margin-right: 4px; vertical-align: -4px; }
+.sum-bar { height: 56px; }
+.sum-bar > span { display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--recorded-soft) !important; box-shadow: inset 0 0 0 1.5px var(--step-idle) !important; }
+.sum-bar > span b { background: none; box-shadow: none; padding: 0; min-width: 0; height: auto; }
+.sum-bar .herolock { width: 28px; }
+.sum-none { border: 0 !important; outline: 2px dashed var(--step-idle); outline-offset: -2px; }
+.sum-legend { display: flex; flex-wrap: nowrap; gap: 4px; width: 100%; justify-content: stretch; color: var(--muted); }
+.sum-legend li { text-align: center; min-width: 0; overflow-wrap: anywhere; }
+.sum-bar > span { min-width: 64px; }
+@media (max-width: 640px) {
+  .sum-legend { flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
+  .sum-legend li { flex-basis: auto !important; overflow-wrap: normal; white-space: nowrap; }
+  .sum-bar .herolock { display: none; }
+}

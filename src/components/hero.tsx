@@ -33,7 +33,8 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
           stroke={state === "none" ? "var(--recorded)" : t.side}
           strokeWidth="16"
           strokeLinecap="round"
-          strokeDasharray={state === "none" ? "10 10" : undefined}
+          strokeDasharray={past || state === "none" ? "10 10" : undefined}
+          opacity={past ? 0.75 : 1}
         />
         <path d="M62 92 V64 a38 38 0 0 1 76 0 V92" fill="none" stroke="var(--surface)" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" transform="translate(-3 -2)" />
       </g>
@@ -157,23 +158,27 @@ export function Summary({ counts, live }: { counts: { pass: number; hold: number
   const recorded = counts.pass + counts.hold + counts.review - live;
   return (
     <div className="summary">
-      <div className="sum-bar" aria-hidden="true">
+      <p className="sum-lead">
+        <HeroLock state="hold" past size={44} />
+        <span>
+          <b>{live}</b> can place orders now
+        </span>
+      </p>
+      <div className="sum-bar" role="img" aria-label={segs.filter((s) => s.v).map((s) => `${s.v} ${s.word}`).join(", ")}>
         {segs.filter((s) => s.v).map((s) => (
           <span key={s.k} className={`sum-${s.k}${live ? "" : " past"}`} style={{ width: `${(s.v / total) * 100}%` }}>
+            <HeroLock state={s.k} past={s.k !== "none" && !live} size={28} />
             <b>{s.v}</b>
           </span>
         ))}
       </div>
-      <ul className="sum-legend">
+      <ul className="sum-legend" aria-hidden="true">
         {segs.filter((s) => s.v).map((s) => (
-          <li key={s.k}>
-            <HeroLock state={s.k} past={s.k !== "none" && !live} size={36} />
-            <b>{s.v}</b> {s.word}
-          </li>
+          <li key={s.k} style={{ flexBasis: `${(s.v / total) * 100}%` }}>{s.word}</li>
         ))}
       </ul>
       <p className="small muted">
-        {recorded > 0 ? `${recorded} recorded (expired) · ${live} live` : `${live} live`} · <span className="nowrap">not proof the news is true</span>
+        {recorded} recorded (expired) · <span className="nowrap">not proof the news is true</span>
       </p>
     </div>
   );

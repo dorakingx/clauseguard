@@ -10,7 +10,7 @@ export type IconName =
   | "gate-open" | "gate-closed" | "gate-unknown" | "coins" | "swap" | "flask" | "replay" | "live"
   | "chain" | "key" | "quote" | "eye" | "arrow-right" | "clock" | "calendar-off" | "shield" | "history" | "spark"
   | "token" | "order" | "trigger" | "checklist" | "info" | "megaphone" | "steps" | "list-minus" | "circle" | "alert"
-  | "lock-pass" | "lock-hold" | "lock-review" | "rocket" | "condition" | "search" | "clipboard";
+  | "lock-pass" | "lock-hold" | "lock-review" | "rocket" | "condition" | "search" | "clipboard" | "progress";
 
 const P: Record<IconName, ReactNode> = {
   // documents
@@ -61,6 +61,7 @@ const P: Record<IconName, ReactNode> = {
   rocket: (<><path d="M12 2.5c3.5 2.5 5 6.5 4.5 11.5h-9C7 9 8.5 5 12 2.5z" /><circle cx="12" cy="9" r="1.6" /><path d="M7.5 14l-3 3.5h4M16.5 14l3 3.5h-4" /><path d="M10.5 17.5l1.5 4 1.5-4" /></>),
   condition: (<><path d="M4 5h16l-6 7.5V19l-4 2v-8.5z" /></>),
   search: (<><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21" /></>),
+  progress: (<><path d="M3 12h18" /><circle cx="5" cy="12" r="2.6" fill="currentColor" /><circle cx="12" cy="12" r="2.6" fill="currentColor" /><circle cx="19" cy="12" r="2.6" fill="var(--surface)" /></>),
   clipboard: (<><rect x="5" y="4.5" width="14" height="17" rx="2" /><path d="M9 4.5V3h6v1.5" /><path d="M8.5 10h7M8.5 14h7M8.5 18h4" /></>),
 };
 
@@ -87,5 +88,5 @@ export function Icon({ name, size = 20, title, className, strokeWidth = 2 }: { n
 }
 
 /** Clause kind → pictogram (one meaning each). */
-export const KIND_ICON: Record<string, IconName> = { entity: "entity", event_stage: "rocket", time: "time", source: "megaphone", exception: "list-minus", additional_condition: "condition" };
+export const KIND_ICON: Record<string, IconName> = { entity: "entity", event_stage: "progress", time: "time", source: "megaphone", exception: "list-minus", additional_condition: "condition" };
 export const KIND_WORD: Record<string, string> = { entity: "Who", event_stage: "Stage", time: "When", source: "Source", exception: "Exclusions", additional_condition: "Condition" };

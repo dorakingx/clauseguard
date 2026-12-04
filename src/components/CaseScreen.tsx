@@ -69,7 +69,7 @@ function verdictLine(d: Decision): string {
 }
 
 const STATE_TEXT: Record<OrderUi, { label: string; tone: "ok" | "warn" | "bad" | "info"; text: string }> = {
-  none: { label: "Not checked", tone: "info", text: "Run a check first. No order can exist without a current Trigger matched decision." },
+  none: { label: "No order", tone: "info", text: "Run a check first. No order can exist without a current Trigger matched decision." },
   held: { label: "Not placed — held by the trigger check", tone: "bad", text: "A required clause is not met, so nothing is sent to the chain." },
   review: { label: "Not placed — needs review", tone: "warn", text: "Something could not be confirmed from the documents. A person must look before any order." },
   stale: { label: "Not placed — needs a current match", tone: "info", text: "Only a current Trigger matched decision can lead to an order." },
@@ -437,12 +437,13 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         {busy && <p className="small muted">Working: {busy}…</p>}
 
         {/* Budget: shown open only while an order can exist; otherwise folded so chain state is not read as this decision's state. */}
+        {(showOrderDetail || d?.verdict === "pass") && (
         <details className="budget fold" open={showOrderDetail || undefined}>
           <summary>
             {L ? (
               <>
                 <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={96} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} />
-                <span className="budget-sum">Budget {units6(L.spent)} / {units6(L.policy.totalCap)} cgUSD-T used</span>
+                <span className="budget-sum">Budget used by earlier test orders: {units6(L.spent)} / {units6(L.policy.totalCap)} cgUSD-T</span>
                 <span className="tiny muted">live balance, read {fmtShort(L.read_at)}</span>
               </>
             ) : (
@@ -485,6 +486,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             <p className="alert warn">Chain state not available: {data.ledgerError}. Nothing is shown as zero.</p>
           )}
         </details>
+        )}
 
         {canOp && L && (
           <details className="fold">
@@ -755,11 +757,6 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                   <button className="linkbtn" onClick={() => setTab("rule")}>
                     open rule
                   </button>
-                </p>
-              )}
-              {data.news.injection && (
-                <p className="inject-note" style={{ marginBottom: 8 }}>
-                  <Icon name="alert" size={16} /> Instruction-like text found (“{data.news.injection.slice(0, 40)}…”): treated as data, never as instructions.
                 </p>
               )}
               <div className="doc" role="tabpanel" tabIndex={0}>
