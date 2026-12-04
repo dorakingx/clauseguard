@@ -12,8 +12,8 @@
   "updated": "2026-12-05T05:28:21+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally; the UI loop is at iteration 57 (latest 3.91 lower-of-two, best so far; only aesthetic impact is below 4). A real 5-person recognition test is the remaining way to reach world-class and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは57回目（最新3.91で過去最高。4未満は美的インパクトのみ）。世界水準に届く残りの手段は5人の実ユーザー認識テストで、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
+    "en": "ClauseGuard works locally; the UI loop is at iteration 58 (latest 3.73 lower-of-two, best 3.91; only aesthetic impact is below 4). A real 5-person recognition test is the remaining way to reach world-class and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは58回目（最新3.73・最高3.91。4未満は美的インパクトのみ）。世界水準に届く残りの手段は5人の実ユーザー認識テストで、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1561,6 +1561,14 @@
         "en": "Round 56: 3.91 (A 4.00 with every criterion at 4; B 4.00, Q11 3). Iteration 57 committed: rail purely 'now', recorded chips badged, centred hero; round-57 critics running.",
         "ja": "56回目3.91（Aは全項目4で4.00、Bも4.00でQ11のみ3）。57回目をコミット：レールは「今」だけ、記録チップに印、ヒーロー中央揃え。57回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 57: 3.73 (A 3.82, B 3.91). Iteration 58 committed: quiet history summary, heavy 'now' slots, dotted evidence underline; round-58 critics running.",
+        "ja": "57回目3.73（A 3.82、B 3.91）。58回目をコミット：履歴を控えめな1行要約に、「今」のスロットを重く、根拠に点線下線。58回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -1956,6 +1964,11 @@
         "round": 56,
         "label": "#56",
         "mean": 3.91
+      },
+      {
+        "round": 57,
+        "label": "#57",
+        "mean": 3.73
       }
     ],
     "runs": [
