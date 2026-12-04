@@ -1390,3 +1390,26 @@ line (B), trigger line on phones (A), list-card chevron inset (B), injection chi
 | Evidence underline noisy | Tint only, no underline or rule |
 
 Gate: E2E 10/10; 48 shots clean; phone first screens ≤ 60.
+
+| Iteration 57 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 3 | 3.82 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.91 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 3 | **3.73** |
+
+Same-round agreements: the history band (three padlocks, six label lines) outweighs the "now" track; hollow rings
+too light / form-like; per-chip clock badges are a fifth history cue and ~8–9 px smudges; tint-only evidence is
+1.15 : 1; recorded row bars look current. Not agreed (left): case-hero "Expired" pill / Not placed in hero (B),
+verdict heading ink (A), check page (B), injection chips (B), mode chip styling (A vs B differ).
+
+## Iteration 58 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 57, both critics) | Change |
+|---|---|
+| History outweighs "now" | The band is a quiet summary: 24 px recorded padlocks inline with "2 Trigger matched · 2 Held · 2 Needs review" (wraps), 1.5 px dashed frame |
+| Sockets light / form-like | Heavy recessed rounded slots (40 px desktop / 30 phone / 24 at 320, 3 px muted ring 6.67 : 1, inner shade) |
+| Per-chip clocks | Removed (the "As recorded <date>" heading covers the list) |
+| Evidence tint 1.15 : 1 | 2 px dotted underline in muted ink (6.67 : 1); dotted so it does not read as a link |
+| Recorded row bars look current | Met segment at lower ink (step-idle, 4.30 : 1) |
+
+Gate: E2E 10/10; 48 shots clean; phone home 51 / 51 words.

@@ -1657,3 +1657,21 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 .doc mark.m-past, .doc mark.m-ok, .doc mark.m-bad, .doc mark.m-unk { -webkit-box-decoration-break: slice !important; box-decoration-break: slice !important; }
 /* evidence: tint only (no underline, no per-line rule) */
 .doc mark.m-past, .doc mark.m-ok, .doc mark.m-bad, .doc mark.m-unk { box-shadow: none !important; padding: 0 2px !important; -webkit-box-decoration-break: clone !important; box-decoration-break: clone !important; }
+
+/* ── Iteration 58: one focal object. History becomes a quiet summary (24 px recorded padlocks inline with their counts);
+   "now" slots are heavy recessed rounded slots (not form circles); no per-chip clock; evidence gets a 2 px dotted
+   underline ≥ 3:1 (dotted, so it never reads as a link); recorded row bars drawn at lower ink ── */
+.strip-rec { padding: 10px 12px !important; gap: 6px !important; border-width: 1.5px !important; }
+.strip-groups { display: flex !important; flex-wrap: wrap; gap: 4px 16px !important; grid-template-columns: none !important; }
+.strip-groups li { display: inline-flex !important; align-items: center; gap: 6px; text-align: left !important; justify-items: start !important; }
+.strip .sg-w { white-space: nowrap !important; max-width: none !important; font-size: 14px; color: var(--muted); }
+.strip .sg-w b { display: inline !important; }
+.home-hero .strip .herolock { width: 24px !important; height: 24px !important; flex: none; }
+.strip-nc { padding: 0 0 0 12px !important; gap: 6px !important; }
+@media (min-width: 1000px) { .home-hero .summary > .strip { align-self: center; } }
+.nt-cell { width: 40px !important; height: 40px !important; border-radius: 10px !important; background: var(--hairline) !important; box-shadow: inset 0 0 0 3px var(--muted), inset 0 3px 0 3px color-mix(in oklab, var(--muted) 35%, transparent) !important; }
+.nowtrack { height: 64px !important; }
+@media (max-width: 600px) { .nt-cell { width: 30px !important; height: 30px !important; border-radius: 8px !important; box-shadow: inset 0 0 0 2.5px var(--muted) !important; } .nowtrack { height: 52px !important; } }
+@media (max-width: 360px) { .nt-cell { width: 24px !important; height: 24px !important; border-radius: 6px !important; } }
+.doc mark.m-past, .doc mark.m-ok, .doc mark.m-bad, .doc mark.m-unk { text-decoration: underline dotted 2px var(--muted) !important; text-underline-offset: 4px; }
+.casecard .segbar.past .sb-met { background: var(--step-idle) !important; }

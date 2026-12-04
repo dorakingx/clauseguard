@@ -212,7 +212,7 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
               .filter(([, v]) => v > 0)
               .map(([k, v, w]) => (
                 <li key={k} aria-hidden="true">
-                  <span className="sg-top"><HeroLock state={k} past={!live} size={40} /></span>
+                  <HeroLock state={k} past={!live} size={24} />
                   <span className="sg-w"><b>{v}</b> {w}</span>
                 </li>
               ))}
@@ -220,7 +220,7 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
         </div>
         {counts.none > 0 && (
           <div className="strip-nc" aria-hidden="true">
-            <span className="sg-top"><HeroLock state="none" size={40} /></span>
+            <HeroLock state="none" size={24} />
             <span className="sg-w"><b>{counts.none}</b> Not checked</span>
           </div>
         )}
