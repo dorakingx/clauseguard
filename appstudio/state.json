@@ -9,11 +9,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-04T22:08:33+09:00",
-  "status": "in_progress",
+  "updated": "2026-12-05T02:30:00+09:00",
+  "status": "awaiting_review",
   "headline": {
-    "en": "UI loop resumed: 6 more critique rounds, honest Recorded/Stale/Inferred states, mean 2.67 → 3.11 then a plateau (AI critics, no user test). Hedera run still waits for test HBAR (funder balance 0).",
-    "ja": "UI改善ループを再開：批評6ラウンド、Recorded/Stale/Inferredの正直な状態表示、平均2.67→3.11で頭打ち（AI評価のみ、実ユーザーテストなし）。Hedera実行はテストHBAR待ち（funder残高0）。"
+    "en": "Visual-first UI built from research (icons, padlock guard, drawn order preview); AI score 2.9/5 after 3 structural changes. Decide D4: real-user test, freeze, or keep looping. Hedera run still waits for test HBAR.",
+    "ja": "調査に基づくビジュアル優先UIを実装（アイコン・南京錠ガード・図示した注文プレビュー）。構造変更3回後のAI評価は2.9/5。D4（実ユーザーテスト／凍結／継続）をご判断ください。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -277,6 +277,65 @@
       },
       "decision": "もっと他の優れたアプリのUI/UXを参考にして、徹底的に調べた上で、本当に必要な部分だけを直感的に理解できるUI/UXでできる限りアイコン、イラストなどで文字でない情報で表現するようにスキルと、今回のプロダクトを更新して / 世界で通用するほどの圧倒的なクオリティのUI/UXになるまで自己改善し続けるように、スキルと、今回のプロダクトを更新して",
       "decided": "2026-12-04"
+    },
+    {
+      "id": "D4",
+      "status": "open",
+      "title": {
+        "en": "UI loop: plateau at 2.9 / 5 after three structural changes",
+        "ja": "UIループ：構造変更3回後も2.9/5で頭打ち"
+      },
+      "context": {
+        "en": "Visual-first redesign done (research of 19 products and ≈35 sources, own icon set, padlock guard, clause pictograms, honest order preview). Lower-of-two AI score on the stricter Q1–Q10 rubric: 2.8 → 2.8 → 2.9 → 2.9. Honesty and accessibility findings are fixed and guarded by E2E (10/10). What blocks higher scores: ≈ 90–105 words on the phone's first case screen (honesty lines kept on purpose) and no real-user test (a 5 on Q10 requires one).",
+        "ja": "ビジュアル優先の再設計を実施（19製品・約35資料の調査、独自アイコン、南京錠ガード、条項ピクトグラム、正直な注文プレビュー）。より厳しいQ1–Q10でのAI評価（2名の低い方）：2.8→2.8→2.9→2.9。正直さ・アクセシビリティの指摘は修正しE2E（10/10）で保護。上がらない理由：スマホの最初の画面に約90〜105語（正直さのための文言は意図的に残している）と、実ユーザーテストが無いこと（Q10の5点には必須）。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "5-person icon & first-glance test with real people (you recruit; I prepare a 10-minute script and record results)",
+            "ja": "実際の人5名でアイコンと第一印象のテスト（募集はあなた、私は10分の台本と記録を用意）"
+          },
+          "tradeoff": {
+            "en": "Real evidence instead of AI opinions; needs people and ~1 h",
+            "ja": "AIの意見ではなく実証拠。人と約1時間が必要"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "Freeze the UI now and move to the Hedera run and Verify/QA",
+            "ja": "UIをいま凍結し、Hedera実行とVerify/QAへ"
+          },
+          "tradeoff": {
+            "en": "Time goes to the on-chain proof; UI stays at ~2.9 by AI critics",
+            "ja": "オンチェーン実証に時間を使える。UIはAI評価で約2.9のまま"
+          }
+        },
+        {
+          "label": "C",
+          "text": {
+            "en": "Keep the AI loop going (more rounds) until the UI freeze 24 h before the deadline",
+            "ja": "締切24時間前のUI凍結までAIループを続ける"
+          },
+          "tradeoff": {
+            "en": "Small gains so far (+0.1 per round); competes with the Hedera run for time",
+            "ja": "これまでの伸びは小さい（1ラウンド+0.1程度）。Hedera実行と時間を取り合う"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "medium",
+      "rationale": {
+        "en": "AI critics have converged; only real people can confirm the icons and the 5-second answer. The test can run in parallel with the Hedera run.",
+        "ja": "AI批評は収束している。アイコンと5秒で分かるかは実際の人でしか確認できない。テストはHedera実行と並行できる。"
+      },
+      "changes_answer": {
+        "en": "B if no one is available today; C if you prefer polishing without people.",
+        "ja": "今日人が見つからなければB。人を使わず磨き続けたいならC。"
+      },
+      "decision": "",
+      "decided": ""
     }
   ],
   "changes": [
@@ -971,25 +1030,55 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: visual-first redesign and continuous UI loop",
-      "ja": "Build：ビジュアル優先の再設計と継続的UIループ"
+      "en": "Build: visual-first redesign, rounds 8–12",
+      "ja": "Build：ビジュアル優先の再設計 8〜12回目"
     },
-    "date": "2026-12-04",
-    "done": [],
-    "not_done": []
+    "date": "2026-12-05",
+    "done": [
+      {
+        "en": "Research: 19 products + ≈35 evidence sources (docs/research/)",
+        "ja": "調査：19製品＋約35の根拠資料（docs/research/）"
+      },
+      {
+        "en": "Skill: visual-first.md (rules, measured text budget, Q10), loop continues through plateaus with structural changes, capture measures words/pictures/targets",
+        "ja": "スキル：visual-first.md（規則・語数計測・Q10）、頭打ちでも構造変更して継続、撮影で語数・図・操作サイズを計測"
+      },
+      {
+        "en": "Product: own icon set, padlock guard with verdict glyphs, clause pictograms, honest order preview with price/budget bars, injection boxed in place",
+        "ja": "プロダクト：独自アイコン、判定記号入りの南京錠、条項ピクトグラム、価格・予算バー付きの正直な注文プレビュー、注入文をその場で囲む"
+      },
+      {
+        "en": "E2E 10/10 with new honesty guards",
+        "ja": "E2E 10/10（新しい正直さの検査を含む）"
+      }
+    ],
+    "not_done": [
+      {
+        "en": "Stop rule not met (2.9 vs 4.5); no real-user test",
+        "ja": "停止条件未達（2.9、目標4.5）。実ユーザーテストなし"
+      },
+      {
+        "en": "Phone first screen still ≈ 90–105 words (target 60)",
+        "ja": "スマホ最初の画面はまだ約90〜105語（目標60）"
+      },
+      {
+        "en": "Hedera testnet run (funder 0 HBAR); Gemini 429",
+        "ja": "Hedera testnet実行（funder 0 HBAR）、Gemini 429"
+      }
+    ]
   },
   "next": {
     "proposal": {
-      "en": "Decide D3 (recommended A). When test HBAR arrives, run the Hedera testnet sequence with HashScan links, then hand Build to Verify/QA.",
-      "ja": "D3を決定（推奨A）。テストHBARが届き次第、HashScanリンク付きでHedera testnet手順を実行し、BuildをVerify/QAへ。"
+      "en": "Answer D4 (recommended A). Meanwhile the Hedera run starts as soon as test HBAR arrives.",
+      "ja": "D4に回答（推奨A）。テストHBARが届き次第Hedera実行を開始。"
     },
     "needs_from_you": {
-      "en": "D3 answer. Test HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 on Hedera TESTNET (still 0). D2 when convenient.",
-      "ja": "D3の回答。Hedera TESTNETで 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 へテストHBAR（まだ0）。D2も都合のよい時に。"
+      "en": "D4. Test HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 on Hedera TESTNET (still 0).",
+      "ja": "D4。Hedera TESTNETで0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2へテストHBAR（まだ0）。"
     },
     "reply": {
-      "en": "app-studio clauseguard: D3 A. HBAR re-sent to 0xDFD9…61c2 on testnet.",
-      "ja": "app-studio clauseguard: D3 A。testnetで0xDFD9…61c2へHBAR再送済み。"
+      "en": "app-studio clauseguard: D4 A",
+      "ja": "app-studio clauseguard: D4 A"
     }
   },
   "repo": {
@@ -1055,6 +1144,14 @@
         "ja": "人間がD3に回答：優れたアプリを徹底調査し、アイコン・イラスト中心にし、世界水準までUIを自己改善し続ける（スキルとプロダクト）。"
       },
       "human": "もっと他の優れたアプリのUI/UXを参考にして…世界で通用するほどの圧倒的なクオリティのUI/UXになるまで自己改善し続けるように、スキルと、今回のプロダクトを更新して"
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Visual-first redesign and 4 more critique rounds; plateau at 2.9 reported as D4.",
+        "ja": "ビジュアル優先の再設計と批評4ラウンド。2.9での頭打ちをD4として報告。"
+      }
     }
   ],
   "ui": {
@@ -1193,6 +1290,16 @@
         "round": 9,
         "label": "#9",
         "mean": 2.8
+      },
+      {
+        "round": 10,
+        "label": "#10",
+        "mean": 2.9
+      },
+      {
+        "round": 11,
+        "label": "#11",
+        "mean": 2.9
       }
     ],
     "runs": [
@@ -1427,9 +1534,9 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 92,
-        "words_total": 375,
-        "pictures_first": 24,
+        "words_first": 89,
+        "words_total": 391,
+        "pictures_first": 23,
         "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
@@ -1443,9 +1550,9 @@
         "file": "case-match-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 82,
-        "words_total": 254,
-        "pictures_first": 25,
+        "words_first": 89,
+        "words_total": 242,
+        "pictures_first": 17,
         "small_targets": 0,
         "label": {
           "en": "Case: trigger matched",
@@ -1459,9 +1566,9 @@
         "file": "case-held-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 89,
-        "words_total": 372,
-        "pictures_first": 27,
+        "words_first": 112,
+        "words_total": 376,
+        "pictures_first": 17,
         "small_targets": 0,
         "label": {
           "en": "Case: held (mismatch)",
@@ -1475,9 +1582,9 @@
         "file": "case-review-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 103,
-        "words_total": 368,
-        "pictures_first": 26,
+        "words_first": 110,
+        "words_total": 374,
+        "pictures_first": 17,
         "small_targets": 0,
         "label": {
           "en": "Case: needs review",
@@ -1491,9 +1598,9 @@
         "file": "injection-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 93,
-        "words_total": 239,
-        "pictures_first": 13,
+        "words_first": 94,
+        "words_total": 228,
+        "pictures_first": 12,
         "small_targets": 0,
         "label": {
           "en": "Case: news that tries to instruct the agent",
@@ -1523,8 +1630,8 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 227,
-        "words_total": 391,
+        "words_first": 234,
+        "words_total": 407,
         "pictures_first": 60,
         "small_targets": 0,
         "label": {
@@ -1539,9 +1646,9 @@
         "file": "case-match-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 260,
-        "words_total": 428,
-        "pictures_first": 29,
+        "words_first": 261,
+        "words_total": 405,
+        "pictures_first": 21,
         "small_targets": 0,
         "label": {
           "en": "Case: trigger matched",
@@ -1555,9 +1662,9 @@
         "file": "case-held-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 274,
-        "words_total": 521,
-        "pictures_first": 29,
+        "words_first": 271,
+        "words_total": 519,
+        "pictures_first": 19,
         "small_targets": 0,
         "label": {
           "en": "Case: held (mismatch)",
@@ -1571,9 +1678,9 @@
         "file": "case-review-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 258,
+        "words_first": 257,
         "words_total": 490,
-        "pictures_first": 29,
+        "pictures_first": 20,
         "small_targets": 0,
         "label": {
           "en": "Case: needs review",
@@ -1587,8 +1694,8 @@
         "file": "injection-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 252,
-        "words_total": 370,
+        "words_first": 233,
+        "words_total": 351,
         "pictures_first": 15,
         "small_targets": 0,
         "label": {
@@ -1619,9 +1726,9 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 92,
-        "words_total": 375,
-        "pictures_first": 24,
+        "words_first": 89,
+        "words_total": 391,
+        "pictures_first": 23,
         "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
@@ -1635,9 +1742,9 @@
         "file": "case-match-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 82,
-        "words_total": 254,
-        "pictures_first": 25,
+        "words_first": 89,
+        "words_total": 242,
+        "pictures_first": 17,
         "small_targets": 0,
         "label": {
           "en": "Case: trigger matched",
@@ -1651,9 +1758,9 @@
         "file": "case-held-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 89,
-        "words_total": 372,
-        "pictures_first": 27,
+        "words_first": 112,
+        "words_total": 376,
+        "pictures_first": 17,
         "small_targets": 0,
         "label": {
           "en": "Case: held (mismatch)",
@@ -1667,9 +1774,9 @@
         "file": "case-review-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 103,
-        "words_total": 368,
-        "pictures_first": 26,
+        "words_first": 110,
+        "words_total": 374,
+        "pictures_first": 17,
         "small_targets": 0,
         "label": {
           "en": "Case: needs review",
@@ -1683,9 +1790,9 @@
         "file": "injection-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 93,
-        "words_total": 239,
-        "pictures_first": 13,
+        "words_first": 94,
+        "words_total": 228,
+        "pictures_first": 12,
         "small_targets": 0,
         "label": {
           "en": "Case: news that tries to instruct the agent",
@@ -1715,8 +1822,8 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 227,
-        "words_total": 391,
+        "words_first": 234,
+        "words_total": 407,
         "pictures_first": 60,
         "small_targets": 0,
         "label": {
@@ -1731,9 +1838,9 @@
         "file": "case-match-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 260,
-        "words_total": 428,
-        "pictures_first": 29,
+        "words_first": 261,
+        "words_total": 405,
+        "pictures_first": 21,
         "small_targets": 0,
         "label": {
           "en": "Case: trigger matched",
@@ -1747,9 +1854,9 @@
         "file": "case-held-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 274,
-        "words_total": 521,
-        "pictures_first": 29,
+        "words_first": 271,
+        "words_total": 519,
+        "pictures_first": 19,
         "small_targets": 0,
         "label": {
           "en": "Case: held (mismatch)",
@@ -1763,9 +1870,9 @@
         "file": "case-review-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 258,
+        "words_first": 257,
         "words_total": 490,
-        "pictures_first": 29,
+        "pictures_first": 20,
         "small_targets": 0,
         "label": {
           "en": "Case: needs review",
@@ -1779,8 +1886,8 @@
         "file": "injection-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 252,
-        "words_total": 370,
+        "words_first": 233,
+        "words_total": 351,
         "pictures_first": 15,
         "small_targets": 0,
         "label": {
@@ -1805,7 +1912,7 @@
         }
       }
     ],
-    "captured": "2026-12-04T22:08:33+09:00",
-    "commit": "c3bc862"
+    "captured": "2026-12-04T22:16:12+09:00",
+    "commit": "bcd0da2"
   }
 }

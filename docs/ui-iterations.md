@@ -264,3 +264,54 @@ all evidence highlighted in one colour; home time read as expiry.
 | Pills looked like buttons; dashed border overused | Flat tags; dashed only for "can't tell" / review |
 | Phone banner lost "no market resolution" | Full sentence on every width again (honesty over words) |
 | Metric over-counted folded text | `capture` now skips closed `<details>` and clipped lines; phone case first screen ≈ 82–103 visible words |
+
+| Iteration 10 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 2.9 |
+| Critic B | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3.0 |
+| Lower of two | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | **2.9** |
+
++0.1 (below the +0.2 plateau threshold) → third structural change (iteration 11).
+
+## Iteration 11 — 2026-12-04 (structural: result card and commitment card)
+
+| Finding (both critics) | Change |
+|---|---|
+| Clause pictograms drawn twice (result box + rows) | Result box: big padlock (64 px) + a count line "2 of 5 met · 1 inferred · 2 can't tell"; the pictograms live only in the rows (and on home cards) |
+| Grey dashed result box looked disabled | White card with a 6 px left rule in the verdict colour (dashed only for review) |
+| **Honesty:** clause wording read as fact next to "Not met" | Every clause title starts with "Needs:" |
+| **Honesty:** expired match showed a live-looking order preview | Every non-current decision folds the preview: "Would have ordered (expired)" / "What a current match would order" |
+| **Honesty:** budget left out this order's 50 | Budget bar draws spent (solid) + what a match would add (hatched) + a cap tick; note "a match would add 50 → 100 of 120" |
+| Order numbers not drawn; "≤ 0.70" unlabelled | Price bullet bar in the preview: limit 0.625 with the owner's cap 0.70 tick, labelled |
+| **Honesty:** green / red evidence on recorded decisions | Evidence marks on history are neutral grey |
+| **Honesty:** injection paragraph shown raw | The instruction-like paragraph is boxed in place with "Screened: data only" |
+| Fixture history chip looked like a second confirmation | History chips name the judge ("· fixture", "· replay") |
+| Two disclosure patterns | One: chevron on the right, down when closed, up when open |
+| Inferred looked like a pass on home | Inferred keeps its amber dashed tile even on history |
+| Badges ≈ 10 px | Status marks ≥ 18 px |
+| Check page meta wrapped into orphan bullets | Stacked on phones |
+
+| Iteration 11 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 3 | 3 | 2 | 3.0 |
+| Critic B | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 2.9 |
+| Lower of two | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | **2.9** |
+
+**Plateau after three structural changes** (iterations 8, 10, 11 on the Q1–Q10 rubric: 2.8 → 2.8 → 2.9 → 2.9).
+Following the loop rule, a decision card goes to the human (D4) while honesty / accessibility findings keep being
+fixed. What still holds Q10 at 2: the phone case page's first screen is ≈ 90–105 visible words (the data-mode
+banner, the "not proof" line and open failing rows are kept on purpose for honesty), and no real-user recognition
+test exists (Q10 = 5 needs one).
+
+## Iteration 12 — 2026-12-04 (confirmed honesty / accessibility fixes only; not re-scored)
+
+| Finding | Change |
+|---|---|
+| **Honesty:** "Met (inferred)" with a check glyph signalled a pass | "Inferred: date not stated" with its own glyph (dashed ring with ≈), no check |
+| **Honesty:** evidence number wrapped onto the next sentence | The number is glued to the last word of its quote |
+| **Honesty:** home injection card had no warning | "Instruction-like text inside: screened as data" with a warning glyph on the card |
+| **Honesty:** fixture history row looked like a decision | "Test fixture (not a model decision)" |
+| Cap tick in failure red | Neutral ink tick |
+| Striped screened box hurt text contrast | Solid amber-soft fill with an amber left bar |
+| Home primary button led visitors to a form they cannot run | Secondary button with a key icon: "Paste rule and news (operator)" |
+| Grey chip text at 4.7:1 | Grey token darkened (#56606d, ≈ 5.6:1 on its chip) |

@@ -22,7 +22,9 @@ test("first visit: samples are visible without wallet or sign-in, with honest la
   // A recorded live-AI decision is shown as Replay, never as a fresh run, and cannot place an order.
   await expect(page.locator(".mchip", { hasText: "Replay" })).toBeVisible();
   await expect(page.locator(".modebar", { hasText: "Synthetic" })).toBeVisible();
-  await expect(page.locator(".preview", { hasText: "Pay at most" })).toBeVisible();
+  // A recorded (expired) match never shows a live-looking order: the preview is folded and says so.
+  await expect(page.getByText(/Would have ordered \(expired\)|What a current match would order/)).toBeVisible();
+  await expect(page.locator(".preview", { hasText: "Pay at most" })).toBeHidden();
   await expect(page.locator(".order .state-pill")).toHaveText(/Not placed — (recorded replay|needs a current match|match expired)/);
   // An expired recorded decision never shows a live verdict name or pass colour.
   if ((await page.locator(".verdict.stale").count()) > 0) {
@@ -39,7 +41,7 @@ test("first visit: samples are visible without wallet or sign-in, with honest la
 
 test("a time clause met without a stated publication date is shown as inferred, not as a plain Met", async ({ page }) => {
   await page.goto("/case/dev-A-unknown");
-  await expect(page.locator("#clause-C3 .chip")).toContainText("Met (inferred)");
+  await expect(page.locator("#clause-C3 .chip")).toContainText("Inferred: date not stated");
   await expect(page.locator(".verdict .strip")).toContainText("1 inferred");
   // The home card counts the same clause the same way.
   await page.goto("/");

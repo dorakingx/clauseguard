@@ -4,6 +4,7 @@ import { caseSummaries, currentEffective } from "@/lib/service";
 import { ClauseStrip, NotCheckedChip, VerdictChip, fmtShort, inferredClauses, pastName, storyHeadline } from "@/components/ui";
 import { Icon, type IconName } from "@/components/icons";
 import { ClauseCell, Guard, guardState } from "@/components/visual";
+import { screenForInjection } from "@/lib/core/aggregate";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +32,7 @@ export default function Home() {
     <>
       <section className="hero">
         <h1>Check the clause. Guard the order.</h1>
-        <p className="lead">An agent may trade only when the news matches every clause of a trigger you approved.</p>
+        <p className="lead">An agent trades only when the news matches every clause you approved.</p>
         <ol className="howflow" aria-label="How it works">
           {HOW.map((h, i) => (
             <li key={h.word}>
@@ -74,6 +75,11 @@ export default function Home() {
                     </span>
                   </span>
                   <span className="title">{storyHeadline(c.news.text)}</span>
+                  {screenForInjection(c.news.text) && (
+                    <span className="inject-note tiny">
+                      <Icon name="alert" size={16} /> Instruction-like text inside: screened as data
+                    </span>
+                  )}
                   <span className="sr-only">Open the evidence</span>
                   <span className="card-foot">
                     {s.latest && eff ? (
@@ -87,7 +93,7 @@ export default function Home() {
                               .map((x) => <ClauseCell key={x.clause_id} c={{ clause_id: x.clause_id, kind: kinds[x.clause_id] ?? "", status: x.status, inferred: inf.includes(x.clause_id) }} past={!eff.current} size={30} caption />);
                           })()}
                         </span>
-                        <span className="sr-only">
+                        <span className="card-count">
                           <ClauseStrip
                             clauses={s.latest.decision.clauses.filter((x) => x.required)}
                             past={!eff.current}
@@ -96,8 +102,8 @@ export default function Home() {
                           />
                         </span>
                         <span className="tiny muted">
-                          <Icon name={s.latest.origin === "replay" ? "replay" : "clock"} size={14} /> {s.latest.origin === "replay" ? "Replay" : "Checked"} · decided {fmtShort(s.latest.decision.evaluated_at)}
-                          {eff.current ? "" : ` · expired ${fmtShort(s.latest.decision.valid_until).replace(/^\d+ \w+ /, "")}`}
+                          <Icon name={s.latest.origin === "replay" ? "replay" : "clock"} size={14} /> {s.latest.origin === "replay" ? "Replay" : "Checked"}
+                          {eff.current ? "" : ` · expired ${fmtShort(s.latest.decision.valid_until)}`}
                         </span>
                       </>
                     ) : (
@@ -117,8 +123,8 @@ export default function Home() {
           page are not detected. Running the AI needs operator sign-in.
         </p>
         <div>
-          <Link className="btn primary" href="/check">
-            Paste rule and news
+          <Link className="btn" href="/check">
+            <Icon name="key" size={18} /> Paste rule and news (operator)
           </Link>
         </div>
       </section>

@@ -165,6 +165,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
 
   /** Evidence colour follows what the quote did: supports (met) / contradicts (not met) / unclear. */
   function markTone(ids: string[]): string {
+    if (stale) return "m-past";
     const st = ids.map((id) => d?.clauses.find((x) => x.clause_id === id)?.status);
     return st.includes("not_satisfied") ? "m-bad" : st.every((x) => x === "satisfied") ? "m-ok" : "m-unk";
   }
@@ -234,7 +235,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         {d && eff ? (
           <div className={`verdict ${stale ? "stale" : d.verdict}`}>
             <div className="vtop">
-              <Guard g={g} size={56} />
+              <Guard g={g} size={64} />
               <div className="vbody">
                 <div className="label">{past === "Recorded" ? `Recorded: ${SHORT_VERDICT[d.verdict]}` : past === "Stale" ? `Stale: was ${SHORT_VERDICT[d.verdict]}` : VERDICT_LABEL[d.verdict]}</div>
                 <p className="why">
@@ -247,18 +248,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                 </p>
               </div>
             </div>
-            <ul className="vcells" aria-label="Clause checks">
-              {cells.map((c) => (
-                <li key={c.clause_id}>
-                  <a href={`#clause-${c.clause_id}`}>
-                    <ClauseCell c={c} past={stale} size={40} caption />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <span className="sr-only">
-              <ClauseStrip clauses={d.clauses.filter((c) => c.required)} past={stale} inferred={inferredIds} cells={false} />
-            </span>
+            <ClauseStrip clauses={d.clauses.filter((c) => c.required)} past={stale} inferred={inferredIds} cells={false} />
             <p className="limit">
               <Icon name="info" size={16} /> Saved text only · not proof the news is true
             </p>
@@ -335,8 +325,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                           {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} plain /> : <span className="chip stale plain">Not checked</span>}
                         </span>
                         <span className="cl-title">
-                          {pc.kind === "exception" ? "Needs: " : ""}
-                          {title}
+                          <span className="needs">Needs:</span> {title}
                         </span>
                       </span>
                     </summary>
@@ -431,11 +420,10 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                 {newsSegs.map((s, i) =>
                   s.ids.length ? (
                     <mark key={i} id={`mark-news-${s.ids[0]}`} className={`${markTone(s.ids)}${s.ids.some((id) => active === `news-${id}`) ? " active" : ""}`}>
-                      {s.text}
-                      <sup>{s.ids.join(",")}</sup>
+                      <Tail text={s.text} ids={s.ids} />
                     </mark>
                   ) : (
-                    <span key={i}>{s.text}</span>
+                    <Plain key={i} text={s.text} inject={data.news.injection} />
                   ),
                 )}
               </div>
@@ -452,8 +440,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                   ruleSegs.map((s, i) =>
                     s.ids.length ? (
                       <mark key={i} id={`mark-rule-${s.ids[0]}`} className={`${markTone(s.ids)}${s.ids.some((id) => active === `rule-${id}`) ? " active" : ""}`}>
-                        {s.text}
-                        <sup>{s.ids.join(",")}</sup>
+                        <Tail text={s.text} ids={s.ids} />
                       </mark>
                     ) : (
                       <span key={i}>{s.text}</span>
@@ -484,9 +471,9 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           )}
         </div>
         {!showOrderDetail ? (
-          d && d.verdict !== "pass" ? (
+          !eff?.current || !d || d.verdict !== "pass" ? (
             <details className="fold">
-              <summary>What a current match would order</summary>
+              <summary>{d && d.verdict === "pass" ? "Would have ordered (expired)" : "What a current match would order"}</summary>
           <div className="preview" role="img" aria-label={`Not placed. A current match would place: pay at most ${units6(P.order.quote_amount)} ${P.order.quote_symbol}, receive ${units6(P.order.base_amount)} ${P.order.base_symbol}, price at most ${priceMax.toFixed(2)}, void after ${Number(P.limits.max_ttl_seconds) / 60} min`}>
               <span className="pv-amt">
                 <span className="tiny muted">Pay at most</span>
@@ -498,8 +485,11 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                 <b>{units6(P.order.base_amount)}</b> <span className="small">{P.order.base_symbol}</span>
               </span>
               <span className="pv-amt">
-                <span className="tiny muted">Limit price</span>
-                <b>{priceNow.toFixed(3)}</b> <span className="small">≤ {priceMax.toFixed(2)}</span>
+                <span className="tiny muted">Limit price · owner&apos;s cap</span>
+                <span className="pv-price">
+                  <PriceBar price={priceNow} max={priceMax} label={`Limit ${priceNow.toFixed(3)}, cap ${priceMax.toFixed(2)}`} />
+                  <b>{priceNow.toFixed(3)}</b> <span className="small">cap {priceMax.toFixed(2)}</span>
+                </span>
               </span>
               <span className="pv-amt">
                 <span className="tiny muted">Void after</span>
@@ -519,8 +509,11 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               <b>{units6(P.order.base_amount)}</b> <span className="small">{P.order.base_symbol}</span>
             </span>
             <span className="pv-amt">
-              <span className="tiny muted">Limit price</span>
-              <b>{priceNow.toFixed(3)}</b> <span className="small">≤ {priceMax.toFixed(2)}</span>
+              <span className="tiny muted">Limit price · owner&apos;s cap</span>
+              <span className="pv-price">
+                <PriceBar price={priceNow} max={priceMax} label={`Limit ${priceNow.toFixed(3)}, cap ${priceMax.toFixed(2)}`} />
+                <b>{priceNow.toFixed(3)}</b> <span className="small">cap {priceMax.toFixed(2)}</span>
+              </span>
             </span>
             <span className="pv-amt">
               <span className="tiny muted">Void after</span>
@@ -618,8 +611,8 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <summary>
             {L ? (
               <>
-                <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={72} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} />
-                Budget on {L.chainId === 296 ? "Hedera testnet" : "the local test chain"}: {units6(L.spent)} of {units6(L.policy.totalCap)} cgUSD-T spent by earlier test orders
+                <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={96} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} />
+                <span className="budget-sum">Budget on {L.chainId === 296 ? "Hedera testnet" : "the local test chain"}: {units6(L.spent)} of {units6(L.policy.totalCap)} cgUSD-T spent by earlier test orders</span>
                 <span className="tiny muted">read {fmtShort(L.read_at)}</span>
               </>
             ) : (
@@ -634,6 +627,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                   reserved={Number(L.reserved)}
                   cap={Number(L.policy.totalCap)}
                   width={260}
+                  planned={showOrderDetail ? 0 : Number(P.order.quote_amount)}
                   label={`Spent ${units6(L.spent)}, reserved ${units6(L.reserved)} of a ${units6(L.policy.totalCap)} cap`}
                   capLabel={`Cap ${units6(L.policy.totalCap)}`}
                 />
@@ -753,11 +747,12 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                     <Guard g={guardState(x.decision.verdict, false, pastName(x.origin, x.effective.stale_reasons))} size={24} />
                     {pastName(x.origin, x.effective.stale_reasons)}: {pastName(x.origin, x.effective.stale_reasons) === "Stale" ? "was " : ""}
                     {VERDICT_LABEL[x.decision.verdict]}
+                    {x.origin === "replay" ? " · replay" : ""}
                   </span>
                 )}
                 {!x.effective.current && pastName(x.origin, x.effective.stale_reasons) === "Stale" && <span className="tiny muted">{x.effective.stale_reasons.join(", ")}</span>}
                 <span className="tiny muted">
-                  {judgeLabel(x.decision.judge_mode, x.origin, x.decision.model)}
+                  {x.decision.judge_mode === "fixture" ? "Test fixture (not a model decision)" : judgeLabel(x.decision.judge_mode, x.origin, x.decision.model)}
                   {i === sel ? " · shown above" : ""}
                 </span>
               </li>
@@ -802,3 +797,37 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
   );
 }
 
+
+/** Plain news text; instruction-like text is boxed where it sits and labelled as data. */
+function Plain({ text, inject }: { text: string; inject: string | null }) {
+  const at = inject ? text.indexOf(inject) : -1;
+  if (!inject || at < 0) return <span>{text}</span>;
+  const lineStart = text.lastIndexOf("\n", at) + 1;
+  const lineEnd = text.indexOf("\n\n", at) < 0 ? text.length : text.indexOf("\n\n", at);
+  return (
+    <span>
+      {text.slice(0, lineStart)}
+      <mark className="inject">
+        <span className="inject-tag">Screened: data only</span>
+        {text.slice(lineStart, lineEnd)}
+      </mark>
+      {text.slice(lineEnd)}
+    </span>
+  );
+}
+
+/** Keep the evidence number glued to the last word of its quote (it never wraps onto the next sentence). */
+function Tail({ text, ids }: { text: string; ids: string[] }) {
+  const m = text.match(/^([\s\S]*?)(\S+\s*)$/);
+  const head = m ? m[1] : "";
+  const last = m ? m[2] : text;
+  return (
+    <>
+      {head}
+      <span className="nowrap">
+        {last}
+        <sup>{ids.join(",")}</sup>
+      </span>
+    </>
+  );
+}

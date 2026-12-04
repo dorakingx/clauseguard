@@ -36,12 +36,12 @@ export function ClauseCell({ c, past = false, size = 34, caption = false }: { c:
   const st = c.status === null ? "none" : c.inferred ? "inferred" : c.status;
   const word = c.status === null ? "not checked" : c.inferred ? "inferred" : c.status === "satisfied" ? "met" : c.status === "not_satisfied" ? "not met" : "can't tell";
   return (
-    <span className={`ccell ${past ? "past" : st}`} title={`${c.clause_id} ${KIND_WORD[c.kind] ?? c.kind}: ${word}`}>
+    <span className={`ccell ${past && !c.inferred ? "past" : st}`} title={`${c.clause_id} ${KIND_WORD[c.kind] ?? c.kind}: ${word}`}>
       <span className="ccell-box" style={{ width: size, height: size }}>
         <Icon name={KIND_ICON[c.kind] ?? "rule"} size={Math.round(size * 0.56)} />
         {c.status !== null && (
           <span className="ccell-mark">
-            <StatusIcon kind={c.inferred ? "inferred" : c.status} size={Math.max(16, Math.round(size * 0.46))} past={past} />
+            <StatusIcon kind={c.inferred ? "inferred" : c.status} size={Math.max(18, Math.round(size * 0.5))} past={past && !c.inferred} />
           </span>
         )}
       </span>
@@ -89,15 +89,23 @@ export function ModeChip({ icon, word, title, tone }: { icon: IconName; word: st
 
 /** Budget as length on a fixed 0 → cap scale (length reads more accurately than angle; no ring look-alikes).
  *  Spent is solid, reserved is striped, the cap is the end tick. */
-export function BudgetBar({ spent, reserved, cap, width = 240, label, capLabel }: { spent: number; reserved: number; cap: number; width?: number; label: string; capLabel?: string }) {
+export function BudgetBar({ spent, reserved, cap, width = 240, label, capLabel, planned = 0 }: { spent: number; reserved: number; cap: number; width?: number; label: string; capLabel?: string; planned?: number }) {
   const fs = cap > 0 ? Math.min(1, spent / cap) : 0;
   const fr = cap > 0 ? Math.min(1 - fs, reserved / cap) : 0;
+  const fp = cap > 0 ? Math.min(1 - fs - fr, planned / cap) : 0;
   return (
     <span className="bbar" style={{ width }} role="img" aria-label={label}>
       <span className="bb-track">
         <span className="bb-spent" style={{ width: `${fs * 100}%` }} />
         {fr > 0 && <span className="bb-res" style={{ left: `${fs * 100}%`, width: `${fr * 100}%` }} />}
+        {fp > 0 && <span className="bb-plan" style={{ left: `${(fs + fr) * 100}%`, width: `${fp * 100}%` }} />}
+        <span className="bb-tick" title="cap" />
       </span>
+      {fp > 0 && (
+        <span className="bb-note" aria-hidden="true">
+          a match would add {Math.round(planned / 1e6)} → {Math.round((spent + reserved + planned) / 1e6)} of {Math.round(cap / 1e6)}
+        </span>
+      )}
       {capLabel && (
         <span className="bb-cap" aria-hidden="true">
           {capLabel}

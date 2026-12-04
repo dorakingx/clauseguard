@@ -46,7 +46,7 @@ export function StatusIcon({ kind, size = 18, past = false }: { kind: ClauseStat
       {k === "inf" && (
         <>
           <circle cx="12" cy="12" r="9.6" fill="var(--surface)" stroke={color} strokeWidth="2.4" strokeDasharray="3.5 2.4" />
-          <path d="M7.5 12.5l3 3L16.5 9" fill="none" stroke={color} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M7.5 10.2c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0M7.5 14.6c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
         </>
       )}
       {k === "unk" && (
@@ -76,7 +76,7 @@ function clauseWord(status: ClauseStatus, kind?: string): string {
 /** `past`: the decision is not current, so the clause result is history: grey, clock badge, no pass/fail colour.
  *  `inferred`: met only by inference (e.g. no stated date) — its own state, never shown as a plain "Met". */
 export function ClauseChip({ status, past = false, kind, inferred = false, plain = false }: { status: ClauseStatus; past?: boolean; kind?: string; inferred?: boolean; plain?: boolean }) {
-  const label = inferred ? "Met (inferred)" : clauseWord(status, kind);
+  const label = inferred ? "Inferred: date not stated" : clauseWord(status, kind);
   return (
     <span className={`chip ${past ? "past" : inferred ? "unknown" : status}${plain ? " plain" : ""}`}>
       {plain ? null : past ? <PastIcon verdict={inferred ? "inferred" : status} size={18} /> : <StatusIcon kind={inferred ? "inferred" : status} />}
@@ -106,7 +106,7 @@ export function ClauseStrip({ clauses, past = false, inferred = [], cells = true
   const inf = clauses.filter(isInf).length;
   const bad = clauses.filter((c) => c.status === "not_satisfied").length;
   const unk = clauses.length - met - inf - bad;
-  const words = [met && `${met} met`, inf && `${inf} inferred`, bad && `${bad} not met`, unk && `${unk} can't tell`].filter(Boolean).join(" · ");
+  const words = [`${met} of ${clauses.length} met`, inf && `${inf} inferred`, bad && `${bad} not met`, unk && `${unk} can't tell`].filter(Boolean).join(" · ");
   return (
     <span className={`strip${past ? " past" : ""}`}>
       {cells && <span className="cells" aria-hidden="true">
@@ -118,7 +118,6 @@ export function ClauseStrip({ clauses, past = false, inferred = [], cells = true
         ))}
       </span>}
       <span className="strip-words">
-        {past ? "was " : ""}
         {words}
         <span className="sr-only"> of {clauses.length} clauses</span>
       </span>
