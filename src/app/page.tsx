@@ -32,7 +32,12 @@ export default function Home() {
     <>
       <section className="hero home-hero">
         <h1>Check the clause. Guard the order.</h1>
-        <HeroTrio size={56} />
+        <p className="answerstrip" aria-label="What is on this page">
+          <span><Icon name="history" size={18} /> <b>{rows.filter((r) => r.s.latest && r.eff && !r.eff.current).length}</b> recorded</span>
+          <span><Icon name="live" size={18} /> <b>{rows.filter((r) => r.eff?.current).length}</b> live</span>
+          <span><Icon name="circle" size={18} /> <b>{rows.filter((r) => !r.s.latest).length}</b> not checked</span>
+        </p>
+        <HeroTrio size={32} />
         <p className="small muted">
           <Icon name="info" size={14} /> Reads saved text only: not proof the news is true
         </p>

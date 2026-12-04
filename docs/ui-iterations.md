@@ -473,3 +473,25 @@ icons for Paste (clipboard) and Order; inferred as a half-filled circle.
 **Loop stopped by the human after iteration 18 ("Stop here", 2026-12-05).** UI frozen at commit 3fec4ca; the planned iteration 19 (data-led home) was not started.
 
 **Loop resumed by the human ("やっぱり、19回目を進んで", 2026-12-05).**
+
+| Iteration 19 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.36 |
+| Critic B | 3 | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 3 | 3.36 |
+| Lower of two | 3 | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | **3.27** |
+
+New best. Data-led home (dense rows) lifted Q3 to 4 in both critics.
+
+## Iteration 20 — 2026-12-05 (human: "don't stop until world-class"; loop runs without asking)
+
+| Finding (both critics) | Change |
+|---|---|
+| **Honesty:** expired replay hero showed "Trigger matched" at display size with no "Recorded" | Eyebrow tag above the verdict: "RECORDED · CAN'T PLACE ORDERS" (or "STALE · …") |
+| Home hero colour was a key, not an answer | Answer strip: "6 recorded · 0 live · 1 not checked" with icons; the three padlocks shrink to a one-line key |
+| Not met vs can't tell differed only by hatch direction | Not met = cross-hatch, can't tell = dots, inferred = vertical lines; every segment outlined; tracks 2 px outline |
+| Unlabelled order numbers | "≤ 50 cgUSD-T per order · price ≤ 0.70 · expires in 60 min"; "Budget 50 / 120 cgUSD-T used by earlier orders"; chevron at the right edge |
+| "Not checked" ×3; history row echoing the hero | Judge chip hidden when nothing is checked; history list only when there is more than the shown decision |
+| Unchecked clause rows had no shape | Hollow ring mark on each |
+| Desktop: empty left column | History & details moved under the clauses |
+| Gap after the screened injection block; link and chevron styles mixed | Gap removed; one back-link style; disclosure chevrons on the right everywhere |
+| Phone home first screen ≈ 80 words | Section strategy sub-lines hidden on phones |

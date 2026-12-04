@@ -223,7 +223,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         </h1>
         <div className="mchips" aria-label="Data and execution modes">
           {!data.synthetic && <ModeChip icon="flask" word="Saved snapshot" title={`Source: ${sourceLabel}`} />}
-          {!(cur?.origin === "replay" && stale) && <ModeChip
+          {d && !(cur?.origin === "replay" && stale) && <ModeChip
             icon={cur?.origin === "replay" || d?.judge_mode === "recorded" ? "replay" : d?.judge_mode === "fixture" ? "rule" : d ? "live" : "circle"}
             word={!d ? "Not checked" : cur?.origin === "replay" || d.judge_mode === "recorded" ? "Replay" : d.judge_mode === "fixture" ? "Fixture" : "Live AI"}
             title={`Judge: ${judgeLabel(d?.judge_mode ?? "none", cur?.origin ?? null, d?.model)}`}
@@ -239,6 +239,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
       <section aria-live="polite">
         <div className={`verdict hero ${d && eff ? (stale ? "stale" : d.verdict) : "none"}`}>
           <HeroLock state={heroState(d?.verdict ?? null)} past={stale} size={168} />
+          {past && <span className="eyebrow">{past === "Recorded" ? "Recorded · can't place orders" : "Stale · can't place orders"}</span>}
           <div className="label">
             {!d || !eff
               ? "Not checked"
@@ -318,7 +319,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <details className="fold orderline">
             <summary>
               <span className="ol-main">
-                ≤ <b>{units6(P.order.quote_amount)}</b> {P.order.quote_symbol} per order · ≤ {priceMax.toFixed(2)} · {Number(P.limits.max_ttl_seconds) / 60} min
+                ≤ <b>{units6(P.order.quote_amount)}</b> {P.order.quote_symbol} per order · price ≤ {priceMax.toFixed(2)} · expires in {Number(P.limits.max_ttl_seconds) / 60} min
               </span>
             </summary>
             <div className="wallet example" role="group" aria-label="Example order: nothing pending">
@@ -437,7 +438,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             {L ? (
               <>
                 <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={96} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} />
-                <span className="budget-sum">Budget {units6(L.spent)} / {units6(L.policy.totalCap)} used</span>
+                <span className="budget-sum">Budget {units6(L.spent)} / {units6(L.policy.totalCap)} cgUSD-T used by earlier orders</span>
                 <span className="tiny muted">balance checked {fmtShort(L.read_at)}</span>
               </>
             ) : (
@@ -657,6 +658,72 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               Accepted sources: {P.allowed_sources.join("; ")}
             </p>
           </details>
+          {/* History & details */}
+        <section className="card stack histcard">
+          <h2>History and details</h2>
+          {data.decisions.length > 1 && (
+            <ul className="history">
+              {data.decisions.map((x, i) => (
+                <li key={x.decision.decision_id}>
+                  <button className="linkbtn" onClick={() => setSel(i)} aria-current={i === sel}>
+                    {fmtShort(x.decision.evaluated_at)}
+                  </button>
+                  {x.effective.current ? (
+                    <span className={`chip ${x.decision.verdict}`}>
+                      <StatusIcon kind={x.decision.verdict} size={16} />
+                      {VERDICT_LABEL[x.decision.verdict]}
+                    </span>
+                  ) : (
+                    <span className="chip stale">
+                      <Icon name="clock" size={16} />
+                      {pastName(x.origin, x.effective.stale_reasons)}: {pastName(x.origin, x.effective.stale_reasons) === "Stale" ? "was " : ""}
+                      {VERDICT_LABEL[x.decision.verdict]}
+                      {x.origin === "replay" ? " · replay" : ""}
+                    </span>
+                  )}
+                  {!x.effective.current && pastName(x.origin, x.effective.stale_reasons) === "Stale" && <span className="tiny muted">{x.effective.stale_reasons.join(", ")}</span>}
+                  <span className="tiny muted">
+                    {x.decision.judge_mode === "fixture" ? "Test fixture (not a model decision)" : judgeLabel(x.decision.judge_mode, x.origin, x.decision.model)}
+                    {i === sel ? " · shown above" : ""}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {d && (
+            <details className="fold">
+              <summary>Decision record</summary>
+              <table className="kv" style={{ marginTop: 8 }}>
+                <tbody>
+                  <tr><td>Decision id</td><td><code>{d.decision_id}</code></td></tr>
+                  <tr><td>Evidence digest</td><td><code>{d.evidence_digest}</code></td></tr>
+                  <tr><td>Method</td><td>{d.method} · prompt {d.prompt_version} · model {d.model ?? "—"}</td></tr>
+                  <tr><td>Model calls</td><td>{d.calls.map((c) => `${c.step}: ${c.ok ? "ok" : `failed (${c.error})`}, ${c.latency_ms} ms, ${(c.input_tokens ?? 0) + (c.output_tokens ?? 0) + (c.thinking_tokens ?? 0)} tokens`).join(" · ") || "none"}</td></tr>
+                  <tr><td>Policy</td><td>{d.policy.policy_id} v{d.policy.version} · <code>{short(d.policy.policy_hash, 10)}</code></td></tr>
+                  <tr><td>Rule text</td><td><code>{short(d.rule.text_sha256, 10)}</code> ({d.rule.source})</td></tr>
+                  <tr><td>News text</td><td><code>{short(d.news.text_sha256, 10)}</code> ({d.news.source})</td></tr>
+                  <tr><td>Issues</td><td>{d.issues.length ? d.issues.map((i) => `${i.clause_id ?? "-"} ${i.code}: ${i.detail}`).join("; ") : "none"}</td></tr>
+                </tbody>
+              </table>
+            </details>
+          )}
+          <details className="fold">
+            <summary>Limits and contract</summary>
+            <table className="kv" style={{ marginTop: 8 }}>
+              <tbody>
+                <tr><td>Per order cap</td><td>{units6(P.limits.per_order_cap)} cgUSD-T</td></tr>
+                <tr><td>Total cap (cumulative)</td><td>{units6(P.limits.total_cap)} cgUSD-T — never resets</td></tr>
+                <tr><td>Max price</td><td>{P.limits.max_price_num}/{P.limits.max_price_den} cgUSD-T per cgYES-T</td></tr>
+                <tr><td>Max order life</td><td>{Number(P.limits.max_ttl_seconds) / 60} min; decision valid {Number(P.limits.decision_ttl_seconds) / 60} min</td></tr>
+                <tr><td>Network</td><td>{chainName(data.network.chainId)}</td></tr>
+                {L && <tr><td>Last chain read</td><td>{fmtShort(L.read_at)} · block {L.block} · policy epoch {L.epoch}</td></tr>}
+                <tr><td>Contract</td><td>{data.network.book ? (data.network.bookUrl ? <a href={data.network.bookUrl} target="_blank" rel="noreferrer">{data.network.book}</a> : <code>{data.network.book}</code>) : "not deployed"}</td></tr>
+                <tr><td>What the cap covers</td><td>Test-token (cgUSD-T) spending only. HBAR gas and AI costs are not included.</td></tr>
+              </tbody>
+            </table>
+          </details>
+          {data.syntheticNote && <p className="tiny muted">About this scenario: {data.syntheticNote}</p>}
+        </section>
         </section>
 
         {/* Source viewer */}
@@ -729,72 +796,6 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
 
       </div>
 
-      {/* History & details */}
-      <section className="card stack" style={{ marginTop: 16, marginBottom: 16 }}>
-        <h2>History and details</h2>
-        {data.decisions.length >= 1 && (
-          <ul className="history">
-            {data.decisions.map((x, i) => (
-              <li key={x.decision.decision_id}>
-                <button className="linkbtn" onClick={() => setSel(i)} aria-current={i === sel}>
-                  {fmtShort(x.decision.evaluated_at)}
-                </button>
-                {x.effective.current ? (
-                  <span className={`chip ${x.decision.verdict}`}>
-                    <StatusIcon kind={x.decision.verdict} size={16} />
-                    {VERDICT_LABEL[x.decision.verdict]}
-                  </span>
-                ) : (
-                  <span className="chip stale">
-                    <Icon name="clock" size={16} />
-                    {pastName(x.origin, x.effective.stale_reasons)}: {pastName(x.origin, x.effective.stale_reasons) === "Stale" ? "was " : ""}
-                    {VERDICT_LABEL[x.decision.verdict]}
-                    {x.origin === "replay" ? " · replay" : ""}
-                  </span>
-                )}
-                {!x.effective.current && pastName(x.origin, x.effective.stale_reasons) === "Stale" && <span className="tiny muted">{x.effective.stale_reasons.join(", ")}</span>}
-                <span className="tiny muted">
-                  {x.decision.judge_mode === "fixture" ? "Test fixture (not a model decision)" : judgeLabel(x.decision.judge_mode, x.origin, x.decision.model)}
-                  {i === sel ? " · shown above" : ""}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-        {d && (
-          <details className="fold">
-            <summary>Decision record</summary>
-            <table className="kv" style={{ marginTop: 8 }}>
-              <tbody>
-                <tr><td>Decision id</td><td><code>{d.decision_id}</code></td></tr>
-                <tr><td>Evidence digest</td><td><code>{d.evidence_digest}</code></td></tr>
-                <tr><td>Method</td><td>{d.method} · prompt {d.prompt_version} · model {d.model ?? "—"}</td></tr>
-                <tr><td>Model calls</td><td>{d.calls.map((c) => `${c.step}: ${c.ok ? "ok" : `failed (${c.error})`}, ${c.latency_ms} ms, ${(c.input_tokens ?? 0) + (c.output_tokens ?? 0) + (c.thinking_tokens ?? 0)} tokens`).join(" · ") || "none"}</td></tr>
-                <tr><td>Policy</td><td>{d.policy.policy_id} v{d.policy.version} · <code>{short(d.policy.policy_hash, 10)}</code></td></tr>
-                <tr><td>Rule text</td><td><code>{short(d.rule.text_sha256, 10)}</code> ({d.rule.source})</td></tr>
-                <tr><td>News text</td><td><code>{short(d.news.text_sha256, 10)}</code> ({d.news.source})</td></tr>
-                <tr><td>Issues</td><td>{d.issues.length ? d.issues.map((i) => `${i.clause_id ?? "-"} ${i.code}: ${i.detail}`).join("; ") : "none"}</td></tr>
-              </tbody>
-            </table>
-          </details>
-        )}
-        <details className="fold">
-          <summary>Limits and contract</summary>
-          <table className="kv" style={{ marginTop: 8 }}>
-            <tbody>
-              <tr><td>Per order cap</td><td>{units6(P.limits.per_order_cap)} cgUSD-T</td></tr>
-              <tr><td>Total cap (cumulative)</td><td>{units6(P.limits.total_cap)} cgUSD-T — never resets</td></tr>
-              <tr><td>Max price</td><td>{P.limits.max_price_num}/{P.limits.max_price_den} cgUSD-T per cgYES-T</td></tr>
-              <tr><td>Max order life</td><td>{Number(P.limits.max_ttl_seconds) / 60} min; decision valid {Number(P.limits.decision_ttl_seconds) / 60} min</td></tr>
-              <tr><td>Network</td><td>{chainName(data.network.chainId)}</td></tr>
-              {L && <tr><td>Last chain read</td><td>{fmtShort(L.read_at)} · block {L.block} · policy epoch {L.epoch}</td></tr>}
-              <tr><td>Contract</td><td>{data.network.book ? (data.network.bookUrl ? <a href={data.network.bookUrl} target="_blank" rel="noreferrer">{data.network.book}</a> : <code>{data.network.book}</code>) : "not deployed"}</td></tr>
-              <tr><td>What the cap covers</td><td>Test-token (cgUSD-T) spending only. HBAR gas and AI costs are not included.</td></tr>
-            </tbody>
-          </table>
-        </details>
-        {data.syntheticNote && <p className="tiny muted">About this scenario: {data.syntheticNote}</p>}
-      </section>
     </div>
   );
 }
@@ -813,7 +814,7 @@ function Plain({ text, inject }: { text: string; inject: string | null }) {
         <span className="inject-tag">Screened: data only</span>
         {text.slice(lineStart, lineEnd)}
       </mark>
-      {text.slice(lineEnd)}
+      {text.slice(lineEnd).replace(/^\n+/, "\n")}
     </span>
   );
 }

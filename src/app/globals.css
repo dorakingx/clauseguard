@@ -666,3 +666,30 @@ details.fold > summary { flex-wrap: wrap; }
 
 .orderline > summary { flex-wrap: nowrap; }
 .orderline .ol-main { min-width: 0; }
+
+/* ===================== iteration 20 ===================== */
+.eyebrow { font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--recorded); background: var(--recorded-soft); border-radius: 6px; padding: 2px 8px; }
+@media (min-width: 901px) { .verdict.hero { grid-template-areas: "lock eyebrow" "lock label" "lock why" "lock bar" "lock limit"; } .verdict.hero > .eyebrow { grid-area: eyebrow; align-self: end; } }
+/* bar fills: not met = cross-hatch, can't tell = dots, inferred = vertical lines; every segment outlined */
+.sb-bad { background: repeating-linear-gradient(45deg, var(--held) 0 2px, transparent 2px 6px), repeating-linear-gradient(-45deg, var(--held) 0 2px, var(--held-soft, var(--rose-soft)) 2px 6px); box-shadow: inset 0 0 0 1.5px var(--held); }
+.sb-unk { background: radial-gradient(var(--review) 1.6px, transparent 1.8px) 0 0 / 6px 6px, var(--amber-soft); box-shadow: inset 0 0 0 1.5px var(--review); }
+.segbar.past .sb-bad { background: repeating-linear-gradient(45deg, var(--ink) 0 1.5px, transparent 1.5px 6px), repeating-linear-gradient(-45deg, var(--ink) 0 1.5px, transparent 1.5px 6px); box-shadow: inset 0 0 0 1.5px var(--ink); opacity: .7; }
+.segbar.past .sb-unk { background: radial-gradient(var(--recorded) 1.6px, transparent 1.8px) 0 0 / 6px 6px, var(--surface); box-shadow: inset 0 0 0 1.5px var(--recorded); }
+.bb-track, .sb-track { box-shadow: inset 0 0 0 2px var(--step-idle); }
+.orderline > summary { display: flex; }
+.orderline > summary::after { margin-left: auto; }
+.orderline .ol-main { flex: 1; }
+.histcard { margin-top: 16px; }
+/* home answer strip and one-line key */
+.answerstrip { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-size: 16px; color: var(--ink); margin: 0; }
+.answerstrip span { display: inline-flex; align-items: center; gap: 6px; }
+.answerstrip b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.home-hero .trio { gap: 14px; }
+.home-hero .trio li { display: inline-flex; flex-direction: row; gap: 6px; align-items: center; }
+.home-hero .trio .herolock { width: 32px; }
+.home-hero .trio b { font-size: 14px; }
+@media (max-width: 640px) { .section-title > .small { display: none; } }
+.backlink, .backlink:visited { text-decoration: none; font-weight: 600; }
+.docs-toggle::before { display: none !important; }
+.docs-toggle::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-left: auto; }
+.viewer.open .docs-toggle::after { transform: rotate(-135deg); }

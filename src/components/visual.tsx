@@ -39,6 +39,11 @@ export function ClauseCell({ c, past = false, size = 34, caption = false, mark =
     <span className={`ccell ${past ? "past" : st}`} title={`${c.clause_id} ${KIND_WORD[c.kind] ?? c.kind}: ${word}`}>
       <span className="ccell-box" style={{ width: size, height: size }}>
         <Icon name={KIND_ICON[c.kind] ?? "rule"} size={Math.round(size * 0.56)} />
+        {c.status === null && (
+          <span className="ccell-mark">
+            <StatusIcon kind="none" size={Math.max(18, Math.round(size * 0.5))} />
+          </span>
+        )}
         {mark && c.status !== null && (
           <span className="ccell-mark">
             <StatusIcon kind={c.inferred ? "inferred" : c.status} size={Math.max(18, Math.round(size * 0.5))} past={past} />
