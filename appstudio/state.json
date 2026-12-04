@@ -9,11 +9,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-04T23:20:04+09:00",
+  "updated": "2026-12-05T08:00:00+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop continuing toward world-class: new visual identity (2.5D padlock hero, wallet-style order, segmented clause bar), AI score rising 3.00 → 3.18 / 5 over three rounds. Hedera run still waits for test HBAR.",
-    "ja": "世界水準に向けUIループ継続中：新しいビジュアル（2.5D南京錠、ウォレット風の注文、分割バー）、AI評価は3ラウンド連続上昇 3.00→3.18/5。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop continuing: verdict-trio hero, one glyph per state, full-width answer band; AI score 3.18 / 5 (best so far; case pages alone ≈ 4 on first-impression impact). Next: a home page led by data. Hedera run still waits for test HBAR.",
+    "ja": "UIループ継続中：3つの南京錠のヒーロー、状態ごとに1つの記号、全幅の判定帯。AI評価3.18/5（最高値タイ、ケース画面単体は第一印象≈4）。次はデータ主導のホーム。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: visual identity v2 and rounds 13–16",
-      "ja": "Build：ビジュアル刷新と13〜16回目"
+      "en": "Build: UI rounds 13–18 (visual identity v2)",
+      "ja": "Build：UI 13〜18回目（ビジュアル刷新）"
     },
     "date": "2026-12-05",
     "done": [
@@ -1057,8 +1057,8 @@
   },
   "next": {
     "proposal": {
-      "en": "Continue the loop with iteration 17 (fixes agreed by both critics), then re-score; the Hedera run starts when test HBAR arrives.",
-      "ja": "両批評家が一致した修正で17回目を続け再採点。テストHBAR到着でHedera実行を開始。"
+      "en": "Iteration 19 (structural): home led by data (featured case or dense scenario list), clearer cap vs budget, history said once, trigger sentence as the clause-list heading; then re-score.",
+      "ja": "19回目（構造変更）：データ主導のホーム（注目ケースまたは一覧）、上限と予算の区別、履歴表示を1回に、トリガー文を条項一覧の見出しに。その後再採点。"
     },
     "needs_from_you": {
       "en": "Nothing new for the UI. Test HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 on Hedera TESTNET (still 0).",
@@ -1166,6 +1166,15 @@
         "en": "Visual identity v2 from new research; rounds 13–16: 3.00 → 3.18 (Q1–Q11).",
         "ja": "新しい調査に基づくビジュアル刷新。13〜16回目：3.00→3.18（Q1–Q11）。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Rounds 17–18: 3.09 → 3.18; legend glyph regression found and fixed.",
+        "ja": "17〜18回目：3.09→3.18。凡例の記号の退行を発見し修正。"
+      },
+      "human": "Continue"
     }
   ],
   "ui": {
@@ -1333,6 +1342,16 @@
       {
         "round": 16,
         "label": "#16",
+        "mean": 3.18
+      },
+      {
+        "round": 17,
+        "label": "#17",
+        "mean": 3.09
+      },
+      {
+        "round": 18,
+        "label": "#18",
         "mean": 3.18
       }
     ],

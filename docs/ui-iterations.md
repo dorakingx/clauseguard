@@ -455,3 +455,17 @@ three meanings (caps Q10 at 2). Lesson: every legend swatch must be the state's 
 | History rows missing on held / review | History shown for every decided case |
 | "Your text" used the broadcast icon | Document icon |
 | Desktop grid leaked to phones (found by the stronger E2E) | Two-column rules scoped to ≥ 901 px; the phone test now names any element wider than the viewport |
+
+| Iteration 18 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.27 |
+| Critic B | 3 | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 3 | 3.36 |
+| Lower of two | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | **3.18** |
+
+Back to the best so far (3.18; critic B's own mean 3.36 is its highest). Both critics: case pages would score 4 on
+Q11 on their own; the home page holds Q1 / Q11 at 3 because its hero is a key (legend), not an answer.
+Next structural change (both critics): **home led by data** — one featured case or a dense scenario list (padlock,
+headline, clause bar) under a small legend; one name for the matched state ("Matched" vs "Trigger matched"); the
+per-order cap and the total budget named differently ("Per order ≤ 50 · Budget 50 / 120 used"); history said once;
+trigger sentence as the heading of the clause list (fills the desktop gap, fixes the orphaned phone row); distinct
+icons for Paste (clipboard) and Order; inferred as a half-filled circle.
