@@ -11,7 +11,7 @@ signal: shape + colour + word. Icons are drawn for this app in `src/components/i
 | Trigger matched (current) | open padlock `gate-open` | teal | Matched |
 | Held — trigger mismatch | closed padlock `gate-closed` | rose | Held |
 | Needs review | dashed padlock with ? `gate-unknown` | amber | Review |
-| Recorded (only expired) | the old verdict's padlock in grey + clock badge | grey | Recorded: … |
+| Recorded (only expired) | the old verdict's padlock, greyed (keeps 45 % of its hue) + dashed shackle + clock badge | greyed hue | Recorded: … |
 | Stale (strategy / rule / news changed) | clock `clock` (no padlock: the old verdict no longer counts) | grey | Stale |
 | Not checked | hollow circle | grey | Not checked |
 
