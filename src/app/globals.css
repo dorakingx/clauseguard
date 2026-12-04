@@ -1622,3 +1622,18 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
   .strip-nc .sg-w b { display: inline !important; }
   .strip-nc .sg-w { white-space: nowrap !important; }
 }
+
+/* ── Iteration 56: one number ("0/7" in the rail; the headline is its label); every empty cell carries its scenario's
+   mark (clock = recorded only, dash = never checked); "Recorded 4 Dec · expired" at every width; "1 Not checked"
+   on one line under the band at every width; seven equal cells ── */
+.nt-cells { display: flex !important; }
+.nt-cell { flex: 1 1 0; min-width: 0; display: grid; place-items: center; color: var(--muted); }
+.nt-dash { display: block; width: 14px; height: 0; border-top: 2.5px solid var(--muted); border-radius: 2px; }
+.strip-rec .rec-tag .rt-rec { display: inline !important; }
+.strip { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
+.strip-nc { display: flex !important; align-items: center; gap: 8px; padding: 0 0 0 12px !important; justify-items: start; text-align: left; justify-self: start !important; }
+.strip-nc .sg-top .herolock { width: 32px !important; height: 32px !important; }
+.strip-nc .sg-w b { display: inline !important; }
+.strip-nc .sg-w { white-space: nowrap !important; max-width: none !important; }
+@media (min-width: 1000px) { .home-hero .summary > .strip { grid-template-columns: 280px !important; } }
+.nt-cell .ico { width: 18px !important; height: 18px !important; }

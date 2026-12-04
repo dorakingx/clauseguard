@@ -165,13 +165,17 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
 
 /** The current answer, drawn: a row of slots, one per scenario; a slot fills only when that scenario can order now.
  * Not a padlock (padlocks are verdicts). Empty slots: heavy outline in the muted ink (≥ 6:1). */
-function NowRow({ live, total }: { live: number; total: number }) {
+function NowRow({ live, total, recorded }: { live: number; total: number; recorded: number }) {
+  // Each cell is one scenario: filled = can order now; otherwise a small mark says why it is empty
+  // (clock = only a recorded, expired result; dash = never checked).
   return (
     <span className="nowtrack" aria-hidden="true">
       <b className="nt-num">{live}/{total}</b>
       <span className="nt-cells">
         {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={i < live ? "nt-cell on" : "nt-cell"} />
+          <span key={i} className={i < live ? "nt-cell on" : "nt-cell"}>
+            {i < live ? null : i < live + recorded ? <Icon name="clock" size={16} /> : <span className="nt-dash" />}
+          </span>
         ))}
       </span>
     </span>
@@ -194,9 +198,10 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
     <div className="summary">
       <div className="sum-now">
         <h1 className="sum-lead">
-          <span className="sl-txt"><b>{live}</b> of {total} scenarios can order now</span>
+          <span className="sr-only">{live} of {total} </span>
+          <span className="sl-txt">Scenarios that can order now</span>
         </h1>
-        <NowRow live={live} total={total} />
+        <NowRow live={live} total={total} recorded={recorded} />
       </div>
       {/* One strip, one slot per scenario: recorded padlocks grouped inside the dashed band; the not-checked
           scenario as an outline lock beside it. A slot would show a live padlock only if that scenario can order now. */}

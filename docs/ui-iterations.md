@@ -1343,3 +1343,25 @@ clock vs "Recorded:" kicker (each picked a different one to drop), check column,
 | Three names for one verdict | Spec names everywhere: Trigger matched / Held / Needs review / Not checked (band, rows, case pages) |
 
 Gate: E2E 10/10; 48 shots clean; phone home 47 / 49 words; every phone first screen ≤ 60.
+
+| Iteration 55 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.91 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.91 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | **3.91** (best so far) |
+
+Ten of eleven criteria at 4 from both critics; only Q11 (aesthetic impact) at 3. Same-round agreements: the empty
+cells read as a loader / empty input; "zero" said three times (headline, numeral, cells); phones dropped
+"Recorded" from the band; "Not checked" sat in an orphan column at 1440. Not agreed (left): lighter band padlocks (A),
+clause-chip history mark (A), "live checks off" line (B), check-page current step (B), evidence underline (B).
+
+## Iteration 56 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 55, both critics) | Change |
+|---|---|
+| Empty cells looked like a loader | Each cell is a scenario and carries its mark: clock = only a recorded, expired result (6); dash = never checked (1); a cell fills only when it can order now; cells equal width |
+| Zero said three times | One number: "0/7" leads the rail; the headline is its label, "Scenarios that can order now" ("0 of 7" kept for screen readers) |
+| Phones dropped "Recorded" | "Recorded 4 Dec · expired" at every width |
+| "Not checked" orphan column at 1440 | One line under the band at every width |
+
+Gate: E2E 10/10; 48 shots clean; phone home 46 / 48 words.
