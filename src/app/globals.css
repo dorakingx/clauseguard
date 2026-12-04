@@ -693,3 +693,5 @@ details.fold > summary { flex-wrap: wrap; }
 .docs-toggle::before { display: none !important; }
 .docs-toggle::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-left: auto; }
 .viewer.open .docs-toggle::after { transform: rotate(-135deg); }
+.home-hero .trio b { white-space: nowrap; }
+@media (max-width: 640px) { .home-hero .trio { gap: 10px; } .home-hero .trio .herolock { width: 26px; } .home-hero .trio li { gap: 4px; } }
