@@ -8,7 +8,7 @@ import type { ClauseStatus, Verdict } from "@/lib/core/types";
 export type HeroState = "pass" | "hold" | "review" | "none";
 
 const TONE: Record<HeroState | "past" | "brand", { face: string; side: string; glyph: string }> = {
-  brand: { face: "var(--brand)", side: "var(--brand-deep)", glyph: "var(--surface)" },
+  brand: { face: "var(--brand-face)", side: "var(--brand-side)", glyph: "var(--surface)" },
   pass: { face: "var(--pass)", side: "var(--pass-deep)", glyph: "var(--surface)" },
   hold: { face: "var(--held)", side: "var(--held-deep)", glyph: "var(--surface)" },
   review: { face: "var(--review)", side: "var(--review-deep)", glyph: "var(--surface)" },
@@ -18,7 +18,7 @@ const TONE: Record<HeroState | "past" | "brand", { face: string; side: string; g
 
 export function HeroLock({ state, past = false, size = 160, title, brand = false }: { state: HeroState; past?: boolean; size?: number; title?: string; brand?: boolean }) {
   const t = TONE[brand ? "brand" : past && state !== "none" ? "past" : state];
-  const open = state === "pass";
+  const open = state === "pass" && !brand;
   const dashed = state === "review" || state === "none";
   return (
     <svg className={`herolock ${brand ? "brand" : past ? "past" : state}`} width={size} height={size} viewBox="0 0 200 200" role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
@@ -43,7 +43,13 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
       <rect x="46" y="90" width="102" height="14" rx="7" fill="var(--surface)" opacity="0.28" />
       {/* state glyph in the keyhole */}
       <g transform="translate(97 128)" stroke={t.glyph} strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" fill="none">
-        {state === "pass" && <path d="M-22 0 l14 14 l30 -30" />}
+        {brand && (
+          <>
+            <circle cx="0" cy="-6" r="9" fill={t.glyph} stroke="none" />
+            <path d="M0 0 V18" strokeWidth="9" />
+          </>
+        )}
+        {!brand && state === "pass" && <path d="M-22 0 l14 14 l30 -30" />}
         {state === "hold" && <path d="M-17 -17 l34 34 M17 -17 l-34 34" />}
         {state === "review" && (
           <>

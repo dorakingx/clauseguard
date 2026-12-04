@@ -215,7 +215,12 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <Icon name="arrow-right" size={18} className="flip" />
           <span>Scenarios</span>
         </a>
-        <h1>{headline}</h1>
+        <h1 className="newsline">
+          <Icon name="news" size={20} />
+          <span>
+            <span className="sr-only">News headline: </span>“{headline}”
+          </span>
+        </h1>
         <div className="mchips" aria-label="Data and execution modes">
           {!data.synthetic && <ModeChip icon="flask" word="Saved snapshot" title={`Source: ${sourceLabel}`} />}
           <ModeChip
@@ -228,6 +233,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         </div>
       </section>
 
+      <div className="casegrid">
       <div className="herorow">
       {/* Verdict: one picture (the guard), one word, one line */}
       <section aria-live="polite">
@@ -309,30 +315,37 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           )}
         </div>
         {!showOrderDetail ? (
-          <div className="wallet example" role="group" aria-label="Example order: nothing pending">
-            <span className="w-head">
-              <span className="w-label">Max spend</span>
-              <span className="stamp">Example · nothing pending</span>
-            </span>
-            <span className="w-main">
-              {units6(P.order.quote_amount)} <span className="w-unit">{P.order.quote_symbol}</span>
-            </span>
-            <span className="w-row">
-              <span>
-                <span className="w-label">Receive if filled</span>
-                <b>{units6(P.order.base_amount)}</b> <span className="w-unit">{P.order.base_symbol}</span>
+          <details className="fold orderline">
+            <summary>
+              <span className="ol-main">
+                Cap <b>{units6(P.order.quote_amount)}</b> {P.order.quote_symbol} · limit ≤ {priceMax.toFixed(2)} · {Number(P.limits.max_ttl_seconds) / 60} min
               </span>
-              <span>
-                <span className="w-label">Void after</span>
-                <b>{Number(P.limits.max_ttl_seconds) / 60}</b> <span className="w-unit">min</span>
+            </summary>
+            <div className="wallet example" role="group" aria-label="Example order: nothing pending">
+              <span className="w-head">
+                <span className="w-label">Max spend</span>
+                <span className="stamp">Example · nothing pending</span>
               </span>
-            </span>
-            <span className="w-label">Limit price · owner&apos;s cap</span>
-            <span className="pv-price">
-              <PriceBar price={priceNow} max={priceMax} label={`Limit ${priceNow.toFixed(3)}, cap ${priceMax.toFixed(2)}`} />
-              <b>{priceNow.toFixed(3)}</b> <span className="w-unit">cap {priceMax.toFixed(2)}</span>
-            </span>
-          </div>
+              <span className="w-main">
+                {units6(P.order.quote_amount)} <span className="w-unit">{P.order.quote_symbol}</span>
+              </span>
+              <span className="w-row">
+                <span>
+                  <span className="w-label">Receive if filled</span>
+                  <b>{units6(P.order.base_amount)}</b> <span className="w-unit">{P.order.base_symbol}</span>
+                </span>
+                <span>
+                  <span className="w-label">Void after</span>
+                  <b>{Number(P.limits.max_ttl_seconds) / 60}</b> <span className="w-unit">min</span>
+                </span>
+              </span>
+              <span className="w-label">Limit price · owner&apos;s cap</span>
+              <span className="pv-price">
+                <PriceBar price={priceNow} max={priceMax} label={`Limit ${priceNow.toFixed(3)}, cap ${priceMax.toFixed(2)}`} />
+                <b>{priceNow.toFixed(3)}</b> <span className="w-unit">cap {priceMax.toFixed(2)}</span>
+              </span>
+            </div>
+          </details>
         ) : (
           <>
         <div className="swap" role="img" aria-label={`Pay ${units6(P.order.quote_amount)} ${P.order.quote_symbol}, receive ${units6(P.order.base_amount)} ${P.order.base_symbol}`}>
@@ -572,7 +585,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                         <span className="cl-id">
                           {KIND_WORD[pc.kind] ?? pc.kind} <span className="cid">{pc.id}</span>
                           {pc.required ? "" : " · optional"}
-                          {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} plain /> : <span className="chip stale plain">Not checked</span>}
+                          {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : <span className="chip stale plain">Not checked</span>}
                         </span>
 
                       </span>
@@ -704,6 +717,8 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             </>
           )}
         </section>
+      </div>
+
       </div>
 
       {/* History & details */}

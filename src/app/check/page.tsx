@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Decision } from "@/lib/core/types";
 import { operatorPost, useOperator } from "@/components/OperatorBox";
 import { ClauseChip, ModePills, StatusIcon, VERDICT_LABEL, fmtTime } from "@/components/ui";
+import { Icon } from "@/components/icons";
 
 const STRATEGIES = [
   { id: "strat-nimbus-aster2", label: "Aster 2 publicly available (synthetic)" },
@@ -41,22 +42,36 @@ export default function CheckPage() {
   return (
     <div className="stack" style={{ padding: "22px 0 30px" }}>
       <a href="/" className="small backlink">
-        ← All scenarios
+        <Icon name="arrow-right" size={18} className="flip" />
+        <span>Scenarios</span>
       </a>
       <h1>Check your own text</h1>
-      <p className="muted">
-        Paste the full market rule and the full news text. Text over 20,000 characters is refused, not cut. This page evaluates only; orders are placed only for
-        strategies whose rule version the Owner approved on-chain.
-      </p>
+      <ol className="howflow gate" aria-label="Steps">
+        {[
+          { icon: "key" as const, word: "Sign in", on: !op },
+          { icon: "news" as const, word: "Paste", on: op },
+          { icon: "gate-unknown" as const, word: "Check", on: false },
+        ].map((st, i, arr) => (
+          <li key={st.word}>
+            <span className={`howicon${st.on ? " brand" : ""}`}>
+              <Icon name={st.icon} size={24} />
+            </span>
+            <b>{st.word}</b>
+            {i < arr.length - 1 && <span className="howarrow" aria-hidden="true" />}
+          </li>
+        ))}
+      </ol>
       {!op && (
-        <div className="alert info row">
-          <span>The AI check costs money, so it needs operator sign‑in.</span>
-          <button type="button" className="btn primary small" onClick={() => window.dispatchEvent(new Event("cg-open-signin"))}>
-            Operator sign-in
+        <div className="gatecard">
+          <p>The AI check costs money: operator only.</p>
+          <button type="button" className="btn primary" onClick={() => window.dispatchEvent(new Event("cg-open-signin"))}>
+            <Icon name="key" size={18} /> Operator sign-in
           </button>
+          <p className="small muted">Pasted text is checked as a fixed snapshot (max 20,000 characters). No order is placed from this page.</p>
         </div>
       )}
-      <ModePills source="Your pasted text (saved snapshot)" judge="Live AI model" exec="No order from this page" />
+      {op && <ModePills source="Your pasted text (saved snapshot)" judge="Live AI model" exec="No order from this page" />}
+      {op && (
       <form onSubmit={submit} className="card stack">
         <label>
           Approved strategy
@@ -100,6 +115,7 @@ export default function CheckPage() {
           ) : null}
         </div>
       </form>
+      )}
       {err && (
         <p className="alert bad" role="alert">
           {err}

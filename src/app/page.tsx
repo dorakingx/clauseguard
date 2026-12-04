@@ -17,7 +17,7 @@ const GROUPS: Record<string, string> = {
 const HOW: { icon: IconName; word: string; sub: string; tone: string }[] = [
   { icon: "news", word: "News", sub: "saved as a snapshot", tone: "" },
   { icon: "checklist", word: "Clauses", sub: "each needs a quote", tone: "" },
-  { icon: "gate-open", word: "Guard", sub: "opens only on a match", tone: "pass" },
+  { icon: "gate-open", word: "Guard", sub: "opens only on a match", tone: "brand" },
   { icon: "order", word: "Order", sub: "capped, test tokens", tone: "" },
 ];
 
@@ -63,8 +63,9 @@ export default function Home() {
                     <HeroLock state={heroState(s.latest?.decision.verdict ?? null)} past={!!s.latest && !!eff && !eff.current} size={56} />
                     <span className="card-head">
                       {s.latest && eff ? (
-                        <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>
-                          {SHORT_VERDICT[s.latest.decision.verdict]}
+                        <span className="vline">
+                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{SHORT_VERDICT[s.latest.decision.verdict]}</span>
+                          {!eff.current && <span className="tag">Recorded</span>}
                         </span>
                       ) : (
                         <NotCheckedChip />

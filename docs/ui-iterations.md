@@ -360,3 +360,25 @@ Structural change — **visual identity v2**:
   segmented bar.
 - Mode bar is page-aware ("Your text · Live model" on the check page).
 - Phone first-screen words: 52–57 on home and case pages (was 58–69).
+
+| Iteration 14 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 3 | 3 | 2* | 3* | 3.0 |
+| Critic B | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 3 | 3 | 2* | 3* | 3.0 |
+| Lower of two | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 3 | 3 | 2 | 3 | **3.0** |
+
+\* capped by non-text contrast failures (met vs not-met bar segments ≈ 1.5:1; evidence highlight vs card ≈ 1.1–1.3:1).
+Q5 reached 4 in both. Q11 (new) uncapped ≈ 3; best crop to share: the phone verdict (padlock + bar).
+
+## Iteration 15 — 2026-12-05 (one focal point; contrast caps removed)
+
+| Finding (both critics) | Change |
+|---|---|
+| Contrast caps: bar segments ≈ 1.5:1, evidence ≈ 1.1:1, bar tracks ≈ 1.1:1 | "Not met" segment hatched + outline; history segments differ by pattern, not shade; evidence marked by a 2 px rule; tracks outlined 1.5 px |
+| Two focal masses on desktop (verdict vs a full order card with "50") | Answer column (verdict + one-line order) sticky on the left, details (clauses, evidence) on the right; order collapses to "Cap 50 cgUSD-T · limit ≤ 0.70 · 60 min" with the example card behind it |
+| **Honesty:** the brand image was an open, checked padlock (the success state) and "Guard" was tinted pass-teal | Brand padlock is closed with a keyhole; "Guard" step uses the brand colour |
+| **Honesty:** news headline set as a large fact | Shown as a quoted headline with a news icon ("News headline:" for screen readers) |
+| **Honesty:** home cards dropped "Recorded" | "Held · RECORDED" with the clock-badged padlock; verdict word above the (muted, full) headline |
+| Status pills identical shapes | Pills carry their glyph again (✓ / ✕ / ? / ≈) |
+| Check page: no picture, editable form a visitor cannot run | 3-step picture (Sign in → Paste → Check) and a sign-in card; the form appears only after sign-in; one back-link style |
+| Hero stripe clashed with radius; off-palette dark padlock | Stripe drawn inside the radius; dark-mode brand padlock uses palette blues |
