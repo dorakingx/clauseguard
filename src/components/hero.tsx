@@ -24,8 +24,8 @@ const HUE: Record<"pass" | "hold" | "review", string> = { pass: "pass", hold: "h
 function pastTone(state: "pass" | "hold" | "review") {
   const h = HUE[state];
   return {
-    face: `color-mix(in oklab, var(--${h}) 45%, var(--recorded))`,
-    side: `color-mix(in oklab, var(--${h}-deep) 45%, var(--recorded-deep))`,
+    face: `color-mix(in oklab, var(--${h}) var(--past-hue), var(--past-base))`,
+    side: `color-mix(in oklab, var(--${h}-deep) var(--past-hue), var(--past-base-deep))`,
     glyph: "var(--surface)",
   };
 }
@@ -33,7 +33,8 @@ function pastTone(state: "pass" | "hold" | "review") {
 export function HeroLock({ state, past = false, size = 160, title, brand = false }: { state: HeroState; past?: boolean; size?: number; title?: string; brand?: boolean }) {
   const t = brand ? TONE.brand : past && state !== "none" ? pastTone(state) : TONE[state];
   const open = state === "pass" && !brand;
-  const dashed = state === "review" || state === "none";
+  // Dashes mean "recorded" only (the shackle of a past verdict). Not checked = plain outline + ring.
+  const outlined = state === "none" && !brand;
   return (
     <svg className={`herolock ${brand ? "brand" : past ? "past" : state}`} width={size} height={size} viewBox="0 0 200 200" role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
       {/* floor shadow */}
@@ -45,14 +46,14 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
           fill="none"
           stroke={state === "none" ? "var(--recorded)" : past ? t.face : t.side}
           strokeWidth="16"
-          strokeLinecap={past || state === "none" ? "butt" : "round"}
-          strokeDasharray={past || state === "none" ? "20 9" : undefined}
+          strokeLinecap={past && state !== "none" ? "butt" : "round"}
+          strokeDasharray={past && state !== "none" ? "20 9" : undefined}
         />
         <path d="M62 92 V64 a38 38 0 0 1 76 0 V92" fill="none" stroke="var(--surface)" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" transform="translate(-3 -2)" />
       </g>
       {/* body: side extrusion then face */}
       <rect x="40" y="88" width="126" height="92" rx="24" fill={t.side} />
-      <rect x="34" y="82" width="126" height="92" rx="24" fill={t.face} stroke={dashed ? t.glyph : "none"} strokeWidth={dashed ? 4 : 0} strokeDasharray={dashed ? "10 8" : undefined} />
+      <rect x="34" y="82" width="126" height="92" rx="24" fill={t.face} stroke={outlined ? "var(--step-idle)" : "none"} strokeWidth={outlined ? 4 : 0} />
       {/* highlight band */}
       <rect x="46" y="90" width="102" height="14" rx="7" fill="var(--surface)" opacity="0.28" />
       {/* state glyph in the keyhole */}
@@ -64,14 +65,14 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
           </>
         )}
         {!brand && state === "pass" && <path d="M-22 0 l14 14 l30 -30" />}
-        {state === "hold" && <path d="M-17 -17 l34 34 M17 -17 l-34 34" />}
-        {state === "review" && (
+        {!brand && state === "hold" && <path d="M-17 -17 l34 34 M17 -17 l-34 34" />}
+        {!brand && state === "review" && (
           <>
             <path d="M-11 -10 a12 12 0 1 1 16 11 c-4 2 -5 5 -5 9" />
             <circle cx="0" cy="24" r="2.5" fill={t.glyph} />
           </>
         )}
-        {state === "none" && <circle cx="0" cy="0" r="14" strokeWidth="6" />}
+        {!brand && state === "none" && <circle cx="0" cy="0" r="14" strokeWidth="6" />}
       </g>
       {/* history badge */}
       {past && state !== "none" && (

@@ -585,3 +585,32 @@ history makes matched / held / review indistinguishable at a blur; dark-mode his
 | History said "replay" twice | Chip "Recorded: Trigger matched", detail "Replay data" |
 
 Gate: E2E 10/10; every screen 3 type sizes, 0 small targets, no overflow; phone home 57 words at 320.
+
+| Iteration 24 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 3 | 4 | 3 | 4 | 3 | 4 | 2 | 2 | 3 | 2 | 3.09 |
+| Critic B | 3 | 4 | 3 | 3 | 4 | 4 | 4 | 2 | 3 | 2 | 2 | 3.09 |
+| Lower of two | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 2 | 2 | 2 | 2 | **2.82** |
+
+**Regression, my miss:** an old rule (`.home-hero .herolock { width: 176px }`) blew the new tile padlocks up to ~130 px
+on desktop, covering every tile's count and label. I only eyeballed the 390 px shot. The automated gate could not see
+it (no overflow, sizes fine). → New capture metric **collisions** (text that spills out of its own box or sits under a
+picture); it flags this bug plus two more (a chip at 320 px, evidence badges outside their marks). Gate: collisions = 0.
+Other consensus findings: the home "0 can order" lock reused the Held ✕ glyph (one icon, two meanings); dashing meant
+four things; recorded clause chips looked live; "can't order" said four times; dark recorded padlocks too bright; the
+desktop hero bar stops mid-card.
+
+## Iteration 25 — 2026-12-05 (fix the regression, one meaning per mark, prune dead CSS)
+
+| Finding (round 24) | Change |
+|---|---|
+| Desktop tiles: padlocks ~130 px covered counts and labels | Tile padlocks 44 px (36 on phone), hero padlock 88 px; tile row on the content column. Root cause removed: **64 dead CSS rules pruned** (`scripts/prune-dead-css.mjs`, keeps runtime-built class prefixes) |
+| "0 can place orders" used the Held ✕ padlock | Brand padlock with a keyhole only (no verdict glyph) |
+| Dashing meant four things | Dashes = recorded only (history shackle). Review and Not checked bodies solid; Not checked tile and clause boxes solid outline |
+| Recorded clause chips looked live | Past chips carry the clock-badged glyph |
+| Dark recorded padlocks too bright / pastel | Dark: 28 % hue on a darker grey base |
+| "Can't order" said four times; live budget on a replay page | "Would have ordered" (no "(expired)"); budget shown only while an order can exist |
+| Chip text spilled at 320; evidence badges outside marks | Chips wrap; badges sit inside the highlight |
+| Hero bar stopped mid-card; mapping fold floated; scenario note looked like a fold body; back-link focus ring tight | Bar spans the answer column; fold styled as a card; note moved under the history heading; 8 px under the back link |
+
+Gate: E2E 10/10; every screen 3 type sizes, 0 small targets, no overflow, **0 collisions** (new metric).

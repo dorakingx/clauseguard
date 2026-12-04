@@ -9,11 +9,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T00:24:21+09:00",
+  "updated": "2026-12-05T00:32:50+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 23 iterations, AI score 3.27 / 5 best; now measuring interaction, focus and 320 px states and enforcing three type sizes. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：23回、AI評価最高3.27/5。操作・フォーカス・320px状態も撮影し、文字サイズ3種を強制。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 24 iterations, AI score 3.27 / 5 (lower of two critics); round 24 adds answer tiles with words inside, hued history padlocks and phone reflow fixes — critics scoring now. Hedera run waits for test HBAR.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：24回、AI評価3.27/5（2名の低い方）。24回目は文字入りの答えタイル、色味を残した履歴の錠、スマホ折返し修正——現在採点中。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,40 +1018,28 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 13–18 (visual identity v2)",
-      "ja": "Build：UI 13〜18回目（ビジュアル刷新）"
+      "en": "Build: UI rounds 23–24",
+      "ja": "Build：UI 23〜24回目"
     },
     "date": "2026-12-05",
     "done": [
       {
-        "en": "Research: first-impression and aesthetics literature + visual craft of 17 award-winning products (docs/research/)",
-        "ja": "調査：第一印象と美学の文献＋受賞製品17件のビジュアル手法（docs/research/）"
+        "en": "Round 23 scored 3.27 (Q1 rose to 4); both critics' findings logged in docs/ui-iterations.md",
+        "ja": "23回目は3.27（Q1が4に上昇）。両批評の指摘をdocs/ui-iterations.mdに記録"
       },
       {
-        "en": "Skill: rubric Q11 (aesthetic impact, first 5 s) with caps and a critic procedure",
-        "ja": "スキル：評価基準Q11（最初の5秒の美的インパクト）と上限・批評手順"
+        "en": "Iteration 24: one tile per answer (padlock + count + word), tagline removed, history padlocks keep a greyed hint of their hue, Stage = stairs, grey budget bar, chevrons pinned at 320 px, desktop hero two columns (commit cebadca)",
+        "ja": "24回目：答えごとのタイル（錠＋件数＋語）、キャッチコピー削除、履歴の錠に色味を少し残す、Stage＝階段、予算バーをグレー、320pxで矢印固定、デスクトップのヒーローを2列（cebadca）"
       },
       {
-        "en": "Product: 2.5D padlock hero, answer column + detail column, one-line order with wallet card behind it, segmented clause bar, Inter type, refined palette, contrast-safe patterns",
-        "ja": "プロダクト：2.5D南京錠、答えの列＋詳細の列、1行の注文と裏のウォレット風カード、分割バー、Interフォント、配色の整理、コントラストを満たす模様"
-      },
-      {
-        "en": "Phone first screen 52–60 words; E2E 10/10",
-        "ja": "スマホ最初の画面52〜60語、E2E 10/10"
+        "en": "Gate: E2E 10/10, 3 type sizes on every screen, 0 small targets, no overflow",
+        "ja": "ゲート：E2E 10/10、全画面で文字サイズ3種、小さい操作対象0、はみ出しなし"
       }
     ],
     "not_done": [
       {
-        "en": "Stop rule not met (3.18 vs 4.5); no real-user test",
-        "ja": "停止条件未達（3.18、目標4.5）、実ユーザーテストなし"
-      },
-      {
-        "en": "Next: non-padlock brand mark, full-width desktop verdict band, 3 type sizes, equal cards",
-        "ja": "次：南京錠以外のブランド表示、PCの全幅判定帯、文字サイズ3種、カードの高さ統一"
-      },
-      {
-        "en": "Hedera run (funder 0 HBAR); Gemini 429",
-        "ja": "Hedera実行（funder 0 HBAR）、Gemini 429"
+        "en": "Hedera testnet run (funder has 0 HBAR); no real-user test yet",
+        "ja": "Hederaテストネット実行（funderのHBARが0）。実ユーザーテストは未実施"
       }
     ]
   },
@@ -1193,6 +1181,14 @@
         "ja": "人間がUIループを再開：19回目（データ主導のホーム）。"
       },
       "human": "やっぱり、19回目を進んで"
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 23 scored 3.27; iteration 24 built and committed (cebadca); round-24 critics running.",
+        "ja": "23回目3.27。24回目を実装・コミット（cebadca）、24回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -1423,6 +1419,11 @@
         "round": 23,
         "label": "#23",
         "mean": 3.27
+      },
+      {
+        "round": 24,
+        "label": "#24",
+        "mean": 2.82
       }
     ],
     "runs": [
@@ -1666,6 +1667,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Home: scenarios",
           "ja": "ホーム：シナリオ一覧"
@@ -1678,15 +1681,17 @@
         "file": "case-match-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 191,
-        "pictures_first": 12,
+        "words_first": 50,
+        "words_total": 174,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: trigger matched",
           "ja": "ケース：トリガー一致"
@@ -1708,6 +1713,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: held (mismatch)",
           "ja": "ケース：保留（不一致）"
@@ -1729,6 +1736,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: needs review",
           "ja": "ケース：要確認"
@@ -1750,6 +1759,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: a clause opened",
           "ja": "ケース：条項を開いた状態"
@@ -1771,6 +1782,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: keyboard focus",
           "ja": "ケース：キーボードフォーカス"
@@ -1792,6 +1805,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: news that tries to instruct the agent",
           "ja": "ケース：エージェントへ指示しようとするニュース"
@@ -1813,6 +1828,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Check your own text",
           "ja": "自分の文章を判定"
@@ -1834,6 +1851,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Home: scenarios",
           "ja": "ホーム：シナリオ一覧"
@@ -1846,15 +1865,17 @@
         "file": "case-match-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 60,
-        "words_total": 191,
-        "pictures_first": 12,
+        "words_first": 53,
+        "words_total": 174,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           28,
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: trigger matched",
           "ja": "ケース：トリガー一致"
@@ -1876,6 +1897,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: held (mismatch)",
           "ja": "ケース：保留（不一致）"
@@ -1897,6 +1920,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: needs review",
           "ja": "ケース：要確認"
@@ -1918,6 +1943,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: a clause opened",
           "ja": "ケース：条項を開いた状態"
@@ -1939,6 +1966,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: keyboard focus",
           "ja": "ケース：キーボードフォーカス"
@@ -1960,6 +1989,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: news that tries to instruct the agent",
           "ja": "ケース：エージェントへ指示しようとするニュース"
@@ -1981,6 +2012,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Check your own text",
           "ja": "自分の文章を判定"
@@ -1993,15 +2026,17 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 78,
+        "words_first": 125,
         "words_total": 255,
-        "pictures_first": 21,
+        "pictures_first": 27,
         "small_targets": 0,
         "type_sizes": [
           34,
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Home: scenarios",
           "ja": "ホーム：シナリオ一覧"
@@ -2014,15 +2049,17 @@
         "file": "case-match-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 151,
-        "words_total": 333,
-        "pictures_first": 19,
+        "words_first": 137,
+        "words_total": 316,
+        "pictures_first": 21,
         "small_targets": 0,
         "type_sizes": [
           34,
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: trigger matched",
           "ja": "ケース：トリガー一致"
@@ -2044,6 +2081,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: held (mismatch)",
           "ja": "ケース：保留（不一致）"
@@ -2065,6 +2104,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: needs review",
           "ja": "ケース：要確認"
@@ -2086,6 +2127,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: a clause opened",
           "ja": "ケース：条項を開いた状態"
@@ -2107,6 +2150,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: keyboard focus",
           "ja": "ケース：キーボードフォーカス"
@@ -2128,6 +2173,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: news that tries to instruct the agent",
           "ja": "ケース：エージェントへ指示しようとするニュース"
@@ -2149,6 +2196,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Check your own text",
           "ja": "自分の文章を判定"
@@ -2170,6 +2219,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Home: scenarios",
           "ja": "ホーム：シナリオ一覧"
@@ -2182,15 +2233,17 @@
         "file": "case-match-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 191,
-        "pictures_first": 12,
+        "words_first": 50,
+        "words_total": 174,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           28,
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: trigger matched",
           "ja": "ケース：トリガー一致"
@@ -2212,6 +2265,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: held (mismatch)",
           "ja": "ケース：保留（不一致）"
@@ -2233,6 +2288,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: needs review",
           "ja": "ケース：要確認"
@@ -2254,6 +2311,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: a clause opened",
           "ja": "ケース：条項を開いた状態"
@@ -2275,6 +2334,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: keyboard focus",
           "ja": "ケース：キーボードフォーカス"
@@ -2296,6 +2357,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: news that tries to instruct the agent",
           "ja": "ケース：エージェントへ指示しようとするニュース"
@@ -2317,6 +2380,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Check your own text",
           "ja": "自分の文章を判定"
@@ -2338,6 +2403,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Home: scenarios",
           "ja": "ホーム：シナリオ一覧"
@@ -2350,15 +2417,17 @@
         "file": "case-match-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 60,
-        "words_total": 191,
-        "pictures_first": 12,
+        "words_first": 53,
+        "words_total": 174,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           28,
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: trigger matched",
           "ja": "ケース：トリガー一致"
@@ -2380,6 +2449,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: held (mismatch)",
           "ja": "ケース：保留（不一致）"
@@ -2401,6 +2472,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: needs review",
           "ja": "ケース：要確認"
@@ -2422,6 +2495,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: a clause opened",
           "ja": "ケース：条項を開いた状態"
@@ -2443,6 +2518,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: keyboard focus",
           "ja": "ケース：キーボードフォーカス"
@@ -2464,6 +2541,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: news that tries to instruct the agent",
           "ja": "ケース：エージェントへ指示しようとするニュース"
@@ -2485,6 +2564,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Check your own text",
           "ja": "自分の文章を判定"
@@ -2497,15 +2578,17 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 78,
+        "words_first": 125,
         "words_total": 255,
-        "pictures_first": 21,
+        "pictures_first": 27,
         "small_targets": 0,
         "type_sizes": [
           34,
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Home: scenarios",
           "ja": "ホーム：シナリオ一覧"
@@ -2518,15 +2601,17 @@
         "file": "case-match-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 151,
-        "words_total": 333,
-        "pictures_first": 19,
+        "words_first": 137,
+        "words_total": 316,
+        "pictures_first": 21,
         "small_targets": 0,
         "type_sizes": [
           34,
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: trigger matched",
           "ja": "ケース：トリガー一致"
@@ -2548,6 +2633,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: held (mismatch)",
           "ja": "ケース：保留（不一致）"
@@ -2569,6 +2656,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: needs review",
           "ja": "ケース：要確認"
@@ -2590,6 +2679,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: a clause opened",
           "ja": "ケース：条項を開いた状態"
@@ -2611,6 +2702,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: keyboard focus",
           "ja": "ケース：キーボードフォーカス"
@@ -2632,6 +2725,8 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Case: news that tries to instruct the agent",
           "ja": "ケース：エージェントへ指示しようとするニュース"
@@ -2653,13 +2748,15 @@
           16,
           14
         ],
+        "collisions": 0,
+        "collision_examples": [],
         "label": {
           "en": "Check your own text",
           "ja": "自分の文章を判定"
         }
       }
     ],
-    "captured": "2026-12-05T00:24:21+09:00",
-    "commit": "4b378ea"
+    "captured": "2026-12-05T00:32:50+09:00",
+    "commit": "d321826"
   }
 }

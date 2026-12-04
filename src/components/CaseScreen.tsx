@@ -323,7 +323,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           ) : (
           <details className="fold orderline">
             <summary>
-              <span className="ol-main">{d ? "Would have ordered (expired)" : "What a match would order"}</span>
+              <span className="ol-main">{d ? "Would have ordered" : "What a match would order"}</span>
             </summary>
             <div className="wallet example" role="group" aria-label="Example order: nothing pending">
               <span className="w-head">
@@ -437,7 +437,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         {busy && <p className="small muted">Working: {busy}…</p>}
 
         {/* Budget: shown open only while an order can exist; otherwise folded so chain state is not read as this decision's state. */}
-        {(showOrderDetail || d?.verdict === "pass") && (
+        {(showOrderDetail || (d?.verdict === "pass" && !stale)) && (
         <details className="budget fold" open={showOrderDetail || undefined}>
           <summary>
             {L ? (
@@ -663,6 +663,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         <section className="card stack histcard">
           <h2>History and details</h2>
           {data.decisions.length === 0 && <p className="small muted">No recorded decision yet.</p>}
+          {data.syntheticNote && <p className="tiny muted">About this scenario: {data.syntheticNote}</p>}
           {data.decisions.length >= 1 && (
             <ul className="history">
               {data.decisions.map((x, i) => (
@@ -723,7 +724,6 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               </tbody>
             </table>
           </details>
-          {data.syntheticNote && <p className="tiny muted">About this scenario: {data.syntheticNote}</p>}
         </section>
         </section>
 
