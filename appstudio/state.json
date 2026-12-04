@@ -12,8 +12,8 @@
   "updated": "2026-12-05T03:17:33+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 43 iterations. Rounds 41–42 tied the best, 3.73 (B 4.09 / 3.91). Iteration 43 draws the zero as seven unlit lock slots (measured 6.0 / 7.1:1) — scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：43回。41〜42回目は最高タイの3.73（Bは4.09/3.91）。43回目は「0」を点灯していない7つの錠スロットで描く（実測6.0/7.1:1）——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 44 iterations. Best lower-of-two 3.73 (rounds 30, 32, 41, 42); round 43: 3.27 on an overflow the gate missed. Iteration 44 closes that gate blind spot (aria-hidden text) and fixes it — critics scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：44回。2名の低い方の最高は3.73（30・32・41・42回目）。43回目はゲートが見逃したはみ出しで3.27。44回目でゲートの盲点（aria-hiddenの文字）を塞ぎ修正——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–43",
-      "ja": "Build：UI 23〜43回目"
+      "en": "Build: UI rounds 23–44",
+      "ja": "Build：UI 23〜44回目"
     },
     "date": "2026-12-05",
     "done": [
@@ -1114,6 +1114,10 @@
       {
         "en": "Round 42: 3.73 (= best; B 3.91). Iteration 43 (commit c3bd76e): seven unlit lock slots with '0 lit'; one-line history; compact desktop hero; check page on the shared edge; chip icons at every width; verdict word at full ink; not-checked chip on every row",
         "ja": "42回目：3.73（最高タイ、B 3.91）。43回目（c3bd76e）：点灯なしの錠スロット7つと「0 lit」、履歴は1行、デスクトップのヒーローをコンパクトに、確認ページを共通の左端に、全幅でチップのアイコン表示、判定語は濃い文字色、全行に未チェックのチップ"
+      },
+      {
+        "en": "Round 43: 3.27 ('0 lit' overflow at 320/390, missed by the gate). Iteration 44 (commit 5ccfd2e): collision gate now checks aria-hidden text against the content box; label removed; even slots; tag then glyph counts; full-width hero; centred check column; logo fill rule scoped (stepper icon was filled)",
+        "ja": "43回目：3.27（320/390で「0 lit」がはみ出し、ゲートが見逃し）。44回目（5ccfd2e）：重なりゲートがaria-hiddenの文字も内容領域で検査、ラベル削除、スロット等間隔、タグの下に記号付き件数、ヒーロー全幅、確認ページ中央寄せ、ロゴの塗りルールの適用範囲を修正（ステップのアイコンが塗られていた）"
       }
     ],
     "not_done": [
@@ -1420,6 +1424,14 @@
       "summary": {
         "en": "Round 42: 3.73 (B 3.91). Iteration 43 committed (c3bd76e); round-43 critics running.",
         "ja": "42回目3.73（B 3.91）。43回目をコミット（c3bd76e）、43回目の批評を実行中。"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 43: 3.27. Iteration 44 committed (5ccfd2e) with a gate fix; round-44 critics running.",
+        "ja": "43回目3.27。44回目をゲート修正とともにコミット（5ccfd2e）、44回目の批評を実行中。"
       }
     }
   ],
