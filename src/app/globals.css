@@ -773,3 +773,67 @@ details.fold > summary { flex-wrap: wrap; }
   .sum-legend li { flex-basis: auto !important; overflow-wrap: normal; white-space: nowrap; }
   .sum-bar .herolock { display: none; }
 }
+
+/* ── Iteration 24: tiles that carry their own words, one brand focal lock, chevrons pinned, grey budget ── */
+.summary { width: min(880px, 100%); justify-items: stretch; gap: 16px; }
+.sum-lead { justify-content: center; text-wrap: balance; font-size: 16px; font-weight: 600; margin: 4px 0 0; }
+.sum-lead b { font-size: 34px; }
+.sum-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 12px; }
+.st { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--hairline); box-shadow: var(--shadow); min-width: 0; }
+.st.st-none { border: 2px dashed var(--step-idle); box-shadow: none; }
+.st .herolock { flex: none; }
+.st-txt { display: grid; min-width: 0; line-height: 1.2; }
+.st-txt b { font-family: var(--display); font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1; }
+.st-txt span { font-size: 14px; color: var(--ink); font-weight: 600; }
+.sum-hist { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0; }
+@media (max-width: 600px) {
+  .sum-tiles { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .st { padding: 10px 12px; gap: 10px; }
+  .st .herolock { width: 40px; height: 40px; }
+  .sum-lead .herolock { width: 56px; height: 56px; }
+  .sum-lead b { font-size: 28px; }
+  .st-txt b { font-size: 28px; }
+}
+
+/* budget is secondary and live: neutral grey, never the darkest mass on a replay page */
+.bb-spent { background: var(--recorded); }
+.bb-plan { background: repeating-linear-gradient(-45deg, transparent 0 3px, var(--recorded-deep) 3px 4.5px); box-shadow: inset 0 0 0 1px var(--recorded-deep); }
+.bb-tick { background: var(--recorded-deep); }
+
+/* chevrons pinned right and centred on their row, at every width */
+details.fold > summary, .cl-sum { position: relative; padding-right: 36px; }
+details.fold > summary::after { position: absolute; right: 8px; top: calc(50% - 6px); margin: 0 !important; }
+details[open].fold > summary::after { top: calc(50% - 2px); }
+details > .cl-sum::after { position: absolute; right: 16px; top: calc(50% - 6px); margin: 0 !important; }
+details[open] > .cl-sum::after { top: calc(50% - 2px); }
+.cl-sum { flex-wrap: nowrap; }
+.cl-head { flex: 1; min-width: 0; }
+.cl-id { flex-wrap: wrap; }
+
+/* opened clause: body starts at the label column; no third disclosure level */
+@media (min-width: 401px) { .cl-body { padding-left: 58px; } }
+.cl-full { margin: 0; }
+
+/* focus ring breathes; inside clipped lists it sits inside the row */
+:focus-visible { outline-offset: 3px; }
+.clauses :focus-visible, .cl-sum:focus-visible { outline-offset: -4px; }
+
+/* desktop verdict: lock left, answer right — no empty half */
+@media (min-width: 901px) {
+  .verdict.hero { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 36px; row-gap: 8px; text-align: left; justify-items: start; align-items: center; align-content: center; padding: 28px 36px; }
+  .verdict.hero > .herolock { grid-column: 1; grid-row: 1 / span 6; }
+  .verdict.hero > :not(.herolock) { grid-column: 2; }
+  .verdict.hero .segbar { max-width: 520px; }
+}
+
+/* phone: the consequence (order) sits right under the answer, every card full width */
+@media (max-width: 900px) {
+  .casegrid .order { order: 2; align-self: stretch; width: 100%; }
+  .casegrid .grid2 > section:first-child { order: 3; }
+  .casegrid > *, .casegrid section, .casegrid .viewer { align-self: stretch; }
+  .docs-toggle { width: 100%; }
+}
+.home-hero .sum-lead > span { font-size: 16px; }
+.rule-note .linkbtn, .linkbtn { min-height: 24px; }
+/* phone home: the group question is enough; the trigger title lives on the case page */
+@media (max-width: 600px) { .section-title .small { display: none; } }

@@ -31,7 +31,6 @@ export default function Home() {
   return (
     <>
       <section className="hero home-hero">
-        <h1 className="eyebrow-h1">Check the clause. Guard the order.</h1>
         <Summary
           counts={{
             pass: rows.filter((r) => r.s.latest?.decision.verdict === "pass").length,
@@ -47,7 +46,6 @@ export default function Home() {
         <section key={g}>
           <div className="section-title">
             <h2>{GROUPS[g] ?? g}</h2>
-            {rows.filter((r) => r.s.manifest.group === g).every((r) => r.s.latest && r.eff && !r.eff.current) && <span className="tag">Recorded</span>}
             <span className="small muted">
               <Icon name="trigger" size={14} /> {[...new Set(rows.filter((r) => r.s.manifest.group === g).map((r) => r.c.policy.title))].join(" / ")}
             </span>

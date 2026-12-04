@@ -5,6 +5,7 @@
  */
 import type { ClauseStatus, Verdict } from "@/lib/core/types";
 import { StatusIcon } from "./ui";
+import { Icon } from "./icons";
 
 export type HeroState = "pass" | "hold" | "review" | "none";
 
@@ -17,8 +18,20 @@ const TONE: Record<HeroState | "past" | "brand", { face: string; side: string; g
   past: { face: "var(--recorded)", side: "var(--recorded-deep)", glyph: "var(--surface)" },
 };
 
+/** History keeps a desaturated hint of its verdict hue (45 %) so matched / held / review differ at a blur,
+ * while the clock badge, dashed shackle and greyed face say "recorded, not current". */
+const HUE: Record<"pass" | "hold" | "review", string> = { pass: "pass", hold: "held", review: "review" };
+function pastTone(state: "pass" | "hold" | "review") {
+  const h = HUE[state];
+  return {
+    face: `color-mix(in oklab, var(--${h}) 45%, var(--recorded))`,
+    side: `color-mix(in oklab, var(--${h}-deep) 45%, var(--recorded-deep))`,
+    glyph: "var(--surface)",
+  };
+}
+
 export function HeroLock({ state, past = false, size = 160, title, brand = false }: { state: HeroState; past?: boolean; size?: number; title?: string; brand?: boolean }) {
-  const t = TONE[brand ? "brand" : past && state !== "none" ? "past" : state];
+  const t = brand ? TONE.brand : past && state !== "none" ? pastTone(state) : TONE[state];
   const open = state === "pass" && !brand;
   const dashed = state === "review" || state === "none";
   return (
@@ -30,11 +43,10 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
         <path
           d="M62 92 V64 a38 38 0 0 1 76 0 V92"
           fill="none"
-          stroke={state === "none" ? "var(--recorded)" : t.side}
+          stroke={state === "none" ? "var(--recorded)" : past ? t.face : t.side}
           strokeWidth="16"
-          strokeLinecap="round"
-          strokeDasharray={past || state === "none" ? "10 10" : undefined}
-          opacity={past ? 0.75 : 1}
+          strokeLinecap={past || state === "none" ? "butt" : "round"}
+          strokeDasharray={past || state === "none" ? "20 9" : undefined}
         />
         <path d="M62 92 V64 a38 38 0 0 1 76 0 V92" fill="none" stroke="var(--surface)" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" transform="translate(-3 -2)" />
       </g>
@@ -146,9 +158,9 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
   );
 }
 
-/** Home focal mass: every scenario's answer as one drawn bar (history in grey, shapes carry the verdict). */
+/** Home focal mass: one brand padlock with the only number that matters, then one tile per answer
+ * (padlock shape + count + word inside the tile; history tiles carry the clock badge). */
 export function Summary({ counts, live }: { counts: { pass: number; hold: number; review: number; none: number }; live: number }) {
-  const total = counts.pass + counts.hold + counts.review + counts.none || 1;
   const segs: { k: "pass" | "hold" | "review" | "none"; v: number; word: string }[] = [
     { k: "pass", v: counts.pass, word: "Trigger matched" },
     { k: "hold", v: counts.hold, word: "Held" },
@@ -158,28 +170,28 @@ export function Summary({ counts, live }: { counts: { pass: number; hold: number
   const recorded = counts.pass + counts.hold + counts.review - live;
   return (
     <div className="summary">
-      <p className="sum-lead">
-        <HeroLock state="hold" past size={44} />
+      <h1 className="sum-lead">
+        <HeroLock state="hold" brand size={72} />
         <span>
           <b>{live}</b> can place orders now
         </span>
-      </p>
-      <div className="sum-bar" role="img" aria-label={segs.filter((s) => s.v).map((s) => `${s.v} ${s.word}`).join(", ")}>
+      </h1>
+      <ul className="sum-tiles" aria-label="Every scenario by answer">
         {segs.filter((s) => s.v).map((s) => (
-          <span key={s.k} className={`sum-${s.k}${live ? "" : " past"}`} style={{ width: `${(s.v / total) * 100}%` }}>
-            <HeroLock state={s.k} past={s.k !== "none" && !live} size={28} />
-            <b>{s.v}</b>
-          </span>
-        ))}
-      </div>
-      <ul className="sum-legend" aria-hidden="true">
-        {segs.filter((s) => s.v).map((s) => (
-          <li key={s.k} style={{ flexBasis: `${(s.v / total) * 100}%` }}>{s.word}</li>
+          <li key={s.k} className={`st st-${s.k}${s.k !== "none" && !live ? " past" : ""}`}>
+            <HeroLock state={s.k} past={s.k !== "none" && !live} size={44} />
+            <span className="st-txt">
+              <b>{s.v}</b>
+              <span>{s.word}</span>
+            </span>
+          </li>
         ))}
       </ul>
-      <p className="small muted">
-        {recorded} recorded (expired) · <span className="nowrap">not proof the news is true</span>
-      </p>
+      {recorded > 0 && (
+        <p className="sum-hist small muted">
+          <Icon name="clock" size={16} /> {recorded} recorded · all expired
+        </p>
+      )}
     </div>
   );
 }

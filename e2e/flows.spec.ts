@@ -15,7 +15,7 @@ test.describe.configure({ mode: "serial" });
 
 test("first visit: samples are visible without wallet or sign-in, with honest labels", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Check the clause. Guard the order." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /can place orders now$/ })).toBeVisible();
   await expect(page.locator(".modebar", { hasText: "Test assets" })).toBeVisible();
   // The full limit stays on every page (footer) and in the header for screen readers.
   await expect(page.locator("footer", { hasText: "Test assets: no market resolution or redemption" })).toBeVisible();

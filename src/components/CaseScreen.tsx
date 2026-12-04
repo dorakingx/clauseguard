@@ -603,12 +603,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                       <p className="cl-title">
                         <span className="needs">Needs:</span> {title}
                       </p>
-                      {rest && (
-                        <details className="why-fold">
-                          <summary className="small">Full clause</summary>
-                          <p className="small muted">{pc.text}</p>
-                        </details>
-                      )}
+                      {rest && <p className="small muted cl-full">{pc.text}</p>}
                       {inferred && (
                         <p className="tiny inferred">
                           <StatusIcon kind="inferred" size={18} /> No publication date in the news: the date was inferred, not read.
@@ -685,12 +680,11 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                       <Icon name="clock" size={16} />
                       {pastName(x.origin, x.effective.stale_reasons)}: {pastName(x.origin, x.effective.stale_reasons) === "Stale" ? "was " : ""}
                       {VERDICT_LABEL[x.decision.verdict]}
-                      {x.origin === "replay" ? " · replay" : ""}
                     </span>
                   )}
                   {!x.effective.current && pastName(x.origin, x.effective.stale_reasons) === "Stale" && <span className="tiny muted">{x.effective.stale_reasons.join(", ")}</span>}
                   <span className="tiny muted">
-                    {x.decision.judge_mode === "fixture" ? "Test fixture (not a model decision)" : judgeLabel(x.decision.judge_mode, x.origin, x.decision.model)}
+                    {x.decision.judge_mode === "fixture" ? "Test fixture (not a model decision)" : x.origin === "replay" ? "Replay data" : judgeLabel(x.decision.judge_mode, x.origin, x.decision.model)}
                     {i === sel && data.decisions.length > 1 ? " · shown above" : ""}
                   </span>
                 </li>

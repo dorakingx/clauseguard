@@ -556,3 +556,32 @@ Flat for three rounds at ≈ 3.27. Both critics: Q6 / Q7 cannot be judged from s
 - Budget shown only where an order is or was possible ("Budget used by earlier test orders: 50 / 120 cgUSD-T").
 - Unchecked case: order tag "No order"; one injection warning in the hero plus the screened block (banner removed).
 - Stage pictogram: a three-step progress line. Phone: hero full width, chevron spacing, chips wrap.
+
+| Iteration 23 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.27 |
+| Critic B | 4 | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.36 |
+| Lower of two | 4 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | **3.27** |
+
+Q1 rose to 4 (one focal mass on case pages). Both critics, consistent findings: summary tiles lose glyphs and labels
+on phones (label wraps under the wrong tile at 320); Stage dots read as an overflow "⋯" menu; the near-black budget bar
+is a second focal mass on a replay page; 1440 hero right half empty; chevrons and "now" orphaned at 320; all-grey
+history makes matched / held / review indistinguishable at a blur; dark-mode history shackle 2.81:1; repeated
+"Recorded" / "not proof" lines; tagline adds nothing.
+
+## Iteration 24 — 2026-12-05 (structural: tiles carry their words, history keeps a hint of its hue)
+
+| Finding (both critics) | Change |
+|---|---|
+| Summary tiles lose glyphs on phones; label wraps under the wrong tile at 320 | One tile per answer: padlock + count + word inside the tile; 2 × 2 on phones, 4 across on desktop |
+| Home: tagline adds nothing; "Recorded" said three times | Tagline removed; the h1 is "**0** can place orders now" beside the brand padlock; one line "6 recorded · all expired"; per-section tags removed; trigger line hidden on phones |
+| All-grey history: matched / held / review differ only by a tiny glyph at a blur | History padlocks keep 45 % of their verdict hue (still clock badge + dashed shackle; current verdicts stay full colour) |
+| Dark-mode history shackle 2.81:1; dashes looked like aliasing | Shackle drawn in the face colour (≥ 3:1 both schemes) with real butt-capped dashes |
+| Stage pictogram (●●○) read as an overflow menu | Stage = stairs pictogram |
+| Near-black budget bar competed with the verdict | Budget bar neutral grey |
+| 1440 hero right half empty | Desktop hero: padlock left, answer right |
+| Chevrons and words orphaned at 320; Order / "Show full news" shrink-wrapped | Chevrons pinned right and centred; phone order: verdict → order → clauses → evidence, every card full width |
+| Opened clause: body under the icon column; third disclosure level; tight focus ring | Body starts at the label column; full clause shown inline; focus ring offset 3 px (inside rows −4 px) |
+| History said "replay" twice | Chip "Recorded: Trigger matched", detail "Replay data" |
+
+Gate: E2E 10/10; every screen 3 type sizes, 0 small targets, no overflow; phone home 57 words at 320.
