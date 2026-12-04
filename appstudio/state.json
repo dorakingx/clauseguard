@@ -12,8 +12,8 @@
   "updated": "2026-12-05T04:30:55+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally; the UI loop is at iteration 51 (latest 3.55 lower-of-two, plateau ~3.5). A real 5-person recognition test would break the plateau and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは51回目（最新3.55・約3.5で横ばい）。横ばいを破るには5人の実ユーザー認識テストが有効で、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
+    "en": "ClauseGuard works locally; the UI loop is at iteration 52 (latest 3.64 lower-of-two, plateau ~3.5–3.7). A real 5-person recognition test would break the plateau and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは52回目（最新3.64・3.5〜3.7で横ばい）。横ばいを破るには5人の実ユーザー認識テストが有効で、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1513,6 +1513,14 @@
         "en": "Round 50: 3.55 (both critics 3.73 each — best per-critic tie). Iteration 51 committed: one-row padlock strip at every width, strip fills the hero; round-51 critics running.",
         "ja": "50回目3.55（両批評者とも3.73）。51回目をコミット：全幅で1行の南京錠ストリップ、ヒーロー幅いっぱい。51回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 51: 3.64 (A 3.82, B 3.73). Iteration 52 committed: drawn 0-of-7 ring, 48 px phone locks, one baseline, band sized to content, ≤60 phone words; round-52 critics running.",
+        "ja": "51回目3.64（A 3.82、B 3.73）。52回目をコミット：0/7のリング、スマホで48pxの南京錠、ベースライン統一、帯を内容幅に、スマホ初画面60語以下。52回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -1878,6 +1886,11 @@
         "round": 50,
         "label": "#50",
         "mean": 3.55
+      },
+      {
+        "round": 51,
+        "label": "#51",
+        "mean": 3.64
       }
     ],
     "runs": [
