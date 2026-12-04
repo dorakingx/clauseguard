@@ -12,8 +12,8 @@
   "updated": "2026-12-05T02:58:12+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 41 iterations. Round 40: 3.55 with a contrast cap of mine (both critics estimate ≈ 3.9 without it); best 3.73. Iteration 41 removes the cap (measured 8.0 / 6.0:1) and applies only same-round agreements — scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：41回。40回目は私のコントラスト不備による上限で3.55（2名とも上限なしなら約3.9と推定）。最高は3.73。41回目で上限の原因を解消（実測8.0/6.0:1）し、同じ回で一致した点だけ適用——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 42 iterations. Round 41 tied the best, 3.73 (critic B 4.09 — first single score above 4). Iteration 42 draws the zero as an empty live well, joins the outcome to the case hero and brings every phone screen to ~60 words or fewer — scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：42回。41回目は最高タイの3.73（批評Bは4.09で初めて4超え）。42回目は「0」を空のライブ枠で描き、結果行をケースのヒーローに統合し、スマホの全画面を約60語以下に——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–41",
-      "ja": "Build：UI 23〜41回目"
+      "en": "Build: UI rounds 23–42",
+      "ja": "Build：UI 23〜42回目"
     },
     "date": "2026-12-05",
     "done": [
@@ -1106,6 +1106,10 @@
       {
         "en": "Round 40: 3.55 (cap: dark hero mark 2.7/1.7:1, mine). Iteration 41 (commit 92c285a): hero mark 8.0/6.0:1 in dark (measured); one 20 px clock in the clause-card header; caveat once; cap separated from the reason; C-badges after the highlight; one-row desktop hero",
         "ja": "40回目：3.55（上限：ダークのヒーローマーク2.7/1.7:1、私のミス）。41回目（92c285a）：ダークでヒーローマーク8.0/6.0:1（実測）、条項カードの見出しに20pxの時計を1つ、注意書きは1回、上限額を理由と分離、C番号はハイライトの後ろ、デスクトップのヒーローを1行に"
+      },
+      {
+        "en": "Round 41: 3.73 (= best; B 4.09). Iteration 42 (commit 1b72b18): empty 'live' well draws the zero; outcome 'Not placed · Cap …' joined to the case hero; one time line; stacked home hero; 'not checked' apart; 320 mode chips; centred check page; home 57 words",
+        "ja": "41回目：3.73（最高タイ、B 4.09）。42回目（1b72b18）：空の「live」枠で0を描く、「Not placed · Cap …」をケースのヒーローに統合、時刻は1行、ホームのヒーローを縦積み、未チェックを分離、320でモード表示を1行に、確認ページを中央に、ホーム57語"
       }
     ],
     "not_done": [
@@ -1396,6 +1400,14 @@
       "summary": {
         "en": "Round 40: 3.55 (contrast cap). Iteration 41 committed (92c285a); round-41 critics running.",
         "ja": "40回目3.55（コントラスト上限）。41回目をコミット（92c285a）、41回目の批評を実行中。"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 41: 3.73 (B 4.09). Iteration 42 committed (1b72b18); round-42 critics running.",
+        "ja": "41回目3.73（B 4.09）。42回目をコミット（1b72b18）、42回目の批評を実行中。"
       }
     }
   ],
