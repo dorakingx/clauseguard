@@ -10,7 +10,7 @@
  ],
  "hackathon": true,
  "updated": "2026-12-04T19:20:00+09:00",
- "status": "awaiting_review",
+ "status": "in_progress",
  "headline": {
   "en": "Main path works end to end on a local chain (36 contract tests, 46 TS tests, 9 browser flows; live AI 6/6 on synthetic cases). Hedera testnet not run: please send ~100 test HBAR, and decide the GitHub repo.",
   "ja": "ローカルチェーンで主要経路が端から端まで動作（契約テスト36、TSテスト46、ブラウザ操作9、合成6件でLive AI 6/6）。Hedera testnetは未実行：テストHBAR約100の送付と、GitHubリポジトリの判断をお願いします。"
@@ -109,7 +109,7 @@
  "decisions": [
   {
    "id": "D1",
-   "status": "open",
+   "status": "decided",
    "title": {
     "en": "GitHub repository for ClauseGuard (name and visibility)",
     "ja": "ClauseGuardのGitHubリポジトリ（名前と公開範囲）"
@@ -163,8 +163,8 @@
     "en": "B if you want to read the code before anything is public.",
     "ja": "公開前にコードを読みたい場合はB。"
    },
-   "decision": "",
-   "decided": ""
+   "decision": "HBAR sent, D1 A",
+   "decided": "2026-12-04"
   },
   {
    "id": "D2",
@@ -946,9 +946,9 @@
   }
  },
  "repo": {
-  "github": "",
-  "visibility": "",
-  "public_approved": false,
+  "github": "dorakingx/clauseguard",
+  "visibility": "public",
+  "public_approved": true,
   "pushed": "",
   "head": "5687317",
   "read_only": false
@@ -972,6 +972,15 @@
    },
    "human": "20261204_ClauseGuard_Development_Prompt.md（Build指示）",
    "commits": "bd4557a..2979e95"
+  },
+  {
+   "date": "2026-12-04",
+   "phase": "build",
+   "summary": {
+    "en": "Human chose D1 A (public repo now) and reported test HBAR sent.",
+    "ja": "人間がD1 A（今すぐ公開リポジトリ）を選択し、テストHBAR送付済みと報告。"
+   },
+   "human": "HBAR sent, D1 A"
   }
  ]
 }

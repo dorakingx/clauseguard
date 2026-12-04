@@ -59,7 +59,7 @@ signing (not done)**, **Hedera testnet (not done)**.
 1. **Test HBAR (needs you).** Send ~100 Hedera **testnet** HBAR to the shared test funder
    `0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2` (e.g. from portal.hedera.com). Then Build continues with deploy → order
    → fill → cancel/expire → withdraw on chain 296 with HashScan links.
-2. **GitHub repository and visibility (your decision).** The Hedera prize requires a public GitHub repo, and the
+2. **GitHub repository and visibility — decided 2026-12-04: "D1 A" (public now).** The Hedera prize requires a public GitHub repo, and the
    workshop reportedly expects repos public during the event and judging. The repo is local only today. Making a
    repository (and its visibility) is your call; nothing has been pushed. Secret/path scan of tracked files: clean
    (grep-based; gitleaks not installed).
