@@ -12,8 +12,8 @@
   "updated": "2026-12-05T01:49:40+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 32 iterations. Best 3.73 (round 30); round 31 fell to 3.45 on an honesty slip in the home tally. Iteration 32 fixes it (keyhole sockets, separate 'not checked', one date line per case) — critics scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：32回。最高は3.73（30回目）、31回目はホーム集計の誤表記で3.45。32回目で修正（鍵穴ソケット、「未チェック」を分離、日時は1行）——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 33 iterations. Round 32 back to the best, 3.73 (both critics agree on every row). Iteration 33 makes the locked sockets the home signature and gives every mark one meaning — critics scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：33回。32回目は最高の3.73に回復（2名の評価が全項目一致）。33回目は鍵の掛かったソケットをホームの象徴にし、各記号を1つの意味に——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–32",
-      "ja": "Build：UI 23〜32回目"
+      "en": "Build: UI rounds 23–33",
+      "ja": "Build：UI 23〜33回目"
     },
     "date": "2026-12-05",
     "done": [
@@ -1070,6 +1070,10 @@
       {
         "en": "Round 31: 3.45 (honesty slip: 'not checked' inside the Recorded group). Iteration 32 (commit 450ee3b): keyhole sockets; separate recorded / not-checked counts; one date line per case; strategy line once; primary 'Check your own text' under the list",
         "ja": "31回目：3.45（「未チェック」を記録済みに含めた誤り）。32回目（450ee3b）：鍵穴ソケット、記録済みと未チェックを分離、日時は1行、戦略の行は1回、「Check your own text」を一覧の下に主ボタンとして配置"
+      },
+      {
+        "en": "Round 32: 3.73 (= best). Iteration 33 (commit 43f8dd9): outline sockets with keyhole + per-scenario mark; shield brand; log-in icon; source+time kicker on every case; quoted recorded reasons; secondary operator button; phone home 57/58 words",
+        "ja": "32回目：3.73（最高と同じ）。33回目（43f8dd9）：鍵穴＋シナリオごとの記号付き枠ソケット、盾のブランド、ログインのアイコン、全ケースに出典と時刻の見出し、記録時の理由は引用表示、操作ボタンは控えめに、スマホのホームは57/58語"
       }
     ],
     "not_done": [
@@ -1288,6 +1292,14 @@
       "summary": {
         "en": "Round 31: 3.45. Iteration 32 committed (450ee3b); round-32 critics running.",
         "ja": "31回目3.45。32回目をコミット（450ee3b）、32回目の批評を実行中。"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 32: 3.73. Iteration 33 committed (43f8dd9); round-33 critics running.",
+        "ja": "32回目3.73。33回目をコミット（43f8dd9）、33回目の批評を実行中。"
       }
     }
   ],
