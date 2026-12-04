@@ -26,3 +26,8 @@ test-results/
 .DS_Store
 contracts/lib/
 test-results/
+
+# UI-loop screenshots: only a few per round are committed (see docs/ui-iterations.md)
+artifacts/screens/r[0-9]*-*
+!artifacts/screens/r[0-9]*-1440-light-case_dev-A-mismatch.png
+!artifacts/screens/r[0-9]*-390-dark-case_dev-A-mismatch.png

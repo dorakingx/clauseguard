@@ -12,8 +12,8 @@ for (const w of widths) {
   for (const p of pages) {
     await page.goto(BASE + p, { waitUntil: "networkidle" });
     const name = `artifacts/screens/${tag}-${w}-${scheme}-${p === "/" ? "home" : p.replace(/\//g, "_").replace(/^_/, "")}.png`;
+    const overflow = await page.evaluate(() => [...document.querySelectorAll("body *")].some((e) => e.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5));
     await page.screenshot({ path: name, fullPage: true });
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     console.log(name, overflow ? "HORIZONTAL OVERFLOW" : "ok");
   }
   await ctx.close();

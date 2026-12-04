@@ -23,7 +23,12 @@ test("first visit: samples are visible without wallet or sign-in, with honest la
   await expect(page.locator(".pill", { hasText: "Recorded decision (Replay)" })).toBeVisible();
   await expect(page.locator(".pill", { hasText: "Synthetic scenario" }).first()).toBeVisible();
   await expect(page.locator(".pill", { hasText: "No execution" })).toBeVisible();
-  await expect(page.locator(".order .state-pill")).toHaveText(/No order — (recorded replay|decision is stale)/);
+  await expect(page.locator(".order .state-pill")).toHaveText(/No order — (recorded replay|decision is not current)/);
+  // An expired recorded decision never shows a live verdict name or pass colour.
+  if ((await page.locator(".verdict.stale").count()) > 0) {
+    await expect(page.locator(".verdict .label")).toHaveText(/^(Recorded|Stale): /);
+    await expect(page.locator(".clauses .chip.satisfied")).toHaveCount(0);
+  }
   // Public viewers get no money or model controls.
   await expect(page.getByRole("button", { name: "Place order" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Run Live AI check" })).toHaveCount(0);
@@ -61,7 +66,7 @@ test("paused by default: a match is blocked until the owner resumes; then order 
 
   await page.getByText("Owner controls (demo: test keys held by this server)").click();
   await page.getByRole("button", { name: "Resume execution" }).click();
-  await expect(page.getByText("Contract: accepting orders")).toBeVisible();
+  await expect(page.getByText("Contract: not paused")).toBeVisible();
 
   // a fresh decision, then place
   await page.getByRole("button", { name: "Run deterministic fixture" }).click();
@@ -117,13 +122,17 @@ test("rule revision makes the old match stale and blocks new orders until the ow
   await expect(page.locator(".verdict .label")).toHaveText("Trigger matched");
   await page.getByText("Owner controls (demo: test keys held by this server)").click();
   await page.getByRole("button", { name: "Simulate a rule revision (synthetic)" }).click();
-  await expect(page.locator(".verdict .label")).toHaveText("Needs review");
+  // A stale match is labelled stale (never with a live verdict name) and its clause results lose pass colour.
+  await expect(page.locator(".verdict .label")).toHaveText("Stale: was Trigger matched");
+  await expect(page.locator(".verdict")).toContainText("can't place an order until the check is re-run");
+  await expect(page.locator(".clauses .chip.satisfied")).toHaveCount(0);
+  await expect(page.locator(".clauses .chip.past").first()).toHaveText("was Met");
   await expect(page.getByText(/market rule text changed/).first()).toBeVisible();
-  await expect(page.getByText("No order — decision is stale")).toBeVisible();
-  await expect(page.getByText(/NOT the active one on-chain/)).toBeVisible();
+  await expect(page.getByText("No order — decision is not current")).toBeVisible();
+  await expect(page.getByText("This strategy/rule version is not active on-chain")).toBeVisible();
 
   await page.getByRole("button", { name: "Approve this strategy + current rule on-chain" }).click();
-  await expect(page.getByText(/this strategy and rule version are active on-chain/)).toBeVisible();
+  await expect(page.getByText("This strategy/rule version is not active on-chain")).toHaveCount(0);
   await page.getByRole("button", { name: "Run deterministic fixture" }).click();
   await expect(page.locator(".verdict .label")).toHaveText("Trigger matched");
   await page.getByRole("button", { name: "Place order" }).click();
@@ -149,4 +158,13 @@ test("phone width: no horizontal scroll and each quote sits under its clause", a
   const left = await row.locator(".cl-left").boundingBox();
   const right = await row.locator(".cl-right").boundingBox();
   expect(right!.y).toBeGreaterThan(left!.y + left!.height - 1);
+  // No element (header included) may stick out at common phone widths.
+  for (const w of [320, 390]) {
+    await page.setViewportSize({ width: w, height: 800 });
+    for (const u of ["/", "/case/dev-A-normal", "/check"]) {
+      await page.goto(u);
+      const wide = await page.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5).length);
+      expect(wide, `${u} at ${w}px`).toBe(0);
+    }
+  }
 });

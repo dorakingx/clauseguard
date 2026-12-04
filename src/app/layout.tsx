@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/ui";
 import { OperatorBox } from "@/components/OperatorBox";
+import { getNetwork } from "@/lib/chain/network";
+import { NETWORK } from "@/lib/service";
+import { chainName } from "@/components/ui";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -24,13 +27,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Logo />
               ClauseGuard
             </Link>
-            <span className="notice" title="The two tokens are dedicated test ERC-20s. They are not market shares and cannot be redeemed.">
-              Test assets; no market resolution or redemption
-            </span>
             <span className="spacer" />
             <OperatorBox />
           </div>
         </header>
+        <div className="modebar" aria-label="Data and network on this server">
+          <div className="wrap">
+            <span className="notice" title="The two tokens are dedicated test ERC-20s. They are not market shares and cannot be redeemed.">
+              Test assets; no market resolution or redemption
+            </span>
+            <span>Synthetic scenarios</span>
+            <span>Results marked Recorded or Live</span>
+            <span>Chain: {chainName(getNetwork(NETWORK).chainId)}</span>
+          </div>
+        </div>
         <main id="main" className="wrap">
           {children}
         </main>

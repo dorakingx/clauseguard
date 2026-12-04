@@ -33,6 +33,9 @@ export function OperatorBox() {
 
   useEffect(() => {
     setSignedIn(!!getOperatorToken());
+    const o = () => setOpen(true);
+    window.addEventListener("cg-open-signin", o);
+    return () => window.removeEventListener("cg-open-signin", o);
   }, []);
 
   async function submit(e: React.FormEvent) {

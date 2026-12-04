@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { loadCase } from "@/lib/sources/cases";
 import { caseSummaries, currentEffective } from "@/lib/service";
-import { StatusIcon, VerdictChip, storyHeadline } from "@/components/ui";
+import { ClauseStrip, NotCheckedChip, VerdictChip, chainName, fmtHm, pastName, storyHeadline } from "@/components/ui";
+import { getNetwork } from "@/lib/chain/network";
+import { NETWORK } from "@/lib/service";
 
 export const dynamic = "force-dynamic";
 
@@ -45,7 +47,9 @@ export default function Home() {
             <FlowIcon n={3} />
             <div>
               <b>Only a match can order</b>
-              <span className="small muted">Capped, fully funded test-token order on Hedera testnet.</span>
+              <span className="small muted">
+                Capped, fully funded test-token order. Built for Hedera testnet; this server: {chainName(getNetwork(NETWORK).chainId)}.
+              </span>
             </div>
           </div>
         </div>
@@ -65,14 +69,22 @@ export default function Home() {
                   <span className="tiny muted">{c.news.publisher}</span>
                   <span className="title">{storyHeadline(c.news.text)}</span>
                   <span className="small muted">Strategy: {c.policy.title}</span>
-                  <span style={{ marginTop: "auto" }}>
+                  <span className="sr-only">Open the evidence</span>
+                  <span className="card-foot">
                     {s.latest && eff ? (
-                      <VerdictChip verdict={s.latest.decision.verdict} stale={!eff.current} />
+                      <>
+                        <VerdictChip verdict={s.latest.decision.verdict} stale={!eff.current} past={eff.current ? "Stale" : pastName(s.latest.origin, eff.stale_reasons)} />
+                        <ClauseStrip clauses={s.latest.decision.clauses.filter((x) => x.required)} past={!eff.current} />
+                        <span className="tiny muted">
+                          {s.latest.origin === "replay" ? "Recorded replay" : "Checked"} · {fmtHm(s.latest.decision.evaluated_at)}
+                          {eff.current ? "" : " · can't place an order"}
+                        </span>
+                      </>
                     ) : (
-                      <span className="chip stale">
-                        <StatusIcon kind="stale" size={16} />
-                        Not evaluated yet
-                      </span>
+                      <>
+                        <NotCheckedChip />
+                        <span className="tiny muted">No recorded result for this scenario yet</span>
+                      </>
                     )}
                   </span>
                 </Link>
@@ -88,7 +100,7 @@ export default function Home() {
           page are not detected. Running the AI needs operator sign-in.
         </p>
         <div>
-          <Link className="btn" href="/check">
+          <Link className="btn primary" href="/check">
             Paste rule and news
           </Link>
         </div>

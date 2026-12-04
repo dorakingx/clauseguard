@@ -1,6 +1,12 @@
 import type { ClauseStatus, ExecutionMode, JudgeMode, SourceMode, Verdict } from "@/lib/core/types";
 
 export const VERDICT_LABEL: Record<Verdict, string> = { pass: "Trigger matched", hold: "Held — trigger mismatch", review: "Needs review" };
+export const SHORT_VERDICT: Record<Verdict, string> = { pass: "Matched", hold: "Held", review: "Needs review" };
+
+/** How a non-current decision is named: a recorded replay that only expired is history ("Recorded"); anything else is "Stale". */
+export function pastName(origin: "local" | "replay" | null, reasons: string[]): "Recorded" | "Stale" {
+  return origin === "replay" && reasons.length === 1 && reasons[0] === "decision expired" ? "Recorded" : "Stale";
+}
 export const CLAUSE_LABEL: Record<ClauseStatus, string> = { satisfied: "Met", not_satisfied: "Not met", unknown: "Can't tell" };
 export const SOURCE_MODE_LABEL: Record<SourceMode, string> = { synthetic: "Synthetic scenario", saved_snapshot: "Saved source snapshot", live_fetch: "Live fetched source" };
 export const EXEC_LABEL: Record<ExecutionMode, string> = { none: "No execution", local_simulation: "Local simulation", hedera_testnet: "Hedera testnet" };
@@ -13,9 +19,9 @@ export function judgeLabel(mode: JudgeMode | "none", origin: "local" | "replay" 
 }
 
 /** Shape + colour + word: check circle, x octagon, question circle, clock. */
-export function StatusIcon({ kind, size = 18 }: { kind: ClauseStatus | Verdict | "stale"; size?: number }) {
-  const k = kind === "satisfied" || kind === "pass" ? "ok" : kind === "not_satisfied" || kind === "hold" ? "bad" : kind === "stale" ? "stale" : "unk";
-  const color = k === "ok" ? "var(--teal)" : k === "bad" ? "var(--rose)" : k === "stale" ? "var(--grey)" : "var(--amber)";
+export function StatusIcon({ kind, size = 18, past = false }: { kind: ClauseStatus | Verdict | "stale" | "none"; size?: number; past?: boolean }) {
+  const k = kind === "satisfied" || kind === "pass" ? "ok" : kind === "not_satisfied" || kind === "hold" ? "bad" : kind === "stale" ? "stale" : kind === "none" ? "none" : "unk";
+  const color = past || k === "stale" || k === "none" ? "var(--grey)" : k === "ok" ? "var(--teal)" : k === "bad" ? "var(--rose)" : "var(--amber)";
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       {k === "ok" && (
@@ -37,6 +43,7 @@ export function StatusIcon({ kind, size = 18 }: { kind: ClauseStatus | Verdict |
           <circle cx="12" cy="17.3" r="1.3" fill={color} />
         </>
       )}
+      {k === "none" && <circle cx="12" cy="12" r="9.5" fill="none" stroke={color} strokeWidth="2.2" />}
       {k === "stale" && (
         <>
           <circle cx="12" cy="12" r="10" fill="none" stroke={color} strokeWidth="2.2" />
@@ -47,21 +54,72 @@ export function StatusIcon({ kind, size = 18 }: { kind: ClauseStatus | Verdict |
   );
 }
 
-export function ClauseChip({ status }: { status: ClauseStatus }) {
+/** Exception clauses are phrased negatively ("none of the exclusions applies"); name the outcome, not a double negative. */
+function clauseWord(status: ClauseStatus, kind?: string): string {
+  if (kind === "exception") return status === "satisfied" ? "No exclusion" : status === "not_satisfied" ? "Exclusion applies" : "Can't tell";
+  return CLAUSE_LABEL[status];
+}
+
+/** `past`: the decision is not current, so the clause result is history: grey outline, "was …", no pass/fail colour. */
+export function ClauseChip({ status, past = false, kind }: { status: ClauseStatus; past?: boolean; kind?: string }) {
   return (
-    <span className={`chip ${status}`}>
-      <StatusIcon kind={status} />
-      {CLAUSE_LABEL[status]}
+    <span className={`chip ${past ? "past" : status}`}>
+      <StatusIcon kind={status} past={past} />
+      {past ? `was ${clauseWord(status, kind)}` : clauseWord(status, kind)}
     </span>
   );
 }
 
-export function VerdictChip({ verdict, stale }: { verdict: Verdict; stale?: boolean }) {
+/** Old verdict as its own shape (grey) with a clock badge: readable at a glance, never in pass/fail colour. */
+export function PastIcon({ verdict, size = 18 }: { verdict: Verdict; size?: number }) {
+  const b = Math.round(size * 0.55);
+  return (
+    <span className="past-ico" style={{ width: size, height: size }} aria-hidden="true">
+      <StatusIcon kind={verdict} size={size} past />
+      <span className="badge" style={{ width: b, height: b }}>
+        <StatusIcon kind="stale" size={b} />
+      </span>
+    </span>
+  );
+}
+
+/** One cell per clause (GitHub-checks style): shape carries the state, the count line carries the words. */
+export function ClauseStrip({ clauses, past = false }: { clauses: { clause_id: string; status: ClauseStatus }[]; past?: boolean }) {
+  const met = clauses.filter((c) => c.status === "satisfied").length;
+  const bad = clauses.filter((c) => c.status === "not_satisfied").length;
+  const unk = clauses.length - met - bad;
+  const words = [met && `${met} met`, bad && `${bad} not met`, unk && `${unk} can't tell`].filter(Boolean).join(" · ");
+  return (
+    <span className={`strip${past ? " past" : ""}`}>
+      <span className="cells" aria-hidden="true">
+        {clauses.map((c) => (
+          <StatusIcon key={c.clause_id} kind={c.status} size={18} past={past} />
+        ))}
+      </span>
+      <span className="strip-words">
+        {past ? "was " : ""}
+        {words}
+        <span className="sr-only"> of {clauses.length} clauses</span>
+      </span>
+    </span>
+  );
+}
+
+export function NotCheckedChip() {
+  return (
+    <span className="chip stale">
+      <StatusIcon kind="none" size={16} />
+      Not checked yet
+    </span>
+  );
+}
+
+export function VerdictChip({ verdict, stale, past = "Stale" }: { verdict: Verdict; stale?: boolean; past?: "Recorded" | "Stale" }) {
   if (stale)
     return (
       <span className="chip stale">
-        <StatusIcon kind="stale" />
-        Stale — was {VERDICT_LABEL[verdict]}
+        <PastIcon verdict={verdict} size={18} />
+        {past === "Recorded" ? `Recorded: ${SHORT_VERDICT[verdict]}` : `Stale: was ${SHORT_VERDICT[verdict]}`}
       </span>
     );
   return (
@@ -86,6 +144,26 @@ export function ModePills({ source, judge, exec }: { source: string; judge: stri
       </span>
     </div>
   );
+}
+
+export function fmtHm(iso: string | null | undefined): string {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : `${d.toISOString().slice(0, 10)} ${d.toISOString().slice(11, 16)} UTC`;
+}
+
+/** Plain name of the chain the server reads, so a local test chain is never mistaken for Hedera. */
+export function chainName(chainId: number): string {
+  return chainId === 296 ? "Hedera testnet (chain 296)" : chainId === 31337 ? "Local test chain (chain 31337), not Hedera" : `chain ${chainId}`;
+}
+
+/** Split a clause into a one-line title and the rest (shown on demand). */
+export function clauseTitle(text: string): { title: string; rest: string } {
+  const m = text.match(/^(.{12,140}?)(?::\s|\.\s|\.$)/);
+  if (!m) return { title: text, rest: "" };
+  const title = m[1]!;
+  const rest = text.slice(m[0].length).trim();
+  return { title, rest };
 }
 
 export function fmtTime(iso: string | null | undefined): string {

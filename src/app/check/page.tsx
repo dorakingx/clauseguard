@@ -6,8 +6,8 @@ import { operatorPost, useOperator } from "@/components/OperatorBox";
 import { ClauseChip, ModePills, StatusIcon, VERDICT_LABEL, fmtTime } from "@/components/ui";
 
 const STRATEGIES = [
-  { id: "strat-nimbus-aster2", label: "Buy when Aster 2 becomes publicly available (synthetic)" },
-  { id: "strat-nma-velorin", label: "Buy when the NMA approves Velorin for adult chronic migraine (synthetic)" },
+  { id: "strat-nimbus-aster2", label: "Aster 2 publicly available (synthetic)" },
+  { id: "strat-nma-velorin", label: "NMA approves Velorin, adult migraine (synthetic)" },
 ];
 
 export default function CheckPage() {
@@ -48,7 +48,14 @@ export default function CheckPage() {
         Paste the full market rule and the full news text. Text over 20,000 characters is refused, not cut. This page evaluates only; orders are placed only for
         strategies whose rule version the Owner approved on-chain.
       </p>
-      {!op && <p className="alert warn">Running the AI costs money, so it needs operator sign-in (top right). You can still read the samples without signing in.</p>}
+      {!op && (
+        <div className="alert info row">
+          <span>The AI check costs money, so it needs operator sign-in.</span>
+          <button type="button" className="btn small" onClick={() => window.dispatchEvent(new Event("cg-open-signin"))}>
+            Operator sign-in
+          </button>
+        </div>
+      )}
       <form onSubmit={submit} className="card stack">
         <label>
           Approved strategy
@@ -75,13 +82,20 @@ export default function CheckPage() {
           </label>
           <label style={{ flex: "1 1 220px" }}>
             Published at (optional)
-            <input type="text" value={publishedAt} onChange={(e) => setPublishedAt(e.target.value)} maxLength={40} placeholder="2026-12-03T14:00Z" />
+            <input type="text" value={publishedAt} onChange={(e) => setPublishedAt(e.target.value)} maxLength={40} placeholder="e.g. 2026-12-03T14:00Z" />
           </label>
         </div>
-        <div>
-          <button className="btn primary" type="submit" disabled={!op || busy || !ruleText.trim() || !newsText.trim()}>
-            {busy ? "Checking…" : "Run Live AI check"}
-          </button>
+        <div className="stack" style={{ gap: 6 }}>
+          <div>
+            <button className="btn primary" type="submit" disabled={!op || busy || !ruleText.trim() || !newsText.trim()}>
+              {busy ? "Checking…" : "Run Live AI check"}
+            </button>
+          </div>
+          {!op ? (
+            <p className="small muted">Needs operator sign-in (above).</p>
+          ) : !ruleText.trim() || !newsText.trim() ? (
+            <p className="small muted">Paste both texts to enable the check.</p>
+          ) : null}
         </div>
       </form>
       {err && (
