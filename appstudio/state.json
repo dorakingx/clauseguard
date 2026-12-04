@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-04T23:47:26+09:00",
+  "updated": "2026-12-04T23:53:36+09:00",
   "status": "in_progress",
   "headline": {
     "en": "UI loop stopped at the human's request after 18 rounds (AI score 3.18 / 5; no real-user test). Remaining Build item: the Hedera testnet run, which waits for test HBAR at the funder (still 0).",
@@ -1605,9 +1605,9 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 88,
-        "words_total": 225,
-        "pictures_first": 21,
+        "words_first": 82,
+        "words_total": 249,
+        "pictures_first": 16,
         "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
@@ -1621,8 +1621,8 @@
         "file": "case-match-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 66,
-        "words_total": 201,
+        "words_first": 65,
+        "words_total": 200,
         "pictures_first": 12,
         "small_targets": 0,
         "label": {
@@ -1637,8 +1637,8 @@
         "file": "case-held-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 63,
-        "words_total": 174,
+        "words_first": 62,
+        "words_total": 185,
         "pictures_first": 13,
         "small_targets": 0,
         "label": {
@@ -1653,8 +1653,8 @@
         "file": "case-review-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 66,
-        "words_total": 178,
+        "words_first": 65,
+        "words_total": 188,
         "pictures_first": 14,
         "small_targets": 0,
         "label": {
@@ -1669,8 +1669,8 @@
         "file": "injection-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 64,
-        "words_total": 166,
+        "words_first": 61,
+        "words_total": 163,
         "pictures_first": 11,
         "small_targets": 0,
         "label": {
@@ -1703,7 +1703,7 @@
         "status": 200,
         "words_first": 171,
         "words_total": 273,
-        "pictures_first": 31,
+        "pictures_first": 28,
         "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
@@ -1717,8 +1717,8 @@
         "file": "case-match-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 236,
-        "words_total": 343,
+        "words_first": 235,
+        "words_total": 342,
         "pictures_first": 23,
         "small_targets": 0,
         "label": {
@@ -1733,8 +1733,8 @@
         "file": "case-held-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 248,
-        "words_total": 314,
+        "words_first": 247,
+        "words_total": 325,
         "pictures_first": 25,
         "small_targets": 1,
         "label": {
@@ -1749,8 +1749,8 @@
         "file": "case-review-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 217,
-        "words_total": 283,
+        "words_first": 216,
+        "words_total": 293,
         "pictures_first": 25,
         "small_targets": 0,
         "label": {
@@ -1765,9 +1765,9 @@
         "file": "injection-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 183,
-        "words_total": 268,
-        "pictures_first": 22,
+        "words_first": 180,
+        "words_total": 265,
+        "pictures_first": 17,
         "small_targets": 0,
         "label": {
           "en": "Case: news that tries to instruct the agent",
@@ -1797,9 +1797,9 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 88,
-        "words_total": 225,
-        "pictures_first": 21,
+        "words_first": 82,
+        "words_total": 249,
+        "pictures_first": 16,
         "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
@@ -1813,8 +1813,8 @@
         "file": "case-match-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 66,
-        "words_total": 201,
+        "words_first": 65,
+        "words_total": 200,
         "pictures_first": 12,
         "small_targets": 0,
         "label": {
@@ -1829,8 +1829,8 @@
         "file": "case-held-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 63,
-        "words_total": 174,
+        "words_first": 62,
+        "words_total": 185,
         "pictures_first": 13,
         "small_targets": 0,
         "label": {
@@ -1845,8 +1845,8 @@
         "file": "case-review-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 66,
-        "words_total": 178,
+        "words_first": 65,
+        "words_total": 188,
         "pictures_first": 14,
         "small_targets": 0,
         "label": {
@@ -1861,8 +1861,8 @@
         "file": "injection-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 64,
-        "words_total": 166,
+        "words_first": 61,
+        "words_total": 163,
         "pictures_first": 11,
         "small_targets": 0,
         "label": {
@@ -1895,7 +1895,7 @@
         "status": 200,
         "words_first": 171,
         "words_total": 273,
-        "pictures_first": 31,
+        "pictures_first": 28,
         "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
@@ -1909,8 +1909,8 @@
         "file": "case-match-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 236,
-        "words_total": 343,
+        "words_first": 235,
+        "words_total": 342,
         "pictures_first": 23,
         "small_targets": 0,
         "label": {
@@ -1925,8 +1925,8 @@
         "file": "case-held-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 248,
-        "words_total": 314,
+        "words_first": 247,
+        "words_total": 325,
         "pictures_first": 25,
         "small_targets": 1,
         "label": {
@@ -1941,8 +1941,8 @@
         "file": "case-review-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 217,
-        "words_total": 283,
+        "words_first": 216,
+        "words_total": 293,
         "pictures_first": 25,
         "small_targets": 0,
         "label": {
@@ -1957,9 +1957,9 @@
         "file": "injection-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 183,
-        "words_total": 268,
-        "pictures_first": 22,
+        "words_first": 180,
+        "words_total": 265,
+        "pictures_first": 17,
         "small_targets": 0,
         "label": {
           "en": "Case: news that tries to instruct the agent",
@@ -1983,7 +1983,7 @@
         }
       }
     ],
-    "captured": "2026-12-04T23:47:26+09:00",
-    "commit": "f740f78"
+    "captured": "2026-12-04T23:53:36+09:00",
+    "commit": "1ddbf10"
   }
 }

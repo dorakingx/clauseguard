@@ -144,3 +144,35 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
     </ul>
   );
 }
+
+/** Home focal mass: every scenario's answer as one drawn bar (history in grey, shapes carry the verdict). */
+export function Summary({ counts, live }: { counts: { pass: number; hold: number; review: number; none: number }; live: number }) {
+  const total = counts.pass + counts.hold + counts.review + counts.none || 1;
+  const segs: { k: "pass" | "hold" | "review" | "none"; v: number; word: string }[] = [
+    { k: "pass", v: counts.pass, word: "Trigger matched" },
+    { k: "hold", v: counts.hold, word: "Held" },
+    { k: "review", v: counts.review, word: "Needs review" },
+    { k: "none", v: counts.none, word: "Not checked" },
+  ];
+  const recorded = counts.pass + counts.hold + counts.review - live;
+  return (
+    <div className="summary">
+      <div className="sum-bar" aria-hidden="true">
+        {segs.filter((s) => s.v).map((s) => (
+          <span key={s.k} className={`sum-${s.k}${live ? "" : " past"}`} style={{ width: `${(s.v / total) * 100}%` }} />
+        ))}
+      </div>
+      <ul className="sum-legend">
+        {segs.filter((s) => s.v).map((s) => (
+          <li key={s.k}>
+            <HeroLock state={s.k} past={s.k !== "none" && !live} size={36} />
+            <b>{s.v}</b> {s.word}
+          </li>
+        ))}
+      </ul>
+      <p className="small muted">
+        {recorded > 0 ? `${recorded} recorded (expired) · ${live} live` : `${live} live`} · not proof the news is true
+      </p>
+    </div>
+  );
+}

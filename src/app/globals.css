@@ -688,7 +688,6 @@ details.fold > summary { flex-wrap: wrap; }
 .home-hero .trio li { display: inline-flex; flex-direction: row; gap: 6px; align-items: center; }
 .home-hero .trio .herolock { width: 32px; }
 .home-hero .trio b { font-size: 14px; }
-@media (max-width: 640px) { .section-title > .small { display: none; } }
 .backlink, .backlink:visited { text-decoration: none; font-weight: 600; }
 .docs-toggle::before { display: none !important; }
 .docs-toggle::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-left: auto; }
@@ -696,3 +695,25 @@ details.fold > summary { flex-wrap: wrap; }
 .home-hero .trio b { white-space: nowrap; }
 @media (max-width: 640px) { .home-hero .trio { gap: 10px; } .home-hero .trio .herolock { width: 26px; } .home-hero .trio li { gap: 4px; } }
 .home-hero .trio { flex-wrap: wrap; }
+
+/* ===================== iteration 21 ===================== */
+.summary { width: min(640px, 100%); display: grid; gap: 12px; justify-items: center; }
+.sum-bar { display: flex; width: 100%; height: 18px; gap: 3px; }
+.sum-bar > span { border-radius: 6px; box-shadow: inset 0 0 0 2px var(--recorded-deep); }
+.sum-pass.past { background: var(--recorded); }
+.sum-hold.past { background: repeating-linear-gradient(45deg, var(--recorded-deep) 0 2px, transparent 2px 6px), repeating-linear-gradient(-45deg, var(--recorded-deep) 0 2px, var(--surface) 2px 6px); }
+.sum-review.past { background: radial-gradient(var(--recorded-deep) 1.8px, transparent 2px) 0 0 / 7px 7px, var(--surface); }
+.sum-none { background: var(--surface); box-shadow: inset 0 0 0 2px var(--step-idle) !important; border: 2px dashed transparent; }
+.sum-pass:not(.past) { background: var(--pass); } .sum-hold:not(.past) { background: var(--held); } .sum-review:not(.past) { background: var(--review); }
+.sum-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; font-size: 16px; }
+.sum-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.sum-legend .herolock { width: 36px; }
+.sum-legend b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.home-hero h1 { font-size: 28px; }
+/* unchecked clause: dashed tile, no overlapping badge */
+.ccell.none .ccell-box { box-shadow: none; outline: 2px dashed var(--step-idle); outline-offset: -2px; }
+.ccell.none .ccell-mark { display: none; }
+/* news panel grows: nothing clipped */
+@media (min-width: 901px) { .doc { max-height: none; } .casegrid .viewer.sticky { position: static; } }
+.doc mark sup { font-size: 13px; }
+.summary { width: min(820px, 100%); }

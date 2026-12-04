@@ -3,7 +3,7 @@ import { loadCase } from "@/lib/sources/cases";
 import { caseSummaries, currentEffective } from "@/lib/service";
 import { ClauseStrip, NotCheckedChip, SHORT_VERDICT, inferredClauses, storyHeadline } from "@/components/ui";
 import { Icon, type IconName } from "@/components/icons";
-import { HeroLock, HeroTrio, SegBar, heroState } from "@/components/hero";
+import { HeroLock, SegBar, Summary, heroState } from "@/components/hero";
 import { screenForInjection } from "@/lib/core/aggregate";
 
 export const dynamic = "force-dynamic";
@@ -32,15 +32,15 @@ export default function Home() {
     <>
       <section className="hero home-hero">
         <h1>Check the clause. Guard the order.</h1>
-        <p className="answerstrip" aria-label="What is on this page">
-          <span><Icon name="history" size={18} /> <b>{rows.filter((r) => r.s.latest && r.eff && !r.eff.current).length}</b> recorded</span>
-          <span><Icon name="live" size={18} /> <b>{rows.filter((r) => r.eff?.current).length}</b> live</span>
-          <span><Icon name="circle" size={18} /> <b>{rows.filter((r) => !r.s.latest).length}</b> not checked</span>
-        </p>
-        <HeroTrio size={32} />
-        <p className="small muted">
-          <Icon name="info" size={14} /> Reads saved text only: not proof the news is true
-        </p>
+        <Summary
+          counts={{
+            pass: rows.filter((r) => r.s.latest?.decision.verdict === "pass").length,
+            hold: rows.filter((r) => r.s.latest?.decision.verdict === "hold").length,
+            review: rows.filter((r) => r.s.latest?.decision.verdict === "review").length,
+            none: rows.filter((r) => !r.s.latest).length,
+          }}
+          live={rows.filter((r) => r.eff?.current).length}
+        />
       </section>
 
       {groups.map((g) => (

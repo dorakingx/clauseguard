@@ -495,3 +495,24 @@ New best. Data-led home (dense rows) lifted Q3 to 4 in both critics.
 | Desktop: empty left column | History & details moved under the clauses |
 | Gap after the screened injection block; link and chevron styles mixed | Gap removed; one back-link style; disclosure chevrons on the right everywhere |
 | Phone home first screen ≈ 80 words | Section strategy sub-lines hidden on phones |
+
+| Iteration 20 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.27 |
+| Critic B | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.18 |
+| Lower of two | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | **3.18** |
+
+Critic B: the coloured key showed live colours that appear nowhere on a page where everything is recorded (Q3 4 → 3).
+Both: the replay order card still said "expires in 60 min" in present tense (honesty).
+
+## Iteration 21 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| Home focal element was a slogan + a key | One drawn summary as the focal mass: a segmented bar of all scenarios (matched / held / needs review / not checked) in history greys with their padlock shapes and counts; "6 recorded (expired) · 0 live · not proof the news is true" |
+| **Honesty:** replay order card in present tense ("expires in 60 min") | Folded stub "What a current match would have ordered"; inside: "Max spend per order", "Would void after" |
+| Budget numbers ambiguous; balance time unexplained | "Budget: 50 of 120 cgUSD-T used by earlier orders"; "live balance, read …" |
+| History shown for one case only | History list for every decided case |
+| **Honesty:** phone home hid the trigger line | Trigger line shown on every width again |
+| Unchecked clause badge collided with the tile | Dashed tile, no badge |
+| News panel clipped mid-sentence on desktop | Panel grows to full height |

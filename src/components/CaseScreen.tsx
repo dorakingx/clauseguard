@@ -318,13 +318,11 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         {!showOrderDetail ? (
           <details className="fold orderline">
             <summary>
-              <span className="ol-main">
-                ≤ <b>{units6(P.order.quote_amount)}</b> {P.order.quote_symbol} per order · price ≤ {priceMax.toFixed(2)} · expires in {Number(P.limits.max_ttl_seconds) / 60} min
-              </span>
+              <span className="ol-main">{d ? "What a current match would have ordered" : "What a match would order"}</span>
             </summary>
             <div className="wallet example" role="group" aria-label="Example order: nothing pending">
               <span className="w-head">
-                <span className="w-label">Max spend</span>
+                <span className="w-label">Max spend per order</span>
                 <span className="stamp">Example · nothing pending</span>
               </span>
               <span className="w-main">
@@ -336,7 +334,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                   <b>{units6(P.order.base_amount)}</b> <span className="w-unit">{P.order.base_symbol}</span>
                 </span>
                 <span>
-                  <span className="w-label">Void after</span>
+                  <span className="w-label">Would void after</span>
                   <b>{Number(P.limits.max_ttl_seconds) / 60}</b> <span className="w-unit">min</span>
                 </span>
               </span>
@@ -438,8 +436,8 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             {L ? (
               <>
                 <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={96} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} />
-                <span className="budget-sum">Budget {units6(L.spent)} / {units6(L.policy.totalCap)} cgUSD-T used by earlier orders</span>
-                <span className="tiny muted">balance checked {fmtShort(L.read_at)}</span>
+                <span className="budget-sum">Budget: {units6(L.spent)} of {units6(L.policy.totalCap)} cgUSD-T used by earlier orders</span>
+                <span className="tiny muted">live balance, read {fmtShort(L.read_at)}</span>
               </>
             ) : (
               "Budget"
@@ -661,7 +659,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           {/* History & details */}
         <section className="card stack histcard">
           <h2>History and details</h2>
-          {data.decisions.length > 1 && (
+          {data.decisions.length >= 1 && (
             <ul className="history">
               {data.decisions.map((x, i) => (
                 <li key={x.decision.decision_id}>
@@ -684,7 +682,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                   {!x.effective.current && pastName(x.origin, x.effective.stale_reasons) === "Stale" && <span className="tiny muted">{x.effective.stale_reasons.join(", ")}</span>}
                   <span className="tiny muted">
                     {x.decision.judge_mode === "fixture" ? "Test fixture (not a model decision)" : judgeLabel(x.decision.judge_mode, x.origin, x.decision.model)}
-                    {i === sel ? " · shown above" : ""}
+                    {i === sel && data.decisions.length > 1 ? " · shown above" : ""}
                   </span>
                 </li>
               ))}
