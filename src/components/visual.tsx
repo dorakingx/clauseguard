@@ -32,16 +32,16 @@ export function Guard({ g, size = 56 }: { g: GuardState; size?: number }) {
 type Cell = { clause_id: string; status: ClauseStatus | null; kind: string; inferred?: boolean };
 
 /** One clause = kind pictogram (what it asks) + status mark (what was found). */
-export function ClauseCell({ c, past = false, size = 34, caption = false }: { c: Cell; past?: boolean; size?: number; caption?: boolean }) {
+export function ClauseCell({ c, past = false, size = 34, caption = false, mark = true }: { c: Cell; past?: boolean; size?: number; caption?: boolean; mark?: boolean }) {
   const st = c.status === null ? "none" : c.inferred ? "inferred" : c.status;
   const word = c.status === null ? "not checked" : c.inferred ? "inferred" : c.status === "satisfied" ? "met" : c.status === "not_satisfied" ? "not met" : "can't tell";
   return (
-    <span className={`ccell ${past && !c.inferred ? "past" : st}`} title={`${c.clause_id} ${KIND_WORD[c.kind] ?? c.kind}: ${word}`}>
+    <span className={`ccell ${past ? "past" : st}`} title={`${c.clause_id} ${KIND_WORD[c.kind] ?? c.kind}: ${word}`}>
       <span className="ccell-box" style={{ width: size, height: size }}>
         <Icon name={KIND_ICON[c.kind] ?? "rule"} size={Math.round(size * 0.56)} />
-        {c.status !== null && (
+        {mark && c.status !== null && (
           <span className="ccell-mark">
-            <StatusIcon kind={c.inferred ? "inferred" : c.status} size={Math.max(18, Math.round(size * 0.5))} past={past && !c.inferred} />
+            <StatusIcon kind={c.inferred ? "inferred" : c.status} size={Math.max(18, Math.round(size * 0.5))} past={past} />
           </span>
         )}
       </span>

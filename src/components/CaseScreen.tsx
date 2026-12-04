@@ -243,9 +243,9 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             {!d || !eff
               ? "Not checked yet"
               : past === "Recorded"
-                ? `Recorded: ${SHORT_VERDICT[d.verdict]}`
+                ? SHORT_VERDICT[d.verdict]
                 : past === "Stale"
-                  ? `Stale: was ${SHORT_VERDICT[d.verdict]}`
+                  ? "Stale"
                   : VERDICT_LABEL[d.verdict]}
           </div>
           {d && eff ? (
@@ -253,9 +253,9 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               <p className="why">
                 <Icon name="clock" size={16} />{" "}
                 {past === "Recorded"
-                  ? `Expired ${fmtShort(d.valid_until)}`
+                  ? `Recorded · expired ${fmtShort(d.valid_until)}`
                   : past === "Stale"
-                    ? `${!eff.current ? eff.stale_reasons.join(", ") : ""} · re-run to use`
+                    ? `was ${SHORT_VERDICT[d.verdict]} · ${!eff.current ? eff.stale_reasons.join(", ") : ""} · re-run to use`
                     : `Valid ${Math.max(0, Math.round((Date.parse(d.valid_until) / 1000 - nowS) / 60))} more min`}
               </p>
               <SegBar clauses={d.clauses.filter((c) => c.required)} inferred={inferredIds} past={stale} width="100%" />
@@ -304,7 +304,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             <Icon name="order" size={22} /> Order
           </h2>
           <span className={`pill state-pill${showOrderDetail ? "" : " quiet"}`}>
-            {ou === "stale" && d ? (past === "Stale" ? "Not placed — stale" : d.verdict === "hold" ? "Not placed — held" : d.verdict === "review" ? "Not placed — needs review" : "Not placed — expired") : STATE_TEXT[ou].label}
+            {ou === "stale" ? "Not placed" : STATE_TEXT[ou].label}
           </span>
           {showOrderDetail && <span className="pill">Fully funded test-token limit order</span>}
           {data.ledger && !data.strategyActive && (
@@ -580,7 +580,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                 <li key={pc.id} id={`clause-${pc.id}`} className={`clause ${stale ? "past" : inferred ? "unknown" : c?.status ?? ""}`}>
                   <details open={!collapsed || undefined}>
                     <summary className="cl-sum">
-                      <ClauseCell c={{ clause_id: pc.id, kind: pc.kind, status: c?.status ?? null, inferred }} past={stale} size={34} />
+                      <ClauseCell c={{ clause_id: pc.id, kind: pc.kind, status: c?.status ?? null, inferred }} past={stale} size={34} mark={false} />
                       <span className="cl-head">
                         <span className="cl-id">
                           {KIND_WORD[pc.kind] ?? pc.kind} <span className="cid">{pc.id}</span>
@@ -677,6 +677,14 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               <p className="tiny muted" style={{ marginBottom: 8 }}>
                 {data.news.publisher} · {data.news.published_at ? `published ${fmtShort(data.news.published_at)}` : "publication date not stated"}
               </p>
+              {d && d.clauses.some((c) => c.source_id === "rule" && c.quote_span) && (
+                <p className="small muted rule-note">
+                  <Icon name="rule" size={16} /> {d.clauses.filter((c) => c.source_id === "rule" && c.quote_span).map((c) => c.clause_id).join(", ")} quoted from the market rule:{" "}
+                  <button className="linkbtn" onClick={() => setTab("rule")}>
+                    open rule
+                  </button>
+                </p>
+              )}
               {data.news.injection && (
                 <p className="inject-note" style={{ marginBottom: 8 }}>
                   <Icon name="alert" size={16} /> Instruction-like text found (“{data.news.injection.slice(0, 40)}…”): treated as data, never as instructions.
@@ -738,7 +746,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                   </span>
                 ) : (
                   <span className="chip stale">
-                    <Guard g={guardState(x.decision.verdict, false, pastName(x.origin, x.effective.stale_reasons))} size={24} />
+                    <Icon name="clock" size={16} />
                     {pastName(x.origin, x.effective.stale_reasons)}: {pastName(x.origin, x.effective.stale_reasons) === "Stale" ? "was " : ""}
                     {VERDICT_LABEL[x.decision.verdict]}
                     {x.origin === "replay" ? " · replay" : ""}

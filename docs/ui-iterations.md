@@ -416,3 +416,19 @@ rule 4.3:1). Next (iteration 17, both critics): the home brand image must not be
 desktop case pages need one dominant mass (full-width verdict band, details below); three type sizes; equal-height
 home cards with bars pinned to the bottom; one word per state ("can't tell" vs "unclear"); a visible marker for
 evidence quoted from the market rule (C5 on the held case); recorded "inferred" in greyscale.
+
+## Iteration 17 — 2026-12-05 (fixes agreed by both critics in round 16)
+
+| Finding | Change |
+|---|---|
+| Brand image was a padlock (padlocks = verdicts) | Brand illustration is a 2.5D shield guarding three clause lines; no stepper highlight |
+| Desktop case page had three equal masses and an empty left column | Full-width answer band: padlock + verdict + bar + limit (left, 7/11) and the one-line order (right); clauses and evidence below |
+| Six type sizes | Three: 34 display / 16 body / 14 meta (28 display on phones) |
+| Unequal home cards | Equal height, bar pinned to the bottom, headline ≤ 3 lines |
+| "unclear" vs "Can't tell" | Bar segments and labels: met / inferred / can't tell / not met (inferred has its own pattern) |
+| Two status glyphs per clause row | Row icon shows the clause kind only; status lives in the pill |
+| Recorded "inferred" was amber | History is fully greyscale (shape and word keep the meaning) |
+| Verdict title wrapped as a sentence | Title = verdict word; second line "Recorded · expired 4 Dec 10:30 UTC" (or "was … · reason · re-run to use" when stale) |
+| Order reason differed between recorded cases | Tag "Not placed" for every non-live decision |
+| Held case looked like C5 had no evidence | News panel notes "C5 quoted from the market rule: open rule" |
+| History chip icon unreadable | Plain clock |

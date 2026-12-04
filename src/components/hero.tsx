@@ -80,7 +80,8 @@ export function SegBar({ clauses, inferred = [], past = false, width = 240 }: { 
   const unk = clauses.length - met - inf - bad;
   const segs = [
     { k: "met", v: met, label: `${met} met` },
-    { k: "unk", v: unk + inf, label: `${unk + inf} unclear` },
+    { k: "inf", v: inf, label: `${inf} inferred` },
+    { k: "unk", v: unk, label: `${unk} can't tell` },
     { k: "bad", v: bad, label: `${bad} not met` },
   ].filter((s) => s.v > 0);
   return (
@@ -97,7 +98,7 @@ export function SegBar({ clauses, inferred = [], past = false, width = 240 }: { 
             {s.label}
           </span>
         ))}
-        <span className="sr-only"> of {clauses.length} clauses{inf ? `, ${inf} inferred` : ""}</span>
+        <span className="sr-only"> of {clauses.length} clauses{inf ? ` (${inf} inferred)` : ""}</span>
       </span>
     </span>
   );
@@ -105,4 +106,21 @@ export function SegBar({ clauses, inferred = [], past = false, width = 240 }: { 
 
 export function heroState(verdict: Verdict | null): HeroState {
   return verdict ?? "none";
+}
+
+/** Brand illustration (never a verdict): a 2.5D shield guarding three clause lines. */
+export function HeroShield({ size = 176 }: { size?: number }) {
+  return (
+    <svg className="herolock brand" width={size} height={size} viewBox="0 0 200 200" aria-hidden="true">
+      <ellipse cx="100" cy="186" rx="56" ry="8" fill="var(--ink)" opacity="0.10" />
+      <path d="M106 22 l66 24 v52 c0 42 -28 70 -66 82 c-38 -12 -66 -40 -66 -82 v-52 z" fill="var(--brand-side)" />
+      <path d="M100 16 l66 24 v52 c0 42 -28 70 -66 82 c-38 -12 -66 -40 -66 -82 v-52 z" fill="var(--brand-face)" />
+      <path d="M100 28 l52 19 v8 l-52 -19 l-52 19 v-8 z" fill="var(--surface)" opacity="0.22" />
+      <g stroke="var(--surface)" strokeWidth="9" strokeLinecap="round">
+        <path d="M70 78 h60" />
+        <path d="M70 104 h60" />
+        <path d="M70 130 h38" />
+      </g>
+    </svg>
+  );
 }

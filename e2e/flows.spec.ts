@@ -28,13 +28,13 @@ test("first visit: samples are visible without wallet or sign-in, with honest la
   // A recorded (expired) match never shows a live-looking order: the order card is an example and says so.
   await expect(page.locator(".wallet.example .stamp")).toHaveText(/Example · nothing pending/);
   await expect(page.locator(".swap")).toHaveCount(0);
-  await expect(page.locator(".order .state-pill")).toHaveText(/Not placed — (recorded replay|needs a current match|expired)/);
+  await expect(page.locator(".order .state-pill")).toHaveText(/^Not placed/);
   // An expired recorded decision never shows a live verdict name or pass colour.
   if ((await page.locator(".verdict.stale").count()) > 0) {
-    await expect(page.locator(".verdict .label")).toHaveText(/^(Recorded|Stale): /);
+    await expect(page.locator(".verdict .why")).toContainText(/Recorded · expired|was /);
     await expect(page.locator(".clauses .chip.satisfied")).toHaveCount(0);
     // The history row for the shown decision uses the same state name as the verdict box.
-    const name = ((await page.locator(".verdict .label").textContent()) ?? "").split(":")[0]!;
+    const name = ((await page.locator(".verdict .why").textContent()) ?? "").includes("Recorded") ? "Recorded" : "Stale";
     if ((await page.locator(".history li").count()) > 0) await expect(page.locator(".history li").first().locator(".chip")).toContainText(`${name}:`);
   }
   // Public viewers get no money or model controls.
@@ -142,12 +142,13 @@ test("rule revision makes the old match stale and blocks new orders until the ow
   await page.getByText("Owner controls (demo: test keys held by this server)").click();
   await page.getByRole("button", { name: "Simulate a rule revision (synthetic)" }).click();
   // A stale match is labelled stale (never with a live verdict name) and its clause results lose pass colour.
-  await expect(page.locator(".verdict .label")).toHaveText("Stale: was Trigger matched");
+  await expect(page.locator(".verdict .label")).toHaveText("Stale");
+  await expect(page.locator(".verdict .why")).toContainText("was Trigger matched");
   await expect(page.locator(".verdict")).toContainText("re-run to use");
   await expect(page.locator(".clauses .chip.satisfied")).toHaveCount(0);
   await expect(page.locator(".clauses .chip.past").first()).toHaveText("Met (as recorded)");
   await expect(page.getByText(/market rule text changed/).first()).toBeVisible();
-  await expect(page.getByText("Not placed — stale")).toBeVisible();
+  await expect(page.locator(".order .state-pill")).toHaveText("Not placed");
   await expect(page.getByText("This strategy/rule version is not active on-chain")).toBeVisible();
 
   await page.getByRole("button", { name: "Approve this strategy + current rule on-chain" }).click();

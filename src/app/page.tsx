@@ -3,7 +3,7 @@ import { loadCase } from "@/lib/sources/cases";
 import { caseSummaries, currentEffective } from "@/lib/service";
 import { ClauseStrip, NotCheckedChip, SHORT_VERDICT, inferredClauses, storyHeadline } from "@/components/ui";
 import { Icon, type IconName } from "@/components/icons";
-import { HeroLock, SegBar, heroState } from "@/components/hero";
+import { HeroLock, HeroShield, SegBar, heroState } from "@/components/hero";
 import { screenForInjection } from "@/lib/core/aggregate";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +17,7 @@ const GROUPS: Record<string, string> = {
 const HOW: { icon: IconName; word: string; sub: string; tone: string }[] = [
   { icon: "news", word: "News", sub: "saved as a snapshot", tone: "" },
   { icon: "checklist", word: "Clauses", sub: "each needs a quote", tone: "" },
-  { icon: "shield", word: "Guard", sub: "opens only on a match", tone: "brand" },
+  { icon: "shield", word: "Guard", sub: "opens only on a match", tone: "" },
   { icon: "order", word: "Order", sub: "capped, test tokens", tone: "" },
 ];
 
@@ -31,7 +31,7 @@ export default function Home() {
   return (
     <>
       <section className="hero home-hero">
-        <HeroLock state="pass" brand size={176} />
+        <HeroShield size={176} />
         <div className="hh-text">
           <h1>Check the clause. Guard the order.</h1>
           <ol className="howflow" aria-label="How it works">
@@ -113,10 +113,7 @@ export default function Home() {
 
       <section className="card stack" style={{ marginBottom: 24 }}>
         <h2>Check your own text</h2>
-        <p className="small muted">
-          Paste a market rule and a news article and pick one of the approved strategies. Pasted text is kept as a fixed snapshot; later edits of the original
-          page are not detected. Running the AI needs operator sign-in.
-        </p>
+        <p className="small muted">Your own rule and news, checked as a fixed snapshot (operator only).</p>
         <div>
           <Link className="btn" href="/check">
             <Icon name="key" size={18} /> Paste rule and news (operator)
