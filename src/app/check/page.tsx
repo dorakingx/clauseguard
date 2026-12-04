@@ -65,7 +65,7 @@ export default function CheckPage() {
         <div className="gatecard">
           <p>Paid AI check: operator only.</p>
           <button type="button" className="btn primary" onClick={() => window.dispatchEvent(new Event("cg-open-signin"))}>
-            <Icon name="key" size={18} /> Operator sign-in
+            <Icon name="arrow-right" size={18} /> Operator sign-in
           </button>
           <p className="small muted">Snapshot check · never orders.</p>
         </div>

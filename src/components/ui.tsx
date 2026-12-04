@@ -225,8 +225,7 @@ export function Logo() {
   return (
     <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
       <path d="M16 3l11 4v8c0 7-4.7 12-11 14C9.7 27 5 22 5 15V7z" fill="var(--brand-face)" />
-      <circle cx="16" cy="14" r="3" fill="var(--surface)" />
-      <path d="M16 15.5v5" stroke="var(--surface)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M11 12h10M11 16.5h10M11 21h6" stroke="var(--surface)" strokeWidth="2.4" strokeLinecap="round" />
     </svg>
   );
 }

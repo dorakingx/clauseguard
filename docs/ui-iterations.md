@@ -788,3 +788,27 @@ centred under left-aligned bars; 320 px breaks inside dates and state labels.
 | Not-checked case: clause rows had no mark; internal "C2" in the open clause; tight focus padding; mode strip hugging the header | "Not checked" chip on each row; code removed; symmetric back-link padding; 8 px around the mode strip |
 
 Gate: E2E 10/10; 48 shots clean. Phone home 58 (320) / 67 (390).
+
+| Iteration 32 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.73 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.73 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | **3.73** |
+
+Back to the best (= round 30), now with both critics agreeing on every row. Remaining: home sockets still a grey
+skeleton with a tiny keyhole (the brand also uses a keyhole); the operator-only button is the heaviest mass; one
+verdict shown with two times; provenance only on one case; dark hatch 2.5:1; phone counts unlabelled; craft wraps.
+
+## Iteration 33 — 2026-12-05 (locked sockets as the signature; one meaning per mark)
+
+| Finding (round 32) | Change |
+|---|---|
+| Sockets a grey skeleton; 5 px keyhole; no per-scenario information | Seven outline sockets spanning the hero card (104 px tall desktop, 72 phone), each with a large solid keyhole (= locked) and that scenario's recorded mark at its foot (✓ ✓ ✕ ✕ ? ? ○, row order); one glyph legend under them |
+| Keyhole meant brand + locked; key meant sign-in + locked | Brand = shield with clause lines; Sign in = log-in arrow; keyholes mean "locked" only |
+| Operator-only button was the heaviest mass | Outline (secondary) button under the list |
+| One verdict, two times; provenance only on one case | Kicker on every case = source + times: "Replay data · 4 Dec 10:00 · expired 10:30 UTC"; Details lists other checks as "Prior check …" without a competing verdict pill |
+| Present tense inside a recorded reason | Shown as a quote: Reason recorded then: “…” |
+| Rows: "Recorded ·" six times, no date | Group heading carries a dashed "Recorded 4 Dec" tag; rows keep the greyed padlock + clock badge |
+| Dark hatch 2.5:1; inactive steps 1.2:1; highlight tails; chips wrapping at 320 | Hatch and inactive steps 4:1+; whitespace kept outside highlights; chips stack under labels ≤ 340 px |
+
+Gate: E2E 10/10; 48 shots clean; **phone home 57 / 58 words** (under 60).

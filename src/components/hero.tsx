@@ -166,32 +166,43 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
 export function Summary({ counts, live, children }: { counts: { pass: number; hold: number; review: number; none: number }; live: number; children?: ReactNode }) {
   const total = counts.pass + counts.hold + counts.review + counts.none;
   const recorded = counts.pass + counts.hold + counts.review - live;
+  const marks: ("pass" | "hold" | "review" | "none")[] = [
+    ...Array<"pass">(counts.pass).fill("pass"),
+    ...Array<"hold">(counts.hold).fill("hold"),
+    ...Array<"review">(counts.review).fill("review"),
+    ...Array<"none">(counts.none).fill("none"),
+  ];
   return (
     <div className="summary">
       <h1 className="sum-lead">
         <b>{live}</b> of {total} scenarios can order now
       </h1>
       <ol className="slots" aria-hidden="true">
-        {Array.from({ length: total }, (_, i) => (
+        {marks.map((m, i) => (
           <li key={i} className={`slot${i < live ? " on" : ""}`}>
             {i >= live && (
-              <svg viewBox="0 0 24 24" width="18" height="18" className="slot-key" focusable="false">
-                <circle cx="12" cy="9.5" r="4" fill="none" stroke="currentColor" strokeWidth="2.4" />
-                <path d="M12 13.5v6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+              <svg viewBox="0 0 24 24" className="slot-key" focusable="false">
+                <circle cx="12" cy="8.5" r="4.5" fill="currentColor" />
+                <path d="M9.6 11.5 L8 20 H16 L14.4 11.5 Z" fill="currentColor" />
               </svg>
             )}
+            <span className="slot-mark">
+              <StatusIcon kind={m} past size={16} />
+            </span>
           </li>
         ))}
       </ol>
+      <p className="legend-line">
+        <span><StatusIcon kind="pass" past size={14} /> matched</span>
+        <span><StatusIcon kind="hold" past size={14} /> held</span>
+        <span><StatusIcon kind="review" past size={14} /> review</span>
+        <span><StatusIcon kind="none" size={14} /> not checked</span>
+      </p>
       <p className="sum-cap">
         <span className="chip rec-tag">
-          <Icon name="clock" size={14} /> Recorded
+          <Icon name="clock" size={14} /> {recorded} recorded, expired
         </span>
-        <span className="sum-hist">
-          {[counts.pass && `${counts.pass} matched`, counts.hold && `${counts.hold} held`, counts.review && `${counts.review} review`].filter(Boolean).join(" · ")}
-        </span>
-        {counts.none > 0 && <span className="sum-none">{counts.none} not checked</span>}
-        <span className="sr-only"> Recorded results are expired. None can order now.</span>
+        <span className="sr-only">{counts.pass} trigger matched, {counts.hold} held, {counts.review} needs review, {counts.none} not checked. None can order now.</span>
       </p>
       {children}
     </div>

@@ -239,7 +239,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
       <section className="verdict-sec" aria-live="polite">
         <div className={`verdict hero ${d && eff ? (stale ? "stale" : d.verdict) : "none"}`}>
           <HeroLock state={heroState(d?.verdict ?? null)} past={stale} size={168} />
-          {past && d && <span className="eyebrow">{past === "Recorded" ? <>{cur?.origin === "replay" ? "Replay" : "Recorded"} · <span className="nowrap">{fmtShort(d.evaluated_at).replace(/ UTC$/, "")}</span> · <span className="nowrap">expired {fmtShort(d.valid_until).replace(/^\d{1,2} \w{3} /, "")}</span></> : "Stale · can't order"}</span>}
+          {past && d && <span className="eyebrow">{past === "Recorded" ? <>{d.judge_mode === "fixture" ? "Test fixture" : cur?.origin === "replay" ? "Replay data" : "Recorded"} <span className="nowrap">· {fmtShort(d.evaluated_at).replace(/ UTC$/, "")}</span> <span className="nowrap">· expired {fmtShort(d.valid_until).replace(/^\d{1,2} \w{3} /, "")}</span></> : "Stale · can't order"}</span>}
           <div className="label">
             {!d || !eff
               ? "Not checked"
@@ -627,7 +627,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                           ) : (
                             <p className="small muted">No quote — {c.missing ?? "nothing in the documents settles this"}</p>
                           )}
-                          <p className="small muted">{stale && d ? <b className="asof">At that check: </b> : null}{c.reason}</p>
+                          <p className="small muted">{stale && d ? <><b className="asof">Reason recorded then: </b>“{c.reason}”</> : c.reason}</p>
                           {issue && <p className="alert bad tiny">Check failed: {issue.detail}</p>}
                         </>
                       ) : (
@@ -657,20 +657,8 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               {data.decisions.map((x, i) => i === sel ? null : (
                 <li key={x.decision.decision_id}>
                   <button className="linkbtn" onClick={() => setSel(i)}>
-                    Earlier check {fmtShort(x.decision.evaluated_at)}
+                    {i > sel ? "Prior" : "Newer"} check {fmtShort(x.decision.evaluated_at)}
                   </button>
-                  {x.effective.current ? (
-                    <span className={`chip ${x.decision.verdict}`}>
-                      <StatusIcon kind={x.decision.verdict} size={16} />
-                      {VERDICT_LABEL[x.decision.verdict]}
-                    </span>
-                  ) : (
-                    <span className="chip stale">
-                      <Icon name="clock" size={16} />
-                      {pastName(x.origin, x.effective.stale_reasons)}: {pastName(x.origin, x.effective.stale_reasons) === "Stale" ? "was " : ""}
-                      {SHORT_VERDICT[x.decision.verdict]}
-                    </span>
-                  )}
                   {!x.effective.current && pastName(x.origin, x.effective.stale_reasons) === "Stale" && <span className="tiny muted">{x.effective.stale_reasons.join(", ")}</span>}
                   <span className="tiny muted">
                     {x.decision.judge_mode === "fixture" ? "Test fixture (not a model decision)" : x.origin === "replay" ? "Replay data" : judgeLabel(x.decision.judge_mode, x.origin, x.decision.model)}
@@ -759,9 +747,13 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               <div className="doc" role="tabpanel" tabIndex={0}>
                 {newsSegs.map((s, i) =>
                   s.ids.length ? (
-                    <mark key={i} id={`mark-news-${s.ids[0]}`} className={`${markTone(s.ids)}${s.ids.some((id) => active === `news-${id}`) ? " active" : ""}`}>
-                      <Tail text={s.text} ids={s.ids} />
-                    </mark>
+                    <span key={i}>
+                      {s.text.match(/^\s*/)?.[0]}
+                      <mark id={`mark-news-${s.ids[0]}`} className={`${markTone(s.ids)}${s.ids.some((id) => active === `news-${id}`) ? " active" : ""}`}>
+                        <Tail text={s.text.trim()} ids={s.ids} />
+                      </mark>
+                      {s.text.match(/\s*$/)?.[0]}
+                    </span>
                   ) : (
                     <Plain key={i} text={s.text} inject={data.news.injection} />
                   ),
@@ -779,9 +771,13 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                 ) : (
                   ruleSegs.map((s, i) =>
                     s.ids.length ? (
-                      <mark key={i} id={`mark-rule-${s.ids[0]}`} className={`${markTone(s.ids)}${s.ids.some((id) => active === `rule-${id}`) ? " active" : ""}`}>
-                        <Tail text={s.text} ids={s.ids} />
-                      </mark>
+                      <span key={i}>
+                        {s.text.match(/^\s*/)?.[0]}
+                        <mark id={`mark-rule-${s.ids[0]}`} className={`${markTone(s.ids)}${s.ids.some((id) => active === `rule-${id}`) ? " active" : ""}`}>
+                          <Tail text={s.text.trim()} ids={s.ids} />
+                        </mark>
+                        {s.text.match(/\s*$/)?.[0]}
+                      </span>
                     ) : (
                       <span key={i}>{s.text}</span>
                     ),

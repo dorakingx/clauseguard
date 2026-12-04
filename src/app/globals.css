@@ -1038,3 +1038,26 @@ details[open] > .cl-sum::after { top: calc(50% - 2px); }
 /* spacing under the header; symmetric focus padding on the back link */
 .modebar { padding-top: 8px; padding-bottom: 8px; }
 .backlink { padding: 0 6px; margin-left: -6px; }
+
+/* ── Iteration 33: locked sockets with a big keyhole + per-scenario mark; quiet operator button ── */
+.slot { position: relative; background: transparent; box-shadow: inset 0 0 0 3px var(--step-idle); color: var(--step-idle); }
+.slot.on { background: var(--brand); }
+.slot-key { width: 44%; height: 44%; }
+.slot-mark { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); display: grid; line-height: 0; }
+.home-hero .slots { width: 100%; justify-content: space-between; gap: 10px; }
+.home-hero .slot { flex: 1 1 0; max-width: 120px; height: 104px; }
+@media (max-width: 600px) { .home-hero .slot { height: 72px; } .slot-mark { bottom: 4px; } .slot-mark svg { width: 13px; height: 13px; } .home-hero .slots { gap: 6px; } }
+@media (max-width: 360px) { .home-hero .slot { height: 64px; } .home-hero .slots { gap: 4px; } }
+.legend-line { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: 14px; color: var(--muted); }
+.legend-line span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+/* dark hatch ≥ 3:1 */
+.sb-bad, .segbar.past .sb-bad { background: repeating-linear-gradient(45deg, var(--step-idle) 0 2px, transparent 2px 6px), var(--surface) !important; box-shadow: inset 0 0 0 1.5px var(--step-idle); }
+/* check page: inactive steps ≥ 3:1, content column */
+.gate li:not(:first-child) .howicon:not(.brand) { box-shadow: inset 0 0 0 1.5px var(--step-idle); }
+.check-page, main:has(> .gate) { max-width: 720px; }
+/* case header rhythm */
+.casehead { margin-top: 0; }
+.casehead .backlink { margin-top: 8px; }
+/* stack clause chips under labels at the narrowest widths, consistently */
+@media (max-width: 340px) { .cl-id { flex-direction: column; align-items: flex-start; gap: 4px; } }
+.verdict.hero > .eyebrow { text-wrap: balance; }
