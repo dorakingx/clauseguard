@@ -174,42 +174,28 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
   ];
   return (
     <div className="summary">
-      <div className="zero">
-        <span className={`live-well${live ? " on" : ""}`} aria-hidden="true">
-          <b>{live}</b>
-          <span>live</span>
-        </span>
-        <h1 className="sum-lead">
-          <b>{live}</b> of {total} scenarios can order now
-        </h1>
-      </div>
-      <div className="hist-strip">
+      <h1 className="sum-lead">
+        <b>{live}</b> of {total} scenarios can order now
+      </h1>
+      {/* The answer, drawn: one padlock slot per scenario; a slot lights (brand) only when that scenario can order now. */}
+      <ol className="lit-row" aria-hidden="true">
+        {marks.map((m, i) => (
+          <li key={i} className={`lit${i < live ? " on" : ""}${i > 0 && marks[i - 1] !== m ? " grp" : ""}`}>
+            <HeroLock state="hold" brand size={40} />
+          </li>
+        ))}
+        <li className="lit-n" aria-hidden="true">{live} lit</li>
+      </ol>
+      <p className="hist-line">
         <span className="chip rec-tag">
-          <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
+          <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""}
         </span>
-        <ul className="hist-grid" aria-label={`${recorded} recorded and expired: ${counts.pass} trigger matched, ${counts.hold} held, ${counts.review} needs review; ${counts.none} not checked`}>
-          {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"]] as const)
-            .filter(([, v]) => v > 0)
-            .map(([k, v, w]) => (
-              <li key={k} className={`hg hg-${k}`}>
-                <span className="hg-tiles" aria-hidden="true">
-                  {Array.from({ length: v }, (_, i) => (
-                    <span key={i} className="hs">
-                      <HeroLock state={k} past={!live} size={48} />
-                    </span>
-                  ))}
-                </span>
-                <span className="hg-w"><b>{v}</b> {w}</span>
-              </li>
-            ))}
-        </ul>
-      </div>
-      {counts.none > 0 && (
-        <div className="nc-strip">
-          <span className="hs" aria-hidden="true"><HeroLock state="none" size={48} /></span>
-          <span className="hg-w"><b>{counts.none}</b> not checked</span>
-        </div>
-      )}
+        {[counts.pass && `${counts.pass} matched`, counts.hold && `${counts.hold} held`, counts.review && `${counts.review} review`].filter(Boolean).map((w) => (
+          <span key={String(w)} className="hl-item">{w}</span>
+        ))}
+        {counts.none > 0 && <span className="hl-nc">{counts.none} not checked</span>}
+        <span className="sr-only">. Recorded results are expired; none can order now.</span>
+      </p>
       {children}
     </div>
   );

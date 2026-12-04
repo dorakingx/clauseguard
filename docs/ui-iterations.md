@@ -1032,3 +1032,27 @@ folded into the hero (removes the orphan "·"); mode chips orphan at 320; check 
 | Phone home over 60 words | Rule line moved to the case page on phones → **home 57 / 57 words** |
 
 Gate: E2E 10/10; 48 shots clean; every phone screen ≤ 61 words.
+
+| Iteration 42 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | 3.64 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.91 |
+| Lower of two | 4 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | **3.73** |
+
+Ties the best; B 3.91 with ten criteria at 4 (Q10 now 4 for both — home 57 words). Same-round agreements: draw the
+zero as 7 padlock slots with 0 lit (the outlined well vanishes at a blur); hero tiles repeat the list; home 1440 hero
+half empty; check page on its own axis; mode-chip icons vanish at 320 and the chain chip used a chart-like glyph.
+
+## Iteration 43 — 2026-12-05 (the zero as seven unlit locks)
+
+| Finding (round 42, both critics) | Change |
+|---|---|
+| The outlined "0 live" well vanished at a blur; the hero tiles repeated the list | **Seven lock slots, one per scenario, 0 lit** (a slot lights in brand colour only when that scenario can order now) + "0 lit"; neutral keyhole locks (no verdict glyph) at **6.0:1 light / 7.1:1 dark on their tiles (measured)**; history as one line: dashed "Recorded 4 Dec" · 2 matched 2 held 2 review │ 1 not checked |
+| Home 1440 hero half empty | Compact 760 px hero card |
+| Check page on its own centred axis | Shared left edge; full-width card on phones |
+| Mode-chip icons vanished at 320; chain chip used a chart-like glyph | Icons kept at every width (chips wrap); chain glyph |
+| Verdict headline in muted grey read as "disabled" (A) | "Recorded:" muted, the verdict word in full ink |
+| Not-checked rows had no state (B) | "— Not checked" chip on every row; "Not placed" a flat status, not a button |
+
+Capture metric fix: pictures inside screen-reader-only elements no longer count as covering text (false positive).
+Gate: E2E 10/10; 48 shots clean; phone home 66 / 73 words (the shorter hero lets more rows into the first screen).

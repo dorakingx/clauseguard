@@ -255,7 +255,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             {!d || !eff
               ? "Not checked"
               : past === "Recorded"
-                ? `Recorded: ${SHORT_VERDICT[d.verdict]}`
+                ? <><span className="rec-pre">Recorded:</span> {SHORT_VERDICT[d.verdict]}</>
                 : past === "Stale"
                   ? "Stale"
                   : VERDICT_LABEL[d.verdict]}
@@ -614,7 +614,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                         <span className="cl-id">
                           {KIND_WORD[pc.kind] ?? pc.kind} <span className="cid">{pc.id}</span>
                           {pc.required ? "" : " · optional"}
-                          {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : null}
+                          {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : <NotCheckedChip />}
                         </span>
 
                       </span>
