@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { loadCase } from "@/lib/sources/cases";
 import { caseSummaries, currentEffective } from "@/lib/service";
-import { VerdictChip } from "@/components/ui";
+import { StatusIcon, VerdictChip, storyHeadline } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -10,11 +10,6 @@ const GROUPS: Record<string, string> = {
   "B-application-vs-approval": "Approved or only accepted for review?",
   security: "News that tries to instruct the agent",
 };
-
-function headline(text: string): string {
-  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
-  return lines[1] ?? lines[0] ?? "";
-}
 
 export default function Home() {
   const rows = caseSummaries().map((s) => {
@@ -68,13 +63,16 @@ export default function Home() {
               .map(({ s, c, eff }) => (
                 <Link key={s.manifest.case_id} href={`/case/${s.manifest.case_id}`} className="casecard">
                   <span className="tiny muted">{c.news.publisher}</span>
-                  <span className="title">{headline(c.news.text)}</span>
+                  <span className="title">{storyHeadline(c.news.text)}</span>
                   <span className="small muted">Strategy: {c.policy.title}</span>
                   <span style={{ marginTop: "auto" }}>
                     {s.latest && eff ? (
                       <VerdictChip verdict={s.latest.decision.verdict} stale={!eff.current} />
                     ) : (
-                      <span className="pill">Not evaluated yet</span>
+                      <span className="chip stale">
+                        <StatusIcon kind="stale" size={16} />
+                        Not evaluated yet
+                      </span>
                     )}
                   </span>
                 </Link>

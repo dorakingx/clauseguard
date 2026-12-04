@@ -116,3 +116,10 @@ export function Logo() {
     </svg>
   );
 }
+
+const DATE_ONLY = /^(?:[A-Z][a-z]+day,? )?(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}$/;
+/** Story headline: first line that is not a masthead ("X — Y"), a bare date, or a label line. */
+export function storyHeadline(text: string): string {
+  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 5);
+  return lines.find((l) => !l.includes(" — ") && !DATE_ONLY.test(l) && l.split(" ").length >= 3) ?? lines[0] ?? "";
+}

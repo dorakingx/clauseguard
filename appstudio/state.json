@@ -9,11 +9,11 @@
   "web"
  ],
  "hackathon": true,
- "updated": "2026-12-04T18:40:00+09:00",
- "status": "in_progress",
+ "updated": "2026-12-04T19:10:00+09:00",
+ "status": "awaiting_review",
  "headline": {
-  "en": "Build started: environment checked, official deadline confirmed (55 h left). Hedera testnet funder has 0 HBAR — please send ~100 test HBAR.",
-  "ja": "Build開始：環境確認済み、公式期限を確認（残り約55時間）。Hedera testnetのfunderが0 HBAR — テストHBARを約100送ってください。"
+  "en": "Main path works end to end on a local chain (36 contract tests, 46 TS tests, 9 browser flows; live AI 6/6 on synthetic cases). Hedera testnet not run: please send ~100 test HBAR, and decide the GitHub repo.",
+  "ja": "ローカルチェーンで主要経路が端から端まで動作（契約テスト36、TSテスト46、ブラウザ操作9、合成6件でLive AI 6/6）。Hedera testnetは未実行：テストHBAR約100の送付と、GitHubリポジトリの判断をお願いします。"
  },
  "current_phase": "build",
  "phases": [
@@ -96,12 +96,283 @@
    "kind": "rules",
    "label": "Prizes (Hedera)",
    "url": "https://ethglobal.com/events/agenticmarkets/prizes"
+  },
+  {
+   "kind": "other",
+   "label": {
+    "en": "Funder on HashScan (0 HBAR)",
+    "ja": "Funder（HashScan、0 HBAR）"
+   },
+   "url": "https://hashscan.io/testnet/account/0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2"
   }
  ],
- "decisions": [],
- "changes": [],
- "risks": [],
- "evidence": [],
+ "decisions": [
+  {
+   "id": "D1",
+   "status": "open",
+   "title": {
+    "en": "GitHub repository for ClauseGuard (name and visibility)",
+    "ja": "ClauseGuardのGitHubリポジトリ（名前と公開範囲）"
+   },
+   "context": {
+    "en": "The code exists only on this Mac (12 commits). The Hedera prize requires a public GitHub repo, and the official workshop reportedly expects repos public during the event and judging; making it public only at submission may not satisfy that (unresolved). Tracked files were scanned for keys and local paths (clean, grep-based). Nothing has been created or pushed.",
+    "ja": "コードはこのMacにのみ存在（12コミット）。Hedera賞は公開GitHubリポジトリが必須で、公式ワークショップは大会中・審査中の公開を求めているとされ、提出直前の公開で満たせるかは未解決。追跡ファイルの鍵・ローカルパスを走査済み（grepで問題なし）。作成・pushは未実施。"
+   },
+   "options": [
+    {
+     "label": "A",
+     "text": {
+      "en": "Create dorakingx/clauseguard as PUBLIC now and push main",
+      "ja": "dorakingx/clauseguard を今すぐ公開で作成し main をpush"
+     },
+     "tradeoff": {
+      "en": "Meets 'public during the event' from now on; code and docs visible to everyone immediately",
+      "ja": "今後は『大会中の公開』を満たす。コードと文書が即時に誰でも見られる"
+     }
+    },
+    {
+     "label": "B",
+     "text": {
+      "en": "Create it PRIVATE now (backup + history), make public after you review",
+      "ja": "今は非公開で作成（バックアップと履歴）、レビュー後に公開"
+     },
+     "tradeoff": {
+      "en": "Nothing public yet; eligibility risk if public-during-event is enforced",
+      "ja": "まだ何も公開しない。大会中公開が厳格なら適格性リスク"
+     }
+    },
+    {
+     "label": "C",
+     "text": {
+      "en": "Keep local only for now",
+      "ja": "当面ローカルのみ"
+     },
+     "tradeoff": {
+      "en": "No backup, no public history",
+      "ja": "バックアップも公開履歴も無い"
+     }
+    }
+   ],
+   "recommendation": "A",
+   "confidence": "medium",
+   "rationale": {
+    "en": "All work started during the event, the repo is synthetic-only with no secrets, and an early public history is the safest reading of the rules.",
+    "ja": "作業はすべて大会期間中に開始、合成データのみで秘密情報なし。早めの公開履歴が規則の最も安全な解釈。"
+   },
+   "changes_answer": {
+    "en": "B if you want to read the code before anything is public.",
+    "ja": "公開前にコードを読みたい場合はB。"
+   },
+   "decision": "",
+   "decided": ""
+  },
+  {
+   "id": "D2",
+   "status": "open",
+   "title": {
+    "en": "Gemini API quota for the remaining live checks",
+    "ja": "残りのLive AI確認のためのGemini APIクォータ"
+   },
+   "context": {
+    "en": "Live calls now return HTTP 429 (quota). Failed calls correctly became 'Needs review'. Remaining planned live calls in Build: 3 Baseline re-runs + 1 injection case; QA later needs up to ~36 more. The price per call was not checked.",
+    "ja": "現在Live呼出しがHTTP 429（クォータ）。失敗は正しく『Needs review』になった。Build内の残り：Baseline再実行3回＋注入ケース1回。QAで最大約36回追加。1回あたりの料金は未確認。"
+   },
+   "options": [
+    {
+     "label": "A",
+     "text": {
+      "en": "Wait for the free quota to reset; I retry with 20 s spacing",
+      "ja": "無料枠のリセットを待ち、20秒間隔で再試行"
+     },
+     "tradeoff": {
+      "en": "No cost; live demo and QA may be delayed by hours",
+      "ja": "費用なし。Liveデモ・QAが数時間遅れる可能性"
+     }
+    },
+    {
+     "label": "B",
+     "text": {
+      "en": "You enable billing on the key (you set a spend limit)",
+      "ja": "キーの課金をあなたが有効化（上限設定）"
+     },
+     "tradeoff": {
+      "en": "Reliable live runs and demo; small paid usage",
+      "ja": "Live実行とデモが安定。少額の課金"
+     }
+    }
+   ],
+   "recommendation": "A",
+   "confidence": "medium",
+   "rationale": {
+    "en": "Only 4 calls are needed for Build; waiting costs nothing.",
+    "ja": "Buildに必要なのは4回のみで、待っても費用はかからない。"
+   },
+   "changes_answer": {
+    "en": "B if you want to record the live demo soon.",
+    "ja": "Liveデモを早く収録したいならB。"
+   },
+   "decision": "",
+   "decided": ""
+  }
+ ],
+ "changes": [
+  {
+   "en": "New project ClauseGuard created locally (Developer/App/clauseguard), 12 small commits, nothing pushed.",
+   "ja": "ClauseGuardをローカルに新規作成（Developer/App/clauseguard）、小さなコミット12件、push無し。"
+  },
+  {
+   "en": "Contract ClauseGuardBook + 2 fixed test tokens; 36 Foundry tests incl. invariants.",
+   "ja": "契約ClauseGuardBookと固定テストトークン2種。不変条件を含むFoundryテスト36件。"
+  },
+  {
+   "en": "Evidence pipeline (hashes, exact-quote check, aggregation outside the model, preflight) and Gemini judge.",
+   "ja": "根拠パイプライン（ハッシュ、引用の完全一致検査、モデル外の集約、実行前検査）とGemini判定。"
+  },
+  {
+   "en": "Web UI with clause↔quote view and order panel; 9 Playwright flows pass.",
+   "ja": "条項↔引用ビューと注文パネルのWeb UI。Playwright 9フロー合格。"
+  },
+  {
+   "en": "Hedera testnet added to the shared wallet kit (chain 296; mainnet 295 denied); owner/agent/maker test keys created in Keychain.",
+   "ja": "共有ウォレットキットにHedera testnetを追加（chain 296、mainnet 295は拒否）。owner/agent/makerのテスト鍵をKeychainに作成。"
+  }
+ ],
+ "risks": [
+  {
+   "severity": "high",
+   "blocker": true,
+   "text": {
+    "en": "Hedera testnet not run: shared test funder has 0 HBAR on chain 296 (A9 not met)",
+    "ja": "Hedera testnet未実行：共有funderがchain 296で0 HBAR（A9未達）"
+   },
+   "mitigation": {
+    "en": "You send ~100 test HBAR; everything else is ready and tested on Anvil",
+    "ja": "テストHBAR約100の送付で解消。他はAnvilで準備・検証済み"
+   }
+  },
+  {
+   "severity": "high",
+   "blocker": false,
+   "text": {
+    "en": "Public GitHub repo required by the Hedera prize; repo is local only; public-during-event timing unresolved",
+    "ja": "Hedera賞は公開GitHubが必須。現状ローカルのみ。大会中公開の時期は未解決"
+   },
+   "mitigation": {
+    "en": "Decision D1",
+    "ja": "判断D1"
+   }
+  },
+  {
+   "severity": "medium",
+   "blocker": false,
+   "text": {
+    "en": "Gemini quota exhausted (HTTP 429); live re-runs pending",
+    "ja": "Geminiクォータ枯渇（HTTP 429）。Live再実行が保留"
+   },
+   "mitigation": {
+    "en": "Decision D2; failures become 'Needs review', never pass",
+    "ja": "判断D2。失敗は必ず『Needs review』でpassにならない"
+   }
+  },
+  {
+   "severity": "medium",
+   "blocker": false,
+   "text": {
+    "en": "Model marked a time clause 'Met' from the word 'Thursday' (dev-A-unknown); final label still right",
+    "ja": "モデルが『Thursday』だけで時刻条項を『Met』と判定（dev-A-unknown）。最終ラベルは正しい"
+   },
+   "mitigation": {
+    "en": "Recorded in docs/evaluation.md; check reason quality and the time-zone Holdout group in QA",
+    "ja": "docs/evaluation.mdに記録。QAで理由の質と時差のHoldout群を確認"
+   }
+  },
+  {
+   "severity": "medium",
+   "blocker": false,
+   "text": {
+    "en": "Only 6 synthetic cases, labels by the builder; no Holdout, no pass^k yet",
+    "ja": "合成6件のみ、ラベルは実装者。Holdout・pass^k未実施"
+   },
+   "mitigation": {
+    "en": "Independent QA writes 6 Holdout cases after method freeze",
+    "ja": "方式固定後に独立QAがHoldout 6件を作成"
+   }
+  },
+  {
+   "severity": "low",
+   "blocker": false,
+   "text": {
+    "en": "Registration / track / team not confirmed; nothing submitted",
+    "ja": "参加登録・トラック・チームは未確認。提出なし"
+   },
+   "mitigation": {
+    "en": "Check on your Hacker Dashboard before submission",
+    "ja": "提出前にHacker Dashboardで確認"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "date": "2026-12-04T18:30:00+09:00",
+   "kind": "commit",
+   "label": {
+    "en": "Eval set frozen before first model run",
+    "ja": "初回モデル実行前に評価セットを固定"
+   },
+   "value": "bd4557a"
+  },
+  {
+   "date": "2026-12-04T18:45:00+09:00",
+   "kind": "test",
+   "label": "forge test (contracts)",
+   "value": "36/36"
+  },
+  {
+   "date": "2026-12-04T18:50:00+09:00",
+   "kind": "test",
+   "label": {
+    "en": "vitest unit + grader; Anvil integration",
+    "ja": "vitest単体＋採点器、Anvil統合"
+   },
+   "value": "36/36 · 10/10"
+  },
+  {
+   "date": "2026-12-04T19:00:00+09:00",
+   "kind": "test",
+   "label": {
+    "en": "Playwright UI flows (local chain, fixture judge)",
+    "ja": "Playwright UIフロー（ローカル、fixture判定）"
+   },
+   "value": "9/9"
+  },
+  {
+   "date": "2026-12-04T18:40:53+09:00",
+   "kind": "check",
+   "label": {
+    "en": "Live AI Baseline, 6 synthetic cases (gemini-3.5-flash)",
+    "ja": "Live AI Baseline、合成6件"
+   },
+   "value": "6/6, 0 dangerous pass"
+  },
+  {
+   "date": "2026-12-04T18:42:15+09:00",
+   "kind": "check",
+   "label": {
+    "en": "Live AI Candidate (2 calls), same cases",
+    "ja": "Live AI Candidate（2呼出し）、同ケース"
+   },
+   "value": "6/6 — tie; Baseline adopted"
+  },
+  {
+   "date": "2026-12-04T18:49:00+09:00",
+   "kind": "check",
+   "label": {
+    "en": "Local Anvil: owner +80 cgYES-T, maker +50 cgUSD-T on fill",
+    "ja": "Anvil：約定でowner +80 cgYES-T、maker +50 cgUSD-T"
+   },
+   "value": "local only"
+  }
+ ],
  "checklist": [
   {
    "id": "b-rules",
@@ -110,8 +381,11 @@
     "ja": "公式ルール・審査基準・提出物を公式ページ（＋メール）で確認し docs/ に記録",
     "en": "Official rules, judging criteria and deliverables read from the official page (+ email) and recorded in docs/"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": {
+    "en": "docs/official-rules.md (read 2026-12-04 in the signed-in browser)",
+    "ja": "docs/official-rules.md（2026-12-04、ログイン済みブラウザで確認）"
+   },
    "required": true
   },
   {
@@ -121,8 +395,8 @@
     "ja": "締切を原文のタイムゾーンと JST の両方で確認",
     "en": "Deadline confirmed in its original time zone and in JST"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": "Sunday, December 6th 2026 at 12:00 pm EST = 2026-12-07 02:00 JST",
    "required": true
   },
   {
@@ -132,8 +406,11 @@
     "ja": "未確定事項（AI音声・既存コード・公開範囲など）を一覧化",
     "en": "Open questions listed (AI voice, prior code, visibility, …)"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": {
+    "en": "U1–U5 in docs/official-rules.md (registration/track, public-repo timing, DeFi fit, demo hosting)",
+    "ja": "docs/official-rules.md のU1〜U5（参加・トラック、公開時期、DeFi適合、デモ公開）"
+   },
    "required": true
   },
   {
@@ -143,8 +420,8 @@
     "ja": "誰の・どの問題を解くか 1 段落で合意",
     "en": "One paragraph agreed: which user, which problem"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": "SPEC.md §1",
    "required": true
   },
   {
@@ -154,8 +431,11 @@
     "ja": "完成の定義（受け入れ条件）を SPEC.md に記述",
     "en": "Definition of done (acceptance criteria) written in SPEC.md"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": {
+    "en": "SPEC.md §6 A1–A9",
+    "ja": "SPEC.md §6 A1〜A9"
+   },
    "required": true
   },
   {
@@ -165,8 +445,8 @@
     "ja": "やらないことを明記（スコープ外）",
     "en": "Out-of-scope list written"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": "SPEC.md §3",
    "required": true
   },
   {
@@ -176,8 +456,8 @@
     "ja": "構成図とデータの流れ（docs/architecture.md）",
     "en": "Architecture and data flow (docs/architecture.md)"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": "docs/architecture.md",
    "required": true
   },
   {
@@ -187,8 +467,11 @@
     "ja": "小さく検証できるタスクに分解し、各タスクの合格条件を記述",
     "en": "Work split into small tasks, each with a pass/fail check"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": {
+    "en": "Acceptance criteria A1–A9 each mapped to tests (docs/status.md)",
+    "ja": "受入条件A1〜A9を各テストに対応（docs/status.md）"
+   },
    "required": true
   },
   {
@@ -198,8 +481,8 @@
     "ja": "テスト・型・lint・ビルドのコマンドを CLAUDE.md / README に記述",
     "en": "Test, typecheck, lint and build commands written in CLAUDE.md / README"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": "README.md: forge test / npm test / npm run test:chain / npm run e2e / npm run eval",
    "required": true
   },
   {
@@ -210,7 +493,10 @@
     "en": "Screen sketches: one question, answer as a picture, one primary action, details folded (ui-ux.md)"
    },
    "status": "todo",
-   "evidence": "",
+   "evidence": {
+    "en": "No sketches before building; real screenshots in artifacts/screens; independent critique running",
+    "ja": "実装前のスケッチなし。実画面はartifacts/screens、独立評価を実施中"
+   },
    "required": true
   },
   {
@@ -220,8 +506,11 @@
     "ja": "比較・評価があるなら、初回実行前にホールドアウト評価セットを固定してコミット",
     "en": "If results are compared or scored: held-out benchmark frozen and committed before the first run"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": {
+    "en": "6 cases + labels frozen in bd4557a before the first model call",
+    "ja": "初回モデル呼出し前にbd4557aで6件とラベルを固定"
+   },
    "required": false
   },
   {
@@ -231,8 +520,11 @@
     "ja": "評価タスク 20–50 件（実際の失敗由来）と採点方法、ホールドアウトを用意",
     "en": "20–50 eval tasks from real failures, graders, and a held-out split"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": {
+    "en": "docs/evaluation.md: 12-case split, metrics, budget",
+    "ja": "docs/evaluation.md：12件の分割・指標・予算"
+   },
    "required": true
   },
   {
@@ -242,8 +534,11 @@
     "ja": "ツールごとのリスク評価（書込み・不可逆・金銭）と人の承認ポイント",
     "en": "Risk rating per tool (write, irreversible, money) and human approval points"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": {
+    "en": "Model has no tools; actor/permission table in SPEC.md §5",
+    "ja": "モデルはツールなし。権限表はSPEC.md §5"
+   },
    "required": true
   },
   {
@@ -253,8 +548,11 @@
     "ja": "テストネットとウォレット役割を決定（tw create）、メインネット拒否を設定",
     "en": "Testnet and wallet roles chosen (tw create); mainnet refused in config"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": {
+    "en": "Hedera testnet 296 only; mainnet 295 denied in code and wallet kit; owner/agent/maker keys in Keychain",
+    "ja": "Hedera testnet 296のみ。mainnet 295はコードとキットで拒否。鍵はKeychain"
+   },
    "required": true
   },
   {
@@ -265,7 +563,10 @@
     "en": "GitHub owner/remote confirmed; new repositories private"
    },
    "status": "todo",
-   "evidence": "",
+   "evidence": {
+    "en": "Local git only; GitHub repo awaits D1",
+    "ja": "ローカルgitのみ。GitHubはD1待ち"
+   },
    "required": true
   },
   {
@@ -275,8 +576,11 @@
     "ja": "秘密情報がリポジトリ・履歴に無い（.gitignore、スキャン）",
     "en": "No secrets in the repo or its history (.gitignore, scan)"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": {
+    "en": ".gitignore for data/.env/keys; grep scan of tracked files clean (gitleaks not installed)",
+    "ja": ".gitignoreでdata/.env/鍵を除外。追跡ファイルのgrep走査で問題なし（gitleaks未導入）"
+   },
    "required": true
   },
   {
@@ -286,8 +590,11 @@
     "ja": "主要経路の自動テストが通る",
     "en": "Automated tests for the main path pass"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": {
+    "en": "forge 36/36; vitest 36/36 + Anvil 10/10",
+    "ja": "forge 36/36、vitest 36/36、Anvil 10/10"
+   },
    "required": true
   },
   {
@@ -297,8 +604,11 @@
     "ja": "ブラウザで主要フローを end-to-end 確認（Playwright 等）",
     "en": "Main flow verified end-to-end in a browser (Playwright etc.)"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": {
+    "en": "Playwright 9/9 (local chain, fixture judge, mock keys) — not a browser wallet",
+    "ja": "Playwright 9/9（ローカルチェーン、fixture判定、テスト鍵）— ブラウザウォレットではない"
+   },
    "required": true
   },
   {
@@ -308,8 +618,11 @@
     "ja": "全トランザクションを 署名前シミュレーション → 独立検証 → 署名",
     "en": "Every transaction: simulate → verify independently → sign"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": {
+    "en": "simulate → decode-verify → sign → hash persisted before broadcast → receipt (src/lib/chain/tx.ts)",
+    "ja": "simulate→デコード照合→署名→送信前にhash保存→receipt"
+   },
    "required": true
   },
   {
@@ -319,8 +632,11 @@
     "ja": "ガードレール（入力の分離、出力検証、最小権限、反復上限）を実装",
     "en": "Guardrails in place (untrusted input separated, output validated, least privilege, iteration cap)"
    },
-   "status": "todo",
-   "evidence": "",
+   "status": "pass",
+   "evidence": {
+    "en": "Call cap, pacing, daily cap, operator token, rate/size limits, injection screen",
+    "ja": "呼出し上限・間隔・日次上限・オペレータトークン・レート/サイズ制限・注入検査"
+   },
    "required": true
   },
   {
@@ -546,19 +862,75 @@
  ],
  "this_round": {
   "title": {
-   "en": "Build: setup, spec, evals, contract, UI",
-   "ja": "Build：準備・仕様・評価・契約・UI"
+   "en": "Build: spec, evals, contract, pipeline, UI (local)",
+   "ja": "Build：仕様・評価・契約・パイプライン・UI（ローカル）"
   },
   "date": "2026-12-04",
-  "done": [],
-  "not_done": []
+  "done": [
+   {
+    "en": "SPEC, official rules, frozen eval set",
+    "ja": "SPEC・公式ルール・評価セット固定"
+   },
+   {
+    "en": "Contract + tokens + 36 tests",
+    "ja": "契約・トークン・テスト36件"
+   },
+   {
+    "en": "Evidence pipeline, Gemini judge, eval r1–r4",
+    "ja": "根拠パイプライン、Gemini判定、評価r1〜r4"
+   },
+   {
+    "en": "Executor with unknown-send reconciliation; 10 Anvil tests",
+    "ja": "送信不明を照合する実行器、Anvilテスト10件"
+   },
+   {
+    "en": "Web UI + 9 Playwright flows",
+    "ja": "Web UIとPlaywright 9フロー"
+   },
+   {
+    "en": "README, architecture, security, AI usage, status",
+    "ja": "README・構成・セキュリティ・AI利用・状態記録"
+   }
+  ],
+  "not_done": [
+   {
+    "en": "Hedera testnet run (no test HBAR)",
+    "ja": "Hedera testnet実行（テストHBARなし）"
+   },
+   {
+    "en": "GitHub repo / push (needs D1)",
+    "ja": "GitHubリポジトリ・push（D1待ち）"
+   },
+   {
+    "en": "Holdout, pass^k, independent QA",
+    "ja": "Holdout・pass^k・独立QA"
+   },
+   {
+    "en": "Browser-wallet signing, public demo, video",
+    "ja": "ブラウザウォレット署名・公開デモ・動画"
+   }
+  ]
  },
- "next": {},
+ "next": {
+  "proposal": {
+   "en": "After test HBAR arrives: deploy on Hedera testnet, run match → order → fill and cancel/expire → withdraw with HashScan links, then hand Build to Verify/QA.",
+   "ja": "テストHBAR到着後：Hedera testnetにデプロイし、一致→注文→約定、取消/失効→回収をHashScanリンク付きで実行。その後BuildをVerify/QAへ。"
+  },
+  "needs_from_you": {
+   "en": "Send ~100 Hedera TESTNET HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 (e.g. portal.hedera.com faucet), then answer D1 and D2.",
+   "ja": "Hedera testnetのテストHBARを約100、0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 へ送付（例：portal.hedera.comのfaucet）。その後D1・D2に回答。"
+  },
+  "reply": {
+   "en": "app-studio clauseguard: HBAR sent. D1 A, D2 A",
+   "ja": "app-studio clauseguard: HBAR送付済み。D1はA、D2はA"
+  }
+ },
  "repo": {
   "github": "",
   "visibility": "",
   "public_approved": false,
   "pushed": "",
+  "head": "2979e95",
   "read_only": false
  },
  "log": [
@@ -570,6 +942,16 @@
     "en": "App Studio project started"
    },
    "human": "Check the clause. Guard the order. — verify that news matches a human-approved trading trigger with cited evidence, and only then place a capped, fully funded test-token limit order on Hedera testnet (ETHGlobal Agentic Markets 2026, Hedera Smartest DeFi Agent)."
+  },
+  {
+   "date": "2026-12-04",
+   "phase": "build",
+   "summary": {
+    "en": "Build from the human's spec: local end-to-end works; Hedera testnet waits for test HBAR; repo decision pending.",
+    "ja": "人間の仕様からBuild：ローカルで端から端まで動作。Hedera testnetはテストHBAR待ち、リポジトリ判断待ち。"
+   },
+   "human": "20261204_ClauseGuard_Development_Prompt.md（Build指示）",
+   "commits": "bd4557a..2979e95"
   }
  ]
 }

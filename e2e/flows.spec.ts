@@ -8,7 +8,7 @@ async function signIn(page: Page) {
   await page.getByRole("button", { name: "Operator sign-in" }).click();
   await page.getByLabel("Operator token").fill(E2E_TOKEN);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.getByText("Operator", { exact: true })).toBeVisible();
+  await expect(page.getByText("Operator signed in", { exact: true })).toBeVisible();
 }
 
 test.describe.configure({ mode: "serial" });
@@ -19,9 +19,11 @@ test("first visit: samples are visible without wallet or sign-in, with honest la
   await expect(page.getByText("Test assets; no market resolution or redemption")).toBeVisible();
   await expect(page.getByText("Synthetic scenario").first()).toBeVisible();
   await page.getByRole("link", { name: /Aster 2 is now open to everyone/ }).click();
-  await expect(page.getByText("Not checked yet", { exact: true })).toBeVisible();
+  // A recorded live-AI decision is shown as Replay, never as a fresh run, and cannot place an order.
+  await expect(page.locator(".pill", { hasText: "Recorded decision (Replay)" })).toBeVisible();
   await expect(page.locator(".pill", { hasText: "Synthetic scenario" }).first()).toBeVisible();
   await expect(page.locator(".pill", { hasText: "No execution" })).toBeVisible();
+  await expect(page.locator(".order .state-pill")).toHaveText(/No order — (recorded replay|decision is stale)/);
   // Public viewers get no money or model controls.
   await expect(page.getByRole("button", { name: "Place order" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Run Live AI check" })).toHaveCount(0);
@@ -59,7 +61,7 @@ test("paused by default: a match is blocked until the owner resumes; then order 
 
   await page.getByText("Owner controls (demo: test keys held by this server)").click();
   await page.getByRole("button", { name: "Resume execution" }).click();
-  await expect(page.getByText("Execution enabled")).toBeVisible();
+  await expect(page.getByText("Contract: accepting orders")).toBeVisible();
 
   // a fresh decision, then place
   await page.getByRole("button", { name: "Run deterministic fixture" }).click();

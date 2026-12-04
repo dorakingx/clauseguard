@@ -55,7 +55,7 @@ export function OperatorBox() {
     return (
       <span className="row small">
         <span className="pill" style={{ background: "var(--teal-soft)", color: "var(--teal)" }}>
-          Operator
+          Operator signed in
         </span>
         <button
           className="linkbtn small"
@@ -73,8 +73,8 @@ export function OperatorBox() {
     );
   return (
     <span style={{ position: "relative" }}>
-      <button className="btn small" aria-expanded={open} onClick={() => setOpen(!open)}>
-        Operator sign-in
+      <button className="btn small" aria-expanded={open} aria-label="Operator sign-in" onClick={() => setOpen(!open)}>
+        Operator
       </button>
       {open && (
         <form onSubmit={submit} className="card stack" style={{ position: "absolute", right: 0, top: 44, width: 300, zIndex: 10 }}>
