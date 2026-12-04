@@ -12,8 +12,8 @@
   "updated": "2026-12-05T01:15:15+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 28 iterations. Round 27 rose to 3.45 (lower of two; best yet, off the 3.27 plateau). Iteration 28 captions the recorded tally, says expiry once and fixes craft at 320 px — critics scoring now. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：28回。27回目は3.45（2名の低い方、過去最高、3.27の停滞を突破）。28回目は記録済み集計に見出しを付け、期限表示を1回に、320pxの細部を修正——採点中。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 29 iterations. Rounds 27–28 held at 3.45 (lower of two; best single 3.73). Iteration 29 draws the home answer as seven empty slots and greys history further — critics scoring now. Hedera run waits for test HBAR.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：29回。27〜28回目は3.45で横ばい（低い方。高い方は最高3.73）。29回目はホームの答えを空の7スロットで描き、履歴をさらにグレーに——採点中。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–28",
-      "ja": "Build：UI 23〜28回目"
+      "en": "Build: UI rounds 23–29",
+      "ja": "Build：UI 23〜29回目"
     },
     "date": "2026-12-05",
     "done": [
@@ -1054,6 +1054,10 @@
       {
         "en": "Round 27: 3.45 (best). Iteration 28 (commit 54a92c8): home hero card with a dashed 'Recorded · 6' caption over the padlocks; not-checked padlock without shackle; expiry stated once ('Replay · expired …'); past-tense order rows; phone home 58–59 words",
         "ja": "27回目：3.45（最高）。28回目（54a92c8）：ホームのヒーローカードで錠の上に破線の「Recorded · 6」。未チェックは掛け金なしの錠。期限は1回（「Replay · expired …」）。発注行は過去形。スマホのホームは58〜59語"
+      },
+      {
+        "en": "Round 28: 3.45 (B 3.73). Iteration 29 (commit f7fd799): seven slots, one per scenario, filled only when it can order now (zero filled = the answer); greyer history; outline not-checked padlock; 'Recorded · Held' + chevron per row; hero action",
+        "ja": "28回目：3.45（B 3.73）。29回目（f7fd799）：シナリオごとの7スロット（今発注できる時だけ塗る＝0個が答え）、履歴をよりグレーに、未チェックは輪郭だけの錠、各行に「Recorded · Held」と矢印、ヒーローに操作ボタン"
       }
     ],
     "not_done": [
@@ -1240,6 +1244,14 @@
       "summary": {
         "en": "Round 27: 3.45 (best so far). Iteration 28 committed (54a92c8); round-28 critics running.",
         "ja": "27回目3.45（過去最高）。28回目をコミット（54a92c8）、28回目の批評を実行中。"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 28: 3.45 (B 3.73). Iteration 29 committed (f7fd799); round-29 critics running.",
+        "ja": "28回目3.45（B 3.73）。29回目をコミット（f7fd799）、29回目の批評を実行中。"
       }
     }
   ],
