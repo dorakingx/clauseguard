@@ -1144,3 +1144,27 @@ details[open] > .cl-sum::after { top: calc(50% - 2px); }
 .verdict.hero.none .label { color: var(--muted); }
 /* the operator note sits under its button on small phones */
 @media (max-width: 360px) { .own-check { flex-direction: column; align-items: flex-start; gap: 4px; } }
+
+/* ── Iteration 37: say why nothing can order; one history word; phone order fixed ── */
+.track { display: none !important; }
+.sum-why { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; color: var(--ink); font-weight: 600; }
+.sum-why .ico { color: var(--muted); flex: none; }
+.home-hero .hg-locks .herolock { width: 36px; height: 36px; }
+@media (max-width: 360px) { .home-hero .hg-locks .herolock { width: 32px; height: 32px; } }
+.hist-strip { grid-template-columns: 1fr; }
+.hist-nc { display: inline-flex; align-items: center; gap: 8px; }
+.home-hero .hist-nc .herolock { width: 36px; height: 36px; }
+@media (min-width: 601px) { .hist-strip { grid-template-columns: auto 1fr auto; align-items: end; column-gap: 28px; } .hist-strip .rec-tag { align-self: center; } }
+/* phone: verdict → order → strategy heading → clauses → evidence */
+@media (max-width: 900px) {
+  .casegrid .clauses-head { order: 3; }
+  .casegrid .grid2 > section:first-child { order: 4; }
+  .casegrid .viewer { order: 5; }
+}
+/* history bars on home: lighter than any live bar would be, segments outlined */
+.casecard .segbar.past .sb-met { background: color-mix(in oklab, var(--recorded) 45%, var(--surface)); box-shadow: inset 0 0 0 1.5px var(--step-idle); }
+/* evidence bar drawn once per quote */
+.doc mark { -webkit-box-decoration-break: slice !important; box-decoration-break: slice !important; }
+/* stepper icon in the same outline weight as the header */
+.howicon svg { stroke-width: 1.75; }
+.cl-id .cid { font-size: 14px; font-weight: 650; color: var(--muted); }

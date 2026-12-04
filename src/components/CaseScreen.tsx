@@ -241,8 +241,8 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <HeroLock state={heroState(d?.verdict ?? null)} past={stale} size={168} />
           {past && d && (
             <span className="eyebrow">
-              <span className="nowrap"><Icon name="clock" size={14} /> {past === "Stale" ? "Stale · can't order" : `${d.judge_mode === "fixture" ? "Test fixture" : cur?.origin === "replay" ? "Replay data" : "Recorded"} · expired`}</span>
-              {past !== "Stale" && <span className="nowrap muted">{fmtShort(d.evaluated_at).replace(/ UTC$/, "")}–{fmtShort(d.valid_until).replace(/^\d{1,2} \w{3} /, "")}</span>}
+              <span className="nowrap"><Icon name="clock" size={14} /> {past === "Stale" ? "Stale · can't order" : "Recorded"}</span>
+              {past !== "Stale" && <span className="nowrap">{fmtShort(d.evaluated_at).replace(/ UTC$/, "")}–{fmtShort(d.valid_until).replace(/^\d{1,2} \w{3} /, "")}</span>}
             </span>
           )}
           {!d && (
@@ -613,7 +613,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                       <ClauseCell c={{ clause_id: pc.id, kind: pc.kind, status: c?.status ?? null, inferred }} past={stale} size={34} mark={false} />
                       <span className="cl-head">
                         <span className="cl-id">
-                          {KIND_WORD[pc.kind] ?? pc.kind}
+                          {KIND_WORD[pc.kind] ?? pc.kind} <span className="cid">{pc.id}</span>
                           {pc.required ? "" : " · optional"}
                           {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : null}
                         </span>

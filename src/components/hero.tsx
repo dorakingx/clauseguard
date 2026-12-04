@@ -177,30 +177,34 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
       <h1 className="sum-lead">
         <b>{live}</b> of {total} scenarios can order now
       </h1>
-      <div className="track" role="img" aria-label={`${live} of ${total} can order now`}>
-        {marks.map((_, i) => (
-          <span key={i} className={`track-seg${i < live ? " on" : ""}`} />
-        ))}
-        <b className="track-n">{live} / {total}</b>
-      </div>
+      <p className="sum-why">
+        <Icon name="order-off" size={20} /> {live ? `${live} live` : "Nothing is live"}: {recorded > 0 ? `${recorded} results are recorded replays` : "no results yet"}
+        {counts.none > 0 ? `, ${counts.none} not checked` : ""}.
+      </p>
       <div className="hist-strip">
         <span className="chip rec-tag">
           <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""}
         </span>
         <ul className="hist-groups" aria-label="Recorded results by answer">
-          {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"], ["none", counts.none, "not checked"]] as const)
+          {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"]] as const)
             .filter(([, v]) => v > 0)
             .map(([k, v, w]) => (
               <li key={k}>
                 <span className="hg-locks" aria-hidden="true">
                   {Array.from({ length: v }, (_, i) => (
-                    <HeroLock key={i} state={k} past={k !== "none" && !live} size={30} />
+                    <HeroLock key={i} state={k} past={!live} size={36} />
                   ))}
                 </span>
-                <span className="hg-w"><b>{v}</b> {w}</span>
+                <span className="hg-w"><b>{v}</b> {w}<span className="sr-only"> (recorded)</span></span>
               </li>
             ))}
         </ul>
+        {counts.none > 0 && (
+          <div className="hist-nc">
+            <HeroLock state="none" size={36} />
+            <span className="hg-w"><b>{counts.none}</b> not checked</span>
+          </div>
+        )}
       </div>
       {children}
     </div>

@@ -883,3 +883,27 @@ empty and cannot read as "go"), and a separate *labelled history strip* of recor
 | "Excluded" read as "skipped"; evidence underlines looked like links; "Not checked" heading loudest; injection note contradicted "Not checked" | "Exclusion hit"; evidence = tint + left edge per line; quiet not-checked heading; "Pre-screened: instruction-like text" |
 
 Gate: E2E 10/10; 48 shots clean. Phone home 69 / 71 words (count words and dates restored on request of both critics).
+
+| Iteration 36 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.45 |
+| Critic B | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3.18 |
+| Lower of two | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | **3.18** |
+
+Regression, partly mine: moving the strategy heading above both columns put it above the hero on phones. Both critics:
+the empty track reads as a skeleton and duplicates "0 of 7"; say *why* nothing can order; three words for one history
+state; per-row dates repeat the strip; full-strength history bars look live; clause rows lack the C1–C5 badges the news
+uses; highlight left bar repeats per wrapped line ("[").
+
+## Iteration 37 — 2026-12-05 (say why; one history word; phone order fixed)
+
+| Finding (round 36, both critics) | Change |
+|---|---|
+| Phone: strategy heading landed above the hero (my regression) | Phone order verdict → order → strategy heading + "Recorded clauses" → clauses → evidence |
+| Empty track = skeleton and repeated "0 of 7"; no reason for the zero | Track removed; a reason line under the h1: "Nothing is live: 6 results are recorded replays, 1 not checked." (receipt-with-slash icon) |
+| "Not checked" grouped under the Recorded tag; history padlocks too small | History strip holds only recorded groups (36 px padlocks); "1 not checked" sits apart with its outline lock |
+| Three words for one history state; per-row dates repeat the strip | Kicker "Recorded 4 Dec 10:00–10:30 UTC" (one word, provenance in Decision record); one dated "Recorded 4 Dec" tag per group; rows show the verdict word |
+| Full-strength history bars looked live | Home history bars lighter with outlined segments |
+| Clause rows lacked the C1–C5 badges used in the news; highlight bar repeated per line ("[") | C-badges back on rows; evidence bar drawn once per quote |
+
+Gate: E2E 10/10; 48 shots clean. Phone home 63 / 75 words (case pages 45–59).
