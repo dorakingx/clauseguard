@@ -328,10 +328,9 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <>
           {/* One order-row pattern for every case where nothing can be ordered */}
           <p className="noorder">
-            <Icon name="order-off" size={22} />
             <span className="pill state-pill quiet">Not placed</span>
             <span className="small muted">{!d ? "Not checked yet" : d.verdict === "hold" ? (stale ? "Trigger was not met" : "Trigger not met") : d.verdict === "review" ? (stale ? "Review was needed" : "Needs a person's review") : stale ? (past === "Stale" ? "Result is stale" : "Expired before any order") : STATE_TEXT[ou].label}</span>
-            {L && <span className="small muted nowrap">cap {units6(L.policy.totalCap)} cgUSD-T · test tokens</span>}
+            {L && <span className="small muted nowrap">· Cap {units6(L.policy.totalCap)} cgUSD-T (test)</span>}
           </p>
           {(!d || d.verdict === "pass") && (
           <details className="fold orderline">
@@ -582,6 +581,11 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             </h2>
 
           </div>
+          {stale && d && (
+            <p className="small muted allnc rec-head">
+              <Icon name="clock" size={20} /> Recorded {fmtShort(d.evaluated_at)}
+            </p>
+          )}
           {!d && <p className="small muted allnc"><StatusIcon kind="none" size={16} /> {P.clauses.length} clauses, not checked</p>}
       </div>
       <div className="grid2">
@@ -764,8 +768,9 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                     <span key={i}>
                       {s.text.match(/^\s*/)?.[0]}
                       <mark id={`mark-news-${s.ids[0]}`} className={`${markTone(s.ids)}${s.ids.some((id) => active === `news-${id}`) ? " active" : ""}`}>
-                        <Tail text={s.text.trim()} ids={s.ids} />
+                        {s.text.trim()}
                       </mark>
+                      <sup className="cbadge">{s.ids.join(", ")}</sup>
                       {s.text.match(/\s*$/)?.[0]}
                     </span>
                   ) : (
@@ -788,8 +793,9 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                       <span key={i}>
                         {s.text.match(/^\s*/)?.[0]}
                         <mark id={`mark-rule-${s.ids[0]}`} className={`${markTone(s.ids)}${s.ids.some((id) => active === `rule-${id}`) ? " active" : ""}`}>
-                          <Tail text={s.text.trim()} ids={s.ids} />
+                          {s.text.trim()}
                         </mark>
+                        <sup className="cbadge">{s.ids.join(", ")}</sup>
                         {s.text.match(/\s*$/)?.[0]}
                       </span>
                     ) : (
@@ -829,12 +835,3 @@ function Plain({ text, inject }: { text: string; inject: string | null }) {
 }
 
 /** Keep the evidence number glued to the last word of its quote (it never wraps onto the next sentence). */
-function Tail({ text, ids }: { text: string; ids: string[] }) {
-  // The highlight covers the quoted words only; the C-badge sits after it (no tail under the badge).
-  return (
-    <>
-      {text}
-      <sup className="cbadge">{ids.join(", ")}</sup>
-    </>
-  );
-}

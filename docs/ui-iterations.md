@@ -983,3 +983,28 @@ too small on tiles.
 | "Your text" used the news icon on the check page; long footer | Clipboard icon (same as the home button); footer shortened |
 
 Gate: E2E 10/10; 48 shots clean; phone home 56 / 68 words.
+
+| Iteration 40 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 4 | 2 | 3 | 3.55 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 4 | 2 | 3 | 3.55 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 4 | 2 | 3 | **3.55** |
+
+Both critics identical. Without the cap both estimate ≈ 3.9. The cap is mine again: the new dark-mode hero padlock is
+2.74:1 (body) / 1.69:1 (shackle) on its navy tile — I skipped the pre-capture contrast check this round. Also both:
+"0" badge repeats the headline and covers the lock at 320; 12 px chip clocks (draw one readable clock in the clause
+card header instead); caveat twice; receipt icon; "· operator only" orphan dot; at 1440 put the tiles beside the
+headline.
+
+## Iteration 41 — 2026-12-05 (remove the cap; same-round agreements)
+
+| Finding (round 40, both critics) | Change |
+|---|---|
+| Dark hero padlock 2.74 / 1.69:1 on its tile (cap, my regression) | Hero mark tokens in dark: body 8.03:1, shackle 5.99:1 (**measured before capture**; light 8.56 / 11.37) |
+| "0" badge repeated the headline, covered the lock at 320 | Removed |
+| 12 px clocks on every chip | One 20 px clock in the clause-card header: "Recorded 4 Dec 10:00 UTC" |
+| Caveat twice; receipt icon; "Expired before any order cap 120" ran together; "· operator only" orphan dot | Caveat once (hero); receipt icon removed; "· Cap 120 cgUSD-T (test)"; "operator only" as its own label |
+| Evidence underline ran under the C-badges | Badge rendered after the highlight, on the baseline |
+| Desktop home: thin headline strip, void on the right | One row at ≥ 1000 px: mark + headline left, recorded tiles right |
+
+Gate: E2E 10/10; 48 shots clean; phone home 56 / 68 words.

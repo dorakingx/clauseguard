@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <footer className="wrap foot">
-          Test assets: no market resolution or redemption. Not proof the news is true; no market result, no profit promise. Caps limit test-token spending only.
+          Test assets: no market resolution or redemption; no market result or profit promise. Caps limit test-token spending only.
         </footer>
       </body>
     </html>

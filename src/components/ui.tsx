@@ -81,7 +81,6 @@ export function ClauseChip({ status, past = false, kind, inferred = false, plain
     <span className={`chip ${past ? "past" : inferred ? "unknown" : status}${plain ? " plain" : ""}`}>
       {plain ? null : <StatusIcon kind={inferred ? "inferred" : status} past={past} />}
       <span className="chip-txt">{label}</span>
-      {past && <svg className="chip-clock" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="2.2" /><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>}
       {past && <span className="sr-only"> (as recorded)</span>}
     </span>
   );

@@ -1231,3 +1231,22 @@ main:has(> .gate), .check-page { max-width: 640px; margin-left: auto; margin-rig
 .cbadge { margin-left: 3px; }
 .own-btn { flex-wrap: wrap; height: auto; padding-top: 8px; padding-bottom: 8px; }
 .own-sub { font-weight: 500; }
+
+/* ── Iteration 41: hero mark ≥ 3:1 in both schemes; desktop hero in one row ── */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .zero-mark { --brand-face: #9db6ff; --brand-side: #7d9cf0; background: var(--surface-2); } }
+:root[data-theme="dark"] .zero-mark { --brand-face: #9db6ff; --brand-side: #7d9cf0; background: var(--surface-2); }
+.zero-n { display: none; }
+.rec-head { margin: 0 0 8px; }
+.rec-head .ico { flex: none; }
+.cbadge { font-size: 14px; font-weight: 700; color: var(--muted); margin-left: 4px; white-space: nowrap; }
+.home-hero .sum-lead { text-wrap: balance; }
+@media (min-width: 1000px) {
+  .home-hero .summary { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); column-gap: 36px; align-items: center; }
+  .home-hero .summary > .zero { grid-column: 1; }
+  .home-hero .summary > .hist-strip { grid-column: 2; }
+  .hist-grid { flex-wrap: nowrap; }
+  .hist-grid .hs { width: 56px; height: 56px; }
+  .home-hero .hist-grid .hs .herolock { width: 40px; height: 40px; }
+}
+.gatecard { max-width: 640px; }
+.doc .cbadge { vertical-align: baseline; line-height: inherit; }

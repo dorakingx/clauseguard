@@ -177,7 +177,6 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
       <div className="zero">
         <span className={`zero-mark${live ? " on" : ""}`} aria-hidden="true">
           <HeroLock state="hold" brand size={88} />
-          <span className="zero-n">{live}</span>
         </span>
         <h1 className="sum-lead">
           <b>{live}</b> of {total} scenarios can order now
