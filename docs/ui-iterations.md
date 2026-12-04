@@ -712,3 +712,28 @@ not-checked icon reads as a keycap; empty "History and details" heading on singl
 | Clip-art floor shadows; check page 74 words | Shadows removed; check page cut to 63 words |
 
 Gate: E2E 10/10; 48 shots 3 sizes, 0 small targets, no overflow, 0 collisions. Phone home 55 (320) / 64 (390).
+
+| Iteration 29 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 3 | 3 | 4 | 4 | 3 | 3 | 3 | 2 | 3 | 3.09 |
+| Critic B | 3 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3.55 |
+| Lower of two | 3 | 3 | 3 | 3 | 4 | 4 | 3 | 3 | 3 | 2 | 3 | **3.09** |
+
+Regression, my miss: the slot outlines were hairline grey (1.1–1.3:1) — the drawn "zero" was invisible and failed
+WCAG 1.4.11 (cap), so the eye read the open ✓ padlocks inside the slots as "can order". The automated gate does not
+measure non-text contrast. Also: shackles under 3:1 in dark mode; "recorded" said up to five times; dashed chips on an
+all-history page read as a wireframe; four card masses on home; 320 px kicker wraps.
+
+## Iteration 30 — 2026-12-05 (make the drawn zero visible; contrast of the marks that ARE the answer)
+
+| Finding (round 29) | Change |
+|---|---|
+| Slot outlines 1.1–1.3:1 (fails 1.4.11); ticked padlocks inside slots read as "can order" | Seven **empty sockets**, outline 4.30:1 light / 4.95:1 dark (measured), nothing inside; a socket fills in brand colour only when that scenario can order now. Under them one caption: dashed "Recorded" tag + ✓2 ✕2 ?2 glyph counts + "1 not checked" |
+| Shackles under 3:1 in dark mode | Dark history base raised (4.69:1 on the card) |
+| "Recorded" said up to five times; dashed chips on an all-history page looked like a wireframe | Dashes only on the "recorded" tags (home caption, case kicker); clause and history chips plain grey |
+| Five containers below the case hero | Mapping fold moved into one "Details" card with the history, decision record and limits |
+| 320 px kicker wrapped; "· operator" dropped at 320 | Kicker drops the time at ≤ 360 px; button "Check your text · operator" kept whole |
+| Check page: later steps looked clickable | Unreachable steps drawn inactive |
+
+Gate: E2E 10/10; 48 shots clean; phone home 58 / 63 words. Skill: visual-first now requires measuring the non-text
+contrast of every mark that is the answer (the gate cannot see it).

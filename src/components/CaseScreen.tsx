@@ -239,7 +239,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
       <section className="verdict-sec" aria-live="polite">
         <div className={`verdict hero ${d && eff ? (stale ? "stale" : d.verdict) : "none"}`}>
           <HeroLock state={heroState(d?.verdict ?? null)} past={stale} size={168} />
-          {past && d && <span className="eyebrow">{past === "Recorded" ? `${cur?.origin === "replay" ? "Replay" : "Recorded"} · expired ${fmtShort(d.valid_until)}` : "Stale · can't order"}</span>}
+          {past && d && <span className="eyebrow">{past === "Recorded" ? <>{cur?.origin === "replay" ? "Replay" : "Recorded"} · expired {fmtShort(d.valid_until).replace(/ \d{1,2}:\d{2} UTC$/, "")}<span className="k-time">{fmtShort(d.valid_until).match(/ \d{1,2}:\d{2} UTC$/)?.[0] ?? ""}</span></> : "Stale · can't order"}</span>}
           <div className="label">
             {!d || !eff
               ? "Not checked"
@@ -648,21 +648,9 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                 ))}
             </div>
           )}
-          <details className="fold" style={{ marginTop: 14 }}>
-            <summary>How the trigger maps to the market rule</summary>
-            <p className="small" style={{ marginTop: 6 }}>
-              {P.trigger_summary}
-            </p>
-            <p className="small muted" style={{ marginTop: 6 }}>
-              {P.mapping_note}
-            </p>
-            <p className="small muted" style={{ marginTop: 6 }}>
-              Accepted sources: {P.allowed_sources.join("; ")}
-            </p>
-          </details>
           {/* History & details */}
         <section className="card stack histcard">
-          <h2>History and details</h2>
+          <h2>Details</h2>
           {data.decisions.length === 0 && <p className="small muted">No recorded decision yet.</p>}
           {data.decisions.length >= 1 && (
             <ul className="history">
@@ -692,6 +680,18 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               ))}
             </ul>
           )}
+          <details className="fold">
+            <summary>How the trigger maps to the market rule</summary>
+            <p className="small" style={{ marginTop: 6 }}>
+              {P.trigger_summary}
+            </p>
+            <p className="small muted" style={{ marginTop: 6 }}>
+              {P.mapping_note}
+            </p>
+            <p className="small muted" style={{ marginTop: 6 }}>
+              Accepted sources: {P.allowed_sources.join("; ")}
+            </p>
+          </details>
           {d && (
             <details className="fold">
               <summary>Decision record</summary>

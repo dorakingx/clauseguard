@@ -41,7 +41,7 @@ export default function Home() {
           live={rows.filter((r) => r.eff?.current).length}
         >
           <Link className="btn hero-cta" href="/check">
-            <Icon name="clipboard" size={18} /> Check your own text <span className="muted">· operator</span>
+            <Icon name="clipboard" size={18} /> Check your text <span className="muted">· operator</span>
           </Link>
         </Summary>
       </section>

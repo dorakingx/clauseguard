@@ -160,32 +160,34 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
   );
 }
 
-/** Home focal mass = the answer, drawn: one slot per scenario. A slot fills (brand colour) only when that scenario
- * can order now — so "0 of 7" is seven empty slots. Inside each slot sits its recorded padlock, grey and small. */
+/** Home focal mass = the answer, drawn: one socket per scenario. A socket fills (brand colour) only when that scenario
+ * can order now, so "0 of 7" is seven visibly empty sockets (outline ≥ 3:1). Recorded verdicts are counted underneath,
+ * never drawn inside the sockets (a ticked padlock under "can order now" reads as "go"). */
 export function Summary({ counts, live, children }: { counts: { pass: number; hold: number; review: number; none: number }; live: number; children?: ReactNode }) {
   const total = counts.pass + counts.hold + counts.review + counts.none;
-  const slots: { k: HeroState; past: boolean }[] = [
-    ...Array.from({ length: counts.pass }, () => ({ k: "pass" as const, past: !live })),
-    ...Array.from({ length: counts.hold }, () => ({ k: "hold" as const, past: !live })),
-    ...Array.from({ length: counts.review }, () => ({ k: "review" as const, past: !live })),
-    ...Array.from({ length: counts.none }, () => ({ k: "none" as const, past: false })),
-  ];
   const recorded = counts.pass + counts.hold + counts.review - live;
   return (
     <div className="summary">
       <h1 className="sum-lead">
         <b>{live}</b> of {total} scenarios can order now
       </h1>
-      <ol className="slots" aria-label={`${recorded} recorded and expired${counts.none ? `, ${counts.none} not checked` : ""}, ${live} live`}>
-        {slots.map((x, i) => (
-          <li key={i} className={`slot${i < live ? " on" : ""}`}>
-            <HeroLock state={x.k} past={x.past} size={40} />
-          </li>
+      <ol className="slots" aria-hidden="true">
+        {Array.from({ length: total }, (_, i) => (
+          <li key={i} className={`slot${i < live ? " on" : ""}`} />
         ))}
       </ol>
       <p className="sum-cap">
-        <span className="chip past rec-tag">
-          <Icon name="clock" size={14} /> Recorded · {recorded}
+        <span className="chip rec-tag">
+          <Icon name="clock" size={14} /> Recorded
+        </span>
+        <span className="sum-glyphs">
+          {counts.pass > 0 && (<span><StatusIcon kind="pass" past size={18} /> {counts.pass}</span>)}
+          {counts.hold > 0 && (<span><StatusIcon kind="hold" past size={18} /> {counts.hold}</span>)}
+          {counts.review > 0 && (<span><StatusIcon kind="review" past size={18} /> {counts.review}</span>)}
+        </span>
+        {counts.none > 0 && <span className="small muted nowrap">{counts.none} not checked</span>}
+        <span className="sr-only">
+          {recorded} recorded and expired: {counts.pass} trigger matched, {counts.hold} held, {counts.review} needs review. None can order now.
         </span>
       </p>
       {children}

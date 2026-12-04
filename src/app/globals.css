@@ -972,3 +972,21 @@ details[open] > .cl-sum::after { top: calc(50% - 2px); }
 .hero-cta { white-space: nowrap; }
 @media (max-width: 600px) { .hero-cta { width: 100%; justify-content: flex-start; } }
 @media (max-width: 360px) { .hero-cta .muted { display: none; } .casecard { padding-right: 28px; } .row-chev { right: 10px; } }
+
+/* ── Iteration 30: visibly empty sockets; shackles ≥ 3:1; "recorded" once per surface ── */
+.slot { width: 56px; height: 56px; border-radius: 14px; background: transparent; box-shadow: inset 0 0 0 2.5px var(--step-idle), inset 0 4px 0 2.5px var(--recorded-soft); }
+.slot.on { background: var(--brand); box-shadow: none; }
+@media (max-width: 600px) { .slot { width: 40px; height: 40px; border-radius: 11px; } }
+@media (max-width: 360px) { .slot { width: 34px; height: 34px; border-radius: 10px; } }
+.sum-glyphs { display: inline-flex; gap: 12px; align-items: center; font-weight: 650; font-size: 16px; color: var(--ink); }
+.sum-glyphs > span { display: inline-flex; align-items: center; gap: 4px; }
+.rec-tag { border: 2px dashed var(--step-idle); background: transparent; color: var(--muted); }
+/* dark: history base light enough that shackles clear 3:1 on the card */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --past-base: #7a8697; --past-base-deep: #5f6a7a; } }
+:root[data-theme="dark"] { --past-base: #7a8697; --past-base-deep: #5f6a7a; }
+/* dashes only on the "recorded" tags; chips on an all-history page are plain grey */
+.chip.past, .history .chip.stale { border: 1px solid var(--hairline); background: var(--recorded-soft); }
+.verdict.hero > .eyebrow { border: 2px dashed var(--step-idle); background: transparent; }
+@media (max-width: 360px) { .k-time { display: none; } }
+/* check page: steps not yet reachable look inactive */
+.gate li:not(:first-child) .howicon:not(.brand) { color: var(--muted); background: transparent; box-shadow: inset 0 0 0 1.5px var(--hairline); }
