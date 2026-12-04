@@ -737,3 +737,29 @@ all-history page read as a wireframe; four card masses on home; 320 px kicker wr
 
 Gate: E2E 10/10; 48 shots clean; phone home 58 / 63 words. Skill: visual-first now requires measuring the non-text
 contrast of every mark that is the answer (the gate cannot see it).
+
+| Iteration 30 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3.82 |
+| Critic B | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3.73 |
+| Lower of two | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | **3.73** |
+
+Best so far: eight criteria at 4. Remaining 3s are all the home screen: the empty sockets vanish at a blur and have no
+key; glyph-only counts on phones; history bar "met" segment in full ink on case heroes; Details "Recorded" pills solid
+while every other recorded tag is dashed; "currently" / present tense inside recorded reasoning; 320 px kicker dropped
+the expiry time.
+
+## Iteration 31 — 2026-12-05 (sockets that survive a blur; one look for history)
+
+| Finding (round 30) | Change |
+|---|---|
+| Empty sockets vanished at a blur; no key; looked like a code input | Tall card-slot wells (60 × 84 desktop, 40 × 64 phone) with a 3 px 4.3:1 outline on a tinted well; key "■ = can order now" |
+| Glyph-only hero counts | Words: "Recorded · 2 matched · 2 held · 2 review · 1 not checked" (each count kept whole when wrapping) |
+| History bar "met" segment in full ink outweighed the greyed padlock | History bar segments drawn in the padlock's history grey |
+| Details "Recorded" pills solid, every other recorded tag dashed; Details repeated the hero verdict | All recorded tags/pills dashed; the shown decision is not repeated in Details |
+| Present tense inside recorded reasoning ("currently") | Clause list headed "As recorded 4 Dec 10:00 UTC"; each reason prefixed "At the 4 Dec 10:00 UTC check:" |
+| 320 px kicker dropped the expiry time | Time kept at every width |
+| Clock badge overlapped the glyph on small padlocks; lower-case order reason; amber band on home rows | Badge moved outside the glyph on small locks; reasons capitalised; injection note a fitted chip |
+
+Gate: E2E 10/10; 48 shots clean. Phone home 64 / 65 words (still over 60: more rows fit when the hero is compact —
+the word budget is now the binding constraint on Q10).

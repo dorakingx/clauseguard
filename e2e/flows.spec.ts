@@ -64,7 +64,7 @@ test("mismatch: held, no order possible", async ({ page }) => {
   await page.getByRole("button", { name: "Run deterministic fixture" }).click();
   await expect(page.locator(".verdict .label")).toHaveText("Held — trigger mismatch");
   await expect(page.locator(".order .state-pill")).toHaveText("Not placed");
-  await expect(page.locator(".order .noorder")).toContainText("trigger not met");
+  await expect(page.locator(".order .noorder")).toContainText("Trigger not met");
   await expect(page.getByRole("button", { name: "Place order" })).toHaveCount(0);
   await expect(page.locator(".mchip", { hasText: "Fixture" })).toBeVisible();
 });

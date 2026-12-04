@@ -76,7 +76,7 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
       </g>
       {/* history badge */}
       {past && state !== "none" && (
-        <g transform={`translate(156 158) scale(${size < 80 ? 1.5 : 1})`}>
+        <g transform={size < 80 ? "translate(166 164) scale(1.35)" : "translate(156 158)"}>
           <circle r="22" fill="var(--surface)" />
           <circle r="16" fill="none" stroke="var(--recorded)" strokeWidth="5" />
           <path d="M0 -8 V0 L6 5" stroke="var(--recorded)" strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -176,19 +176,19 @@ export function Summary({ counts, live, children }: { counts: { pass: number; ho
           <li key={i} className={`slot${i < live ? " on" : ""}`} />
         ))}
       </ol>
+      <p className="sum-key">
+        <span className="slot on key" aria-hidden="true" /> = can order now
+      </p>
       <p className="sum-cap">
         <span className="chip rec-tag">
           <Icon name="clock" size={14} /> Recorded
         </span>
-        <span className="sum-glyphs">
-          {counts.pass > 0 && (<span><StatusIcon kind="pass" past size={18} /> {counts.pass}</span>)}
-          {counts.hold > 0 && (<span><StatusIcon kind="hold" past size={18} /> {counts.hold}</span>)}
-          {counts.review > 0 && (<span><StatusIcon kind="review" past size={18} /> {counts.review}</span>)}
-        </span>
-        {counts.none > 0 && <span className="small muted nowrap">{counts.none} not checked</span>}
-        <span className="sr-only">
-          {recorded} recorded and expired: {counts.pass} trigger matched, {counts.hold} held, {counts.review} needs review. None can order now.
-        </span>
+        {[counts.pass && `${counts.pass} matched`, counts.hold && `${counts.hold} held`, counts.review && `${counts.review} review`, counts.none && `${counts.none} not checked`]
+          .filter(Boolean)
+          .map((w) => (
+            <span key={String(w)} className="sum-words">{w}</span>
+          ))}
+        <span className="sr-only"> — all expired. None can order now.</span>
       </p>
       {children}
     </div>

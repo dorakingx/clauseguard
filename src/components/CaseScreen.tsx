@@ -239,7 +239,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
       <section className="verdict-sec" aria-live="polite">
         <div className={`verdict hero ${d && eff ? (stale ? "stale" : d.verdict) : "none"}`}>
           <HeroLock state={heroState(d?.verdict ?? null)} past={stale} size={168} />
-          {past && d && <span className="eyebrow">{past === "Recorded" ? <>{cur?.origin === "replay" ? "Replay" : "Recorded"} · expired {fmtShort(d.valid_until).replace(/ \d{1,2}:\d{2} UTC$/, "")}<span className="k-time">{fmtShort(d.valid_until).match(/ \d{1,2}:\d{2} UTC$/)?.[0] ?? ""}</span></> : "Stale · can't order"}</span>}
+          {past && d && <span className="eyebrow">{past === "Recorded" ? <>{cur?.origin === "replay" ? "Replay" : "Recorded"} · expired {fmtShort(d.valid_until)}</> : "Stale · can't order"}</span>}
           <div className="label">
             {!d || !eff
               ? "Not checked"
@@ -319,7 +319,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <p className="noorder">
             <Icon name="order-off" size={22} />
             <span className="pill state-pill quiet">Not placed</span>
-            <span className="small muted">{!d ? "not checked yet" : d.verdict === "hold" ? (stale ? "trigger was not met" : "trigger not met") : d.verdict === "review" ? (stale ? "review was needed" : "needs a person's review") : stale ? (past === "Stale" ? "result is stale" : "") : STATE_TEXT[ou].label}</span>
+            <span className="small muted">{!d ? "Not checked yet" : d.verdict === "hold" ? (stale ? "Trigger was not met" : "Trigger not met") : d.verdict === "review" ? (stale ? "Review was needed" : "Needs a person's review") : stale ? (past === "Stale" ? "Result is stale" : "") : STATE_TEXT[ou].label}</span>
           </p>
           {(!d || d.verdict === "pass") && (
           <details className="fold orderline">
@@ -570,6 +570,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             <h2 id="clauses-h">
               <Icon name="trigger" size={18} /> {P.title}
             </h2>
+            {stale && d && <span className="chip rec-tag"><Icon name="clock" size={14} /> As recorded {fmtShort(d.evaluated_at)}</span>}
 
           </div>
           <ul className="clauses">
@@ -627,7 +628,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                           ) : (
                             <p className="small muted">No quote — {c.missing ?? "nothing in the documents settles this"}</p>
                           )}
-                          <p className="small muted">{c.reason}</p>
+                          <p className="small muted">{stale && d ? <b className="asof">At the {fmtShort(d.evaluated_at)} check: </b> : null}{c.reason}</p>
                           {issue && <p className="alert bad tiny">Check failed: {issue.detail}</p>}
                         </>
                       ) : (
@@ -659,7 +660,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                   <button className="linkbtn" onClick={() => setSel(i)} aria-current={i === sel}>
                     Checked {fmtShort(x.decision.evaluated_at)}
                   </button>
-                  {data.decisions.length === 1 ? null : x.effective.current ? (
+                  {data.decisions.length === 1 || i === sel ? null : x.effective.current ? (
                     <span className={`chip ${x.decision.verdict}`}>
                       <StatusIcon kind={x.decision.verdict} size={16} />
                       {VERDICT_LABEL[x.decision.verdict]}

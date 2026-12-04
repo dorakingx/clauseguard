@@ -990,3 +990,29 @@ details[open] > .cl-sum::after { top: calc(50% - 2px); }
 @media (max-width: 360px) { .k-time { display: none; } }
 /* check page: steps not yet reachable look inactive */
 .gate li:not(:first-child) .howicon:not(.brand) { color: var(--muted); background: transparent; box-shadow: inset 0 0 0 1.5px var(--hairline); }
+
+/* ── Iteration 31: sockets that survive a blur, with a key; one look for history ── */
+.slot { box-shadow: inset 0 0 0 3px var(--step-idle); background: var(--recorded-soft); }
+.slot.on { background: var(--brand); box-shadow: inset 0 0 0 3px var(--brand-deep); }
+.slots { gap: 8px; }
+@media (max-width: 360px) { .slot { width: 30px; height: 30px; border-radius: 9px; } .slots { gap: 6px; } .home-hero .summary { padding: 16px 12px; } }
+.sum-key { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--muted); }
+.slot.key { display: inline-block; width: 16px !important; height: 16px !important; border-radius: 5px !important; }
+.sum-words { font-size: 14px; font-weight: 650; color: var(--ink); }
+/* history bar: greyed like its padlock, never full ink */
+.segbar.past .sb-met { background: var(--past-base, var(--recorded)); opacity: 1; }
+/* every "recorded" tag/pill is dashed */
+.history .chip.stale, .rec-tag { border: 2px dashed var(--step-idle); background: transparent; color: var(--muted); }
+.asof { font-weight: 650; color: var(--muted); }
+/* evidence highlight: a 3:1 edge besides the tint */
+.doc mark.m-past, .doc mark.m-ok, .doc mark.m-bad, .doc mark.m-unk { box-shadow: inset 0 -2px 0 var(--step-idle); }
+/* home: the injection note is a chip, not a band */
+.casecard .inject-note { display: inline-flex; width: fit-content; max-width: 100%; }
+/* sockets: tall card-slot wells — a mass that survives a blur */
+.slot { height: 84px; width: 60px; border-radius: 14px; }
+@media (max-width: 600px) { .slot { width: 40px; height: 64px; border-radius: 11px; } }
+@media (max-width: 360px) { .slot { width: 30px; height: 56px; border-radius: 9px; } }
+.home-hero .sum-cap { gap: 6px 0; }
+.sum-cap .sum-words { white-space: nowrap; }
+.sum-cap .sum-words + .sum-words::before { content: "·"; margin: 0 8px; color: var(--muted); font-weight: 400; }
+.sum-cap .rec-tag { margin-right: 10px; }

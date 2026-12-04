@@ -67,7 +67,7 @@ export default function CheckPage() {
           <button type="button" className="btn primary" onClick={() => window.dispatchEvent(new Event("cg-open-signin"))}>
             <Icon name="key" size={18} /> Operator sign-in
           </button>
-          <p className="small muted">Checked as a fixed snapshot. Never places an order.</p>
+          <p className="small muted">Snapshot check · never orders.</p>
         </div>
       )}
       {op && <ModePills source="Your pasted text (saved snapshot)" judge="Live AI model" exec="No order from this page" />}
