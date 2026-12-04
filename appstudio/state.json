@@ -12,8 +12,8 @@
   "updated": "2026-12-05T01:34:50+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 30 iterations. Round 29 dipped to 3.09 (my slot outlines were 1.2:1, a contrast cap); iteration 30 draws the zero as empty sockets at 4.3:1 and says 'recorded' once per surface — critics scoring now. Best so far 3.45. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：30回。29回目はスロット枠のコントラスト1.2:1（私の見落とし）で3.09に低下。30回目は4.3:1の空ソケットで「0」を描き、「記録済み」は各面で1回に——採点中。最高は3.45。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 31 iterations. Round 30 reached 3.73 (lower of two; best so far, eight criteria at 4). Iteration 31 makes the home sockets survive a blur and gives history one look everywhere — critics scoring now. Hedera run waits for test HBAR.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：31回。30回目は3.73（2名の低い方、過去最高、8項目が4）。31回目はホームのソケットをぼかしても見えるようにし、履歴の見た目を全画面で統一——採点中。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–30",
-      "ja": "Build：UI 23〜30回目"
+      "en": "Build: UI rounds 23–31",
+      "ja": "Build：UI 23〜31回目"
     },
     "date": "2026-12-05",
     "done": [
@@ -1062,6 +1062,10 @@
       {
         "en": "Round 29: 3.09 (contrast cap on the slot outlines). Iteration 30 (commit bdb8a35): empty sockets with measured 4.30/4.95:1 outlines; glyph-count caption; dark history base 4.69:1; dashes only on recorded tags; one Details card. Skill: measure non-text contrast of the marks that are the answer",
         "ja": "29回目：3.09（スロット枠のコントラスト上限）。30回目（bdb8a35）：枠4.30/4.95:1（実測）の空ソケット、記号と件数の説明行、ダークの履歴基準色4.69:1、破線は記録済みタグだけ、詳細を1枚のカードに。スキル：答えそのものの図形は非テキストのコントラストを測る"
+      },
+      {
+        "en": "Round 30: 3.73 (best). Iteration 31 (commit 05e77cb): tall socket wells + key; worded recorded tally; greyed history bars; dashed recorded pills everywhere; 'As recorded <date>' framing; expiry time kept at 320 px",
+        "ja": "30回目：3.73（最高）。31回目（05e77cb）：縦長のソケット＋凡例、言葉付きの記録済み集計、履歴バーをグレーに、記録済みピルはすべて破線、「As recorded <日時>」表記、320pxでも期限の時刻を表示"
       }
     ],
     "not_done": [
@@ -1264,6 +1268,14 @@
       "summary": {
         "en": "Round 29: 3.09 (regression: invisible slot outlines). Iteration 30 committed (bdb8a35); round-30 critics running.",
         "ja": "29回目3.09（退行：スロット枠が見えない）。30回目をコミット（bdb8a35）、30回目の批評を実行中。"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 30: 3.73 (best so far). Iteration 31 committed (05e77cb); round-31 critics running.",
+        "ja": "30回目3.73（過去最高）。31回目をコミット（05e77cb）、31回目の批評を実行中。"
       }
     }
   ],
