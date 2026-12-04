@@ -211,13 +211,10 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
     <div>
       <section className="casehead">
         <a href="/" className="small backlink">
-          <Icon name="arrow-right" size={16} className="flip" />
-          <span>All scenarios</span>
+          <Icon name="arrow-right" size={20} className="flip" />
+          <span className="sr-only">All scenarios</span>
         </a>
         <h1>{headline}</h1>
-        <p className="muted small">
-          <Icon name="trigger" size={16} /> {P.title} <span className="sr-only">(strategy v{P.version})</span>
-        </p>
         <div className="mchips" aria-label="Data and execution modes">
           {!data.synthetic && <ModeChip icon="flask" word="Saved snapshot" title={`Source: ${sourceLabel}`} />}
           <ModeChip
@@ -238,6 +235,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               <Guard g={g} size={64} />
               <div className="vbody">
                 <div className="label">{past === "Recorded" ? `Recorded: ${SHORT_VERDICT[d.verdict]}` : past === "Stale" ? `Stale: was ${SHORT_VERDICT[d.verdict]}` : VERDICT_LABEL[d.verdict]}</div>
+                <ClauseStrip clauses={d.clauses.filter((c) => c.required)} past={stale} inferred={inferredIds} cells={false} short />
                 <p className="why">
                   <Icon name="clock" size={16} />{" "}
                   {past === "Recorded"
@@ -248,9 +246,8 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                 </p>
               </div>
             </div>
-            <ClauseStrip clauses={d.clauses.filter((c) => c.required)} past={stale} inferred={inferredIds} cells={false} />
             <p className="limit">
-              <Icon name="info" size={16} /> Saved text only · not proof the news is true
+              <Icon name="info" size={16} /> Not proof the news is true
             </p>
           </div>
         ) : (
@@ -304,7 +301,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               const issue = d?.issues.find((i) => i.clause_id === pc.id);
               const inferred = !!c && inferredIds.includes(pc.id);
               // Met clauses fold to one line (GitHub-checks style); anything not met, unknown or inferred stays open.
-              const collapsed = !c || (c.status === "satisfied" && !inferred && !issue);
+              const collapsed = true;
               const { title, rest } = clauseTitle(pc.text);
               // Same passage already shown for an earlier clause → point to it instead of repeating it.
               const sameAs = c?.quote
@@ -324,12 +321,13 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                           {pc.required ? "" : " · optional"}
                           {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} plain /> : <span className="chip stale plain">Not checked</span>}
                         </span>
-                        <span className="cl-title">
-                          <span className="needs">Needs:</span> {title}
-                        </span>
+
                       </span>
                     </summary>
                     <div className="cl-body">
+                      <p className="cl-title">
+                        <span className="needs">Needs:</span> {title}
+                      </p>
                       {rest && (
                         <details className="why-fold">
                           <summary className="small">Full clause</summary>
@@ -380,7 +378,9 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             </div>
           )}
           <details className="fold" style={{ marginTop: 14 }}>
-            <summary>How this trigger relates to the market rule</summary>
+            <summary>
+              <Icon name="trigger" size={16} /> {P.title}
+            </summary>
             <p className="small" style={{ marginTop: 6 }}>
               {P.trigger_summary}
             </p>
@@ -612,7 +612,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             {L ? (
               <>
                 <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={96} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} />
-                <span className="budget-sum">Budget on {L.chainId === 296 ? "Hedera testnet" : "the local test chain"}: {units6(L.spent)} of {units6(L.policy.totalCap)} cgUSD-T spent by earlier test orders</span>
+                <span className="budget-sum">Budget {units6(L.spent)} / {units6(L.policy.totalCap)} spent</span>
                 <span className="tiny muted">read {fmtShort(L.read_at)}</span>
               </>
             ) : (

@@ -32,7 +32,6 @@ export default function Home() {
     <>
       <section className="hero">
         <h1>Check the clause. Guard the order.</h1>
-        <p className="lead">An agent trades only when the news matches every clause you approved.</p>
         <ol className="howflow" aria-label="How it works">
           {HOW.map((h, i) => (
             <li key={h.word}>
@@ -45,9 +44,6 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        <p className="small muted">
-          <Icon name="info" size={16} /> Saved text only · not proof the news is true · synthetic examples
-        </p>
       </section>
 
       {groups.map((g) => (
@@ -69,9 +65,6 @@ export default function Home() {
                       ) : (
                         <NotCheckedChip />
                       )}
-                      <span className="tiny muted">
-                        <Icon name="news" size={14} /> {c.news.publisher.replace(" (synthetic)", "")}
-                      </span>
                     </span>
                   </span>
                   <span className="title">{storyHeadline(c.news.text)}</span>
@@ -99,11 +92,12 @@ export default function Home() {
                             past={!eff.current}
                             inferred={inferredClauses(s.latest.decision.clauses, Object.fromEntries(c.policy.clauses.map((x) => [x.id, x.kind])), c.news.published_at)}
                             cells={false}
+                            short
                           />
                         </span>
                         <span className="tiny muted">
                           <Icon name={s.latest.origin === "replay" ? "replay" : "clock"} size={14} /> {s.latest.origin === "replay" ? "Replay" : "Checked"}
-                          {eff.current ? "" : ` · expired ${fmtShort(s.latest.decision.valid_until)}`}
+                          {eff.current ? "" : " · expired"}
                         </span>
                       </>
                     ) : (

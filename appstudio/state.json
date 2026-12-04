@@ -9,11 +9,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-04T22:24:12+09:00",
+  "updated": "2026-12-05T03:10:00+09:00",
   "status": "awaiting_review",
   "headline": {
-    "en": "Visual-first UI built from research (icons, padlock guard, drawn order preview); AI score 2.9/5 after 3 structural changes. Decide D4: real-user test, freeze, or keep looping. Hedera run still waits for test HBAR.",
-    "ja": "調査に基づくビジュアル優先UIを実装（アイコン・南京錠ガード・図示した注文プレビュー）。構造変更3回後のAI評価は2.9/5。D4（実ユーザーテスト／凍結／継続）をご判断ください。Hedera実行はテストHBAR待ち。"
+    "en": "Screens simplified (≈ 60 words on the phone's first case screen, was ≈ 110); visual-first UI scored 2.9/5 by AI critics before this change. Decide D4. Hedera run still waits for test HBAR.",
+    "ja": "画面を簡素化（スマホのケース最初の画面 約110語→約60語）。この変更前のAI評価は2.9/5。D4をご判断ください。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -340,20 +340,8 @@
   ],
   "changes": [
     {
-      "en": "New 'How it looks' panel: 24 real-browser screenshots (6 screens × phone/desktop × light/dark), 3 agent run cards from the recorded decisions, and the UI score history.",
-      "ja": "新しい『見た目と動き』パネル：実ブラウザの画面24枚（6画面×スマホ/PC×ライト/ダーク）、記録済み判定からのエージェント実行例3件、UI評価の推移。"
-    },
-    {
-      "en": "GitHub repo dorakingx/clauseguard created PUBLIC on your 'D1 A'; full history scanned with gitleaks (no leaks); main pushed and verified.",
-      "ja": "あなたの『D1 A』によりGitHubリポジトリdorakingx/clauseguardを公開で作成。全履歴をgitleaksで走査（漏洩なし）、mainをpushし確認。"
-    },
-    {
-      "en": "HBAR check: funder 0xDFD9…61c2 has 0 HBAR and does not exist on Hedera testnet, mainnet or previewnet (mirror node, 19:20 JST).",
-      "ja": "HBAR確認：funder 0xDFD9…61c2 は0 HBARで、Hedera testnet・mainnet・previewnetのいずれにも存在しない（mirror node、19:20 JST）。"
-    },
-    {
-      "en": "Gemini still returns HTTP 429 (D2 open).",
-      "ja": "Geminiは引き続きHTTP 429（D2未決）。"
+      "en": "Simpler screens: one-line header chips, folded clause rows, short result card; phone first screen ≈ 60 words (was ≈ 110).",
+      "ja": "画面を簡素化：1行のヘッダー、折りたたんだ条項行、短い判定カード。スマホ最初の画面は約60語（以前は約110語）。"
     }
   ],
   "risks": [
@@ -1152,6 +1140,15 @@
         "en": "Visual-first redesign and 4 more critique rounds; plateau at 2.9 reported as D4.",
         "ja": "ビジュアル優先の再設計と批評4ラウンド。2.9での頭打ちをD4として報告。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Simplified the screens on the human's request: phone first-screen words ≈ 110 → ≈ 60 on case pages.",
+        "ja": "人間の依頼で画面を簡素化：スマホ最初の画面の語数をケース画面で約110→約60に。"
+      },
+      "human": "もっとシンプルにできないですか？"
     }
   ],
   "ui": {
@@ -1534,9 +1531,9 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 89,
-        "words_total": 398,
-        "pictures_first": 23,
+        "words_first": 64,
+        "words_total": 297,
+        "pictures_first": 34,
         "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
@@ -1550,9 +1547,9 @@
         "file": "case-match-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 89,
-        "words_total": 245,
-        "pictures_first": 17,
+        "words_first": 58,
+        "words_total": 184,
+        "pictures_first": 21,
         "small_targets": 0,
         "label": {
           "en": "Case: trigger matched",
@@ -1566,9 +1563,9 @@
         "file": "case-held-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 112,
-        "words_total": 376,
-        "pictures_first": 17,
+        "words_first": 61,
+        "words_total": 155,
+        "pictures_first": 22,
         "small_targets": 0,
         "label": {
           "en": "Case: held (mismatch)",
@@ -1582,9 +1579,9 @@
         "file": "case-review-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 110,
-        "words_total": 376,
-        "pictures_first": 17,
+        "words_first": 63,
+        "words_total": 158,
+        "pictures_first": 22,
         "small_targets": 0,
         "label": {
           "en": "Case: needs review",
@@ -1598,9 +1595,9 @@
         "file": "injection-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 94,
-        "words_total": 228,
-        "pictures_first": 12,
+        "words_first": 64,
+        "words_total": 172,
+        "pictures_first": 14,
         "small_targets": 0,
         "label": {
           "en": "Case: news that tries to instruct the agent",
@@ -1614,9 +1611,9 @@
         "file": "check-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 91,
-        "words_total": 160,
-        "pictures_first": 4,
+        "words_first": 83,
+        "words_total": 152,
+        "pictures_first": 5,
         "small_targets": 0,
         "label": {
           "en": "Check your own text",
@@ -1630,9 +1627,9 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 234,
-        "words_total": 414,
-        "pictures_first": 60,
+        "words_first": 181,
+        "words_total": 313,
+        "pictures_first": 84,
         "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
@@ -1646,9 +1643,9 @@
         "file": "case-match-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 261,
-        "words_total": 408,
-        "pictures_first": 21,
+        "words_first": 198,
+        "words_total": 326,
+        "pictures_first": 22,
         "small_targets": 0,
         "label": {
           "en": "Case: trigger matched",
@@ -1662,9 +1659,9 @@
         "file": "case-held-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 271,
-        "words_total": 519,
-        "pictures_first": 19,
+        "words_first": 199,
+        "words_total": 287,
+        "pictures_first": 22,
         "small_targets": 0,
         "label": {
           "en": "Case: held (mismatch)",
@@ -1678,9 +1675,9 @@
         "file": "case-review-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 259,
-        "words_total": 492,
-        "pictures_first": 20,
+        "words_first": 174,
+        "words_total": 263,
+        "pictures_first": 22,
         "small_targets": 0,
         "label": {
           "en": "Case: needs review",
@@ -1694,9 +1691,9 @@
         "file": "injection-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 233,
-        "words_total": 351,
-        "pictures_first": 15,
+        "words_first": 167,
+        "words_total": 274,
+        "pictures_first": 16,
         "small_targets": 0,
         "label": {
           "en": "Case: news that tries to instruct the agent",
@@ -1710,9 +1707,9 @@
         "file": "check-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 94,
-        "words_total": 160,
-        "pictures_first": 4,
+        "words_first": 86,
+        "words_total": 152,
+        "pictures_first": 5,
         "small_targets": 0,
         "label": {
           "en": "Check your own text",
@@ -1726,9 +1723,9 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 89,
-        "words_total": 398,
-        "pictures_first": 23,
+        "words_first": 64,
+        "words_total": 297,
+        "pictures_first": 34,
         "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
@@ -1742,9 +1739,9 @@
         "file": "case-match-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 89,
-        "words_total": 245,
-        "pictures_first": 17,
+        "words_first": 58,
+        "words_total": 184,
+        "pictures_first": 21,
         "small_targets": 0,
         "label": {
           "en": "Case: trigger matched",
@@ -1758,9 +1755,9 @@
         "file": "case-held-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 112,
-        "words_total": 376,
-        "pictures_first": 17,
+        "words_first": 61,
+        "words_total": 155,
+        "pictures_first": 22,
         "small_targets": 0,
         "label": {
           "en": "Case: held (mismatch)",
@@ -1774,9 +1771,9 @@
         "file": "case-review-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 110,
-        "words_total": 376,
-        "pictures_first": 17,
+        "words_first": 63,
+        "words_total": 158,
+        "pictures_first": 22,
         "small_targets": 0,
         "label": {
           "en": "Case: needs review",
@@ -1790,9 +1787,9 @@
         "file": "injection-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 94,
-        "words_total": 228,
-        "pictures_first": 12,
+        "words_first": 64,
+        "words_total": 172,
+        "pictures_first": 14,
         "small_targets": 0,
         "label": {
           "en": "Case: news that tries to instruct the agent",
@@ -1806,9 +1803,9 @@
         "file": "check-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 91,
-        "words_total": 160,
-        "pictures_first": 4,
+        "words_first": 83,
+        "words_total": 152,
+        "pictures_first": 5,
         "small_targets": 0,
         "label": {
           "en": "Check your own text",
@@ -1822,9 +1819,9 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 234,
-        "words_total": 414,
-        "pictures_first": 60,
+        "words_first": 181,
+        "words_total": 313,
+        "pictures_first": 84,
         "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
@@ -1838,9 +1835,9 @@
         "file": "case-match-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 261,
-        "words_total": 408,
-        "pictures_first": 21,
+        "words_first": 198,
+        "words_total": 326,
+        "pictures_first": 22,
         "small_targets": 0,
         "label": {
           "en": "Case: trigger matched",
@@ -1854,9 +1851,9 @@
         "file": "case-held-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 271,
-        "words_total": 519,
-        "pictures_first": 19,
+        "words_first": 199,
+        "words_total": 287,
+        "pictures_first": 22,
         "small_targets": 0,
         "label": {
           "en": "Case: held (mismatch)",
@@ -1870,9 +1867,9 @@
         "file": "case-review-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 259,
-        "words_total": 492,
-        "pictures_first": 20,
+        "words_first": 174,
+        "words_total": 263,
+        "pictures_first": 22,
         "small_targets": 0,
         "label": {
           "en": "Case: needs review",
@@ -1886,9 +1883,9 @@
         "file": "injection-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 233,
-        "words_total": 351,
-        "pictures_first": 15,
+        "words_first": 167,
+        "words_total": 274,
+        "pictures_first": 16,
         "small_targets": 0,
         "label": {
           "en": "Case: news that tries to instruct the agent",
@@ -1902,9 +1899,9 @@
         "file": "check-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 94,
-        "words_total": 160,
-        "pictures_first": 4,
+        "words_first": 86,
+        "words_total": 152,
+        "pictures_first": 5,
         "small_targets": 0,
         "label": {
           "en": "Check your own text",
@@ -1912,7 +1909,7 @@
         }
       }
     ],
-    "captured": "2026-12-04T22:24:12+09:00",
-    "commit": "5f82540"
+    "captured": "2026-12-04T22:29:09+09:00",
+    "commit": "8b2ca95"
   }
 }

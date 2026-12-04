@@ -315,3 +315,15 @@ test exists (Q10 = 5 needs one).
 | Striped screened box hurt text contrast | Solid amber-soft fill with an amber left bar |
 | Home primary button led visitors to a form they cannot run | Secondary button with a key icon: "Paste rule and news (operator)" |
 | Grey chip text at 4.7:1 | Grey token darkened (#56606d, ≈ 5.6:1 on its chip) |
+
+## Iteration 13 — 2026-12-05 ("Can't it be simpler?" — the human)
+
+Structural simplification, words first-screen (phone, visible, measured by capture): home 89 → 69, case pages
+89–112 → 58–64.
+- Header: three icon chips "Test assets · Synthetic · Local chain"; the full limit sentence stays in the footer on
+  every page, in the chip's title and for screen readers. "Sign in" with a key icon.
+- Case page: back arrow only (named for screen readers); strategy moved into the trigger section's fold.
+- Result card: padlock + "Recorded: Held" + "2/5 met" + expiry + "Not proof the news is true" — nothing else.
+- Clause rows: every row starts folded (pictogram + kind + status); the "Needs:" wording, quote and reason open on tap.
+- Home: no lead paragraph and no publisher line; card count "2/5 met"; meta "Replay · expired".
+Not re-scored by critics yet. E2E 10/10 (header test now checks the short chip and the full footer sentence).

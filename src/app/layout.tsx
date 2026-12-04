@@ -34,13 +34,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="modebar" aria-label="Data and network on this server">
           <div className="wrap">
             <span className="notice" title="The two tokens are dedicated test ERC-20s. They are not market shares and cannot be redeemed.">
-              <Icon name="token" size={16} /> Test assets: no market resolution or redemption
+              <Icon name="token" size={16} /> Test assets
+              <span className="sr-only">: no market resolution or redemption</span>
             </span>
-            <span>
-              <Icon name="flask" size={16} /> Synthetic scenarios
+            <span title="All scenarios are synthetic">
+              <Icon name="flask" size={16} /> Synthetic
             </span>
-            <span>
-              <Icon name="chain" size={16} /> {getNetwork(NETWORK).chainId === 296 ? "Hedera testnet" : "Local chain, not Hedera"}
+            <span title={getNetwork(NETWORK).chainId === 296 ? "Hedera testnet (chain 296)" : "Local test chain (31337), not Hedera"}>
+              <Icon name="chain" size={16} /> {getNetwork(NETWORK).chainId === 296 ? "Hedera testnet" : "Local chain"}
             </span>
           </div>
         </div>

@@ -16,7 +16,9 @@ test.describe.configure({ mode: "serial" });
 test("first visit: samples are visible without wallet or sign-in, with honest labels", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Check the clause. Guard the order." })).toBeVisible();
-  await expect(page.locator(".modebar").getByText(/Test assets: no market resolution or redemption/)).toBeVisible();
+  await expect(page.locator(".modebar", { hasText: "Test assets" })).toBeVisible();
+  // The full limit stays on every page (footer) and in the header for screen readers.
+  await expect(page.locator("footer", { hasText: "Test assets: no market resolution or redemption" })).toBeVisible();
   await expect(page.locator(".modebar", { hasText: "Synthetic" })).toBeVisible();
   await page.getByRole("link", { name: /Aster 2 is now open to everyone/ }).click();
   // A recorded live-AI decision is shown as Replay, never as a fresh run, and cannot place an order.

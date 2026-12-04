@@ -410,3 +410,8 @@ details[open] > .cl-sum::after { transform: rotate(-135deg); }
 :root { --grey: #56606d; }
 @media (prefers-color-scheme: dark) { :root { --grey: #a3afbf; } }
 .ccell-cap { font-size: 13px; }
+
+/* simpler: fewer words on first screens */
+.cl-body .cl-title { font-size: 15px; color: var(--ink); }
+.casehead .backlink { min-width: 44px; }
+.verdict .vbody .strip { font-size: 15px; color: var(--muted); font-weight: 700; }

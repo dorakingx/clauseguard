@@ -100,13 +100,15 @@ export function PastIcon({ verdict, size = 18 }: { verdict: Verdict | ClauseStat
 }
 
 /** One cell per clause (GitHub-checks style): shape carries the state, the count line carries the words. */
-export function ClauseStrip({ clauses, past = false, inferred = [], cells = true }: { clauses: { clause_id: string; status: ClauseStatus }[]; past?: boolean; inferred?: string[]; cells?: boolean }) {
+export function ClauseStrip({ clauses, past = false, inferred = [], cells = true, short = false }: { clauses: { clause_id: string; status: ClauseStatus }[]; past?: boolean; inferred?: string[]; cells?: boolean; short?: boolean }) {
   const isInf = (c: { clause_id: string; status: ClauseStatus }) => c.status === "satisfied" && inferred.includes(c.clause_id);
   const met = clauses.filter((c) => c.status === "satisfied" && !isInf(c)).length;
   const inf = clauses.filter(isInf).length;
   const bad = clauses.filter((c) => c.status === "not_satisfied").length;
   const unk = clauses.length - met - inf - bad;
-  const words = [`${met} of ${clauses.length} met`, inf && `${inf} inferred`, bad && `${bad} not met`, unk && `${unk} can't tell`].filter(Boolean).join(" · ");
+  const words = short
+    ? `${met}/${clauses.length} met`
+    : [`${met} of ${clauses.length} met`, inf && `${inf} inferred`, bad && `${bad} not met`, unk && `${unk} can't tell`].filter(Boolean).join(" · ");
   return (
     <span className={`strip${past ? " past" : ""}`}>
       {cells && <span className="cells" aria-hidden="true">
@@ -119,7 +121,10 @@ export function ClauseStrip({ clauses, past = false, inferred = [], cells = true
       </span>}
       <span className="strip-words">
         {words}
-        <span className="sr-only"> of {clauses.length} clauses</span>
+        <span className="sr-only">
+          {" "}
+          ({[`${met} of ${clauses.length} met`, inf && `${inf} inferred`, bad && `${bad} not met`, unk && `${unk} can't tell`].filter(Boolean).join(", ")})
+        </span>
       </span>
     </span>
   );
