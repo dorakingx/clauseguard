@@ -4,6 +4,7 @@ import { Logo } from "@/components/ui";
 import { OperatorBox } from "@/components/OperatorBox";
 import { getNetwork } from "@/lib/chain/network";
 import { NETWORK } from "@/lib/service";
+import { Icon } from "@/components/icons";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -33,10 +34,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="modebar" aria-label="Data and network on this server">
           <div className="wrap">
             <span className="notice" title="The two tokens are dedicated test ERC-20s. They are not market shares and cannot be redeemed.">
-              Test assets; no market resolution or redemption
+              <Icon name="coins" size={16} /> Test assets: no market resolution or redemption
             </span>
-            <span>Synthetic scenarios</span>
-            <span>{getNetwork(NETWORK).chainId === 296 ? "Hedera testnet (chain 296)" : "Local test chain, not Hedera"}</span>
+            <span>
+              <Icon name="flask" size={16} /> Synthetic
+            </span>
+            <span>
+              <Icon name="chain" size={16} /> {getNetwork(NETWORK).chainId === 296 ? "Hedera testnet" : "Local chain, not Hedera"}
+            </span>
           </div>
         </div>
         <main id="main" className="wrap">

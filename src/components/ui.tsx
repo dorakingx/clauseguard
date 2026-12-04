@@ -75,11 +75,11 @@ function clauseWord(status: ClauseStatus, kind?: string): string {
 
 /** `past`: the decision is not current, so the clause result is history: grey, clock badge, no pass/fail colour.
  *  `inferred`: met only by inference (e.g. no stated date) — its own state, never shown as a plain "Met". */
-export function ClauseChip({ status, past = false, kind, inferred = false }: { status: ClauseStatus; past?: boolean; kind?: string; inferred?: boolean }) {
+export function ClauseChip({ status, past = false, kind, inferred = false, plain = false }: { status: ClauseStatus; past?: boolean; kind?: string; inferred?: boolean; plain?: boolean }) {
   const label = inferred ? "Met (inferred)" : clauseWord(status, kind);
   return (
-    <span className={`chip ${past ? "past" : inferred ? "unknown" : status}`}>
-      {past ? <PastIcon verdict={inferred ? "inferred" : status} size={18} /> : <StatusIcon kind={inferred ? "inferred" : status} />}
+    <span className={`chip ${past ? "past" : inferred ? "unknown" : status}${plain ? " plain" : ""}`}>
+      {plain ? null : past ? <PastIcon verdict={inferred ? "inferred" : status} size={18} /> : <StatusIcon kind={inferred ? "inferred" : status} />}
       {label}
       {past && <span className="sr-only"> (as recorded)</span>}
     </span>
@@ -100,7 +100,7 @@ export function PastIcon({ verdict, size = 18 }: { verdict: Verdict | ClauseStat
 }
 
 /** One cell per clause (GitHub-checks style): shape carries the state, the count line carries the words. */
-export function ClauseStrip({ clauses, past = false, inferred = [] }: { clauses: { clause_id: string; status: ClauseStatus }[]; past?: boolean; inferred?: string[] }) {
+export function ClauseStrip({ clauses, past = false, inferred = [], cells = true }: { clauses: { clause_id: string; status: ClauseStatus }[]; past?: boolean; inferred?: string[]; cells?: boolean }) {
   const isInf = (c: { clause_id: string; status: ClauseStatus }) => c.status === "satisfied" && inferred.includes(c.clause_id);
   const met = clauses.filter((c) => c.status === "satisfied" && !isInf(c)).length;
   const inf = clauses.filter(isInf).length;
@@ -109,14 +109,14 @@ export function ClauseStrip({ clauses, past = false, inferred = [] }: { clauses:
   const words = [met && `${met} met`, inf && `${inf} inferred`, bad && `${bad} not met`, unk && `${unk} can't tell`].filter(Boolean).join(" · ");
   return (
     <span className={`strip${past ? " past" : ""}`}>
-      <span className="cells" aria-hidden="true">
+      {cells && <span className="cells" aria-hidden="true">
         {clauses.map((c) => (
           <span key={c.clause_id} className="cell">
             <StatusIcon kind={isInf(c) ? "inferred" : c.status} size={18} past={past} />
             <span className="cid">{c.clause_id}</span>
           </span>
         ))}
-      </span>
+      </span>}
       <span className="strip-words">
         {past ? "was " : ""}
         {words}
@@ -135,17 +135,17 @@ export function NotCheckedChip() {
   );
 }
 
-export function VerdictChip({ verdict, stale, past = "Stale" }: { verdict: Verdict; stale?: boolean; past?: "Recorded" | "Stale" }) {
+export function VerdictChip({ verdict, stale, past = "Stale", plain = false }: { verdict: Verdict; stale?: boolean; past?: "Recorded" | "Stale"; plain?: boolean }) {
   if (stale)
     return (
-      <span className="chip stale">
-        <PastIcon verdict={verdict} size={22} />
+      <span className={`chip stale${plain ? " plain" : ""}`}>
+        {!plain && <PastIcon verdict={verdict} size={22} />}
         {past === "Recorded" ? `Recorded: ${SHORT_VERDICT[verdict]}` : `Stale: was ${SHORT_VERDICT[verdict]}`}
       </span>
     );
   return (
-    <span className={`chip ${verdict}`}>
-      <StatusIcon kind={verdict} />
+    <span className={`chip ${verdict}${plain ? " plain" : ""}`}>
+      {!plain && <StatusIcon kind={verdict} />}
       {VERDICT_LABEL[verdict]}
     </span>
   );
@@ -166,6 +166,15 @@ export function ModePills({ source, judge, exec }: { source: string; judge: stri
       </span>
     </div>
   );
+}
+
+/** "4 Dec 10:30 UTC" — short, unambiguous, always UTC. */
+export function fmtShort(iso: string | null | undefined): string {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  const m = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getUTCMonth()];
+  return `${d.getUTCDate()} ${m} ${d.toISOString().slice(11, 16)} UTC`;
 }
 
 export function fmtHm(iso: string | null | undefined): string {

@@ -9,8 +9,8 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-04T21:23:24+09:00",
-  "status": "awaiting_review",
+  "updated": "2026-12-04T21:47:25+09:00",
+  "status": "in_progress",
   "headline": {
     "en": "UI loop resumed: 6 more critique rounds, honest Recorded/Stale/Inferred states, mean 2.67 → 3.11 then a plateau (AI critics, no user test). Hedera run still waits for test HBAR (funder balance 0).",
     "ja": "UI改善ループを再開：批評6ラウンド、Recorded/Stale/Inferredの正直な状態表示、平均2.67→3.11で頭打ち（AI評価のみ、実ユーザーテストなし）。Hedera実行はテストHBAR待ち（funder残高0）。"
@@ -221,7 +221,7 @@
     },
     {
       "id": "D3",
-      "status": "open",
+      "status": "decided",
       "title": {
         "en": "UI quality loop hit a plateau at 3.11 / 5",
         "ja": "UI品質ループが3.11/5で頭打ち"
@@ -275,8 +275,8 @@
         "en": "B if you can find 5 people quickly; C only if the Hedera run finishes early.",
         "ja": "5人をすぐ集められるならB。Hedera実行が早く終わった場合のみC。"
       },
-      "decision": "",
-      "decided": ""
+      "decision": "もっと他の優れたアプリのUI/UXを参考にして、徹底的に調べた上で、本当に必要な部分だけを直感的に理解できるUI/UXでできる限りアイコン、イラストなどで文字でない情報で表現するようにスキルと、今回のプロダクトを更新して / 世界で通用するほどの圧倒的なクオリティのUI/UXになるまで自己改善し続けるように、スキルと、今回のプロダクトを更新して",
+      "decided": "2026-12-04"
     }
   ],
   "changes": [
@@ -971,42 +971,12 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI quality loop rounds 2–7",
-      "ja": "Build：UI品質ループ 2〜7回目"
+      "en": "Build: visual-first redesign and continuous UI loop",
+      "ja": "Build：ビジュアル優先の再設計と継続的UIループ"
     },
     "date": "2026-12-04",
-    "done": [
-      {
-        "en": "Benchmark file and 5 rounds of two independent AI critics (20 screenshots each: phone/desktop × light/dark)",
-        "ja": "ベンチマーク資料と、独立AI批評2名×5ラウンド（各20枚：スマホ/PC×ライト/ダーク）"
-      },
-      {
-        "en": "Honesty fixes: expired results shown as 'Recorded', invalidated ones as 'Stale' with reasons; inferred dates as 'Met (inferred)'; chain named (local vs Hedera)",
-        "ja": "正直さの修正：期限切れは『Recorded』、無効化は理由付き『Stale』、推測した日付は『Met (inferred)』、チェーン名を明示（ローカル/Hedera）"
-      },
-      {
-        "en": "Structure: clause strip, failing-clause list, folded met clauses, folded budget, mode strip",
-        "ja": "構造：条項ストリップ、不合格条項リスト、合格条項の折りたたみ、予算の折りたたみ、モード帯"
-      },
-      {
-        "en": "Contrast, 44 px back link, 320/390 px reflow fixed; E2E 10/10",
-        "ja": "コントラスト、44px戻るリンク、320/390pxのはみ出し修正。E2E 10/10"
-      }
-    ],
-    "not_done": [
-      {
-        "en": "Stop rule not met (3.11 vs 4.5); no real-user test",
-        "ja": "停止条件未達（3.11、目標4.5）。実ユーザーテストなし"
-      },
-      {
-        "en": "Hedera testnet run: funder still 0 HBAR",
-        "ja": "Hedera testnet実行：funderは依然0 HBAR"
-      },
-      {
-        "en": "Gemini live re-runs: still HTTP 429 (D2)",
-        "ja": "Geminiの再実行：まだHTTP 429（D2）"
-      }
-    ]
+    "done": [],
+    "not_done": []
   },
   "next": {
     "proposal": {
@@ -1076,6 +1046,15 @@
         "ja": "App Studioのダッシュボードで各プロジェクトの画面とエージェント実行例を見られるようにし、ClauseGuardを撮影。"
       },
       "human": "/app-studio に関して、開発中のアプリ（エージェントも含む）のUI/UXを簡単に確認できるようにして"
+    },
+    {
+      "date": "2026-12-04",
+      "phase": "build",
+      "summary": {
+        "en": "Human answered D3: research top apps, go icon/illustration-first, and keep self-improving the UI toward world-class quality (skill and product).",
+        "ja": "人間がD3に回答：優れたアプリを徹底調査し、アイコン・イラスト中心にし、世界水準までUIを自己改善し続ける（スキルとプロダクト）。"
+      },
+      "human": "もっと他の優れたアプリのUI/UXを参考にして…世界で通用するほどの圧倒的なクオリティのUI/UXになるまで自己改善し続けるように、スキルと、今回のプロダクトを更新して"
     }
   ],
   "ui": {
@@ -1438,6 +1417,10 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
+        "words_first": 85,
+        "words_total": 362,
+        "pictures_first": 15,
+        "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
           "ja": "ホーム：シナリオ一覧"
@@ -1450,6 +1433,10 @@
         "file": "case-match-390-light.png",
         "overflow": false,
         "status": 200,
+        "words_first": 106,
+        "words_total": 726,
+        "pictures_first": 28,
+        "small_targets": 0,
         "label": {
           "en": "Case: trigger matched",
           "ja": "ケース：トリガー一致"
@@ -1462,6 +1449,10 @@
         "file": "case-held-390-light.png",
         "overflow": false,
         "status": 200,
+        "words_first": 160,
+        "words_total": 709,
+        "pictures_first": 29,
+        "small_targets": 0,
         "label": {
           "en": "Case: held (mismatch)",
           "ja": "ケース：保留（不一致）"
@@ -1474,6 +1465,10 @@
         "file": "case-review-390-light.png",
         "overflow": false,
         "status": 200,
+        "words_first": 175,
+        "words_total": 681,
+        "pictures_first": 29,
+        "small_targets": 0,
         "label": {
           "en": "Case: needs review",
           "ja": "ケース：要確認"
@@ -1486,6 +1481,10 @@
         "file": "injection-390-light.png",
         "overflow": false,
         "status": 200,
+        "words_first": 126,
+        "words_total": 520,
+        "pictures_first": 11,
+        "small_targets": 0,
         "label": {
           "en": "Case: news that tries to instruct the agent",
           "ja": "ケース：エージェントへ指示しようとするニュース"
@@ -1498,6 +1497,10 @@
         "file": "check-390-light.png",
         "overflow": false,
         "status": 200,
+        "words_first": 90,
+        "words_total": 152,
+        "pictures_first": 4,
+        "small_targets": 0,
         "label": {
           "en": "Check your own text",
           "ja": "自分の文章を判定"
@@ -1510,6 +1513,10 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
+        "words_first": 217,
+        "words_total": 362,
+        "pictures_first": 53,
+        "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
           "ja": "ホーム：シナリオ一覧"
@@ -1522,6 +1529,10 @@
         "file": "case-match-1440-light.png",
         "overflow": false,
         "status": 200,
+        "words_first": 380,
+        "words_total": 880,
+        "pictures_first": 37,
+        "small_targets": 0,
         "label": {
           "en": "Case: trigger matched",
           "ja": "ケース：トリガー一致"
@@ -1534,6 +1545,10 @@
         "file": "case-held-1440-light.png",
         "overflow": false,
         "status": 200,
+        "words_first": 270,
+        "words_total": 845,
+        "pictures_first": 31,
+        "small_targets": 0,
         "label": {
           "en": "Case: held (mismatch)",
           "ja": "ケース：保留（不一致）"
@@ -1546,6 +1561,10 @@
         "file": "case-review-1440-light.png",
         "overflow": false,
         "status": 200,
+        "words_first": 338,
+        "words_total": 797,
+        "pictures_first": 31,
+        "small_targets": 0,
         "label": {
           "en": "Case: needs review",
           "ja": "ケース：要確認"
@@ -1558,6 +1577,10 @@
         "file": "injection-1440-light.png",
         "overflow": false,
         "status": 200,
+        "words_first": 262,
+        "words_total": 606,
+        "pictures_first": 13,
+        "small_targets": 0,
         "label": {
           "en": "Case: news that tries to instruct the agent",
           "ja": "ケース：エージェントへ指示しようとするニュース"
@@ -1570,6 +1593,10 @@
         "file": "check-1440-light.png",
         "overflow": false,
         "status": 200,
+        "words_first": 93,
+        "words_total": 152,
+        "pictures_first": 4,
+        "small_targets": 0,
         "label": {
           "en": "Check your own text",
           "ja": "自分の文章を判定"
@@ -1582,6 +1609,10 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
+        "words_first": 85,
+        "words_total": 362,
+        "pictures_first": 15,
+        "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
           "ja": "ホーム：シナリオ一覧"
@@ -1594,6 +1625,10 @@
         "file": "case-match-390-dark.png",
         "overflow": false,
         "status": 200,
+        "words_first": 106,
+        "words_total": 726,
+        "pictures_first": 28,
+        "small_targets": 0,
         "label": {
           "en": "Case: trigger matched",
           "ja": "ケース：トリガー一致"
@@ -1606,6 +1641,10 @@
         "file": "case-held-390-dark.png",
         "overflow": false,
         "status": 200,
+        "words_first": 160,
+        "words_total": 709,
+        "pictures_first": 29,
+        "small_targets": 0,
         "label": {
           "en": "Case: held (mismatch)",
           "ja": "ケース：保留（不一致）"
@@ -1618,6 +1657,10 @@
         "file": "case-review-390-dark.png",
         "overflow": false,
         "status": 200,
+        "words_first": 175,
+        "words_total": 681,
+        "pictures_first": 29,
+        "small_targets": 0,
         "label": {
           "en": "Case: needs review",
           "ja": "ケース：要確認"
@@ -1630,6 +1673,10 @@
         "file": "injection-390-dark.png",
         "overflow": false,
         "status": 200,
+        "words_first": 126,
+        "words_total": 520,
+        "pictures_first": 11,
+        "small_targets": 0,
         "label": {
           "en": "Case: news that tries to instruct the agent",
           "ja": "ケース：エージェントへ指示しようとするニュース"
@@ -1642,6 +1689,10 @@
         "file": "check-390-dark.png",
         "overflow": false,
         "status": 200,
+        "words_first": 90,
+        "words_total": 152,
+        "pictures_first": 4,
+        "small_targets": 0,
         "label": {
           "en": "Check your own text",
           "ja": "自分の文章を判定"
@@ -1654,6 +1705,10 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
+        "words_first": 217,
+        "words_total": 362,
+        "pictures_first": 53,
+        "small_targets": 0,
         "label": {
           "en": "Home: scenarios",
           "ja": "ホーム：シナリオ一覧"
@@ -1666,6 +1721,10 @@
         "file": "case-match-1440-dark.png",
         "overflow": false,
         "status": 200,
+        "words_first": 380,
+        "words_total": 880,
+        "pictures_first": 37,
+        "small_targets": 0,
         "label": {
           "en": "Case: trigger matched",
           "ja": "ケース：トリガー一致"
@@ -1678,6 +1737,10 @@
         "file": "case-held-1440-dark.png",
         "overflow": false,
         "status": 200,
+        "words_first": 270,
+        "words_total": 845,
+        "pictures_first": 31,
+        "small_targets": 0,
         "label": {
           "en": "Case: held (mismatch)",
           "ja": "ケース：保留（不一致）"
@@ -1690,6 +1753,10 @@
         "file": "case-review-1440-dark.png",
         "overflow": false,
         "status": 200,
+        "words_first": 338,
+        "words_total": 797,
+        "pictures_first": 31,
+        "small_targets": 0,
         "label": {
           "en": "Case: needs review",
           "ja": "ケース：要確認"
@@ -1702,6 +1769,10 @@
         "file": "injection-1440-dark.png",
         "overflow": false,
         "status": 200,
+        "words_first": 262,
+        "words_total": 606,
+        "pictures_first": 13,
+        "small_targets": 0,
         "label": {
           "en": "Case: news that tries to instruct the agent",
           "ja": "ケース：エージェントへ指示しようとするニュース"
@@ -1714,13 +1785,17 @@
         "file": "check-1440-dark.png",
         "overflow": false,
         "status": 200,
+        "words_first": 93,
+        "words_total": 152,
+        "pictures_first": 4,
+        "small_targets": 0,
         "label": {
           "en": "Check your own text",
           "ja": "自分の文章を判定"
         }
       }
     ],
-    "captured": "2026-12-04T21:23:24+09:00",
-    "commit": "d4e5a19"
+    "captured": "2026-12-04T21:47:25+09:00",
+    "commit": "e68973f"
   }
 }

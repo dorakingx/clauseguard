@@ -192,3 +192,21 @@ two critics + lower score + plateau rule, AI-only scores labelled. Measured now:
   under 24 px at 320 / 390 px).
 Not applicable: CashRun's default TTS narration — this hackathon's official rules forbid TTS / AI voice
 (`docs/official-rules.md`). Open: loading skeletons with result geometry (no loading states yet; Verify phase).
+
+## Iteration 8 — 2026-12-04: visual-first redesign (human's instruction on D3)
+
+Human (D3): research the best apps thoroughly, show only what is needed, use icons and illustrations instead of
+text, and keep improving until world-class. Work done before the critique:
+- Research: `docs/research/visual-patterns.md` (19 products, URLs opened) and `docs/research/visual-rules.md`
+  (≈35 primary sources: NN/g, Apple HIG, Material 3, Carbon, Primer, GOV.UK, WCAG 2.2).
+- State → picture table first: `docs/ui-visual-language.md` (one shape / colour / word per state).
+- Own icon set (`src/components/icons.tsx`, 24 px grid, 2 px stroke, no third-party paths).
+- **Metaphor**: a padlock "guard" that opens only on a match (open / closed / dashed-?; grey + clock when recorded).
+- Clause rows and the verdict use **clause-kind pictograms** (Who / Stage / When / Source / Exclusions) with a status
+  mark; home cards lead with the padlock and the five pictogram cells; "how it works" is a 4-icon flow.
+- Mode chips with icons (Replay, Live AI, Fixture, Local chain / Hedera testnet); the mode strip uses icons.
+- Order: "You pay → You receive" with an arrow, a bullet price bar with the owner's max tick, budget as a bar on a
+  fixed 0 → cap scale (research: length beats angle; no Activity-ring look-alikes).
+- Metrics now measured by capture (first-screen words / pictures / small targets). Phone first-screen words:
+  home 116 → 85; case pages ≈ 115 → ≈ 110–125 (the verdict box got shorter, so more clause rows enter the first
+  screen); pictures on the first screen: 9–11 → 25–29.

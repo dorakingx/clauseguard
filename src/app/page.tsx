@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { loadCase } from "@/lib/sources/cases";
 import { caseSummaries, currentEffective } from "@/lib/service";
-import { ClauseStrip, NotCheckedChip, VerdictChip, chainName, fmtHm, inferredClauses, pastName, storyHeadline } from "@/components/ui";
-import { getNetwork } from "@/lib/chain/network";
-import { NETWORK } from "@/lib/service";
+import { ClauseStrip, NotCheckedChip, VerdictChip, fmtShort, inferredClauses, pastName, storyHeadline } from "@/components/ui";
+import { Icon, type IconName } from "@/components/icons";
+import { ClauseCell, Guard, guardState } from "@/components/visual";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +12,13 @@ const GROUPS: Record<string, string> = {
   "B-application-vs-approval": "Approved or only accepted for review?",
   security: "News that tries to instruct the agent",
 };
+
+const HOW: { icon: IconName; word: string; sub: string; tone: string }[] = [
+  { icon: "news", word: "News", sub: "saved as a snapshot", tone: "" },
+  { icon: "rule", word: "Clauses", sub: "each needs a quote", tone: "" },
+  { icon: "gate-open", word: "Guard", sub: "opens only on a match", tone: "pass" },
+  { icon: "coins", word: "Order", sub: "capped, test tokens", tone: "" },
+];
 
 export default function Home() {
   const rows = caseSummaries().map((s) => {
@@ -24,35 +31,19 @@ export default function Home() {
     <>
       <section className="hero">
         <h1>Check the clause. Guard the order.</h1>
-        <p className="lead">
-          ClauseGuard checks whether a news story matches a trading trigger you already approved, shows the exact sentences as evidence, and only then lets
-          an agent place an order inside limits you set on-chain.
-        </p>
-        <div className="flow" role="list" aria-label="How it works">
-          <div className="step" role="listitem">
-            <FlowIcon n={1} />
-            <div>
-              <b>You approve the trigger</b>
-              <span className="small muted">Clauses, sources, budget, price and time limits.</span>
-            </div>
-          </div>
-          <div className="step" role="listitem">
-            <FlowIcon n={2} />
-            <div>
-              <b>AI matches clause ↔ quote</b>
-              <span className="small muted">Every quote is checked against the saved text by code.</span>
-            </div>
-          </div>
-          <div className="step" role="listitem">
-            <FlowIcon n={3} />
-            <div>
-              <b>Only a match can order</b>
-              <span className="small muted">
-                Capped, fully funded test-token order. Built for Hedera testnet; this server: {chainName(getNetwork(NETWORK).chainId)}.
+        <p className="lead">An agent may trade only when the news matches every clause of a trigger you approved.</p>
+        <ol className="howflow" aria-label="How it works">
+          {HOW.map((h, i) => (
+            <li key={h.word}>
+              <span className={`howicon ${h.tone}`}>
+                <Icon name={h.icon} size={28} />
               </span>
-            </div>
-          </div>
-        </div>
+              <b>{h.word}</b>
+              <span className="small muted">{h.sub}</span>
+              {i < HOW.length - 1 && <span className="howarrow" aria-hidden="true" />}
+            </li>
+          ))}
+        </ol>
       </section>
 
       {groups.map((g) => (
@@ -66,27 +57,45 @@ export default function Home() {
               .filter((r) => r.s.manifest.group === g)
               .map(({ s, c, eff }) => (
                 <Link key={s.manifest.case_id} href={`/case/${s.manifest.case_id}`} className="casecard">
-                  <span className="tiny muted">{c.news.publisher}</span>
+                  <span className="card-top">
+                    <Guard g={guardState(s.latest?.decision.verdict ?? null, !!eff?.current, eff && !eff.current ? pastName(s.latest!.origin, eff.stale_reasons) : null)} size={44} />
+                    <span className="card-head">
+                      {s.latest && eff ? (
+                        <VerdictChip verdict={s.latest.decision.verdict} stale={!eff.current} past={eff.current ? "Stale" : pastName(s.latest.origin, eff.stale_reasons)} plain />
+                      ) : (
+                        <NotCheckedChip />
+                      )}
+                      <span className="tiny muted">
+                        <Icon name="news" size={14} /> {c.news.publisher.replace(" (synthetic)", "")}
+                      </span>
+                    </span>
+                  </span>
                   <span className="title">{storyHeadline(c.news.text)}</span>
                   <span className="sr-only">Open the evidence</span>
                   <span className="card-foot">
                     {s.latest && eff ? (
                       <>
-                        <VerdictChip verdict={s.latest.decision.verdict} stale={!eff.current} past={eff.current ? "Stale" : pastName(s.latest.origin, eff.stale_reasons)} />
+                        <span className="cells-row">
+                          {(() => {
+                            const kinds = Object.fromEntries(c.policy.clauses.map((x) => [x.id, x.kind]));
+                            const inf = inferredClauses(s.latest!.decision.clauses, kinds, c.news.published_at);
+                            return s.latest!.decision.clauses
+                              .filter((x) => x.required)
+                              .map((x) => <ClauseCell key={x.clause_id} c={{ clause_id: x.clause_id, kind: kinds[x.clause_id] ?? "", status: x.status, inferred: inf.includes(x.clause_id) }} past={!eff.current} size={28} />);
+                          })()}
+                        </span>
                         <ClauseStrip
                           clauses={s.latest.decision.clauses.filter((x) => x.required)}
                           past={!eff.current}
                           inferred={inferredClauses(s.latest.decision.clauses, Object.fromEntries(c.policy.clauses.map((x) => [x.id, x.kind])), c.news.published_at)}
+                          cells={false}
                         />
                         <span className="tiny muted">
-                          {s.latest.origin === "replay" ? "Replay" : "Checked"} · {fmtHm(s.latest.decision.evaluated_at)}
+                          <Icon name={s.latest.origin === "replay" ? "replay" : "clock"} size={14} /> {s.latest.origin === "replay" ? "Replay" : "Checked"} · {fmtShort(s.latest.decision.evaluated_at)}
                         </span>
                       </>
                     ) : (
-                      <>
-                        <NotCheckedChip />
-                        <span className="tiny muted">No recorded result for this scenario yet</span>
-                      </>
+                      <span className="tiny muted">No recorded result yet</span>
                     )}
                   </span>
                 </Link>
@@ -108,27 +117,5 @@ export default function Home() {
         </div>
       </section>
     </>
-  );
-}
-
-function FlowIcon({ n }: { n: 1 | 2 | 3 }) {
-  return (
-    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-      <rect x="1" y="1" width="38" height="38" rx="10" fill="var(--surface-2)" stroke="var(--line)" />
-      {n === 1 && <path d="M12 21l5 5 11-12" fill="none" stroke="var(--navy)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
-      {n === 2 && (
-        <>
-          <rect x="9" y="11" width="9" height="18" rx="2" fill="none" stroke="var(--navy)" strokeWidth="2.2" />
-          <rect x="22" y="11" width="9" height="18" rx="2" fill="none" stroke="var(--teal)" strokeWidth="2.2" />
-          <path d="M14 16h12M14 22h12" stroke="var(--amber)" strokeWidth="2.2" strokeLinecap="round" />
-        </>
-      )}
-      {n === 3 && (
-        <>
-          <path d="M20 8l9 3.5v7c0 6-4 10-9 12-5-2-9-6-9-12v-7z" fill="none" stroke="var(--navy)" strokeWidth="2.2" />
-          <path d="M16 20h8M20 16v8" stroke="var(--teal)" strokeWidth="2.4" strokeLinecap="round" />
-        </>
-      )}
-    </svg>
   );
 }

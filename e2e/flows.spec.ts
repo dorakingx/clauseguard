@@ -16,13 +16,13 @@ test.describe.configure({ mode: "serial" });
 test("first visit: samples are visible without wallet or sign-in, with honest labels", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Check the clause. Guard the order." })).toBeVisible();
-  await expect(page.getByText("Test assets; no market resolution or redemption")).toBeVisible();
-  await expect(page.getByText("Synthetic scenario").first()).toBeVisible();
+  await expect(page.getByText(/Test assets: no market resolution or redemption/)).toBeVisible();
+  await expect(page.locator(".modebar", { hasText: "Synthetic" })).toBeVisible();
   await page.getByRole("link", { name: /Aster 2 is now open to everyone/ }).click();
   // A recorded live-AI decision is shown as Replay, never as a fresh run, and cannot place an order.
-  await expect(page.locator(".pill", { hasText: "Recorded decision (Replay)" })).toBeVisible();
-  await expect(page.locator(".pill", { hasText: "Synthetic scenario" }).first()).toBeVisible();
-  await expect(page.locator(".pill", { hasText: "No execution" })).toBeVisible();
+  await expect(page.locator(".mchip", { hasText: "Replay" })).toBeVisible();
+  await expect(page.locator(".modebar", { hasText: "Synthetic" })).toBeVisible();
+  await expect(page.locator(".mchip", { hasText: "No order" })).toBeVisible();
   await expect(page.locator(".order .state-pill")).toHaveText(/No order — (recorded replay|decision is not current)/);
   // An expired recorded decision never shows a live verdict name or pass colour.
   if ((await page.locator(".verdict.stale").count()) > 0) {
@@ -60,7 +60,7 @@ test("mismatch: held, no order possible", async ({ page }) => {
   await expect(page.locator(".verdict .label")).toHaveText("Held — trigger mismatch");
   await expect(page.getByText("No order — held by the trigger check")).toBeVisible();
   await expect(page.getByRole("button", { name: "Place order" })).toHaveCount(0);
-  await expect(page.locator(".pill", { hasText: "Deterministic fixture" })).toBeVisible();
+  await expect(page.locator(".mchip", { hasText: "Fixture" })).toBeVisible();
 });
 
 test("paused by default: a match is blocked until the owner resumes; then order → fill", async ({ page }) => {
@@ -87,7 +87,7 @@ test("paused by default: a match is blocked until the owner resumes; then order 
   await expect(page.getByText("Ready", { exact: true }).first()).toBeVisible();
   await page.getByRole("button", { name: "Place order" }).click();
   await expect(page.locator(".order .pill").first()).toHaveText("Open");
-  await expect(page.locator(".pill", { hasText: "Local simulation" })).toBeVisible();
+  await expect(page.locator(".mchip", { hasText: "Local chain" })).toBeVisible();
   await expect(page.getByText(/Reserved 50/)).toBeVisible();
   await page.getByRole("button", { name: "Fill as demo maker" }).click();
   await expect(page.locator(".order .pill").first()).toHaveText("Filled");
@@ -138,7 +138,7 @@ test("rule revision makes the old match stale and blocks new orders until the ow
   await page.getByRole("button", { name: "Simulate a rule revision (synthetic)" }).click();
   // A stale match is labelled stale (never with a live verdict name) and its clause results lose pass colour.
   await expect(page.locator(".verdict .label")).toHaveText("Stale: was Trigger matched");
-  await expect(page.locator(".verdict")).toContainText("can't place an order until the check is re-run");
+  await expect(page.locator(".verdict")).toContainText("re-run to use");
   await expect(page.locator(".clauses .chip.satisfied")).toHaveCount(0);
   await expect(page.locator(".clauses .chip.past").first()).toHaveText("Met (as recorded)");
   await expect(page.getByText(/market rule text changed/).first()).toBeVisible();

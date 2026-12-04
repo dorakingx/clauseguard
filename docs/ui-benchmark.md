@@ -1,5 +1,7 @@
 # UI benchmark
 
+**Superseded in depth by `docs/research/visual-patterns.md` (19 products, URLs opened) and `docs/research/visual-rules.md` (evidence rules, ≈35 sources), 2026-12-04.** The table below is the first, shorter pass.
+
 Patterns from best-in-class products that solve a similar job (explain an automated decision, show evidence,
 then let a person or agent act on money within limits). Written 2026-12-04 from the builder's prior knowledge
 of these products; the official pages were not re-read for this file. Patterns only — no branding, layouts
