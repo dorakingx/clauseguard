@@ -21,8 +21,6 @@ const HOW: { icon: IconName; word: string; sub: string; tone: string }[] = [
   { icon: "swap", word: "Order", sub: "capped, test tokens", tone: "" },
 ];
 
-/** Row kicker words match the hero band (matched · held · review). */
-const ROW_WORD = { pass: "Matched", hold: "Held", review: "Needs review" } as const;
 
 export default function Home() {
   const rows = caseSummaries().map((s) => {
@@ -72,7 +70,7 @@ export default function Home() {
                     <span className="card-head">
                       {s.latest && eff ? (
                         <span className="vline">
-                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{eff.current ? "" : "Recorded: "}{ROW_WORD[s.latest.decision.verdict]}</span>
+                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{eff.current ? "" : "Recorded: "}{SHORT_VERDICT[s.latest.decision.verdict]}</span>
 
                         </span>
                       ) : (

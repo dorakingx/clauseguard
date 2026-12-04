@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T04:49:59+09:00",
+  "updated": "2026-12-05T04:59:30+09:00",
   "status": "in_progress",
   "headline": {
     "en": "ClauseGuard works locally; the UI loop is at iteration 54 (latest 3.73 lower-of-two, best so far; plateau ~3.5–3.7). A real 5-person recognition test would break the plateau and needs your OK; the Hedera testnet run still needs HBAR in the shared funder.",
@@ -2151,9 +2151,9 @@
         "file": "home-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 49,
-        "words_total": 164,
-        "pictures_first": 17,
+        "words_first": 47,
+        "words_total": 165,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2335,9 +2335,9 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 52,
-        "words_total": 164,
-        "pictures_first": 18,
+        "words_first": 49,
+        "words_total": 165,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2519,8 +2519,8 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 119,
-        "words_total": 181,
+        "words_first": 121,
+        "words_total": 183,
         "pictures_first": 29,
         "small_targets": 0,
         "type_sizes": [
@@ -2703,9 +2703,9 @@
         "file": "home-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 49,
-        "words_total": 164,
-        "pictures_first": 17,
+        "words_first": 47,
+        "words_total": 165,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2887,9 +2887,9 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 52,
-        "words_total": 164,
-        "pictures_first": 18,
+        "words_first": 49,
+        "words_total": 165,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -3071,8 +3071,8 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 119,
-        "words_total": 181,
+        "words_first": 121,
+        "words_total": 183,
         "pictures_first": 29,
         "small_targets": 0,
         "type_sizes": [
@@ -3249,7 +3249,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T04:49:59+09:00",
-    "commit": "91c6dfd"
+    "captured": "2026-12-05T04:59:30+09:00",
+    "commit": "9d5af96"
   }
 }

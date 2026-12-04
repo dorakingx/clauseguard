@@ -1321,3 +1321,25 @@ lighter history padlocks (A), injection clause chips (A), unchecked zone (B), gr
 | Recorded bars look live | 6 px bars with a clock at their start on recorded rows |
 
 Gate: E2E 10/10; 48 shots clean; phone first screens ≤ 60 words (case-open counts its opened clause).
+
+| Iteration 54 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 4 | 3 | 3.73 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.91 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 4 | 3 | **3.73** |
+
+Q1 now 4 from both. Same-round agreements: the seven bordered cells read as a one-time-code input (make one tinted
+rail, no cell borders, a "0/7" numeral, darkest mass); 64 px dead space under the track and history edges on no
+column; 320 band label orphaned "expired" and labels crowded; three names for one verdict. Not agreed (left): bar
+clock vs "Recorded:" kicker (each picked a different one to drop), check column, injection chips, chip history mark.
+
+## Iteration 55 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 54, both critics) | Change |
+|---|---|
+| Track read as a code input | One tinted rail, 56 px (48 phone), 2 px muted-ink frame and dividers, no per-cell borders, led by a "0/7" numeral in the headline face |
+| Dead space; history on no column | Left zone vertically centred; band spans the row-bar column (815–1095 at 1440); "Not checked" sits right |
+| 320 label orphan, crowded labels | Phones: "4 Dec · expired" on one line; the band takes the full width with three evenly spread groups; "1 Not checked" on its own line under it |
+| Three names for one verdict | Spec names everywhere: Trigger matched / Held / Needs review / Not checked (band, rows, case pages) |
+
+Gate: E2E 10/10; 48 shots clean; phone home 47 / 49 words; every phone first screen ≤ 60.

@@ -168,9 +168,12 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
 function NowRow({ live, total }: { live: number; total: number }) {
   return (
     <span className="nowtrack" aria-hidden="true">
-      {Array.from({ length: total }, (_, i) => (
-        <span key={i} className={i < live ? "nt-cell on" : "nt-cell"} />
-      ))}
+      <b className="nt-num">{live}/{total}</b>
+      <span className="nt-cells">
+        {Array.from({ length: total }, (_, i) => (
+          <span key={i} className={i < live ? "nt-cell on" : "nt-cell"} />
+        ))}
+      </span>
     </span>
   );
 }
@@ -200,10 +203,10 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
       <div className="strip">
         <div className="strip-rec">
           <span className="chip rec-tag">
-            <Icon name="clock" size={14} /> Recorded{when ? <span className="rt-when"> {when}</span> : null}<span className="rt-exp"><span className="rt-dot"> ·</span> expired</span>
+            <Icon name="clock" size={14} /> <span className="rt-rec">Recorded </span>{when ? <span className="rt-when">{when}</span> : null}<span className="rt-exp"><span className="rt-dot"> ·</span> expired</span>
           </span>
           <ul className="strip-groups">
-            {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"]] as const)
+            {([["pass", counts.pass, "Trigger matched"], ["hold", counts.hold, "Held"], ["review", counts.review, "Needs review"]] as const)
               .filter(([, v]) => v > 0)
               .map(([k, v, w]) => (
                 <li key={k} aria-hidden="true">
@@ -216,7 +219,7 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
         {counts.none > 0 && (
           <div className="strip-nc" aria-hidden="true">
             <span className="sg-top"><HeroLock state="none" size={40} /></span>
-            <span className="sg-w"><b>{counts.none}</b> unchecked</span>
+            <span className="sg-w"><b>{counts.none}</b> Not checked</span>
           </div>
         )}
         <span className="sr-only">{counts.pass} trigger matched, {counts.hold} held, {counts.review} needs review — recorded and expired; {counts.none} not checked. None can order now.</span>
