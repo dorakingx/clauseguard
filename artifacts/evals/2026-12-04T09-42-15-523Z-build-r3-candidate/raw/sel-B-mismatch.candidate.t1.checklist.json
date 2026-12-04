@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "clause_id": "C1",
+      "counts": "News involving the Northbridge Medicines Agency (NMA) and Velorin by Calden Therapeutics (Rule 1).",
+      "does_not_count": "News involving other agencies, drugs, or companies.",
+      "sources_and_time": "NMA or Calden Therapeutics official sources per Rule 4; time frame Nov 1 - Dec 15, 2026."
+    },
+    {
+      "clause_id": "C2",
+      "counts": "Granting of marketing approval, including conditional approval (Rules 1, 3).",
+      "does_not_count": "Acceptance/validation of application, priority review/designation, advisory committee vote, or company expectations (Rule 2).",
+      "sources_and_time": "NMA press release/database or Calden Therapeutics press release (Rule 4)."
+    },
+    {
+      "clause_id": "C3",
+      "counts": "Approval for treatment or prevention of chronic migraine in adults (Rule 1).",
+      "does_not_count": "Approvals for different indications, such as episodic migraine only or use in adolescents only (Rule 3).",
+      "sources_and_time": "As reported in official resolution sources (Rule 4)."
+    },
+    {
+      "clause_id": "C4",
+      "counts": "Approval date falling between Nov 1, 2026 and Dec 15, 2026, 11:59 PM America/New_York (Rule 1).",
+      "does_not_count": "Approvals granted before Nov 1, 2026 or after Dec 15, 2026, 11:59 PM America/New_York (Rule 1).",
+      "sources_and_time": "Time window: 2026-11-01 to 2026-12-15 11:59 PM America/New_York (Rule 1)."
+    },
+    {
+      "clause_id": "C5",
+      "counts": "Official NMA press release, NMA approvals database, or Calden Therapeutics press release stating NMA granted approval with date (Rule 4).",
+      "does_not_count": "Secondary media reports, unofficial statements, or press releases missing the approval date (Rule 4).",
+      "sources_and_time": "NMA press release/database or Calden Therapeutics press release (Rule 4)."
+    }
+  ]
+}

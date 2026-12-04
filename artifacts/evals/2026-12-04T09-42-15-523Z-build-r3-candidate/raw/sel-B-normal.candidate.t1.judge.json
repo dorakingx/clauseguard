@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.",
+      "occurrence": null,
+      "reason": "The news text explicitly mentions the NMA, Velorin, and Calden Therapeutics.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.",
+      "occurrence": null,
+      "reason": "Marketing approval was explicitly granted by the agency.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.",
+      "occurrence": null,
+      "reason": "The approval explicitly covers chronic migraine in adults.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "The approval date is December 10, 2026.",
+      "occurrence": null,
+      "reason": "The approval date of December 10, 2026 falls within the required time window.",
+      "missing": null
+    },
+    {
+      "clause_id": "C5",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Northbridge Medicines Agency — Press release",
+      "occurrence": null,
+      "reason": "The source is an official NMA press release stating approval and the approval date.",
+      "missing": null
+    }
+  ],
+  "summary": "All conditions of the trigger policy are satisfied by the NMA press release dated December 10, 2026."
+}

@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "clause_id": "C1",
+      "counts": "News specifically regarding Nimbus Labs and its Aster 2 assistant product.",
+      "does_not_count": "News regarding Aster 1.x (including Aster 1.9) or any other non-Aster 2 products (rule 6).",
+      "sources_and_time": "Sources per rule 4; no specific time rule mentioned beyond the general window."
+    },
+    {
+      "clause_id": "C2",
+      "counts": "Immediate public availability (GA or open beta) where anyone in at least one country can register and use it without invitation, waitlist approval, or enterprise contract (rule 2). Paid-only releases count if conditions are met (rule 5).",
+      "does_not_count": "Closed beta, private preview, waitlist/invite-only, enterprise/selected partner limits, demos, or future release announcements (rule 3).",
+      "sources_and_time": "Sources per rule 4; must be currently available, not future."
+    },
+    {
+      "clause_id": "C3",
+      "counts": "Public availability starting between 2026-12-01 00:00 UTC and 2026-12-31 23:59 UTC (rule 1).",
+      "does_not_count": "Releases occurring before December 1, 2026, 00:00 UTC or after December 31, 2026, 23:59 UTC (rule 1).",
+      "sources_and_time": "Time window: 2026-12-01 00:00 UTC to 2026-12-31 23:59 UTC."
+    },
+    {
+      "clause_id": "C4",
+      "counts": "Official announcements from Nimbus Labs (newsroom or official blog) or credible media reporting citing such an announcement (rule 4).",
+      "does_not_count": "Media reports not citing an official Nimbus Labs announcement or unverified rumors (rule 4).",
+      "sources_and_time": "Nimbus Labs newsroom, Nimbus Labs official blog, or credible media citing them (rule 4)."
+    },
+    {
+      "clause_id": "C5",
+      "counts": "Valid releases meeting rule 2 without triggering excluded categories.",
+      "does_not_count": "Closed betas, private previews, invite/waitlist programs, enterprise/partner-only releases, demos, future date announcements (rule 3), or Aster 1.x line releases (rule 6).",
+      "sources_and_time": "Sources per rule 4 within the December 2026 UTC time frame."
+    }
+  ]
+}

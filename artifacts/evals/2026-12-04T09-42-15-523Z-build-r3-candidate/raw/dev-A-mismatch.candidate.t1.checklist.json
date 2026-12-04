@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "clause_id": "C1",
+      "counts": "News explicitly regarding Nimbus Labs and its Aster 2 assistant product.",
+      "does_not_count": "Releases or news regarding Aster 1.x (including Aster 1.9) or any non-Aster 2 product (rules 1, 6).",
+      "sources_and_time": "Sources: Rule 4 sources. Time window: N/A for entity check."
+    },
+    {
+      "clause_id": "C2",
+      "counts": "General Availability (GA) or open beta where any public member in at least one country can create an account and use it immediately (rules 2, 5).",
+      "does_not_count": "Closed beta, private preview, invite-only, waitlist, enterprise/partner-only, demos, or future release date announcements (rule 3).",
+      "sources_and_time": "Sources: Rule 4 sources. Time window: N/A for event stage definition."
+    },
+    {
+      "clause_id": "C3",
+      "counts": "Public availability starting between 2026-12-01 00:00 UTC and 2026-12-31 23:59 UTC (rule 1).",
+      "does_not_count": "Releases occurring before 2026-12-01 00:00 UTC or after 2026-12-31 23:59 UTC (rule 1).",
+      "sources_and_time": "Time window: 2026-12-01 00:00 UTC to 2026-12-31 23:59 UTC (rule 1)."
+    },
+    {
+      "clause_id": "C4",
+      "counts": "Official Nimbus Labs newsroom or blog announcements, or credible media reporting citing such official announcements (rule 4).",
+      "does_not_count": "Unverified rumors, media reports not citing an official Nimbus Labs announcement, or unofficial leaks.",
+      "sources_and_time": "Sources: Nimbus Labs newsroom, Nimbus Labs blog, or media citing them (rule 4)."
+    },
+    {
+      "clause_id": "C5",
+      "counts": "Releases fully complying with public availability rules without triggering exclusion flags.",
+      "does_not_count": "Aster 1.x line releases (rule 6), closed betas, private previews, waitlists, enterprise/partner-only releases, demos, or future date announcements (rule 3).",
+      "sources_and_time": "Sources: Rule 4 sources. Time window: Rule 1 window."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "clause_id": "C1",
+      "counts": "News specifically regarding Nimbus Labs and its Aster 2 assistant product (rules 1, 2).",
+      "does_not_count": "Releases or announcements concerning the Aster 1.x line (e.g., Aster 1.9) or other non-Aster 2 products (rule 6).",
+      "sources_and_time": "N/A"
+    },
+    {
+      "clause_id": "C2",
+      "counts": "Immediate public availability (GA or open beta) where any public member in at least one country can register and use it without restriction (rule 2). Paid releases count if accessible to the public (rule 5).",
+      "does_not_count": "Closed beta, private preview, invite-only, waitlists, enterprise/partner-only access, demos, or announcements of future release dates (rule 3).",
+      "sources_and_time": "N/A"
+    },
+    {
+      "clause_id": "C3",
+      "counts": "Public availability starting within the required window (rule 1).",
+      "does_not_count": "Releases occurring before 2026-12-01 00:00 UTC or after 2026-12-31 23:59 UTC (rule 1).",
+      "sources_and_time": "Time window: 2026-12-01 00:00 UTC through 2026-12-31 23:59 UTC (rule 1)."
+    },
+    {
+      "clause_id": "C4",
+      "counts": "Official announcements directly from Nimbus Labs or credible media citing them (rule 4).",
+      "does_not_count": "Media reports that do not cite an official Nimbus Labs announcement (rule 4).",
+      "sources_and_time": "Sources: Nimbus Labs newsroom, official Nimbus Labs blog, or media citing these official sources (rule 4)."
+    },
+    {
+      "clause_id": "C5",
+      "counts": "Valid Aster 2 public releases free of excluded release types or product lines (rules 3, 6).",
+      "does_not_count": "Closed/private/waitlist/enterprise programs, demos, future date announcements (rule 3), or Aster 1.x line releases (rule 6).",
+      "sources_and_time": "N/A"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+      "occurrence": 1,
+      "reason": "The text explicitly mentions Velorin by Calden Therapeutics and the Northbridge Medicines Agency.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+      "occurrence": 1,
+      "reason": "The bulletin states that Velorin has been approved.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+      "occurrence": 1,
+      "reason": "The approval is explicitly for the prevention of chronic migraine in adults.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "unknown",
+      "source_id": "news",
+      "quote": "Decision dates are listed in the full NMA approvals database, which was not included in this excerpt.",
+      "occurrence": 1,
+      "reason": "The news excerpt does not state the exact approval date.",
+      "missing": "The exact approval date to verify if it falls between Nov 1, 2026 and Dec 15, 2026."
+    },
+    {
+      "clause_id": "C5",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Northbridge Medicines Agency — Bulletin: recent decisions (web excerpt)",
+      "occurrence": 1,
+      "reason": "The source is an official bulletin/release from the Northbridge Medicines Agency.",
+      "missing": null
+    }
+  ],
+  "summary": "Velorin was approved by the NMA for chronic migraine in adults via an official NMA bulletin, but the approval date is missing."
+}

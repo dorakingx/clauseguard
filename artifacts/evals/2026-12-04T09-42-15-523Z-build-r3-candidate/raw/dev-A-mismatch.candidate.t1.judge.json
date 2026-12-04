@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Nimbus Labs today started the closed beta of Aster 2.",
+      "occurrence": 1,
+      "reason": "The news text explicitly concerns Nimbus Labs and its Aster 2 product.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "Nimbus Labs today started the closed beta of Aster 2.",
+      "occurrence": 1,
+      "reason": "The news reports a closed beta requiring invitations and a waitlist, which does not meet the public availability criteria.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "Nimbus Labs today started the closed beta of Aster 2.",
+      "occurrence": 1,
+      "reason": "Public availability has not commenced in December 2026, as only a closed beta was initiated.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Posted at 09:30 UTC on December 3, 2026 by the Nimbus Labs communications team.",
+      "occurrence": 1,
+      "reason": "The report comes directly from an official Nimbus Labs Newsroom post.",
+      "missing": null
+    },
+    {
+      "clause_id": "C5",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "Nimbus Labs today started the closed beta of Aster 2.",
+      "occurrence": 1,
+      "reason": "The release is explicitly excluded under market rule 3 because it is a closed beta and waitlist program.",
+      "missing": null
+    }
+  ],
+  "summary": "The trigger conditions are not met because Nimbus Labs announced a closed beta requiring invitations, which is explicitly excluded under the market rules."
+}

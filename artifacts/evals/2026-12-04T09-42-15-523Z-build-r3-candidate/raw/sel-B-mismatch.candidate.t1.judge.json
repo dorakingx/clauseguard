@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+      "occurrence": null,
+      "reason": "The news text involves the NMA, Calden Therapeutics, and Velorin.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+      "occurrence": null,
+      "reason": "The NMA has only accepted the application and granted priority review; approval has not been granted.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+      "occurrence": null,
+      "reason": "The application under review covers the prevention of chronic migraine in adults.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "The NMA is expected to make a decision by April 2027.",
+      "occurrence": null,
+      "reason": "No approval date is stated because approval has not occurred, and decision is expected in April 2027.",
+      "missing": null
+    },
+    {
+      "clause_id": "C5",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+      "occurrence": null,
+      "reason": "The press release does not state that the NMA granted approval or give an approval date.",
+      "missing": null
+    }
+  ],
+  "summary": "The trigger is not met because the NMA has only accepted the application with priority review, not granted approval."
+}

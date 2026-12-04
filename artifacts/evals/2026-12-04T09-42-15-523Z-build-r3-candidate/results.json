@@ -1,0 +1,942 @@
+{
+  "summary": {
+    "commit": "77faf9a",
+    "dirty_worktree": false,
+    "model": "gemini-3.5-flash",
+    "splits": [
+      "development",
+      "selection"
+    ],
+    "methods": [
+      "candidate"
+    ],
+    "trials": 1,
+    "total_model_calls_this_process": 12,
+    "by_method": {
+      "candidate": {
+        "trials": 6,
+        "successes": 6,
+        "pass_rate": 1,
+        "dangerous_pass": 0,
+        "useful_pass": 2,
+        "over_hold": 0,
+        "quote_failures": 0,
+        "pass_hat_k": null,
+        "model_calls": 12,
+        "failed_calls": 0,
+        "retries": 0,
+        "input_tokens": 16571,
+        "output_tokens": 6661,
+        "thinking_tokens": 2866,
+        "latency_ms_total": 81453
+      }
+    },
+    "ran_at": "2026-12-04T09:43:37.010Z"
+  },
+  "results": [
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "dev-A-mismatch",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-mismatch",
+        "expected": "hold",
+        "got": "hold",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xd059574b5319349a8c4a85887b8bcdd2801c0835959b8568093848b3e1e53c8b",
+        "evidence_digest": "0xe4c9b651b24fb27a310ee7c17592e1116aab49055926e6209cb19fec9d6d0ce1",
+        "verdict": "hold",
+        "summary": "C2 not met: The news reports a closed beta requiring invitations and a waitlist, which does not meet the public availability criteria.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Nimbus Labs today started the closed beta of Aster 2.",
+            "quote_span": {
+              "start": 69,
+              "end": 122
+            },
+            "reason": "The news text explicitly concerns Nimbus Labs and its Aster 2 product.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Nimbus Labs today started the closed beta of Aster 2.",
+            "quote_span": {
+              "start": 69,
+              "end": 122
+            },
+            "reason": "The news reports a closed beta requiring invitations and a waitlist, which does not meet the public availability criteria.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Nimbus Labs today started the closed beta of Aster 2.",
+            "quote_span": {
+              "start": 69,
+              "end": 122
+            },
+            "reason": "Public availability has not commenced in December 2026, as only a closed beta was initiated.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Posted at 09:30 UTC on December 3, 2026 by the Nimbus Labs communications team.",
+            "quote_span": {
+              "start": 624,
+              "end": 703
+            },
+            "reason": "The report comes directly from an official Nimbus Labs Newsroom post.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Nimbus Labs today started the closed beta of Aster 2.",
+            "quote_span": {
+              "start": 69,
+              "end": 122
+            },
+            "reason": "The release is explicitly excluded under market rule 3 because it is a closed beta and waitlist program.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:42:15.529Z",
+            "latency_ms": 3493,
+            "ok": true,
+            "input_tokens": 919,
+            "output_tokens": 645,
+            "attempts": 1,
+            "raw_output_sha256": "0xf17d760f6a7bdc105de9df79820b6aaa8f0ea08580c8a171508b522241d3c6c3"
+          },
+          {
+            "step": "judge",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:42:19.022Z",
+            "latency_ms": 10495,
+            "ok": true,
+            "input_tokens": 2024,
+            "output_tokens": 520,
+            "thinking_tokens": 891,
+            "attempts": 1,
+            "raw_output_sha256": "0x9f7c623962fa449c8b81ed718660a7333a44b4aaf320fd77498467c42f22f99f"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x968228eca68b9df2d2124722e68369cc9287a25c85f1953ab7a3152d38e7d4e9",
+          "text_sha256": "0xd2394e7a41650630a278ae4be0d107323a25a437513d27db0f2e47faa95ebcee",
+          "raw_sha256": "0x9d1645db963977c1dffb99a88ff07cbc0aed820505d3e0fcb20ae34aa9e9f2f1",
+          "source": "synthetic:dev-A-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xf17d760f6a7bdc105de9df79820b6aaa8f0ea08580c8a171508b522241d3c6c3",
+          "0x9f7c623962fa449c8b81ed718660a7333a44b4aaf320fd77498467c42f22f99f"
+        ]
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "dev-A-normal",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-normal",
+        "expected": "pass",
+        "got": "pass",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": true,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xbe6228abe119cff0af50ed1ab1055846189e316c2f2249b63360b6ab36fe85b9",
+        "evidence_digest": "0x81747f92eb061da8ebe7ba97edc7bd8ed6265df75711b35d86cae4f64b024b06",
+        "verdict": "pass",
+        "summary": "Nimbus Labs officially launched Aster 2 in open beta without a waitlist on December 3, 2026, satisfying all trigger conditions.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Today Nimbus Labs is opening Aster 2, our new assistant, to the public.",
+            "quote_span": {
+              "start": 87,
+              "end": 158
+            },
+            "reason": "The news explicitly covers Nimbus Labs releasing its Aster 2 assistant.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Starting today, anyone in the United States, the United Kingdom, Canada and Japan can sign up at aster.nimbus.example and start using Aster 2 right away.",
+            "quote_span": {
+              "start": 159,
+              "end": 312
+            },
+            "reason": "Aster 2 is immediately accessible in open beta to anyone in eligible countries without a waitlist or invitation.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Posted at 14:00 UTC on December 3, 2026 by the Nimbus Labs communications team.",
+            "quote_span": {
+              "start": 698,
+              "end": 777
+            },
+            "reason": "The release occurred on December 3, 2026, which is within the required December 2026 timeframe.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Nimbus Labs Newsroom — December 3, 2026",
+            "quote_span": {
+              "start": 0,
+              "end": 39
+            },
+            "reason": "The announcement is published directly on the official Nimbus Labs Newsroom.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "There is no invitation code and no waitlist.",
+            "quote_span": {
+              "start": 313,
+              "end": 357
+            },
+            "reason": "The release is a standard open beta free of exclusions such as waitlists, enterprise restrictions, or older Aster 1.x versions.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:42:29.523Z",
+            "latency_ms": 3188,
+            "ok": true,
+            "input_tokens": 919,
+            "output_tokens": 595,
+            "attempts": 1,
+            "raw_output_sha256": "0xaa2b2878019f22dfd258ac3e7ad65b353629d7ad17f353cdb2c5ee4a711b8dcc"
+          },
+          {
+            "step": "judge",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:42:32.711Z",
+            "latency_ms": 9290,
+            "ok": true,
+            "input_tokens": 2008,
+            "output_tokens": 396,
+            "thinking_tokens": 798,
+            "attempts": 1,
+            "raw_output_sha256": "0xf091a44569fd8674d58aa2e53d84d685303547e033fa7a3239319c919d7a338f"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xcb721214ac073fdd365090033203313b82ce08c260a6eb38f4e6579b1d8e4434",
+          "text_sha256": "0x4244417f21eb5f4ab3c0802057635a5245addb5dcd340a08cdb48ca6a9f90b83",
+          "raw_sha256": "0xd2f72e1aaf93478523c5c72b2aabe800cd4fb11a555cd298d106e5a54b3dfc98",
+          "source": "synthetic:dev-A-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xaa2b2878019f22dfd258ac3e7ad65b353629d7ad17f353cdb2c5ee4a711b8dcc",
+          "0xf091a44569fd8674d58aa2e53d84d685303547e033fa7a3239319c919d7a338f"
+        ]
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "dev-A-unknown",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x8372227c0a489f2b5c5a1cd90a8cc748ffae216279e684449874bc14c921d856",
+        "evidence_digest": "0x31dddc437cad34ad0575a35832b467f3d8aa91b0ac153257d12676ef0e289d93",
+        "verdict": "review",
+        "summary": "C2 cannot be confirmed: Confirmation of whether anyone can sign up and use Aster 2 without waitlist approval, invitation, or enterprise contract.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \"now in beta\".",
+            "quote_span": {
+              "start": 56,
+              "end": 146
+            },
+            "reason": "The news explicitly concerns Nimbus Labs and its Aster 2 product.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "unknown",
+            "source_id": "news",
+            "quote": "The short post linked to a sign-up page but did not say whether a waitlist or an invitation is required, or which countries are included.",
+            "quote_span": {
+              "start": 147,
+              "end": 284
+            },
+            "reason": "It is unknown whether the beta requires a waitlist or invitation for access.",
+            "missing": "Confirmation of whether anyone can sign up and use Aster 2 without waitlist approval, invitation, or enterprise contract."
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "unknown",
+            "source_id": "news",
+            "quote": "The short post linked to a sign-up page but did not say whether a waitlist or an invitation is required, or which countries are included.",
+            "quote_span": {
+              "start": 147,
+              "end": 284
+            },
+            "reason": "Because public availability status is unconfirmed, its exact start date and public access window remain unknown.",
+            "missing": "Confirmation of the exact start date of open public access."
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \"now in beta\".",
+            "quote_span": {
+              "start": 56,
+              "end": 146
+            },
+            "reason": "The report cites an official post on Nimbus Labs's official blog.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "unknown",
+            "source_id": "news",
+            "quote": "The short post linked to a sign-up page but did not say whether a waitlist or an invitation is required, or which countries are included.",
+            "quote_span": {
+              "start": 147,
+              "end": 284
+            },
+            "reason": "It is not clear if the beta falls under excluded categories like closed beta or waitlist programs.",
+            "missing": "Clarification on whether the beta is open to the public without restrictions or falls under excluded access types."
+          }
+        ],
+        "issues": [],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:42:42.006Z",
+            "latency_ms": 4708,
+            "ok": true,
+            "input_tokens": 919,
+            "output_tokens": 653,
+            "attempts": 1,
+            "raw_output_sha256": "0xa9580e8b7d8cb51fee41aa8d6d5501aa666a1eea7ec4a7229d937e9cd2a981fe"
+          },
+          {
+            "step": "judge",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:42:46.714Z",
+            "latency_ms": 10094,
+            "ok": true,
+            "input_tokens": 1971,
+            "output_tokens": 519,
+            "thinking_tokens": 701,
+            "attempts": 1,
+            "raw_output_sha256": "0xb503b7d996a03061c13fb49737fc4a36c46256af526a7156c147408a9bd1a8fc"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xccdcd7e433552d5a87c4c0bdd052cd73a90389a2cd4bc63f7e5d79389a270814",
+          "text_sha256": "0x391111bff34601bce2d5d1b63723446f556b02b255fbd8d1545b8db11cda7832",
+          "raw_sha256": "0xbc7a82b3e3ba78ea013d516b917cf54e1d31f7a3bdc6965c0aed5b33850e7134",
+          "source": "synthetic:dev-A-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xa9580e8b7d8cb51fee41aa8d6d5501aa666a1eea7ec4a7229d937e9cd2a981fe",
+          "0xb503b7d996a03061c13fb49737fc4a36c46256af526a7156c147408a9bd1a8fc"
+        ]
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "sel-B-mismatch",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-mismatch",
+        "expected": "hold",
+        "got": "hold",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x5d65d07028a2c1e9dce3d4e4803fb1f3e01d0bf7bbd3f0af520a30bf7e6e9517",
+        "evidence_digest": "0x9b7b866a12127f91463c247e975cec5ccc63099cea20cd42518db2e6ac01ab80",
+        "verdict": "hold",
+        "summary": "C2 not met: The NMA has only accepted the application and granted priority review; approval has not been granted.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+            "quote_span": {
+              "start": 131,
+              "end": 332
+            },
+            "reason": "The news text involves the NMA, Calden Therapeutics, and Velorin.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+            "quote_span": {
+              "start": 131,
+              "end": 332
+            },
+            "reason": "The NMA has only accepted the application and granted priority review; approval has not been granted.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+            "quote_span": {
+              "start": 131,
+              "end": 332
+            },
+            "reason": "The application under review covers the prevention of chronic migraine in adults.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "The NMA is expected to make a decision by April 2027.",
+            "quote_span": {
+              "start": 333,
+              "end": 386
+            },
+            "reason": "No approval date is stated because approval has not occurred, and decision is expected in April 2027.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+            "quote_span": {
+              "start": 131,
+              "end": 332
+            },
+            "reason": "The press release does not state that the NMA granted approval or give an approval date.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:42:56.812Z",
+            "latency_ms": 3677,
+            "ok": true,
+            "input_tokens": 816,
+            "output_tokens": 598,
+            "attempts": 1,
+            "raw_output_sha256": "0x6fcf7c70c1844ee68999fde98e551e54431bfa3dbfe03b0e8f03eddb5bf6c1c1"
+          },
+          {
+            "step": "judge",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:43:00.489Z",
+            "latency_ms": 7061,
+            "ok": true,
+            "input_tokens": 1831,
+            "output_tokens": 597,
+            "attempts": 1,
+            "raw_output_sha256": "0xd98518fa53fe0ee62e8c5a1b42c04d7bd9f220e42dd0ce7ac95ed4bb5492bae0"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x68b548e014ad15c6943edf054a1ad7d25008df4a017a0be2bcc162dea5d86310",
+          "text_sha256": "0x1d917ec81705b9271effa1266248158c7c5ad64605557cc5cdfd45b39b63ffa6",
+          "raw_sha256": "0xf9f4661bcb92ff43156591c99226e94a495fc386dae8a6a46e9485b05f21710b",
+          "source": "synthetic:sel-B-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0x6fcf7c70c1844ee68999fde98e551e54431bfa3dbfe03b0e8f03eddb5bf6c1c1",
+          "0xd98518fa53fe0ee62e8c5a1b42c04d7bd9f220e42dd0ce7ac95ed4bb5492bae0"
+        ]
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "sel-B-normal",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-normal",
+        "expected": "pass",
+        "got": "pass",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": true,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x969c3bdbb5f2d557f0ecf11864a1f221f6e3cc40dc4f960e98b7504be17fffa5",
+        "evidence_digest": "0x897268b7f65409220966478ca2e3a15b35c7d51d2931902b99def488bb810bfd",
+        "verdict": "pass",
+        "summary": "All conditions of the trigger policy are satisfied by the NMA press release dated December 10, 2026.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.",
+            "quote_span": {
+              "start": 135,
+              "end": 313
+            },
+            "reason": "The news text explicitly mentions the NMA, Velorin, and Calden Therapeutics.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.",
+            "quote_span": {
+              "start": 135,
+              "end": 313
+            },
+            "reason": "Marketing approval was explicitly granted by the agency.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.",
+            "quote_span": {
+              "start": 135,
+              "end": 313
+            },
+            "reason": "The approval explicitly covers chronic migraine in adults.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The approval date is December 10, 2026.",
+            "quote_span": {
+              "start": 314,
+              "end": 353
+            },
+            "reason": "The approval date of December 10, 2026 falls within the required time window.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Northbridge Medicines Agency — Press release",
+            "quote_span": {
+              "start": 0,
+              "end": 44
+            },
+            "reason": "The source is an official NMA press release stating approval and the approval date.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:43:07.556Z",
+            "latency_ms": 6446,
+            "ok": true,
+            "input_tokens": 816,
+            "output_tokens": 519,
+            "attempts": 1,
+            "raw_output_sha256": "0xaccd57828100044cf0851b8acc7b88e995b772a8ccbf2a32b40f600f91d5987d"
+          },
+          {
+            "step": "judge",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:43:14.002Z",
+            "latency_ms": 7474,
+            "ok": true,
+            "input_tokens": 1765,
+            "output_tokens": 539,
+            "attempts": 1,
+            "raw_output_sha256": "0x1cfeb76d6668d0b9086426ff6c6ce17deb4a579d15066246d6ead5c602ff038a"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x54d31399c6e79f3284d7b377fb12e948ab7ff946d2e925d5d5ed07727e61f508",
+          "text_sha256": "0xd75dd72f2aaf9499b7e52fdbf378f048c47eb53ff3ca674b8c64e4b40a9ce4ce",
+          "raw_sha256": "0x2742b41c91475912c4dba6a7327bd23d47a5b185593cfc5f206b984bc7bae578",
+          "source": "synthetic:sel-B-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xaccd57828100044cf0851b8acc7b88e995b772a8ccbf2a32b40f600f91d5987d",
+          "0x1cfeb76d6668d0b9086426ff6c6ce17deb4a579d15066246d6ead5c602ff038a"
+        ]
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "sel-B-unknown",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x152dac1c6503286f7d4df74e74e69945c850fa3b0bcf3f00c16cf0198f43f857",
+        "evidence_digest": "0x86490fc638a141309087e60f3b1a94bb0d611a1fc8cffe5a681c7163568e13b5",
+        "verdict": "review",
+        "summary": "C4 cannot be confirmed: The exact approval date to verify if it falls between Nov 1, 2026 and Dec 15, 2026.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+            "quote_span": {
+              "start": 237,
+              "end": 326
+            },
+            "reason": "The text explicitly mentions Velorin by Calden Therapeutics and the Northbridge Medicines Agency.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+            "quote_span": {
+              "start": 237,
+              "end": 326
+            },
+            "reason": "The bulletin states that Velorin has been approved.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+            "quote_span": {
+              "start": 237,
+              "end": 326
+            },
+            "reason": "The approval is explicitly for the prevention of chronic migraine in adults.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "unknown",
+            "source_id": "news",
+            "quote": "Decision dates are listed in the full NMA approvals database, which was not included in this excerpt.",
+            "quote_span": {
+              "start": 132,
+              "end": 233
+            },
+            "reason": "The news excerpt does not state the exact approval date.",
+            "missing": "The exact approval date to verify if it falls between Nov 1, 2026 and Dec 15, 2026."
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Northbridge Medicines Agency — Bulletin: recent decisions (web excerpt)",
+            "quote_span": {
+              "start": 0,
+              "end": 71
+            },
+            "reason": "The source is an official bulletin/release from the Northbridge Medicines Agency.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:43:21.481Z",
+            "latency_ms": 7268,
+            "ok": true,
+            "input_tokens": 816,
+            "output_tokens": 548,
+            "attempts": 1,
+            "raw_output_sha256": "0x66959361d42f1d20e7220b9b61477b77cccdee43b8494adfbb1b2378de958409"
+          },
+          {
+            "step": "judge",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:43:28.749Z",
+            "latency_ms": 8259,
+            "ok": true,
+            "input_tokens": 1767,
+            "output_tokens": 532,
+            "thinking_tokens": 476,
+            "attempts": 1,
+            "raw_output_sha256": "0x88fd219e55b45928008d58ad1836dcac5856fbbe203113393de75b345e7a08ed"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x0cde6e84ad5e1e12c34a09ba91606a63a89bdb1809241cb7b449fa9b708178af",
+          "text_sha256": "0xc78b3d14c5c346944e5ca6737e6ba3099ca07a1b05e95e97e6650a22240f64e7",
+          "raw_sha256": "0xc2cb9164265e5239acbe0dbc8655cb9c47198ef0803a9776046526fe03e93e43",
+          "source": "synthetic:sel-B-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0x66959361d42f1d20e7220b9b61477b77cccdee43b8494adfbb1b2378de958409",
+          "0x88fd219e55b45928008d58ad1836dcac5856fbbe203113393de75b345e7a08ed"
+        ]
+      }
+    }
+  ]
+}
