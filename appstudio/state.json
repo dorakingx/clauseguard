@@ -9,11 +9,11 @@
   "web"
  ],
  "hackathon": true,
- "updated": "2026-12-04T19:20:00+09:00",
- "status": "in_progress",
+ "updated": "2026-12-04T19:25:00+09:00",
+ "status": "awaiting_review",
  "headline": {
-  "en": "Main path works end to end on a local chain (36 contract tests, 46 TS tests, 9 browser flows; live AI 6/6 on synthetic cases). Hedera testnet not run: please send ~100 test HBAR, and decide the GitHub repo.",
-  "ja": "ローカルチェーンで主要経路が端から端まで動作（契約テスト36、TSテスト46、ブラウザ操作9、合成6件でLive AI 6/6）。Hedera testnetは未実行：テストHBAR約100の送付と、GitHubリポジトリの判断をお願いします。"
+  "en": "Repo is now public (github.com/dorakingx/clauseguard). Hedera testnet still not run: no HBAR has arrived at the funder address on any Hedera network — please check where it was sent.",
+  "ja": "リポジトリを公開（github.com/dorakingx/clauseguard）。Hedera testnetは未実行：funderアドレスにはどのHederaネットワークにもHBARが届いていません。送付先をご確認ください。"
  },
  "current_phase": "build",
  "phases": [
@@ -87,6 +87,11 @@
   }
  ],
  "links": [
+  {
+   "kind": "repo",
+   "label": "dorakingx/clauseguard",
+   "url": "https://github.com/dorakingx/clauseguard"
+  },
   {
    "kind": "rules",
    "label": "Submission rules",
@@ -217,28 +222,16 @@
  ],
  "changes": [
   {
-   "en": "New project ClauseGuard created locally (Developer/App/clauseguard), 14 small commits, nothing pushed.",
-   "ja": "ClauseGuardをローカルに新規作成（Developer/App/clauseguard）、小さなコミット14件、push無し。"
+   "en": "GitHub repo dorakingx/clauseguard created PUBLIC on your 'D1 A'; full history scanned with gitleaks (no leaks); main pushed and verified.",
+   "ja": "あなたの『D1 A』によりGitHubリポジトリdorakingx/clauseguardを公開で作成。全履歴をgitleaksで走査（漏洩なし）、mainをpushし確認。"
   },
   {
-   "en": "Contract ClauseGuardBook + 2 fixed test tokens; 36 Foundry tests incl. invariants.",
-   "ja": "契約ClauseGuardBookと固定テストトークン2種。不変条件を含むFoundryテスト36件。"
+   "en": "HBAR check: funder 0xDFD9…61c2 has 0 HBAR and does not exist on Hedera testnet, mainnet or previewnet (mirror node, 19:20 JST).",
+   "ja": "HBAR確認：funder 0xDFD9…61c2 は0 HBARで、Hedera testnet・mainnet・previewnetのいずれにも存在しない（mirror node、19:20 JST）。"
   },
   {
-   "en": "Evidence pipeline (hashes, exact-quote check, aggregation outside the model, preflight) and Gemini judge.",
-   "ja": "根拠パイプライン（ハッシュ、引用の完全一致検査、モデル外の集約、実行前検査）とGemini判定。"
-  },
-  {
-   "en": "Web UI with clause↔quote view and order panel; 9 Playwright flows pass.",
-   "ja": "条項↔引用ビューと注文パネルのWeb UI。Playwright 9フロー合格。"
-  },
-  {
-   "en": "Hedera testnet added to the shared wallet kit (chain 296; mainnet 295 denied); owner/agent/maker test keys created in Keychain.",
-   "ja": "共有ウォレットキットにHedera testnetを追加（chain 296、mainnet 295は拒否）。owner/agent/makerのテスト鍵をKeychainに作成。"
-  },
-  {
-   "en": "Independent UI critique (mean 2.9/5) → fixed must-fix honesty/contrast items; re-score pending.",
-   "ja": "独立UI評価（平均2.9/5）→ 誠実性・コントラストの必須修正を実施。再採点は未実施。"
+   "en": "Gemini still returns HTTP 429 (D2 open).",
+   "ja": "Geminiは引き続きHTTP 429（D2未決）。"
   }
  ],
  "risks": [
@@ -246,24 +239,12 @@
    "severity": "high",
    "blocker": true,
    "text": {
-    "en": "Hedera testnet not run: shared test funder has 0 HBAR on chain 296 (A9 not met)",
-    "ja": "Hedera testnet未実行：共有funderがchain 296で0 HBAR（A9未達）"
+    "en": "Hedera testnet not run: no HBAR has arrived at funder 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 on any Hedera network (A9 not met)",
+    "ja": "Hedera testnet未実行：funder 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 にどのHederaネットワークでもHBARが未着（A9未達）"
    },
    "mitigation": {
-    "en": "You send ~100 test HBAR; everything else is ready and tested on Anvil",
-    "ja": "テストHBAR約100の送付で解消。他はAnvilで準備・検証済み"
-   }
-  },
-  {
-   "severity": "high",
-   "blocker": false,
-   "text": {
-    "en": "Public GitHub repo required by the Hedera prize; repo is local only; public-during-event timing unresolved",
-    "ja": "Hedera賞は公開GitHubが必須。現状ローカルのみ。大会中公開の時期は未解決"
-   },
-   "mitigation": {
-    "en": "Decision D1",
-    "ja": "判断D1"
+    "en": "Check the sending network and address; faucet at portal.hedera.com → Testnet, paste the EVM address 0x…",
+    "ja": "送付ネットワークとアドレスを確認。portal.hedera.comのTestnet faucetにEVMアドレス0x…を貼付"
    }
   },
   {
@@ -384,6 +365,15 @@
     "ja": "独立UI評価1回目（AIレビュアー、画面のみ）"
    },
    "value": "mean 2.9/5 → fixes in 5687317"
+  },
+  {
+   "date": "2026-12-04T19:20:00+09:00",
+   "kind": "url",
+   "label": {
+    "en": "Public repository (logged-out HTTP 200)",
+    "ja": "公開リポジトリ（ログアウトでHTTP 200）"
+   },
+   "url": "https://github.com/dorakingx/clauseguard"
   }
  ],
  "checklist": [
@@ -575,10 +565,10 @@
     "ja": "GitHub の owner/remote を確認、新規リポジトリは private",
     "en": "GitHub owner/remote confirmed; new repositories private"
    },
-   "status": "todo",
+   "status": "pass",
    "evidence": {
-    "en": "Local git only; GitHub repo awaits D1",
-    "ja": "ローカルgitのみ。GitHubはD1待ち"
+    "en": "Public repo dorakingx/clauseguard (approved 'D1 A'); remote HEAD verified; logged-out page HTTP 200",
+    "ja": "公開リポジトリdorakingx/clauseguard（『D1 A』で承認）、リモートHEAD確認、ログアウト状態でHTTP 200"
    },
    "required": true
   },
@@ -591,8 +581,8 @@
    },
    "status": "pass",
    "evidence": {
-    "en": ".gitignore for data/.env/keys; grep scan of tracked files clean (gitleaks not installed)",
-    "ja": ".gitignoreでdata/.env/鍵を除外。追跡ファイルのgrep走査で問題なし（gitleaks未導入）"
+    "en": "gitleaks over full history: no leaks; trufflehog flagged a test function name as a 'Lob test key' (false positive)",
+    "ja": "全履歴gitleaks：漏洩なし。trufflehogはテスト関数名をLobテストキーと誤検知"
    },
    "required": true
   },
@@ -937,19 +927,19 @@
    "ja": "テストHBAR到着後：Hedera testnetにデプロイし、一致→注文→約定、取消/失効→回収をHashScanリンク付きで実行。その後BuildをVerify/QAへ。"
   },
   "needs_from_you": {
-   "en": "Send ~100 Hedera TESTNET HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 (e.g. portal.hedera.com faucet), then answer D1 and D2.",
-   "ja": "Hedera testnetのテストHBARを約100、0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 へ送付（例：portal.hedera.comのfaucet）。その後D1・D2に回答。"
+   "en": "Please re-check the HBAR transfer: it must be Hedera TESTNET to the EVM address 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 (not your own portal account ID). Then answer D2.",
+   "ja": "HBAR送付を再確認してください：Hedera TESTNETで、EVMアドレス 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 宛て（ご自身のportalアカウントIDではなく）。その後D2に回答。"
   },
   "reply": {
-   "en": "app-studio clauseguard: HBAR sent. D1 A, D2 A",
-   "ja": "app-studio clauseguard: HBAR送付済み。D1はA、D2はA"
+   "en": "app-studio clauseguard: HBAR re-sent to 0xDFD9…61c2 on testnet. D2 A",
+   "ja": "app-studio clauseguard: testnetで0xDFD9…61c2へHBARを再送。D2はA"
   }
  },
  "repo": {
   "github": "dorakingx/clauseguard",
   "visibility": "public",
   "public_approved": true,
-  "pushed": "",
+  "pushed": "verified",
   "head": "5687317",
   "read_only": false
  },

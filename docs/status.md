@@ -6,7 +6,7 @@
 | Updated | 2026-12-04 19:05 JST |
 | Phase | **Build** (in progress; not handed to Verify/QA yet) |
 | Deadline | "Sunday, December 6th 2026 at 12:00 pm EST" = **2026-12-07 02:00 JST** — about 55 h left at this update |
-| Repo | local only: `Developer/App/clauseguard` (git, small commits — see `git log`; no GitHub remote) |
+| Repo | **public** https://github.com/dorakingx/clauseguard (made public 2026-12-04 on the human's "D1 A"; history scanned with gitleaks: no leaks) |
 | Demo / video / submission | none (not created; later phases) |
 | Dashboard | App Studio hub (private claude.ai artifact), project `clauseguard` |
 
@@ -22,7 +22,7 @@
 4. **Hedera testnet — not run.** The shared EVM test funder has 0 HBAR on Hedera testnet; nothing was deployed there.
 5. **Eval facts:** Baseline 6/6, Candidate 6/6 (one run each); Baseline adopted (tie, fewer calls). Holdout not created
    (by design, independent QA). pass^k not run. Labels written by the builder (no independent annotator).
-6. **Git / GitHub:** local commits only (see `git log`); **no GitHub repository, nothing pushed**.
+6. **Git / GitHub:** public repo dorakingx/clauseguard; `main` pushed and remote HEAD verified.
 7. **Ready for next phase?** Verify/QA can start on the local build. Hedera evidence (A9) and a public repo are blocked on
    the human (test HBAR; repository decision). Live re-runs are blocked on the Gemini quota.
 
@@ -56,7 +56,7 @@ signing (not done)**, **Hedera testnet (not done)**.
 
 ## Blockers and decisions needed
 
-1. **Test HBAR (needs you).** Send ~100 Hedera **testnet** HBAR to the shared test funder
+1. **Test HBAR (needs you).** Reported sent on 2026-12-04, but at 19:20 JST the address does not exist on Hedera testnet, mainnet or previewnet (mirror-node lookups) and RPC balance is 0. Please check the destination. Send ~100 Hedera **testnet** HBAR to the shared test funder
    `0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2` (e.g. from portal.hedera.com). Then Build continues with deploy → order
    → fill → cancel/expire → withdraw on chain 296 with HashScan links.
 2. **GitHub repository and visibility — decided 2026-12-04: "D1 A" (public now).** The Hedera prize requires a public GitHub repo, and the
