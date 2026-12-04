@@ -76,7 +76,7 @@ export default function Home() {
                       ) : (
                         <NotCheckedChip />
                       )}
-                      <span className="title">{storyHeadline(c.news.text)}{screenForInjection(c.news.text) ? <span className="title-sub"> · copy with an embedded instruction</span> : null}</span>
+                      <span className="title">“{storyHeadline(c.news.text)}”{screenForInjection(c.news.text) ? <span className="title-sub"> · copy with an embedded instruction</span> : null}</span>
                     </span>
                   </span>
                   <span className="sr-only">Open the evidence</span>

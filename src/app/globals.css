@@ -1754,3 +1754,9 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
   .nt-slot.on { background: var(--pass) !important; }
 }
 @media (max-width: 600px) { .nt-cells { align-self: center !important; box-sizing: border-box; min-width: 0; flex: 1 1 auto; } .nt-slot { min-width: 0 !important; } }
+
+/* ── Iteration 63: quieter history rows (32 px padlocks), the history frame centred on the "now" row, evidence tint with
+   a hue distinct from chips (and padded under the dotted underline) ── */
+.casecard .card-top .herolock, .casecard .herolock { width: 32px !important; height: 32px !important; }
+@media (min-width: 1000px) { .home-hero .summary > .strip { align-self: center !important; } }
+.doc mark.m-past, .doc mark.m-ok, .doc mark.m-bad, .doc mark.m-unk { background: color-mix(in oklab, var(--brand) 12%, var(--surface)) !important; padding-bottom: 3px !important; }

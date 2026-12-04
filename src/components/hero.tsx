@@ -41,20 +41,26 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
       {/* floor shadow */}
       {/* shackle: open = lifted and swung right; shut = seated */}
       <g transform={open ? "translate(18 -14) rotate(14 128 62)" : undefined}>
-        <path
-          d="M62 92 V64 a38 38 0 0 1 76 0 V92"
-          fill="none"
-          stroke={state === "none" ? "var(--step-idle)" : past ? t.face : t.side}
-          strokeWidth={state === "none" ? 10 : 16}
-          strokeLinecap={past && state !== "none" ? "butt" : "round"}
-          strokeDasharray={past && state !== "none" ? (size >= 80 ? "9 5" : "30 12") : undefined}
-          strokeDashoffset={past && state !== "none" ? (size >= 80 ? 0.81 : 11.31) : undefined}
-        />
+        {past && state !== "none" ? (
+          <>
+            {/* history: solid apex (never a spinner arc), dashed legs */}
+            <path d="M62 64 a38 38 0 0 1 76 0" fill="none" stroke={t.face} strokeWidth="16" strokeLinecap="butt" />
+            <path d="M62 92 V64 M138 64 V92" fill="none" stroke={t.face} strokeWidth="16" strokeLinecap="butt" strokeDasharray="9 5" />
+          </>
+        ) : (
+          <path
+            d="M62 92 V64 a38 38 0 0 1 76 0 V92"
+            fill="none"
+            stroke={state === "none" ? "var(--step-idle)" : t.side}
+            strokeWidth={state === "none" ? (size < 40 ? 17 : 10) : 16}
+            strokeLinecap="round"
+          />
+        )}
         {state !== "none" && <path d="M62 92 V64 a38 38 0 0 1 76 0 V92" fill="none" stroke="var(--surface)" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" transform="translate(-3 -2)" />}
       </g>
       {/* body: side extrusion then face */}
       {!outlined && <rect x="40" y="88" width="126" height="92" rx="24" fill={t.side} />}
-      <rect x="34" y="82" width="126" height="92" rx="24" fill={outlined ? "var(--surface)" : t.face} stroke={outlined ? "var(--step-idle)" : "none"} strokeWidth={outlined ? 10 : 0} />
+      <rect x="34" y="82" width="126" height="92" rx="24" fill={outlined ? "var(--surface)" : t.face} stroke={outlined ? "var(--step-idle)" : "none"} strokeWidth={outlined ? (size < 40 ? 17 : 10) : 0} />
       {/* highlight band */}
       {!outlined && <rect x="46" y="90" width="102" height="14" rx="7" fill="var(--surface)" opacity="0.28" />}
       {/* state glyph in the keyhole */}
@@ -73,7 +79,7 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
             <circle cx="0" cy="24" r="2.5" fill={t.glyph} />
           </>
         )}
-        {!brand && state === "none" && <path d="M-16 0 H16" stroke="var(--step-idle)" strokeWidth="10" />}
+        {!brand && state === "none" && <path d="M-16 0 H16" stroke="var(--step-idle)" strokeWidth={size < 40 ? 17 : 10} />}
       </g>
       {/* history badge */}
       {past && state !== "none" && (

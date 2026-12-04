@@ -1504,3 +1504,27 @@ different fixes).
 | History frame 2.2 : 1 (my regression) | Back to a 2 px dash (4.30 / 4.95 : 1) |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 62 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | 3.82 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.91 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | **3.82** |
+
+Same-round agreements: history rows outweigh "now" (quieter row padlocks); rows past the hero can read as current;
+the small Not-checked glyph is faint (1.91 : 1 most pixels) / meaning icons thin; history frame floats in dead space;
+evidence tint weak or ragged. A also found the "solid apex" was not actually drawn (my bug). Not agreed (left):
+reason-coded boxes (A) vs a big padlock (B) for the hero; stepper (A); clause need text and open failing rows (B).
+
+## Iteration 63 — 2026-12-05 (same-round agreements only, plus a fix of my own bug)
+
+| Finding | Change |
+|---|---|
+| History rows outweigh "now" | Row padlocks 32 px |
+| Rows past the hero read as current | News headlines on home rows in quotes (“…”), as on the case page |
+| Small Not-checked glyph faint | Stroke ≈ 2 px below 40 px |
+| History frame floats | Centred on the "now" row |
+| Evidence tint weak / same grey as chips | Brand-hued tint, padded under the dotted underline |
+| Solid apex missing (my bug) | History shackle: solid arc, dashed legs |
+
+Gate: E2E 10/10; 48 shots clean.
