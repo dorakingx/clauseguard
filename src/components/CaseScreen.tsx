@@ -581,11 +581,6 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             </h2>
 
           </div>
-          {stale && d && (
-            <p className="small muted allnc rec-head">
-              <Icon name="clock" size={20} /> As recorded {fmtShort(d.evaluated_at).replace(/ \d{1,2}:\d{2} UTC$/, "")}
-            </p>
-          )}
       </div>
       <div className="grid2">
         {/* Clause ↔ quote */}

@@ -53,7 +53,7 @@ export default function CheckPage() {
           { icon: "search" as const, word: "Check", on: false },
         ].map((st, i, arr) => (
           <li key={st.word}>
-            <span className={`howicon${st.on ? " brand" : ""}`}>
+            <span className={`howicon${st.on ? " brand now" : " later"}`} aria-current={st.on ? "step" : undefined}>
               <Icon name={st.icon} size={24} />
             </span>
             <b>{st.word}</b>

@@ -1528,3 +1528,27 @@ reason-coded boxes (A) vs a big padlock (B) for the hero; stepper (A); clause ne
 | Solid apex missing (my bug) | History shackle: solid arc, dashed legs |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 63 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.91 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4.00 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | **3.91** |
+
+First round where one critic gives every criterion 4 including Q11 (B 4.00). Same-round agreements: the desktop
+segments read as a PIN field (both: one tick bar at every width); "As recorded 4 Dec" duplicates the hero kicker;
+history counts at full ink; check steps look like buttons; the history frame sits off the row-bar column / leaves a
+dead gap. Not agreed (left): row-size history padlock (A: real dashes; B: solid shackle + bigger badge), tracking (A),
+mini padlocks in the frame (B).
+
+## Iteration 64 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 63, both critics) | Change |
+|---|---|
+| Segments read as a PIN field | One slim tick bar (14 px, muted frame and ticks 6.67 : 1) at every width, filling the "now" zone |
+| "As recorded 4 Dec" duplicate | Removed (the hero kicker "Expired <window>" dates the case) |
+| History counts at full ink | Secondary ink |
+| Check steps look like buttons | Current step filled (brand, `aria-current="step"`); later steps unframed and muted |
+| Frame off the column | History zone starts on the row-bar column (x = 815 at 1440) |
+
+Gate: E2E 10/10; 48 shots clean.
