@@ -1,0 +1,41 @@
+{
+  "name": "clauseguard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Check the clause. Guard the order. News-trigger verification with cited evidence and capped test-token limit orders on Hedera testnet.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20.9" },
+  "scripts": {
+    "dev": "next dev -p 3210",
+    "build": "next build",
+    "start": "next start -p 3210",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:contracts": "cd contracts && forge test",
+    "abi": "tsx scripts/export-abi.ts",
+    "eval": "tsx evals/run.ts",
+    "grade:selftest": "vitest run evals",
+    "chain:local": "tsx scripts/local-chain.ts",
+    "deploy": "tsx scripts/deploy.ts",
+    "owner": "tsx scripts/owner.ts",
+    "agent": "tsx scripts/agent.ts",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "next": "15.5.29",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "viem": "2.58.10",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}
