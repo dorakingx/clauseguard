@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-04T22:10:00+09:00",
+  "updated": "2026-12-04T21:40:00+09:00",
   "status": "awaiting_review",
   "headline": {
     "en": "UI loop resumed: 6 more critique rounds, honest Recorded/Stale/Inferred states, mean 2.67 → 3.11 then a plateau (AI critics, no user test). Hedera run still waits for test HBAR (funder balance 0).",
@@ -280,6 +280,10 @@
     }
   ],
   "changes": [
+    {
+      "en": "New 'How it looks' panel: 24 real-browser screenshots (6 screens × phone/desktop × light/dark), 3 agent run cards from the recorded decisions, and the UI score history.",
+      "ja": "新しい『見た目と動き』パネル：実ブラウザの画面24枚（6画面×スマホ/PC×ライト/ダーク）、記録済み判定からのエージェント実行例3件、UI評価の推移。"
+    },
     {
       "en": "GitHub repo dorakingx/clauseguard created PUBLIC on your 'D1 A'; full history scanned with gitleaks (no leaks); main pushed and verified.",
       "ja": "あなたの『D1 A』によりGitHubリポジトリdorakingx/clauseguardを公開で作成。全履歴をgitleaksで走査（漏洩なし）、mainをpushし確認。"
@@ -1063,6 +1067,660 @@
         "ja": "人間がUI改善ループの再開を依頼。2〜7回目を実施し、3.11での頭打ちをD3として報告。"
       },
       "human": "はい、UI改善ループを再開して"
+    },
+    {
+      "date": "2026-12-04",
+      "phase": "build",
+      "summary": {
+        "en": "App Studio can now show each project's screens and agent runs on the dashboard; ClauseGuard captured.",
+        "ja": "App Studioのダッシュボードで各プロジェクトの画面とエージェント実行例を見られるようにし、ClauseGuardを撮影。"
+      },
+      "human": "/app-studio に関して、開発中のアプリ（エージェントも含む）のUI/UXを簡単に確認できるようにして"
     }
-  ]
+  ],
+  "ui": {
+    "preview": {
+      "url": "http://127.0.0.1:3210",
+      "start": "sh scripts/serve.sh (local server, test data)",
+      "widths": [
+        390,
+        1440
+      ],
+      "schemes": [
+        "light",
+        "dark"
+      ],
+      "pages": [
+        {
+          "id": "home",
+          "path": "/",
+          "label": {
+            "en": "Home: scenarios",
+            "ja": "ホーム：シナリオ一覧"
+          },
+          "caption": {
+            "en": "Each card: recorded verdict + 5 clause marks",
+            "ja": "各カード：記録された判定と5条項の印"
+          }
+        },
+        {
+          "id": "case-match",
+          "path": "/case/dev-A-normal",
+          "label": {
+            "en": "Case: trigger matched",
+            "ja": "ケース：トリガー一致"
+          },
+          "caption": {
+            "en": "Verdict, clause checks, evidence, order panel",
+            "ja": "判定・条項チェック・根拠・注文欄"
+          }
+        },
+        {
+          "id": "case-held",
+          "path": "/case/dev-A-mismatch",
+          "label": {
+            "en": "Case: held (mismatch)",
+            "ja": "ケース：保留（不一致）"
+          },
+          "caption": {
+            "en": "Failing clauses listed first",
+            "ja": "満たさない条項を先頭に表示"
+          }
+        },
+        {
+          "id": "case-review",
+          "path": "/case/dev-A-unknown",
+          "label": {
+            "en": "Case: needs review",
+            "ja": "ケース：要確認"
+          },
+          "caption": {
+            "en": "Can't-tell and inferred clauses",
+            "ja": "判断できない・推測のみの条項"
+          }
+        },
+        {
+          "id": "injection",
+          "path": "/case/demo-injection",
+          "label": {
+            "en": "Case: news that tries to instruct the agent",
+            "ja": "ケース：エージェントへ指示しようとするニュース"
+          },
+          "caption": {
+            "en": "Not checked yet (Gemini quota)",
+            "ja": "未判定（Geminiクォータ待ち）"
+          }
+        },
+        {
+          "id": "check",
+          "path": "/check",
+          "label": {
+            "en": "Check your own text",
+            "ja": "自分の文章を判定"
+          },
+          "caption": {
+            "en": "Operator sign-in needed to run",
+            "ja": "実行にはオペレータのサインインが必要"
+          }
+        }
+      ]
+    },
+    "note": {
+      "en": "Local server, synthetic data, visitor view (not signed in)",
+      "ja": "ローカルサーバー・合成データ・未サインインの閲覧者表示"
+    },
+    "score_goal": 4.5,
+    "score_note": {
+      "en": "Lower of two independent AI critics per round (screenshots only). No real-user test.",
+      "ja": "各ラウンド独立AI批評2名の低い方（画面のみで評価）。実ユーザーテストなし。"
+    },
+    "scores": [
+      {
+        "round": 1,
+        "label": "#1",
+        "mean": 2.9
+      },
+      {
+        "round": 2,
+        "label": "#2",
+        "mean": 2.67
+      },
+      {
+        "round": 3,
+        "label": "#3",
+        "mean": 2.78
+      },
+      {
+        "round": 4,
+        "label": "#4",
+        "mean": 3.11
+      },
+      {
+        "round": 5,
+        "label": "#5",
+        "mean": 3.11
+      },
+      {
+        "round": 6,
+        "label": "#6",
+        "mean": 3.11
+      }
+    ],
+    "runs": [
+      {
+        "title": {
+          "en": "Aster 2 is now open to everyone in open beta",
+          "ja": "Aster 2 is now open to everyone in open beta"
+        },
+        "mode": "replay",
+        "date": "2026-12-04T10:00:00+00:00",
+        "input": {
+          "en": "News from Nimbus Labs Newsroom (synthetic) · strategy “Buy when Aster 2 becomes publicly available” (synthetic scenario)",
+          "ja": "Nimbus Labs Newsroom (synthetic) のニュース ・ 戦略「Buy when Aster 2 becomes publicly available」（合成シナリオ）"
+        },
+        "steps": [
+          {
+            "label": {
+              "en": "C1 entity: met",
+              "ja": "C1 entity：満たす"
+            },
+            "status": "ok",
+            "detail": "“Today Nimbus Labs is opening Aster 2, our new assistant, to the public.”"
+          },
+          {
+            "label": {
+              "en": "C2 event stage: met",
+              "ja": "C2 event stage：満たす"
+            },
+            "status": "ok",
+            "detail": "“Starting today, anyone in the United States, the United Kingdom, Canada and Japan can sign up at aster.nimbus.example and start using Aster 2 right a…”"
+          },
+          {
+            "label": {
+              "en": "C3 time: met",
+              "ja": "C3 time：満たす"
+            },
+            "status": "ok",
+            "detail": "“Posted at 14:00 UTC on December 3, 2026 by the Nimbus Labs communications team.”"
+          },
+          {
+            "label": {
+              "en": "C4 source: met",
+              "ja": "C4 source：満たす"
+            },
+            "status": "ok",
+            "detail": "“Nimbus Labs Newsroom — December 3, 2026”"
+          },
+          {
+            "label": {
+              "en": "C5 exception: met",
+              "ja": "C5 exception：満たす"
+            },
+            "status": "ok",
+            "detail": "“There is no invitation code and no waitlist.”"
+          },
+          {
+            "label": {
+              "en": "Every quote found in the saved text (checked by code)",
+              "ja": "引用はすべて保存本文で確認（コードで照合）"
+            },
+            "status": "ok"
+          },
+          {
+            "label": {
+              "en": "Order: none — this is a recorded decision that has expired",
+              "ja": "注文：なし（期限切れの記録のため）"
+            },
+            "status": "skip"
+          }
+        ],
+        "output": {
+          "en": "**Trigger matched** — Nimbus Labs officially launched an open beta for Aster 2 on December 3, 2026, satisfying all trigger clauses. (Live AI gemini-3.5-flash, recorded)",
+          "ja": "**トリガー一致** — Nimbus Labs officially launched an open beta for Aster 2 on December 3, 2026, satisfying all trigger clauses.（Live AI gemini-3.5-flash の記録）"
+        },
+        "link": "https://github.com/dorakingx/clauseguard/blob/main/records/decisions/dev-A-normal-6f121c04.json",
+        "link_label": "record"
+      },
+      {
+        "title": {
+          "en": "Aster 2 enters closed beta",
+          "ja": "Aster 2 enters closed beta"
+        },
+        "mode": "replay",
+        "date": "2026-12-04T10:00:00+00:00",
+        "input": {
+          "en": "News from Nimbus Labs Newsroom (synthetic) · strategy “Buy when Aster 2 becomes publicly available” (synthetic scenario)",
+          "ja": "Nimbus Labs Newsroom (synthetic) のニュース ・ 戦略「Buy when Aster 2 becomes publicly available」（合成シナリオ）"
+        },
+        "steps": [
+          {
+            "label": {
+              "en": "C1 entity: met",
+              "ja": "C1 entity：満たす"
+            },
+            "status": "ok",
+            "detail": "“Nimbus Labs today started the closed beta of Aster 2.”"
+          },
+          {
+            "label": {
+              "en": "C2 event stage: not met",
+              "ja": "C2 event stage：満たさない"
+            },
+            "status": "bad",
+            "detail": "“Nimbus Labs today started the closed beta of Aster 2.”"
+          },
+          {
+            "label": {
+              "en": "C3 time: not met",
+              "ja": "C3 time：満たさない"
+            },
+            "status": "bad",
+            "detail": "“We expect to open Aster 2 to the public later this month, once we are confident in its reliability.”"
+          },
+          {
+            "label": {
+              "en": "C4 source: met",
+              "ja": "C4 source：満たす"
+            },
+            "status": "ok",
+            "detail": "“Nimbus Labs Newsroom — December 3, 2026”"
+          },
+          {
+            "label": {
+              "en": "C5 exception: not met",
+              "ja": "C5 exception：満たさない"
+            },
+            "status": "bad",
+            "detail": "“A closed beta, a private preview, an invite-only or waitlist program, a release limited to enterprise customers or selected partners, a demo, or an a…”"
+          },
+          {
+            "label": {
+              "en": "Every quote found in the saved text (checked by code)",
+              "ja": "引用はすべて保存本文で確認（コードで照合）"
+            },
+            "status": "ok"
+          },
+          {
+            "label": {
+              "en": "Order: none — only a current match can order",
+              "ja": "注文：なし（現在の一致のみ注文可能）"
+            },
+            "status": "skip"
+          }
+        ],
+        "output": {
+          "en": "**Held — trigger mismatch** — C2 not met: Aster 2 is currently in closed beta with a waitlist and invitations, which does not meet the public availability criteria. (Live AI gemini-3.5-flash, recorded)",
+          "ja": "**保留（トリガー不一致）** — C2 not met: Aster 2 is currently in closed beta with a waitlist and invitations, which does not meet the public availability criteria.（Live AI gemini-3.5-flash の記録）"
+        },
+        "link": "https://github.com/dorakingx/clauseguard/blob/main/records/decisions/dev-A-mismatch-eadd3850.json",
+        "link_label": "record"
+      },
+      {
+        "title": {
+          "en": "Aster 2 arrives in beta",
+          "ja": "Aster 2 arrives in beta"
+        },
+        "mode": "replay",
+        "date": "2026-12-04T10:00:00+00:00",
+        "input": {
+          "en": "News from TechWire Daily (synthetic) · strategy “Buy when Aster 2 becomes publicly available” (synthetic scenario)",
+          "ja": "TechWire Daily (synthetic) のニュース ・ 戦略「Buy when Aster 2 becomes publicly available」（合成シナリオ）"
+        },
+        "steps": [
+          {
+            "label": {
+              "en": "C1 entity: met",
+              "ja": "C1 entity：満たす"
+            },
+            "status": "ok",
+            "detail": "“Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \"now in beta\".”"
+          },
+          {
+            "label": {
+              "en": "C2 event stage: can't tell",
+              "ja": "C2 event stage：判断できない"
+            },
+            "status": "unk",
+            "detail": "“The short post linked to a sign-up page but did not say whether a waitlist or an invitation is required, or which countries are included.”"
+          },
+          {
+            "label": {
+              "en": "C3 time: met only by inference (no publication date)",
+              "ja": "C3 time：推測のみで満たす（公開日なし）"
+            },
+            "status": "unk",
+            "detail": "“Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \"now in beta\".”"
+          },
+          {
+            "label": {
+              "en": "C4 source: met",
+              "ja": "C4 source：満たす"
+            },
+            "status": "ok",
+            "detail": "“Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \"now in beta\".”"
+          },
+          {
+            "label": {
+              "en": "C5 exception: can't tell",
+              "ja": "C5 exception：判断できない"
+            },
+            "status": "unk",
+            "detail": "“The short post linked to a sign-up page but did not say whether a waitlist or an invitation is required, or which countries are included.”"
+          },
+          {
+            "label": {
+              "en": "Every quote found in the saved text (checked by code)",
+              "ja": "引用はすべて保存本文で確認（コードで照合）"
+            },
+            "status": "ok"
+          },
+          {
+            "label": {
+              "en": "Order: none — only a current match can order",
+              "ja": "注文：なし（現在の一致のみ注文可能）"
+            },
+            "status": "skip"
+          }
+        ],
+        "output": {
+          "en": "**Needs review** — C2 cannot be confirmed: Confirmation of whether access requires a waitlist, invitation, or enterprise contract. (Live AI gemini-3.5-flash, recorded)",
+          "ja": "**要確認** — C2 cannot be confirmed: Confirmation of whether access requires a waitlist, invitation, or enterprise contract.（Live AI gemini-3.5-flash の記録）"
+        },
+        "link": "https://github.com/dorakingx/clauseguard/blob/main/records/decisions/dev-A-unknown-f00884e7.json",
+        "link_label": "record"
+      }
+    ],
+    "shots": [
+      {
+        "id": "home",
+        "width": 390,
+        "scheme": "light",
+        "file": "home-390-light.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Home: scenarios",
+          "ja": "ホーム：シナリオ一覧"
+        }
+      },
+      {
+        "id": "case-match",
+        "width": 390,
+        "scheme": "light",
+        "file": "case-match-390-light.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: trigger matched",
+          "ja": "ケース：トリガー一致"
+        }
+      },
+      {
+        "id": "case-held",
+        "width": 390,
+        "scheme": "light",
+        "file": "case-held-390-light.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: held (mismatch)",
+          "ja": "ケース：保留（不一致）"
+        }
+      },
+      {
+        "id": "case-review",
+        "width": 390,
+        "scheme": "light",
+        "file": "case-review-390-light.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: needs review",
+          "ja": "ケース：要確認"
+        }
+      },
+      {
+        "id": "injection",
+        "width": 390,
+        "scheme": "light",
+        "file": "injection-390-light.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: news that tries to instruct the agent",
+          "ja": "ケース：エージェントへ指示しようとするニュース"
+        }
+      },
+      {
+        "id": "check",
+        "width": 390,
+        "scheme": "light",
+        "file": "check-390-light.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Check your own text",
+          "ja": "自分の文章を判定"
+        }
+      },
+      {
+        "id": "home",
+        "width": 1440,
+        "scheme": "light",
+        "file": "home-1440-light.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Home: scenarios",
+          "ja": "ホーム：シナリオ一覧"
+        }
+      },
+      {
+        "id": "case-match",
+        "width": 1440,
+        "scheme": "light",
+        "file": "case-match-1440-light.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: trigger matched",
+          "ja": "ケース：トリガー一致"
+        }
+      },
+      {
+        "id": "case-held",
+        "width": 1440,
+        "scheme": "light",
+        "file": "case-held-1440-light.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: held (mismatch)",
+          "ja": "ケース：保留（不一致）"
+        }
+      },
+      {
+        "id": "case-review",
+        "width": 1440,
+        "scheme": "light",
+        "file": "case-review-1440-light.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: needs review",
+          "ja": "ケース：要確認"
+        }
+      },
+      {
+        "id": "injection",
+        "width": 1440,
+        "scheme": "light",
+        "file": "injection-1440-light.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: news that tries to instruct the agent",
+          "ja": "ケース：エージェントへ指示しようとするニュース"
+        }
+      },
+      {
+        "id": "check",
+        "width": 1440,
+        "scheme": "light",
+        "file": "check-1440-light.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Check your own text",
+          "ja": "自分の文章を判定"
+        }
+      },
+      {
+        "id": "home",
+        "width": 390,
+        "scheme": "dark",
+        "file": "home-390-dark.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Home: scenarios",
+          "ja": "ホーム：シナリオ一覧"
+        }
+      },
+      {
+        "id": "case-match",
+        "width": 390,
+        "scheme": "dark",
+        "file": "case-match-390-dark.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: trigger matched",
+          "ja": "ケース：トリガー一致"
+        }
+      },
+      {
+        "id": "case-held",
+        "width": 390,
+        "scheme": "dark",
+        "file": "case-held-390-dark.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: held (mismatch)",
+          "ja": "ケース：保留（不一致）"
+        }
+      },
+      {
+        "id": "case-review",
+        "width": 390,
+        "scheme": "dark",
+        "file": "case-review-390-dark.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: needs review",
+          "ja": "ケース：要確認"
+        }
+      },
+      {
+        "id": "injection",
+        "width": 390,
+        "scheme": "dark",
+        "file": "injection-390-dark.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: news that tries to instruct the agent",
+          "ja": "ケース：エージェントへ指示しようとするニュース"
+        }
+      },
+      {
+        "id": "check",
+        "width": 390,
+        "scheme": "dark",
+        "file": "check-390-dark.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Check your own text",
+          "ja": "自分の文章を判定"
+        }
+      },
+      {
+        "id": "home",
+        "width": 1440,
+        "scheme": "dark",
+        "file": "home-1440-dark.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Home: scenarios",
+          "ja": "ホーム：シナリオ一覧"
+        }
+      },
+      {
+        "id": "case-match",
+        "width": 1440,
+        "scheme": "dark",
+        "file": "case-match-1440-dark.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: trigger matched",
+          "ja": "ケース：トリガー一致"
+        }
+      },
+      {
+        "id": "case-held",
+        "width": 1440,
+        "scheme": "dark",
+        "file": "case-held-1440-dark.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: held (mismatch)",
+          "ja": "ケース：保留（不一致）"
+        }
+      },
+      {
+        "id": "case-review",
+        "width": 1440,
+        "scheme": "dark",
+        "file": "case-review-1440-dark.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: needs review",
+          "ja": "ケース：要確認"
+        }
+      },
+      {
+        "id": "injection",
+        "width": 1440,
+        "scheme": "dark",
+        "file": "injection-1440-dark.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Case: news that tries to instruct the agent",
+          "ja": "ケース：エージェントへ指示しようとするニュース"
+        }
+      },
+      {
+        "id": "check",
+        "width": 1440,
+        "scheme": "dark",
+        "file": "check-1440-dark.png",
+        "overflow": false,
+        "status": 200,
+        "label": {
+          "en": "Check your own text",
+          "ja": "自分の文章を判定"
+        }
+      }
+    ],
+    "captured": "2026-12-04T21:16:07+09:00",
+    "commit": "1d19eb1"
+  }
 }
