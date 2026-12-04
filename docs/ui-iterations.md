@@ -1271,3 +1271,30 @@ mid-string. Not agreed this round (left): evidence underline (B), row dates (A),
 | Address broke mid-string | Monospace, breaks only between 4-character groups |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 52 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3.73 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.91 |
+| Lower of two | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | **3.73** |
+
+Same-round agreements: the ring read as a loading spinner and was the faintest shape — draw a straight row of
+heavy empty slots and make it heavier than the history padlocks (shrink those); desktop hero two zones (answer left,
+band right); check page half-empty at 1440; 320 dropped the date; "1 unchecked" label ~3 px off; lightning icon on
+home section lines; mode chips wrap at 320. Not agreed (left): evidence underline (B), row-bar history tint (B),
+open-clause quote highlight (A), injection clause chips (A).
+
+## Iteration 53 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 52, both critics) | Change |
+|---|---|
+| Ring looked like a spinner; history louder than "now" | A row of seven empty slots (26 px, 3 px muted-ink outline ≥ 6.2 : 1) under the headline; history padlocks 40 px at every width |
+| Desktop hero left-heavy | Two zones at ≥ 1000 px: headline + slots left, recorded band + unchecked right |
+| Check page half-empty at 1440 | Card spans the content column |
+| 320 dropped "4 Dec" | 320 keeps "Recorded 4 Dec" and drops "· expired" (clock badges and dashed band carry it) |
+| "unchecked" off the baseline | Same line-height; all counts on one measured baseline at 320 / 390 / 1440 |
+| Lightning glyph (12 px) on home section lines | Removed |
+| Mode chips wrap at 320 | "Local chain" → "Local" below 360 px |
+| Gate: one case page at 61 phone words | "Clauses as recorded 4 Dec" → "As recorded 4 Dec" (max 60) |
+
+Gate: E2E 10/10; 48 shots clean; phone first screens ≤ 60 words.

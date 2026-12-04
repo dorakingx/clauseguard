@@ -160,17 +160,15 @@ export function HeroTrio({ size = 104 }: { size?: number }) {
   );
 }
 
-/** The current answer, drawn: one slot per scenario around a ring; a slot fills only when that scenario can order
- * now. Not a padlock (padlocks are verdicts). Empty slots keep a ≥ 3:1 outline. */
-function NowRing({ live, total }: { live: number; total: number }) {
-  const R = 24;
+/** The current answer, drawn: a row of slots, one per scenario; a slot fills only when that scenario can order now.
+ * Not a padlock (padlocks are verdicts). Empty slots: heavy outline in the muted ink (≥ 6:1). */
+function NowRow({ live, total }: { live: number; total: number }) {
+  const W = 26, H = 26, G = 8;
   return (
-    <svg className="nowring" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-      {Array.from({ length: total }, (_, i) => {
-        const a = (i / total) * 2 * Math.PI - Math.PI / 2;
-        const on = i < live;
-        return <circle key={i} cx={32 + R * Math.cos(a)} cy={32 + R * Math.sin(a)} r="6.2" fill={on ? "var(--pass)" : "var(--surface)"} stroke={on ? "var(--pass)" : "var(--step-idle)"} strokeWidth="2.4" />;
-      })}
+    <svg className="nowrow" width={total * (W + G) - G + 4} height={H + 4} viewBox={`0 0 ${total * (W + G) - G + 4} ${H + 4}`} aria-hidden="true">
+      {Array.from({ length: total }, (_, i) => (
+        <rect key={i} x={2 + i * (W + G)} y="2" width={W} height={H} rx="6" fill={i < live ? "var(--pass)" : "var(--surface)"} stroke={i < live ? "var(--pass)" : "var(--muted)"} strokeWidth="3" />
+      ))}
     </svg>
   );
 }
@@ -189,23 +187,25 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
   ];
   return (
     <div className="summary">
-      <h1 className="sum-lead">
-        <NowRing live={live} total={total} />
-        <span className="sl-txt"><b>{live}</b> of {total} scenarios can order now</span>
-      </h1>
+      <div className="sum-now">
+        <h1 className="sum-lead">
+          <span className="sl-txt"><b>{live}</b> of {total} scenarios can order now</span>
+        </h1>
+        <NowRow live={live} total={total} />
+      </div>
       {/* One strip, one slot per scenario: recorded padlocks grouped inside the dashed band; the not-checked
           scenario as an outline lock beside it. A slot would show a live padlock only if that scenario can order now. */}
       <div className="strip">
         <div className="strip-rec">
           <span className="chip rec-tag">
-            <Icon name="clock" size={14} /> Recorded{when ? <span className="rt-when"> {when}</span> : null} · expired
+            <Icon name="clock" size={14} /> Recorded{when ? <span className="rt-when"> {when}</span> : null}<span className="rt-exp"> · expired</span>
           </span>
           <ul className="strip-groups">
             {([["pass", counts.pass, "matched"], ["hold", counts.hold, "held"], ["review", counts.review, "review"]] as const)
               .filter(([, v]) => v > 0)
               .map(([k, v, w]) => (
                 <li key={k} aria-hidden="true">
-                  <span className="sg-top"><HeroLock state={k} past={!live} size={56} /></span>
+                  <span className="sg-top"><HeroLock state={k} past={!live} size={40} /></span>
                   <span className="sg-w"><b>{v}</b> {w}</span>
                 </li>
               ))}
@@ -213,7 +213,7 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
         </div>
         {counts.none > 0 && (
           <div className="strip-nc" aria-hidden="true">
-            <span className="sg-top"><HeroLock state="none" size={56} /></span>
+            <span className="sg-top"><HeroLock state="none" size={40} /></span>
             <span className="sg-w"><b>{counts.none}</b> unchecked</span>
           </div>
         )}

@@ -57,7 +57,7 @@ export default function Home() {
               const fresh = titles.filter((t) => !earlier.has(t));
               return fresh.length ? (
                 <span className="small muted">
-                  <Icon name="trigger" size={14} /> {fresh.join(" / ")}
+                  {fresh.join(" / ")}
                 </span>
               ) : null;
             })()}

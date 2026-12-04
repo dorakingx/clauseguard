@@ -23,7 +23,7 @@ export function ModeBar({ chain, chainTitle }: { chain: string; chainTitle: stri
           </span>
         )}
         <span title={chainTitle}>
-          <Icon name="chain" size={16} /> <span>{chain}</span>
+          <Icon name="chain" size={16} /> <span>{chain.replace(/ chain$/, "")}<span className="mb-x">{/ chain$/.test(chain) ? " chain" : ""}</span></span>
         </span>
       </div>
     </div>
