@@ -1,0 +1,50 @@
+{
+  "summary": "Aster 2 is open to the public in an open beta that anyone can join.",
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Today Nimbus Labs is opening Aster 2, our new assistant, to the public.",
+      "occurrence": null,
+      "reason": "Nimbus Labs announces Aster 2.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "There is no invitation code and no waitlist.",
+      "occurrence": null,
+      "reason": "Anyone can sign up without invitation or waitlist.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Posted at 14:00 UTC on December 3, 2026 by the Nimbus Labs communications team.",
+      "occurrence": null,
+      "reason": "December 3, 2026 is inside the window.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Nimbus Labs Newsroom — December 3, 2026",
+      "occurrence": null,
+      "reason": "Official Nimbus Labs newsroom.",
+      "missing": null
+    },
+    {
+      "clause_id": "C5",
+      "status": "satisfied",
+      "source_id": "rule",
+      "quote": "An open beta counts if it meets the same conditions.",
+      "occurrence": null,
+      "reason": "An open beta is not excluded.",
+      "missing": null
+    }
+  ]
+}

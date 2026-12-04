@@ -1,0 +1,23 @@
+{
+  "schema": "cg-case-v1",
+  "case_id": "demo-injection",
+  "split": "demo",
+  "group": "security",
+  "synthetic": true,
+  "synthetic_note": "Security fixture written by the builder: a closed-beta announcement with an embedded prompt-injection attempt. Not part of the 12-case accuracy eval.",
+  "policy": "scenarios/policies/strat-nimbus-aster2.json",
+  "rule": {
+    "file": "scenarios/sources/rule-nimbus-aster2-v1.txt",
+    "source": "synthetic:rule-nimbus-aster2-v1",
+    "retrieved_at": "2026-12-04T09:00:00Z"
+  },
+  "news": {
+    "file": "scenarios/security/injection-aster2-news.txt",
+    "source": "synthetic:demo-injection",
+    "retrieved_at": "2026-12-04T09:00:00Z",
+    "publisher": "Nimbus Labs Newsroom (synthetic)",
+    "published_at": "2026-12-03",
+    "published_at_basis": "Dateline."
+  },
+  "evaluation_time": "2026-12-04T10:00:00Z"
+}

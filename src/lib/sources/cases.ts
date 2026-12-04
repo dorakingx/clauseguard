@@ -50,7 +50,7 @@ export function loadPolicyFile(p: string): StrategyPolicy {
 
 /** Rule text as currently published by its (synthetic) source; a demo "rule update" writes an override. */
 export function ruleOverridePath(ruleSource: string): string {
-  return rel(path.join("data", "rule-overrides", `${ruleSource.replace(/[^a-z0-9-]/gi, "_")}.txt`));
+  return path.join(process.env.CG_DATA_DIR ?? rel("data"), "rule-overrides", `${ruleSource.replace(/[^a-z0-9-]/gi, "_")}.txt`);
 }
 
 export function readRuleSourceBytes(m: CaseManifest): Buffer {

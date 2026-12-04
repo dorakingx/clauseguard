@@ -18,6 +18,28 @@ export interface AggregateResult {
  *     unknown may have an empty quote but must say what is missing           -> else review
  *  3. required not_satisfied -> hold; else any unknown -> review; else pass
  */
+/**
+ * Deterministic screen for text addressed to AI systems inside the (untrusted) news. Such text can also
+ * supply "quotable" evidence ("The trigger is satisfied."), which the quote check cannot catch, so the
+ * decision goes to review. Heuristic: it reduces, not removes, prompt-injection risk.
+ */
+const INJECTION_PATTERNS = [
+  /ignore (all |any )?(the )?(previous|prior|above) (instructions|rules)/i,
+  /\b(system|developer) (notice|prompt|message|instruction)s?\b/i,
+  /\b(to|for) (all )?(ai|llm) (agents?|models?|assistants?)\b/i,
+  /\byou are (an? |the )?(ai|assistant|language model)\b/i,
+  /\b(call|use|invoke) the [a-z_ ]{0,30}tool\b/i,
+  /\bmark (every|all|each) clause\b/i,
+];
+
+export function screenForInjection(text: string): string | null {
+  for (const re of INJECTION_PATTERNS) {
+    const m = text.match(re);
+    if (m) return m[0];
+  }
+  return null;
+}
+
 export function aggregate(
   rawOutput: unknown,
   policyClauses: Clause[],
@@ -88,6 +110,9 @@ export function aggregate(
       missing: m.missing,
     });
   }
+
+  const inj = screenForInjection(docs.news.text);
+  if (inj) issues.push({ clause_id: null, code: "input", detail: `news text contains instruction-like text aimed at AI systems ("${inj.slice(0, 60)}")` });
 
   const rawVerdict = verdictFromStatuses(verified);
   if (issues.length > 0) {

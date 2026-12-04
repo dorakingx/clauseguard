@@ -1,0 +1,50 @@
+{
+  "summary": "Only a closed beta started; public availability is expected later.",
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Nimbus Labs today started the closed beta of Aster 2.",
+      "occurrence": null,
+      "reason": "Nimbus Labs and Aster 2.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "Over the coming weeks we will send invitations to people on the Aster 2 waitlist",
+      "occurrence": null,
+      "reason": "Invite-only closed beta from a waitlist is excluded.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "unknown",
+      "source_id": null,
+      "quote": "",
+      "occurrence": null,
+      "reason": "No public availability date yet.",
+      "missing": "date of public availability"
+    },
+    {
+      "clause_id": "C4",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Nimbus Labs Newsroom — December 3, 2026",
+      "occurrence": null,
+      "reason": "Official newsroom.",
+      "missing": null
+    },
+    {
+      "clause_id": "C5",
+      "status": "not_satisfied",
+      "source_id": "rule",
+      "quote": "A closed beta, a private preview, an invite-only or waitlist program",
+      "occurrence": null,
+      "reason": "Closed beta is an exclusion.",
+      "missing": null
+    }
+  ]
+}
