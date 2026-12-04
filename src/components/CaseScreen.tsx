@@ -612,7 +612,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                     <summary className="cl-sum">
                       <span className="cl-head">
                         <span className="cl-id">
-                          {KIND_WORD[pc.kind] ?? pc.kind} <span className="cid">{pc.id}</span>
+                          <span className="cl-kind">{KIND_WORD[pc.kind] ?? pc.kind} <span className="cid">{pc.id}</span></span>
                           {pc.required ? "" : " · optional"}
                           {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} /> : <NotCheckedChip />}
                         </span>

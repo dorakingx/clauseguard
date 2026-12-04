@@ -1156,3 +1156,26 @@ the AI-critic loop has converged to ≈ 3.5 ± 0.3; the next real step is a test
 | ~70 px gap above "← Scenarios" on phones | Tightened |
 
 Gate: E2E 10/10; 48 shots clean; phone home 67 words.
+
+| Iteration 47 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 3 | 3 | 3 | 3 | 3.18 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3.82 |
+| Lower of two | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 3 | 3 | 3 | 3 | **3.18** |
+
+Same-round agreements: draw the recorded breakdown as grouped mini padlocks (not a text box) under the "now" rings;
+data-mode words must stay visible at 320 (my icon-only change rejected by both); the two "Aster 2 enters closed beta"
+rows need telling apart; desktop hero half empty; check card floats; chips start at ragged x; "operator only" orphan.
+B again recommends a real 5-person recognition test of the padlock set.
+
+## Iteration 48 — 2026-12-05 (same-round agreements only)
+
+| Finding (round 47, both critics) | Change |
+|---|---|
+| Recorded breakdown was a text box | Drawn as grouped mini recorded padlocks with counts inside the dashed "Recorded 4 Dec · expired" box, under the "now" rings; "not checked" set apart |
+| Icon-only mode chips at 320 hid the data mode | Words visible at every width (chips wrap) — reverted |
+| Two rows read "Aster 2 enters closed beta" | Injection row: "· copy with an embedded instruction" |
+| Desktop hero half empty; check card floating | Desktop hero in two columns (answer + rings │ recorded groups); check column centred |
+| Clause chips started at ragged x positions | Fixed label column (kind + C#), chips in one column at every width |
+
+Gate: E2E 10/10; 48 shots clean; phone home 57 / 59 words.
