@@ -1801,3 +1801,19 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 @media (max-width: 360px) { .home-hero .hist-row .lr-locks .herolock { width: 32px !important; height: 32px !important; } .hist-row .lr-locks { gap: 3px; } }
 .check-page .gatecard { max-width: 560px !important; }
 .hist-row .lr-locks .herolock { opacity: .74 !important; }
+/* only recorded padlocks are lightened; the Not-checked outline keeps its full 4.30 / 4.95 : 1 stroke */
+.hist-row .lr-locks .herolock.none { opacity: 1 !important; }
+
+/* ── Iteration 67: Not checked sits outside the "Recorded" strip (it was never recorded), after a divider; legible clock
+   badges on small padlocks; desktop puts the history strip in the hero's right half ── */
+.lr-nc { display: inline-flex; align-items: center; gap: 6px; padding-left: 14px; border-left: 1px solid var(--hairline); }
+.home-hero .lr-nc .herolock { width: 32px !important; height: 32px !important; opacity: 1 !important; }
+.lr-nc .sg-w { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.lr-nc .sg-w b { color: var(--ink); }
+@media (min-width: 1000px) {
+  .home-hero .summary.one-row { grid-template-columns: auto minmax(0, 1fr) !important; column-gap: 48px !important; align-items: center; }
+  .home-hero .summary.one-row > .sum-lead { grid-column: 1 !important; grid-row: 1 !important; }
+  .home-hero .summary.one-row > .big-num { grid-column: 1 !important; grid-row: 2 !important; }
+  .home-hero .summary.one-row > .hist-row { grid-column: 2 !important; grid-row: 1 / span 2 !important; border-top: 0; margin-top: 0; padding-top: 0; padding-left: 32px; border-left: 1px solid var(--hairline); align-self: stretch; align-content: center; }
+}
+@media (max-width: 600px) { .lr-nc { border-left: 0; padding-left: 0; flex-basis: 100%; } }

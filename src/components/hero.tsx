@@ -83,7 +83,7 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
       </g>
       {/* history badge */}
       {past && state !== "none" && (
-        <g transform={size < 80 ? "translate(170 170) scale(1.35)" : "translate(156 158)"}>
+        <g transform={size < 80 ? "translate(166 166) scale(1.6)" : "translate(156 158)"}>
           <circle r="22" fill="var(--surface)" />
           <circle r="16" fill="none" stroke="var(--recorded)" strokeWidth="5" />
           <path d="M0 -8 V0 L6 5" stroke="var(--recorded)" strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -214,10 +214,16 @@ export function Summary({ counts, live, when, children }: { counts: { pass: numb
           <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
         </span>
         <span className="lr-locks">
-          {marks.map((k, i) => (
-            <HeroLock key={i} state={k} past={k !== "none" && !live} size={56} />
+          {marks.filter((k) => k !== "none").map((k, i) => (
+            <HeroLock key={i} state={k} past={!live} size={56} />
           ))}
         </span>
+        {counts.none > 0 && (
+          <span className="lr-nc">
+            <HeroLock state="none" size={56} />
+            <span className="sg-w"><b>{counts.none}</b> Not checked</span>
+          </span>
+        )}
       </div>
       <span className="sr-only">{counts.pass} trigger matched, {counts.hold} held, {counts.review} needs review — recorded and expired; {counts.none} not checked. None can order now.</span>
       {children}

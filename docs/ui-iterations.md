@@ -1598,3 +1598,26 @@ that both critics moved away from. Advice has been circling since about round 55
 | Check card full width | Capped at 560 px |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 66 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 2 | 3 | 3.64 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 2 | 3 | 3.64 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 2 | 3 | **3.64** |
+
+**My regression:** the opacity that lightened the recorded strip padlocks also hit the outline Not-checked padlock
+(2.74 : 1 in light), which failed 1.4.11 and capped Q10 at 2 and Q11 at 3 for both critics. Fixed and re-measured
+(4.31 / 4.35 light, 4.95 dark). Lesson kept: measure every mark in a group after a group-wide opacity change.
+Other same-round agreements: desktop hero right half empty (put history there); strip clock badges too small. A
+also flagged that the never-checked scenario sat inside the "Recorded" strip (it was never recorded).
+
+## Iteration 67 — 2026-12-05 (regression fix + same-round agreements)
+
+| Finding | Change |
+|---|---|
+| Not-checked padlock 2.74 : 1 (my regression) | Excluded from the opacity; measured 4.31–4.35 : 1 light, 4.95 : 1 dark |
+| Never-checked padlock inside "Recorded" | Moved out, after a divider: "1 Not checked" |
+| Desktop hero right half empty | At ≥ 1000 px: "Can order now / 0/7" left, the history strip right (divider between) |
+| Strip clock badges tiny | Small-size badge ≈ 12 px |
+
+Gate: E2E 10/10; 48 shots clean; strip padlock bodies 3.32 / 3.49 : 1.
