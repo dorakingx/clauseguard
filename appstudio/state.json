@@ -12,8 +12,8 @@
   "updated": "2026-12-05T07:06:56+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally; the UI loop is at iteration 67. The lower-of-two score has stayed at 3.73–3.91 for 11 rounds and the AI critics now circle back to earlier designs, so a real 5-person recognition test is the remaining way to reach world-class — it needs your OK. The Hedera testnet run still needs HBAR in the shared funder.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは67回目。下位スコアは11回連続で3.73〜3.91にとどまり、AI批評は以前の案に戻り始めています。世界水準に届く残りの手段は5人の実ユーザー認識テストで、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
+    "en": "ClauseGuard works locally; the UI loop is at iteration 68. The lower-of-two score has stayed at 3.73–3.91 for 11 rounds and the AI critics now circle back to earlier designs, so a real 5-person recognition test is the remaining way to reach world-class — it needs your OK. The Hedera testnet run still needs HBAR in the shared funder.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは68回目。下位スコアは11回連続で3.73〜3.91にとどまり、AI批評は以前の案に戻り始めています。世界水準に届く残りの手段は5人の実ユーザー認識テストで、実施には承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1641,6 +1641,14 @@
         "en": "Round 66: 3.64 — both critics capped by my own contrast regression (Not-checked padlock 2.74:1). Fixed in iteration 67 (4.3:1) with the agreed layout changes; round-67 critics running.",
         "ja": "66回目3.64：自分の変更でNot checkedの南京錠が2.74:1になり両批評者の上限が発動。67回目で修正（4.3:1）し合意した配置変更も実施。67回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 67: 3.82 (both 3.82), regression cleared. Iteration 68 committed: verdict-grouped history strip, stronger badges, taller desktop hero; round-68 critics running.",
+        "ja": "67回目3.82（両者3.82）、退行は解消。68回目をコミット：判定ごとにまとめた履歴、時計バッジ強化、デスクトップのヒーローを高く。68回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2086,6 +2094,11 @@
         "round": 66,
         "label": "#66",
         "mean": 3.64
+      },
+      {
+        "round": 67,
+        "label": "#67",
+        "mean": 3.82
       }
     ],
     "runs": [
