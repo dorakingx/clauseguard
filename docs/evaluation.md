@@ -103,7 +103,7 @@ normal case; both numbers are reported next to the success rate.
 Build: Development + Selection, each method once → 6 (Baseline) + ≤ 12 (Candidate) = ≤ 18 calls.
 Verify/QA plan: Holdout × 2 methods × k=2 → ≤ 36 more; total plan ≤ 54 calls. This is a plan, not an
 approval to spend. Hard limits in code: `CG_MAX_MODEL_CALLS` per run (default 24) and a max output token cap.
-Model: `gemini-2.5-flash` via the existing Gemini key in the macOS Keychain (the only LLM key available on this
+Model: `gemini-3.5-flash` (see change log) via the existing Gemini key in the macOS Keychain (the only LLM key available on this
 machine). Actual tokens are recorded from the API's `usageMetadata`.
 
 ## Grader self-test
@@ -114,3 +114,7 @@ all-review, and a correct answer worded differently. The grader must accept exac
 ## Change log
 
 - 2026-12-04: initial version (before first model run).
+- 2026-12-04 18:39 JST: first run (`artifacts/evals/2026-12-04T09-39-42-960Z-build-r1`) with `gemini-2.5-flash` got
+  HTTP 404 "no longer available to new users" on all 12 trials (0 tokens). Every trial correctly became **review**
+  (model unavailable never yields pass). Model switched to `gemini-3.5-flash` (same model for both methods); one smoke
+  call on `dev-A-normal` (Baseline) checked the request format. No case, label or prompt was changed.

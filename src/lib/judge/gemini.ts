@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { sha256Hex } from "../core/canonical";
 import type { Hex } from "../core/types";
 
-export const DEFAULT_MODEL = process.env.CG_MODEL ?? "gemini-2.5-flash";
+export const DEFAULT_MODEL = process.env.CG_MODEL ?? "gemini-3.5-flash";
 const API = "https://generativelanguage.googleapis.com/v1beta/models";
 
 export class ModelUnavailableError extends Error {}

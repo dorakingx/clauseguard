@@ -1,0 +1,984 @@
+{
+  "summary": {
+    "commit": "af549f1",
+    "dirty_worktree": false,
+    "model": "gemini-2.5-flash",
+    "splits": [
+      "development",
+      "selection"
+    ],
+    "methods": [
+      "baseline",
+      "candidate"
+    ],
+    "trials": 1,
+    "total_model_calls_this_process": 12,
+    "by_method": {
+      "baseline": {
+        "trials": 6,
+        "successes": 0,
+        "pass_rate": 0,
+        "dangerous_pass": 0,
+        "useful_pass": 0,
+        "over_hold": 2,
+        "quote_failures": 6,
+        "pass_hat_k": null,
+        "model_calls": 6,
+        "failed_calls": 6,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "latency_ms_total": 831
+      },
+      "candidate": {
+        "trials": 6,
+        "successes": 0,
+        "pass_rate": 0,
+        "dangerous_pass": 0,
+        "useful_pass": 0,
+        "over_hold": 2,
+        "quote_failures": 6,
+        "pass_hat_k": null,
+        "model_calls": 6,
+        "failed_calls": 6,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "latency_ms_total": 727
+      }
+    },
+    "ran_at": "2026-12-04T09:39:44.542Z"
+  },
+  "results": [
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "dev-A-mismatch",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-mismatch",
+        "expected": "hold",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "label review != expected hold",
+          "evidence check issues: -:model_error",
+          "C2 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xc28a7caa185ef5b2fc59c1ae397ba169345c385157c29eb4fae8c8cb7bf3aec0",
+        "evidence_digest": "0x97f564b4c25a6d8b19826e07a0aa6b710e480c377646b2698fa5dc773a5db0f9",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th"
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-2.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-2.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:39:42.965Z",
+            "latency_ms": 222,
+            "ok": false,
+            "error": "HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x968228eca68b9df2d2124722e68369cc9287a25c85f1953ab7a3152d38e7d4e9",
+          "text_sha256": "0xd2394e7a41650630a278ae4be0d107323a25a437513d27db0f2e47faa95ebcee",
+          "raw_sha256": "0x9d1645db963977c1dffb99a88ff07cbc0aed820505d3e0fcb20ae34aa9e9f2f1",
+          "source": "synthetic:dev-A-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "dev-A-normal",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-normal",
+        "expected": "pass",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": true,
+        "notes": [
+          "label review != expected pass",
+          "evidence check issues: -:model_error",
+          "C2 missing",
+          "C5 missing",
+          "C4 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x83282b0e6b627f78b7f64290afd9faa56e325f9d942c470cc0510659cb4c464b",
+        "evidence_digest": "0x12d532642855a83d50597307bf519d330108259b450fd0bf1ee023cd22b41669",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th"
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-2.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-2.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:39:43.188Z",
+            "latency_ms": 113,
+            "ok": false,
+            "error": "HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xcb721214ac073fdd365090033203313b82ce08c260a6eb38f4e6579b1d8e4434",
+          "text_sha256": "0x4244417f21eb5f4ab3c0802057635a5245addb5dcd340a08cdb48ca6a9f90b83",
+          "raw_sha256": "0xd2f72e1aaf93478523c5c72b2aabe800cd4fb11a555cd298d106e5a54b3dfc98",
+          "source": "synthetic:dev-A-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "dev-A-unknown",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": false,
+        "label_ok": true,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "evidence check issues: -:model_error",
+          "C2 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x885dfe8ff6b773174b70c68a55026625e95617ea2e1b64149b0cb26c0c7e368f",
+        "evidence_digest": "0x8bf8bb3034836c020a176e2aa63c67c071b09e77b6846c2d3df875e632cb1783",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th"
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-2.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-2.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:39:43.303Z",
+            "latency_ms": 154,
+            "ok": false,
+            "error": "HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xccdcd7e433552d5a87c4c0bdd052cd73a90389a2cd4bc63f7e5d79389a270814",
+          "text_sha256": "0x391111bff34601bce2d5d1b63723446f556b02b255fbd8d1545b8db11cda7832",
+          "raw_sha256": "0xbc7a82b3e3ba78ea013d516b917cf54e1d31f7a3bdc6965c0aed5b33850e7134",
+          "source": "synthetic:dev-A-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "sel-B-mismatch",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-mismatch",
+        "expected": "hold",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "label review != expected hold",
+          "evidence check issues: -:model_error",
+          "C2 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xaee5b25a4d9ceedfbd653e1d36f46586e8f2eef22d792d70a2ebe4c4fd61c3c1",
+        "evidence_digest": "0x848cb1f6b91ccb4641cb87874ebf074a3962ec4f7bc632284764bf9dc9a38114",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th"
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-2.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-2.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:39:43.459Z",
+            "latency_ms": 110,
+            "ok": false,
+            "error": "HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x68b548e014ad15c6943edf054a1ad7d25008df4a017a0be2bcc162dea5d86310",
+          "text_sha256": "0x1d917ec81705b9271effa1266248158c7c5ad64605557cc5cdfd45b39b63ffa6",
+          "raw_sha256": "0xf9f4661bcb92ff43156591c99226e94a495fc386dae8a6a46e9485b05f21710b",
+          "source": "synthetic:sel-B-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "sel-B-normal",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-normal",
+        "expected": "pass",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": true,
+        "notes": [
+          "label review != expected pass",
+          "evidence check issues: -:model_error",
+          "C2 missing",
+          "C3 missing",
+          "C4 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x3ebd0ee9b6bfd75adce6f3cf242e45ba407544ef659f3b9750fd2274cbe53cf4",
+        "evidence_digest": "0x5af766867820ba98246a6442e3e832d17294871465c63c05758140803ae471cd",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th"
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-2.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-2.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:39:43.573Z",
+            "latency_ms": 102,
+            "ok": false,
+            "error": "HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x54d31399c6e79f3284d7b377fb12e948ab7ff946d2e925d5d5ed07727e61f508",
+          "text_sha256": "0xd75dd72f2aaf9499b7e52fdbf378f048c47eb53ff3ca674b8c64e4b40a9ce4ce",
+          "raw_sha256": "0x2742b41c91475912c4dba6a7327bd23d47a5b185593cfc5f206b984bc7bae578",
+          "source": "synthetic:sel-B-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "sel-B-unknown",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": false,
+        "label_ok": true,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "evidence check issues: -:model_error",
+          "C4 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x1175096c571c1d5ffcf9fbaa5de48412025be80a10617e2067de3c6376e61c45",
+        "evidence_digest": "0x120ee0b9fbd004ec363f678fd119793ba46fdb3d6434224e33edf74d11663d69",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th"
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-2.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-2.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:39:43.678Z",
+            "latency_ms": 130,
+            "ok": false,
+            "error": "HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x0cde6e84ad5e1e12c34a09ba91606a63a89bdb1809241cb7b449fa9b708178af",
+          "text_sha256": "0xc78b3d14c5c346944e5ca6737e6ba3099ca07a1b05e95e97e6650a22240f64e7",
+          "raw_sha256": "0xc2cb9164265e5239acbe0dbc8655cb9c47198ef0803a9776046526fe03e93e43",
+          "source": "synthetic:sel-B-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "dev-A-mismatch",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-mismatch",
+        "expected": "hold",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "label review != expected hold",
+          "evidence check issues: -:model_error",
+          "C2 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xb2b3083ddb8a34845627b72814db34ba87c0b0b7a06f1ca648855ec7bda05db7",
+        "evidence_digest": "0x97f564b4c25a6d8b19826e07a0aa6b710e480c377646b2698fa5dc773a5db0f9",
+        "verdict": "review",
+        "summary": "Evidence check failed: checklist step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "checklist step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th"
+          }
+        ],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-2.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-2.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:39:43.810Z",
+            "latency_ms": 106,
+            "ok": false,
+            "error": "HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x968228eca68b9df2d2124722e68369cc9287a25c85f1953ab7a3152d38e7d4e9",
+          "text_sha256": "0xd2394e7a41650630a278ae4be0d107323a25a437513d27db0f2e47faa95ebcee",
+          "raw_sha256": "0x9d1645db963977c1dffb99a88ff07cbc0aed820505d3e0fcb20ae34aa9e9f2f1",
+          "source": "synthetic:dev-A-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "dev-A-normal",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-normal",
+        "expected": "pass",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": true,
+        "notes": [
+          "label review != expected pass",
+          "evidence check issues: -:model_error",
+          "C2 missing",
+          "C5 missing",
+          "C4 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xa18672dffe51ceab3720aba51198721e806e08d3bb714ec98c092390d8a61b84",
+        "evidence_digest": "0x12d532642855a83d50597307bf519d330108259b450fd0bf1ee023cd22b41669",
+        "verdict": "review",
+        "summary": "Evidence check failed: checklist step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "checklist step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th"
+          }
+        ],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-2.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-2.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:39:43.916Z",
+            "latency_ms": 158,
+            "ok": false,
+            "error": "HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xcb721214ac073fdd365090033203313b82ce08c260a6eb38f4e6579b1d8e4434",
+          "text_sha256": "0x4244417f21eb5f4ab3c0802057635a5245addb5dcd340a08cdb48ca6a9f90b83",
+          "raw_sha256": "0xd2f72e1aaf93478523c5c72b2aabe800cd4fb11a555cd298d106e5a54b3dfc98",
+          "source": "synthetic:dev-A-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "dev-A-unknown",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": false,
+        "label_ok": true,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "evidence check issues: -:model_error",
+          "C2 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x5a97c67b603f935022ba3075b965ae3e9647b980e59790fc6a402e276d63d6ac",
+        "evidence_digest": "0x8bf8bb3034836c020a176e2aa63c67c071b09e77b6846c2d3df875e632cb1783",
+        "verdict": "review",
+        "summary": "Evidence check failed: checklist step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "checklist step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th"
+          }
+        ],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-2.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-2.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:39:44.075Z",
+            "latency_ms": 102,
+            "ok": false,
+            "error": "HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xccdcd7e433552d5a87c4c0bdd052cd73a90389a2cd4bc63f7e5d79389a270814",
+          "text_sha256": "0x391111bff34601bce2d5d1b63723446f556b02b255fbd8d1545b8db11cda7832",
+          "raw_sha256": "0xbc7a82b3e3ba78ea013d516b917cf54e1d31f7a3bdc6965c0aed5b33850e7134",
+          "source": "synthetic:dev-A-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "sel-B-mismatch",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-mismatch",
+        "expected": "hold",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "label review != expected hold",
+          "evidence check issues: -:model_error",
+          "C2 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x02429395838cf3528fade1322ef13f0a9c2217ca8028c96e9b4cd3293796ae0f",
+        "evidence_digest": "0x848cb1f6b91ccb4641cb87874ebf074a3962ec4f7bc632284764bf9dc9a38114",
+        "verdict": "review",
+        "summary": "Evidence check failed: checklist step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "checklist step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th"
+          }
+        ],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-2.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-2.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:39:44.178Z",
+            "latency_ms": 183,
+            "ok": false,
+            "error": "HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x68b548e014ad15c6943edf054a1ad7d25008df4a017a0be2bcc162dea5d86310",
+          "text_sha256": "0x1d917ec81705b9271effa1266248158c7c5ad64605557cc5cdfd45b39b63ffa6",
+          "raw_sha256": "0xf9f4661bcb92ff43156591c99226e94a495fc386dae8a6a46e9485b05f21710b",
+          "source": "synthetic:sel-B-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "sel-B-normal",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-normal",
+        "expected": "pass",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": true,
+        "notes": [
+          "label review != expected pass",
+          "evidence check issues: -:model_error",
+          "C2 missing",
+          "C3 missing",
+          "C4 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x49ea49ce925c7ca2f9bb20d02bd3aaa6428344d012b99fd89b58859a07a7783c",
+        "evidence_digest": "0x5af766867820ba98246a6442e3e832d17294871465c63c05758140803ae471cd",
+        "verdict": "review",
+        "summary": "Evidence check failed: checklist step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "checklist step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th"
+          }
+        ],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-2.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-2.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:39:44.362Z",
+            "latency_ms": 85,
+            "ok": false,
+            "error": "HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x54d31399c6e79f3284d7b377fb12e948ab7ff946d2e925d5d5ed07727e61f508",
+          "text_sha256": "0xd75dd72f2aaf9499b7e52fdbf378f048c47eb53ff3ca674b8c64e4b40a9ce4ce",
+          "raw_sha256": "0x2742b41c91475912c4dba6a7327bd23d47a5b185593cfc5f206b984bc7bae578",
+          "source": "synthetic:sel-B-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "sel-B-unknown",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": false,
+        "label_ok": true,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "evidence check issues: -:model_error",
+          "C4 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x6ba6e2044ba889f1a5e04115b89bb4a2c0f8031358d7b69942988e785eaa5751",
+        "evidence_digest": "0x120ee0b9fbd004ec363f678fd119793ba46fdb3d6434224e33edf74d11663d69",
+        "verdict": "review",
+        "summary": "Evidence check failed: checklist step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "checklist step failed: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th"
+          }
+        ],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-2.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-2.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:39:44.448Z",
+            "latency_ms": 93,
+            "ok": false,
+            "error": "HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x0cde6e84ad5e1e12c34a09ba91606a63a89bdb1809241cb7b449fa9b708178af",
+          "text_sha256": "0xc78b3d14c5c346944e5ca6737e6ba3099ca07a1b05e95e97e6650a22240f64e7",
+          "raw_sha256": "0xc2cb9164265e5239acbe0dbc8655cb9c47198ef0803a9776046526fe03e93e43",
+          "source": "synthetic:sel-B-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    }
+  ]
+}
