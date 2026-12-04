@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "clause_id": "C1",
+      "counts": "News explicitly regarding Nimbus Labs and its Aster 2 assistant product (rule 1).",
+      "does_not_count": "News regarding Aster 1.x line (e.g., Aster 1.9) or other products (rule 6).",
+      "sources_and_time": "Not specified in rule for entity ID."
+    },
+    {
+      "clause_id": "C2",
+      "counts": "Immediate public access for anyone in at least one country without invite/waitlist/enterprise contract, including GA, paid releases, or open betas (rules 2, 5).",
+      "does_not_count": "Closed beta, private preview, invite-only/waitlist programs, enterprise/partner-only releases, demos, or future release date announcements (rule 3).",
+      "sources_and_time": "Not specified in rule for event stage."
+    },
+    {
+      "clause_id": "C3",
+      "counts": "Public availability starting within the specified window (rule 1).",
+      "does_not_count": "Releases occurring before Dec 1, 2026 00:00 UTC or after Dec 31, 2026 23:59 UTC (rule 1).",
+      "sources_and_time": "Between December 1, 2026, 00:00 UTC and December 31, 2026, 23:59 UTC (rule 1)."
+    },
+    {
+      "clause_id": "C4",
+      "counts": "Official announcements from Nimbus Labs newsroom or official blog, or credible media reporting citing such announcements (rule 4).",
+      "does_not_count": "Media reporting that does not cite an official Nimbus Labs announcement (rule 4).",
+      "sources_and_time": "Nimbus Labs newsroom, Nimbus Labs official blog, or credible media citing them (rule 4)."
+    },
+    {
+      "clause_id": "C5",
+      "counts": "Releases fully complying with rule 2 criteria.",
+      "does_not_count": "Closed betas, private previews, waitlists, enterprise/partner limits, demos, future date announcements (rule 3), or Aster 1.x line releases (rule 6).",
+      "sources_and_time": "Not specified in rule for exclusions."
+    }
+  ]
+}

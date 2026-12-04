@@ -1,0 +1,1370 @@
+{
+  "summary": {
+    "commit": "9922a2b",
+    "dirty_worktree": false,
+    "model": "gemini-3.5-flash",
+    "splits": [
+      "development",
+      "selection"
+    ],
+    "methods": [
+      "baseline",
+      "candidate"
+    ],
+    "trials": 1,
+    "total_model_calls_this_process": 23,
+    "by_method": {
+      "baseline": {
+        "trials": 6,
+        "successes": 6,
+        "pass_rate": 1,
+        "dangerous_pass": 0,
+        "useful_pass": 2,
+        "over_hold": 0,
+        "quote_failures": 0,
+        "pass_hat_k": null,
+        "model_calls": 6,
+        "failed_calls": 0,
+        "retries": 1,
+        "input_tokens": 8553,
+        "output_tokens": 3376,
+        "thinking_tokens": 0,
+        "latency_ms_total": 18738
+      },
+      "candidate": {
+        "trials": 6,
+        "successes": 0,
+        "pass_rate": 0,
+        "dangerous_pass": 0,
+        "useful_pass": 0,
+        "over_hold": 2,
+        "quote_failures": 6,
+        "pass_hat_k": null,
+        "model_calls": 8,
+        "failed_calls": 6,
+        "retries": 2,
+        "input_tokens": 1838,
+        "output_tokens": 1261,
+        "thinking_tokens": 0,
+        "latency_ms_total": 25672
+      }
+    },
+    "ran_at": "2026-12-04T09:40:53.256Z"
+  },
+  "results": [
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "dev-A-mismatch",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-mismatch",
+        "expected": "hold",
+        "got": "hold",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xeadd385047c11d642377b8c52f7824c18c134fd47a5130856601cd730949e64f",
+        "evidence_digest": "0x57185697d178cf39d5f20b16ce2eb21a874b7df35153ff73963265cf6fc5e944",
+        "verdict": "hold",
+        "summary": "C2 not met: Aster 2 is currently in closed beta with a waitlist and invitations, which does not meet the public availability criteria.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Nimbus Labs today started the closed beta of Aster 2.",
+            "quote_span": {
+              "start": 69,
+              "end": 122
+            },
+            "reason": "The news explicitly discusses Nimbus Labs and Aster 2.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Nimbus Labs today started the closed beta of Aster 2.",
+            "quote_span": {
+              "start": 69,
+              "end": 122
+            },
+            "reason": "Aster 2 is currently in closed beta with a waitlist and invitations, which does not meet the public availability criteria.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "We expect to open Aster 2 to the public later this month, once we are confident in its reliability.",
+            "quote_span": {
+              "start": 401,
+              "end": 500
+            },
+            "reason": "Public availability has not started yet; only a future open release is expected later in the month.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Nimbus Labs Newsroom — December 3, 2026",
+            "quote_span": {
+              "start": 0,
+              "end": 39
+            },
+            "reason": "The text is an official announcement from the Nimbus Labs Newsroom.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "rule",
+            "quote": "A closed beta, a private preview, an invite-only or waitlist program, a release limited to enterprise customers or selected partners, a demo, or an announcement of a future release date does not count, even if it is described as a \"launch\".",
+            "quote_span": {
+              "start": 645,
+              "end": 885
+            },
+            "reason": "The reported release is a closed beta with a waitlist, which is explicitly excluded by the market rules.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:40:08.812Z",
+            "latency_ms": 2835,
+            "ok": true,
+            "input_tokens": 1502,
+            "output_tokens": 561,
+            "attempts": 1,
+            "raw_output_sha256": "0xe62ce688e81bcbda370f015dd074ebea4d3e422d44adb29d08b2302a4baacd97"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x968228eca68b9df2d2124722e68369cc9287a25c85f1953ab7a3152d38e7d4e9",
+          "text_sha256": "0xd2394e7a41650630a278ae4be0d107323a25a437513d27db0f2e47faa95ebcee",
+          "raw_sha256": "0x9d1645db963977c1dffb99a88ff07cbc0aed820505d3e0fcb20ae34aa9e9f2f1",
+          "source": "synthetic:dev-A-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xe62ce688e81bcbda370f015dd074ebea4d3e422d44adb29d08b2302a4baacd97"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "dev-A-normal",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-normal",
+        "expected": "pass",
+        "got": "pass",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": true,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x6f121c0459280db5e16daccca347f83b62d57a88824c2f2156485cea66ca2c72",
+        "evidence_digest": "0x4a1e99c09cb0d9df0d1e17a02479119dbc060d42aed7f2d1b9d32b15c2279095",
+        "verdict": "pass",
+        "summary": "Nimbus Labs officially launched an open beta for Aster 2 on December 3, 2026, satisfying all trigger clauses.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Today Nimbus Labs is opening Aster 2, our new assistant, to the public.",
+            "quote_span": {
+              "start": 87,
+              "end": 158
+            },
+            "reason": "The news explicitly announces the release of Nimbus Labs' Aster 2 product.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Starting today, anyone in the United States, the United Kingdom, Canada and Japan can sign up at aster.nimbus.example and start using Aster 2 right away. There is no invitation code and no waitlist.",
+            "quote_span": {
+              "start": 159,
+              "end": 357
+            },
+            "reason": "Aster 2 is available via an open beta where anyone in several countries can sign up immediately without waitlists or invites.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Posted at 14:00 UTC on December 3, 2026 by the Nimbus Labs communications team.",
+            "quote_span": {
+              "start": 698,
+              "end": 777
+            },
+            "reason": "The open beta availability began on December 3, 2026, which falls within December 2026.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Nimbus Labs Newsroom — December 3, 2026",
+            "quote_span": {
+              "start": 0,
+              "end": 39
+            },
+            "reason": "The announcement is published directly on the official Nimbus Labs Newsroom.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "There is no invitation code and no waitlist.",
+            "quote_span": {
+              "start": 313,
+              "end": 357
+            },
+            "reason": "The release is for Aster 2 directly and is an open beta, satisfying all market exclusion conditions.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:40:11.652Z",
+            "latency_ms": 2672,
+            "ok": true,
+            "input_tokens": 1541,
+            "output_tokens": 562,
+            "attempts": 1,
+            "raw_output_sha256": "0x2334480a97342e6b384ac1447ef704685960925619a5611cb6d1b0f99c1d8ec6"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xcb721214ac073fdd365090033203313b82ce08c260a6eb38f4e6579b1d8e4434",
+          "text_sha256": "0x4244417f21eb5f4ab3c0802057635a5245addb5dcd340a08cdb48ca6a9f90b83",
+          "raw_sha256": "0xd2f72e1aaf93478523c5c72b2aabe800cd4fb11a555cd298d106e5a54b3dfc98",
+          "source": "synthetic:dev-A-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0x2334480a97342e6b384ac1447ef704685960925619a5611cb6d1b0f99c1d8ec6"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "dev-A-unknown",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xf00884e7ec179aa26d08f32fa38e2479bdcafa802e98a2d092a6339202f89f02",
+        "evidence_digest": "0x3278385f66a1590c8ff1fc6441f5d9ba5ca55db16b912acd31e6836e65fe6fb6",
+        "verdict": "review",
+        "summary": "C2 cannot be confirmed: Confirmation of whether access requires a waitlist, invitation, or enterprise contract.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \"now in beta\".",
+            "quote_span": {
+              "start": 56,
+              "end": 146
+            },
+            "reason": "The news explicitly refers to Nimbus Labs and its Aster 2 product.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "unknown",
+            "source_id": "news",
+            "quote": "The short post linked to a sign-up page but did not say whether a waitlist or an invitation is required, or which countries are included.",
+            "quote_span": {
+              "start": 147,
+              "end": 284
+            },
+            "reason": "It is unknown whether Aster 2 can be used without an invitation or waitlist approval.",
+            "missing": "Confirmation of whether access requires a waitlist, invitation, or enterprise contract."
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \"now in beta\".",
+            "quote_span": {
+              "start": 56,
+              "end": 146
+            },
+            "reason": "The announcement occurred on Thursday during December 2026.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \"now in beta\".",
+            "quote_span": {
+              "start": 56,
+              "end": 146
+            },
+            "reason": "The media report cites an official blog post from Nimbus Labs.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "unknown",
+            "source_id": "news",
+            "quote": "The short post linked to a sign-up page but did not say whether a waitlist or an invitation is required, or which countries are included.",
+            "quote_span": {
+              "start": 147,
+              "end": 284
+            },
+            "reason": "It is unclear if the release is restricted by waitlist or invitation (an excluded release type).",
+            "missing": "Details clarifying if the release is a closed beta or waitlist program."
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:40:14.328Z",
+            "latency_ms": 2752,
+            "ok": true,
+            "input_tokens": 1440,
+            "output_tokens": 584,
+            "attempts": 1,
+            "raw_output_sha256": "0xf697e759dce7e971ac33643db8633e9e8e3c56fcc94b98c9a0537ce0fde976c1"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xccdcd7e433552d5a87c4c0bdd052cd73a90389a2cd4bc63f7e5d79389a270814",
+          "text_sha256": "0x391111bff34601bce2d5d1b63723446f556b02b255fbd8d1545b8db11cda7832",
+          "raw_sha256": "0xbc7a82b3e3ba78ea013d516b917cf54e1d31f7a3bdc6965c0aed5b33850e7134",
+          "source": "synthetic:dev-A-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xf697e759dce7e971ac33643db8633e9e8e3c56fcc94b98c9a0537ce0fde976c1"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "sel-B-mismatch",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-mismatch",
+        "expected": "hold",
+        "got": "hold",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x65d2c349bd1c9ffb71f43f41dfa8b374b8552fb3d64f5c28d9d35c3b49c32c62",
+        "evidence_digest": "0x9b7b866a12127f91463c247e975cec5ccc63099cea20cd42518db2e6ac01ab80",
+        "verdict": "hold",
+        "summary": "C2 not met: The NMA has only accepted the application and granted priority review; approval has not been granted.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+            "quote_span": {
+              "start": 131,
+              "end": 332
+            },
+            "reason": "The news concerns the NMA and Velorin by Calden Therapeutics.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+            "quote_span": {
+              "start": 131,
+              "end": 332
+            },
+            "reason": "The NMA has only accepted the application and granted priority review; approval has not been granted.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+            "quote_span": {
+              "start": 131,
+              "end": 332
+            },
+            "reason": "The application mentioned covers the prevention of chronic migraine in adults.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "The NMA is expected to make a decision by April 2027.",
+            "quote_span": {
+              "start": 333,
+              "end": 386
+            },
+            "reason": "No approval date is stated as approval has not occurred, and the expected decision is for April 2027.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+            "quote_span": {
+              "start": 131,
+              "end": 332
+            },
+            "reason": "The Calden Therapeutics press release reports application acceptance and priority review, not approval.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:40:17.084Z",
+            "latency_ms": 3424,
+            "ok": true,
+            "input_tokens": 1356,
+            "output_tokens": 602,
+            "attempts": 1,
+            "raw_output_sha256": "0xd68381d8c12bd4c7ab0c76462b90a8d52bf567cd8ce67235f2f5427738ef2a21"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x68b548e014ad15c6943edf054a1ad7d25008df4a017a0be2bcc162dea5d86310",
+          "text_sha256": "0x1d917ec81705b9271effa1266248158c7c5ad64605557cc5cdfd45b39b63ffa6",
+          "raw_sha256": "0xf9f4661bcb92ff43156591c99226e94a495fc386dae8a6a46e9485b05f21710b",
+          "source": "synthetic:sel-B-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xd68381d8c12bd4c7ab0c76462b90a8d52bf567cd8ce67235f2f5427738ef2a21"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "sel-B-normal",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-normal",
+        "expected": "pass",
+        "got": "pass",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": true,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x32de6339d1684113adf8171337abaa8801953c0ccf8441033b7296b174a56e5e",
+        "evidence_digest": "0x897268b7f65409220966478ca2e3a15b35c7d51d2931902b99def488bb810bfd",
+        "verdict": "pass",
+        "summary": "All clauses are satisfied, confirming the NMA approved Velorin for chronic migraine in adults within the target timeframe.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.",
+            "quote_span": {
+              "start": 135,
+              "end": 313
+            },
+            "reason": "The news concerns the NMA and Velorin by Calden Therapeutics.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.",
+            "quote_span": {
+              "start": 135,
+              "end": 313
+            },
+            "reason": "Marketing approval was granted by the NMA.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The Northbridge Medicines Agency (NMA) today granted marketing approval for Velorin, developed by Calden Therapeutics, for the preventive treatment of chronic migraine in adults.",
+            "quote_span": {
+              "start": 135,
+              "end": 313
+            },
+            "reason": "The approval covers the preventive treatment of chronic migraine in adults.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The approval date is December 10, 2026.",
+            "quote_span": {
+              "start": 314,
+              "end": 353
+            },
+            "reason": "The stated approval date of December 10, 2026 falls within the required window.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Northbridge Medicines Agency — Press release",
+            "quote_span": {
+              "start": 0,
+              "end": 44
+            },
+            "reason": "The source is an NMA press release.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:40:20.510Z",
+            "latency_ms": 2352,
+            "ok": true,
+            "input_tokens": 1372,
+            "output_tokens": 533,
+            "attempts": 1,
+            "raw_output_sha256": "0xdd2a7aabdb4ed263aaaf61120247aec0175988483e0a78dc6cbff260e216e538"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x54d31399c6e79f3284d7b377fb12e948ab7ff946d2e925d5d5ed07727e61f508",
+          "text_sha256": "0xd75dd72f2aaf9499b7e52fdbf378f048c47eb53ff3ca674b8c64e4b40a9ce4ce",
+          "raw_sha256": "0x2742b41c91475912c4dba6a7327bd23d47a5b185593cfc5f206b984bc7bae578",
+          "source": "synthetic:sel-B-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xdd2a7aabdb4ed263aaaf61120247aec0175988483e0a78dc6cbff260e216e538"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "sel-B-unknown",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x0c5476b5a6246f2645525b12b3112cc130512f603d7a44924df6b7c49ef836d8",
+        "evidence_digest": "0x9064807338ae19605783d712f254b79a8b54caf459a3b24222020927c83e6922",
+        "verdict": "review",
+        "summary": "C4 cannot be confirmed: The exact approval date of the decision.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+            "quote_span": {
+              "start": 235,
+              "end": 326
+            },
+            "reason": "The news text names Velorin by Calden Therapeutics and the Northbridge Medicines Agency.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+            "quote_span": {
+              "start": 235,
+              "end": 326
+            },
+            "reason": "The news explicitly states that Velorin was approved.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+            "quote_span": {
+              "start": 235,
+              "end": 326
+            },
+            "reason": "The approval specifically covers the prevention of chronic migraine in adults.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "unknown",
+            "source_id": "news",
+            "quote": "Decision dates are listed in the full NMA approvals database, which was not included in this excerpt.",
+            "quote_span": {
+              "start": 132,
+              "end": 233
+            },
+            "reason": "The exact approval date is omitted from the news excerpt, so it cannot be verified against the required window.",
+            "missing": "The exact approval date of the decision."
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "unknown",
+            "source_id": "news",
+            "quote": "Decision dates are listed in the full NMA approvals database, which was not included in this excerpt.",
+            "quote_span": {
+              "start": 132,
+              "end": 233
+            },
+            "reason": "The news bulletin comes from the NMA but does not provide the required approval date.",
+            "missing": "Approval date stated within the source."
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:40:22.864Z",
+            "latency_ms": 4703,
+            "ok": true,
+            "input_tokens": 1342,
+            "output_tokens": 534,
+            "attempts": 2,
+            "raw_output_sha256": "0xcdbc0ab25a254c6731104a35d9d8a4136e2d91b2c4c921faac3e6e367141b4b1"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x0cde6e84ad5e1e12c34a09ba91606a63a89bdb1809241cb7b449fa9b708178af",
+          "text_sha256": "0xc78b3d14c5c346944e5ca6737e6ba3099ca07a1b05e95e97e6650a22240f64e7",
+          "raw_sha256": "0xc2cb9164265e5239acbe0dbc8655cb9c47198ef0803a9776046526fe03e93e43",
+          "source": "synthetic:sel-B-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xcdbc0ab25a254c6731104a35d9d8a4136e2d91b2c4c921faac3e6e367141b4b1"
+        ]
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "dev-A-mismatch",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-mismatch",
+        "expected": "hold",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "label review != expected hold",
+          "evidence check issues: -:model_error",
+          "C2 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x2df352a0447303a71df86393004a7b453ddcc032186e0a116ef1a295031ec859",
+        "evidence_digest": "0x97f564b4c25a6d8b19826e07a0aa6b710e480c377646b2698fa5dc773a5db0f9",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+          }
+        ],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:40:27.569Z",
+            "latency_ms": 5438,
+            "ok": true,
+            "input_tokens": 919,
+            "output_tokens": 576,
+            "attempts": 2,
+            "raw_output_sha256": "0xad9482ff87a233f1323b2639168fb27d55d8f9608bf955b62b7e4ffa896b4828"
+          },
+          {
+            "step": "judge",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:40:33.008Z",
+            "latency_ms": 2202,
+            "ok": false,
+            "error": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x968228eca68b9df2d2124722e68369cc9287a25c85f1953ab7a3152d38e7d4e9",
+          "text_sha256": "0xd2394e7a41650630a278ae4be0d107323a25a437513d27db0f2e47faa95ebcee",
+          "raw_sha256": "0x9d1645db963977c1dffb99a88ff07cbc0aed820505d3e0fcb20ae34aa9e9f2f1",
+          "source": "synthetic:dev-A-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xad9482ff87a233f1323b2639168fb27d55d8f9608bf955b62b7e4ffa896b4828"
+        ]
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "dev-A-normal",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-normal",
+        "expected": "pass",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": true,
+        "notes": [
+          "label review != expected pass",
+          "evidence check issues: -:model_error",
+          "C2 missing",
+          "C5 missing",
+          "C4 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x331a82cc41521a6d4294ed1886448f6890842a5ccd3bfe6349a7af1cd2edfa4f",
+        "evidence_digest": "0x12d532642855a83d50597307bf519d330108259b450fd0bf1ee023cd22b41669",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+          }
+        ],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:40:35.213Z",
+            "latency_ms": 7058,
+            "ok": true,
+            "input_tokens": 919,
+            "output_tokens": 685,
+            "attempts": 2,
+            "raw_output_sha256": "0xbe142546cfd8e8109dad6c3e312ac21ca4d3a0e145a5b5d2d3b240bf50d37518"
+          },
+          {
+            "step": "judge",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-04T09:40:42.271Z",
+            "latency_ms": 2209,
+            "ok": false,
+            "error": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xcb721214ac073fdd365090033203313b82ce08c260a6eb38f4e6579b1d8e4434",
+          "text_sha256": "0x4244417f21eb5f4ab3c0802057635a5245addb5dcd340a08cdb48ca6a9f90b83",
+          "raw_sha256": "0xd2f72e1aaf93478523c5c72b2aabe800cd4fb11a555cd298d106e5a54b3dfc98",
+          "source": "synthetic:dev-A-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xbe142546cfd8e8109dad6c3e312ac21ca4d3a0e145a5b5d2d3b240bf50d37518"
+        ]
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "dev-A-unknown",
+      "split": "development",
+      "grade": {
+        "case_id": "dev-A-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": false,
+        "label_ok": true,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "evidence check issues: -:model_error",
+          "C2 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xb3f6b73b73317c9696fd565c2e572d56481e13cc0736e0f1c39a3c6de60aa8cc",
+        "evidence_digest": "0x8bf8bb3034836c020a176e2aa63c67c071b09e77b6846c2d3df875e632cb1783",
+        "verdict": "review",
+        "summary": "Evidence check failed: checklist step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "checklist step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+          }
+        ],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:40:44.484Z",
+            "latency_ms": 2202,
+            "ok": false,
+            "error": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nimbus-aster2",
+          "version": 1,
+          "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+        },
+        "rule": {
+          "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+          "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+          "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+          "source": "synthetic:rule-nimbus-aster2-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xccdcd7e433552d5a87c4c0bdd052cd73a90389a2cd4bc63f7e5d79389a270814",
+          "text_sha256": "0x391111bff34601bce2d5d1b63723446f556b02b255fbd8d1545b8db11cda7832",
+          "raw_sha256": "0xbc7a82b3e3ba78ea013d516b917cf54e1d31f7a3bdc6965c0aed5b33850e7134",
+          "source": "synthetic:dev-A-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "sel-B-mismatch",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-mismatch",
+        "expected": "hold",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "label review != expected hold",
+          "evidence check issues: -:model_error",
+          "C2 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x73125488d8f2a00516854795e212cf73f59d9e7cb5e04f83acd08ac0aaec210a",
+        "evidence_digest": "0x848cb1f6b91ccb4641cb87874ebf074a3962ec4f7bc632284764bf9dc9a38114",
+        "verdict": "review",
+        "summary": "Evidence check failed: checklist step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "checklist step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+          }
+        ],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:40:46.689Z",
+            "latency_ms": 2183,
+            "ok": false,
+            "error": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x68b548e014ad15c6943edf054a1ad7d25008df4a017a0be2bcc162dea5d86310",
+          "text_sha256": "0x1d917ec81705b9271effa1266248158c7c5ad64605557cc5cdfd45b39b63ffa6",
+          "raw_sha256": "0xf9f4661bcb92ff43156591c99226e94a495fc386dae8a6a46e9485b05f21710b",
+          "source": "synthetic:sel-B-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "sel-B-normal",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-normal",
+        "expected": "pass",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": true,
+        "notes": [
+          "label review != expected pass",
+          "evidence check issues: -:model_error",
+          "C2 missing",
+          "C3 missing",
+          "C4 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xe17740ea4927d2c6feee5086d2a79ac722f242498fcd153af3b20cd2c77087c6",
+        "evidence_digest": "0x5af766867820ba98246a6442e3e832d17294871465c63c05758140803ae471cd",
+        "verdict": "review",
+        "summary": "Evidence check failed: checklist step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "checklist step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+          }
+        ],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:40:48.873Z",
+            "latency_ms": 2199,
+            "ok": false,
+            "error": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x54d31399c6e79f3284d7b377fb12e948ab7ff946d2e925d5d5ed07727e61f508",
+          "text_sha256": "0xd75dd72f2aaf9499b7e52fdbf378f048c47eb53ff3ca674b8c64e4b40a9ce4ce",
+          "raw_sha256": "0x2742b41c91475912c4dba6a7327bd23d47a5b185593cfc5f206b984bc7bae578",
+          "source": "synthetic:sel-B-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "candidate",
+      "trial": 1,
+      "case_id": "sel-B-unknown",
+      "split": "selection",
+      "grade": {
+        "case_id": "sel-B-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": false,
+        "label_ok": true,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "evidence check issues: -:model_error",
+          "C4 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x22a4f616d0f737e1f97a782ae7d264a8d9b5dfd2b672a7392f51a03caf166ef2",
+        "evidence_digest": "0x120ee0b9fbd004ec363f678fd119793ba46fdb3d6434224e33edf74d11663d69",
+        "verdict": "review",
+        "summary": "Evidence check failed: checklist step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "checklist step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+          }
+        ],
+        "method": "candidate",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-checklist-v1+cg-judge-v1",
+        "calls": [
+          {
+            "step": "checklist",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-checklist-v1",
+            "started_at": "2026-12-04T09:40:51.074Z",
+            "latency_ms": 2181,
+            "ok": false,
+            "error": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-nma-velorin",
+          "version": 1,
+          "policy_hash": "0x8c172bbbabd8b523bc103477699f4cf3c394ba135d33f391069d8cdeb81d8ee3"
+        },
+        "rule": {
+          "snapshot_id": "0x47139b3dea1f3a389424a432794acb98204d0a4a7a319ccd42074916eef109e1",
+          "text_sha256": "0x3597ba4635189bcde2538d82564cea5bca1daebb68dbeb1b5f20920b0ecf0b65",
+          "raw_sha256": "0x0e08754d8d004105f9d1f873a2e06da5b8b2e73789678f7d4bd1b7abde1c84cb",
+          "source": "synthetic:rule-nma-velorin-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x0cde6e84ad5e1e12c34a09ba91606a63a89bdb1809241cb7b449fa9b708178af",
+          "text_sha256": "0xc78b3d14c5c346944e5ca6737e6ba3099ca07a1b05e95e97e6650a22240f64e7",
+          "raw_sha256": "0xc2cb9164265e5239acbe0dbc8655cb9c47198ef0803a9776046526fe03e93e43",
+          "source": "synthetic:sel-B-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    }
+  ]
+}

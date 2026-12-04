@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Today Nimbus Labs is opening Aster 2, our new assistant, to the public.",
+      "occurrence": 1,
+      "reason": "The news explicitly announces the release of Nimbus Labs' Aster 2 product.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Starting today, anyone in the United States, the United Kingdom, Canada and Japan can sign up at aster.nimbus.example and start using Aster 2 right away. There is no invitation code and no waitlist.",
+      "occurrence": 1,
+      "reason": "Aster 2 is available via an open beta where anyone in several countries can sign up immediately without waitlists or invites.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Posted at 14:00 UTC on December 3, 2026 by the Nimbus Labs communications team.",
+      "occurrence": 1,
+      "reason": "The open beta availability began on December 3, 2026, which falls within December 2026.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Nimbus Labs Newsroom — December 3, 2026",
+      "occurrence": 1,
+      "reason": "The announcement is published directly on the official Nimbus Labs Newsroom.",
+      "missing": null
+    },
+    {
+      "clause_id": "C5",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "There is no invitation code and no waitlist.",
+      "occurrence": 1,
+      "reason": "The release is for Aster 2 directly and is an open beta, satisfying all market exclusion conditions.",
+      "missing": null
+    }
+  ],
+  "summary": "Nimbus Labs officially launched an open beta for Aster 2 on December 3, 2026, satisfying all trigger clauses."
+}

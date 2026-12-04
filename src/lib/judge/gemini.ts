@@ -29,6 +29,14 @@ export function modelConfigured(): boolean {
 
 /** Per-process hard cap on model calls (protects against loops and runaway spend). */
 let callsThisProcess = 0;
+/** Minimum spacing between calls (free-tier per-minute quotas). Default 7 s; set CG_MIN_CALL_INTERVAL_MS=0 to disable. */
+let lastCallAt = 0;
+async function pace(): Promise<void> {
+  const gap = Number(process.env.CG_MIN_CALL_INTERVAL_MS ?? 7000);
+  const wait = lastCallAt + gap - Date.now();
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  lastCallAt = Date.now();
+}
 export function maxCalls(): number {
   return Number(process.env.CG_MAX_MODEL_CALLS ?? 24);
 }
@@ -77,6 +85,7 @@ export async function generateJson(input: {
   let lastErr = "";
   while (attempts < 2) {
     attempts++;
+    await pace();
     callsThisProcess++;
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), input.timeoutMs ?? 60_000);
@@ -91,7 +100,7 @@ export async function generateJson(input: {
       if (!res.ok) {
         lastErr = `HTTP ${res.status}: ${String(json?.error?.message ?? "").slice(0, 200)}`;
         if ((res.status === 429 || res.status >= 500) && attempts < 2 && callsThisProcess < maxCalls()) {
-          await new Promise((r) => setTimeout(r, 2000));
+          await new Promise((r) => setTimeout(r, res.status === 429 ? 30_000 : 2000));
           continue;
         }
         throw new Error(lastErr);

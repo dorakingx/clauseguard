@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+      "occurrence": 1,
+      "reason": "The news concerns the NMA and Velorin by Calden Therapeutics.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+      "occurrence": 1,
+      "reason": "The NMA has only accepted the application and granted priority review; approval has not been granted.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+      "occurrence": 1,
+      "reason": "The application mentioned covers the prevention of chronic migraine in adults.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "The NMA is expected to make a decision by April 2027.",
+      "occurrence": 1,
+      "reason": "No approval date is stated as approval has not occurred, and the expected decision is for April 2027.",
+      "missing": null
+    },
+    {
+      "clause_id": "C5",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "Calden Therapeutics today announced that the Northbridge Medicines Agency (NMA) has accepted its application for Velorin for the prevention of chronic migraine in adults and granted it priority review.",
+      "occurrence": 1,
+      "reason": "The Calden Therapeutics press release reports application acceptance and priority review, not approval.",
+      "missing": null
+    }
+  ],
+  "summary": "The trigger is not satisfied because the NMA has only accepted the application with priority review, and no marketing approval has been granted."
+}

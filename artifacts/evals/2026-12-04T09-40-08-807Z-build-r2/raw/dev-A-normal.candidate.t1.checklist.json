@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "clause_id": "C1",
+      "counts": "News specifically regarding Nimbus Labs and its Aster 2 assistant.",
+      "does_not_count": "Releases of the older Aster 1.x line (e.g., Aster 1.9) or other non-Aster 2 products (Rule 6).",
+      "sources_and_time": "Sources per Rule 4; time frame Dec 1-31, 2026 UTC per Rule 1."
+    },
+    {
+      "clause_id": "C2",
+      "counts": "General Availability (GA) or open beta allowing any member of the public in at least one country to create an account and use it immediately (Rules 2, 5).",
+      "does_not_count": "Closed beta, private preview, invite-only, waitlist, enterprise/partner-only release, demos, or future date announcements (Rule 3).",
+      "sources_and_time": "Sources per Rule 4; effective between 2026-12-01 00:00 UTC and 2026-12-31 23:59 UTC (Rule 1)."
+    },
+    {
+      "clause_id": "C3",
+      "counts": "Public availability starting between December 1, 2026, 00:00 UTC and December 31, 2026, 23:59 UTC (Rule 1).",
+      "does_not_count": "Releases occurring before Dec 1, 2026 00:00 UTC or after Dec 31, 2026 23:59 UTC, or announcements for future dates outside/after December.",
+      "sources_and_time": "Time window: 2026-12-01 00:00 UTC to 2026-12-31 23:59 UTC (Rule 1)."
+    },
+    {
+      "clause_id": "C4",
+      "counts": "Official announcements published on the Nimbus Labs newsroom or official blog, or media directly citing them (Rule 4).",
+      "does_not_count": "Unverified rumors, leaks, or media reports lacking citations to official Nimbus Labs announcements (Rule 4).",
+      "sources_and_time": "Nimbus Labs newsroom, Nimbus Labs official blog, or reporting citing them (Rule 4)."
+    },
+    {
+      "clause_id": "C5",
+      "counts": "Standard public releases meeting Rule 2 criteria without falling under excluded categories.",
+      "does_not_count": "Closed betas, private previews, waitlists, enterprise/partner exclusives, demos, future announcements (Rule 3), or Aster 1.x updates (Rule 6).",
+      "sources_and_time": "As specified in Rules 1 and 4."
+    }
+  ]
+}

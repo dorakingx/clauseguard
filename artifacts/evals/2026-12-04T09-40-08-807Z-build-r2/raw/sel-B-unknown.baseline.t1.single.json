@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+      "occurrence": 1,
+      "reason": "The news text names Velorin by Calden Therapeutics and the Northbridge Medicines Agency.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+      "occurrence": 1,
+      "reason": "The news explicitly states that Velorin was approved.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "- Velorin (Calden Therapeutics): approved for the prevention of chronic migraine in adults.",
+      "occurrence": 1,
+      "reason": "The approval specifically covers the prevention of chronic migraine in adults.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "unknown",
+      "source_id": "news",
+      "quote": "Decision dates are listed in the full NMA approvals database, which was not included in this excerpt.",
+      "occurrence": 1,
+      "reason": "The exact approval date is omitted from the news excerpt, so it cannot be verified against the required window.",
+      "missing": "The exact approval date of the decision."
+    },
+    {
+      "clause_id": "C5",
+      "status": "unknown",
+      "source_id": "news",
+      "quote": "Decision dates are listed in the full NMA approvals database, which was not included in this excerpt.",
+      "occurrence": 1,
+      "reason": "The news bulletin comes from the NMA but does not provide the required approval date.",
+      "missing": "Approval date stated within the source."
+    }
+  ],
+  "summary": "Velorin approval for chronic migraine in adults by the NMA is reported, but the exact approval date is missing to satisfy all conditions."
+}

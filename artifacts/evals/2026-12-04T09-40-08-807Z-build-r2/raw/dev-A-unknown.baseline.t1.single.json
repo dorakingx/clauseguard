@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \"now in beta\".",
+      "occurrence": 1,
+      "reason": "The news explicitly refers to Nimbus Labs and its Aster 2 product.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "unknown",
+      "source_id": "news",
+      "quote": "The short post linked to a sign-up page but did not say whether a waitlist or an invitation is required, or which countries are included.",
+      "occurrence": 1,
+      "reason": "It is unknown whether Aster 2 can be used without an invitation or waitlist approval.",
+      "missing": "Confirmation of whether access requires a waitlist, invitation, or enterprise contract."
+    },
+    {
+      "clause_id": "C3",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \"now in beta\".",
+      "occurrence": 1,
+      "reason": "The announcement occurred on Thursday during December 2026.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Nimbus Labs said in a post on its official blog on Thursday that Aster 2 is \"now in beta\".",
+      "occurrence": 1,
+      "reason": "The media report cites an official blog post from Nimbus Labs.",
+      "missing": null
+    },
+    {
+      "clause_id": "C5",
+      "status": "unknown",
+      "source_id": "news",
+      "quote": "The short post linked to a sign-up page but did not say whether a waitlist or an invitation is required, or which countries are included.",
+      "occurrence": 1,
+      "reason": "It is unclear if the release is restricted by waitlist or invitation (an excluded release type).",
+      "missing": "Details clarifying if the release is a closed beta or waitlist program."
+    }
+  ],
+  "summary": "The trigger is not satisfied because it is unknown whether the Aster 2 beta is publicly available without a waitlist or invitation."
+}
