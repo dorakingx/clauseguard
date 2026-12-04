@@ -12,8 +12,8 @@
   "updated": "2026-12-05T01:57:26+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "UI loop running without pause toward world-class (human: don't stop): 33 iterations. Round 32 back to the best, 3.73 (both critics agree on every row). Iteration 33 makes the locked sockets the home signature and gives every mark one meaning — critics scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
-    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：33回。32回目は最高の3.73に回復（2名の評価が全項目一致）。33回目は鍵の掛かったソケットをホームの象徴にし、各記号を1つの意味に——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
+    "en": "UI loop running without pause toward world-class (human: don't stop): 34 iterations. Lower-of-two score oscillates 3.09–3.73 since round 25 (best 3.73); round 33: 3.36. Iteration 34 applies only fixes both critics agreed on — scoring now. UI freeze 6 Dec 02:00 JST. Hedera run waits for test HBAR.",
+    "ja": "世界水準へ向け止めずにUIループを継続中（人間の指示）：34回。25回目以降、2名の低い方の点は3.09〜3.73で上下（最高3.73）。33回目は3.36。34回目は2名が一致した修正だけを適用——採点中。UI凍結は12/6 02:00 JST。Hedera実行はテストHBAR待ち。"
   },
   "current_phase": "build",
   "phases": [
@@ -1018,8 +1018,8 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–33",
-      "ja": "Build：UI 23〜33回目"
+      "en": "Build: UI rounds 23–34",
+      "ja": "Build：UI 23〜34回目"
     },
     "date": "2026-12-05",
     "done": [
@@ -1074,6 +1074,10 @@
       {
         "en": "Round 32: 3.73 (= best). Iteration 33 (commit 43f8dd9): outline sockets with keyhole + per-scenario mark; shield brand; log-in icon; source+time kicker on every case; quoted recorded reasons; secondary operator button; phone home 57/58 words",
         "ja": "32回目：3.73（最高と同じ）。33回目（43f8dd9）：鍵穴＋シナリオごとの記号付き枠ソケット、盾のブランド、ログインのアイコン、全ケースに出典と時刻の見出し、記録時の理由は引用表示、操作ボタンは控えめに、スマホのホームは57/58語"
+      },
+      {
+        "en": "Round 33: 3.36. Iteration 34 (commit c1e373f): sockets use the app's signs (clock = recorded, dash = not checked, fill = can order); one sign-in icon; inline kicker with provenance on every case; one 'not checked' line",
+        "ja": "33回目：3.36。34回目（c1e373f）：ソケットにアプリ共通の記号（時計＝記録済み、ダッシュ＝未チェック、塗り＝発注可）、サインインのアイコンを1つに、全ケースに出典付きの見出し行、「未チェック」は1行に"
       }
     ],
     "not_done": [
@@ -1300,6 +1304,14 @@
       "summary": {
         "en": "Round 32: 3.73. Iteration 33 committed (43f8dd9); round-33 critics running.",
         "ja": "32回目3.73。33回目をコミット（43f8dd9）、33回目の批評を実行中。"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 33: 3.36. Iteration 34 committed (c1e373f); round-34 critics running.",
+        "ja": "33回目3.36。34回目をコミット（c1e373f）、34回目の批評を実行中。"
       }
     }
   ],
