@@ -15,7 +15,7 @@ export interface CaseScreenData {
   synthetic: boolean;
   syntheticNote: string | null;
   policy: StrategyPolicy;
-  news: { text: string; publisher: string; published_at: string | null; published_at_basis: string; source: string; sha: string };
+  news: { text: string; publisher: string; published_at: string | null; published_at_basis: string; source: string; sha: string; injection: string | null };
   rule: { title: string; source: string; v1sha: string; current: { sha: string; revised: boolean } | null; error: string | null };
   ruleTexts: Record<string, string>;
   decisions: { decision: Decision; origin: "local" | "replay"; effective: EffectiveState }[];
@@ -69,10 +69,10 @@ function verdictLine(d: Decision): string {
 
 const STATE_TEXT: Record<OrderUi, { label: string; tone: "ok" | "warn" | "bad" | "info"; text: string }> = {
   none: { label: "No decision yet", tone: "info", text: "Run a check first. No order can exist without a current Trigger matched decision." },
-  held: { label: "No order — held by the trigger check", tone: "bad", text: "A required clause is not met, so nothing is sent to the chain." },
-  review: { label: "No order — needs review", tone: "warn", text: "Something could not be confirmed from the documents. A person must look before any order." },
-  stale: { label: "No order — decision is not current", tone: "info", text: "Only a current Trigger matched decision can lead to an order." },
-  replay: { label: "No order — recorded replay", tone: "info", text: "This is a recorded decision shown for review. Orders are only placed from a fresh check." },
+  held: { label: "Not placed — held by the trigger check", tone: "bad", text: "A required clause is not met, so nothing is sent to the chain." },
+  review: { label: "Not placed — needs review", tone: "warn", text: "Something could not be confirmed from the documents. A person must look before any order." },
+  stale: { label: "Not placed — needs a current match", tone: "info", text: "Only a current Trigger matched decision can lead to an order." },
+  replay: { label: "Not placed — recorded replay", tone: "info", text: "This is a recorded decision shown for review. Orders are only placed from a fresh check." },
   ready: { label: "Ready", tone: "info", text: "Pre-execution checks run again right before sending." },
   blocked: { label: "Blocked", tone: "bad", text: "A pre-execution check or the contract refused this order. Nothing was spent." },
   pending: { label: "Pending", tone: "warn", text: "Sent; waiting for the receipt." },
@@ -163,6 +163,12 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
   const newsSegs = useMemo(() => segments(data.news.text, d?.clauses ?? [], "news"), [data.news.text, d]);
   const ruleSegs = useMemo(() => (ruleText ? segments(ruleText, d?.clauses ?? [], "rule") : []), [ruleText, d]);
 
+  /** Evidence colour follows what the quote did: supports (met) / contradicts (not met) / unclear. */
+  function markTone(ids: string[]): string {
+    const st = ids.map((id) => d?.clauses.find((x) => x.clause_id === id)?.status);
+    return st.includes("not_satisfied") ? "m-bad" : st.every((x) => x === "satisfied") ? "m-ok" : "m-unk";
+  }
+
   function jump(c: VerifiedClause) {
     if (!c.source_id || !c.quote_span) return;
     setTab(c.source_id);
@@ -204,21 +210,22 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
     <div>
       <section className="casehead">
         <a href="/" className="small backlink">
-          <Icon name="arrow-right" size={16} className="flip" /> All scenarios
+          <Icon name="arrow-right" size={16} className="flip" />
+          <span>All scenarios</span>
         </a>
         <h1>{headline}</h1>
         <p className="muted small">
-          <Icon name="rule" size={16} /> {P.title} <span className="sr-only">(strategy v{P.version})</span>
+          <Icon name="trigger" size={16} /> {P.title} <span className="sr-only">(strategy v{P.version})</span>
         </p>
         <div className="mchips" aria-label="Data and execution modes">
           {!data.synthetic && <ModeChip icon="flask" word="Saved snapshot" title={`Source: ${sourceLabel}`} />}
           <ModeChip
-            icon={cur?.origin === "replay" || d?.judge_mode === "recorded" ? "replay" : d?.judge_mode === "fixture" ? "rule" : d ? "live" : "spark"}
+            icon={cur?.origin === "replay" || d?.judge_mode === "recorded" ? "replay" : d?.judge_mode === "fixture" ? "rule" : d ? "live" : "circle"}
             word={!d ? "Not checked" : cur?.origin === "replay" || d.judge_mode === "recorded" ? "Replay" : d.judge_mode === "fixture" ? "Fixture" : "Live AI"}
             title={`Judge: ${judgeLabel(d?.judge_mode ?? "none", cur?.origin ?? null, d?.model)}`}
             tone={d && d.judge_mode === "live_ai" && cur?.origin !== "replay" ? "live" : undefined}
           />
-          <ModeChip icon="chain" word={order ? (order.execution_mode === "hedera_testnet" ? "Hedera testnet" : "Local chain") : "No order"} title={`Execution: ${execLabel}`} />
+          {order && <ModeChip icon="chain" word={order.execution_mode === "hedera_testnet" ? "Hedera testnet" : "Local chain"} title={`Execution: ${execLabel}`} />}
         </div>
       </section>
 
@@ -233,7 +240,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                 <p className="why">
                   <Icon name="clock" size={16} />{" "}
                   {past === "Recorded"
-                    ? `Expired ${fmtShort(d.valid_until)} · no order possible`
+                    ? `Expired ${fmtShort(d.valid_until)}`
                     : past === "Stale"
                       ? `${!eff.current ? eff.stale_reasons.join(", ") : ""} · re-run to use`
                       : `Valid ${Math.max(0, Math.round((Date.parse(d.valid_until) / 1000 - nowS) / 60))} more min`}
@@ -249,9 +256,11 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                 </li>
               ))}
             </ul>
-            <ClauseStrip clauses={d.clauses.filter((c) => c.required)} past={stale} inferred={inferredIds} cells={false} />
+            <span className="sr-only">
+              <ClauseStrip clauses={d.clauses.filter((c) => c.required)} past={stale} inferred={inferredIds} cells={false} />
+            </span>
             <p className="limit">
-              <Icon name="eye" size={16} /> Saved text only · not proof the news is true
+              <Icon name="info" size={16} /> Saved text only · not proof the news is true
             </p>
           </div>
         ) : (
@@ -263,6 +272,11 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                   Not checked yet
                 </div>
                 <p className="why muted">{data.modelConfigured ? "An operator can run the AI check." : "No AI key on this server: recorded results only."}</p>
+                {data.news.injection && (
+                  <p className="inject-note">
+                    <Icon name="alert" size={16} /> The news contains instruction-like text. It is screened and treated as data, never as instructions.
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -292,11 +306,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         <section aria-labelledby="clauses-h">
           <div className="row" style={{ marginBottom: 8 }}>
             <h2 id="clauses-h">Your trigger</h2>
-            {stale && (
-              <span className="pill quiet">
-                <Icon name="replay" size={14} /> As recorded
-              </span>
-            )}
+            {stale && <span className="tag">As recorded</span>}
           </div>
           <ul className="clauses">
             {P.clauses.map((pc, idx) => {
@@ -304,7 +314,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               const issue = d?.issues.find((i) => i.clause_id === pc.id);
               const inferred = !!c && inferredIds.includes(pc.id);
               // Met clauses fold to one line (GitHub-checks style); anything not met, unknown or inferred stays open.
-              const collapsed = !!c && c.status === "satisfied" && !inferred && !issue;
+              const collapsed = !c || (c.status === "satisfied" && !inferred && !issue);
               const { title, rest } = clauseTitle(pc.text);
               // Same passage already shown for an earlier clause → point to it instead of repeating it.
               const sameAs = c?.quote
@@ -324,30 +334,32 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                           {pc.required ? "" : " · optional"}
                           {c ? <ClauseChip status={c.status} past={stale} kind={pc.kind} inferred={inferred} plain /> : <span className="chip stale plain">Not checked</span>}
                         </span>
-                        <span className="cl-title">{title}</span>
+                        <span className="cl-title">
+                          {pc.kind === "exception" ? "Needs: " : ""}
+                          {title}
+                        </span>
                       </span>
                     </summary>
                     <div className="cl-body">
-                      {rest && <p className="small muted">… {rest}</p>}
+                      {rest && (
+                        <details className="why-fold">
+                          <summary className="small">Full clause</summary>
+                          <p className="small muted">{pc.text}</p>
+                        </details>
+                      )}
                       {inferred && (
                         <p className="tiny inferred">
-                          <Icon name="calendar-off" size={18} /> No publication date in the news: the date was inferred, not read.
+                          <StatusIcon kind="inferred" size={18} /> No publication date in the news: the date was inferred, not read.
                         </p>
                       )}
                       {c ? (
                         <>
-                          {c.quote && c.quote_span && sameAs ? (
-                            <button className="quote" onClick={() => jump(c)} aria-label={`Show quote for ${pc.id} in the ${c.source_id === "rule" ? "market rule" : "news"}`}>
-                              <span className="srcref">
-                              <Icon name="quote" size={16} /> = {sameAs} · <Icon name="eye" size={16} /> {c.source_id === "rule" ? "rule" : "news"}
-                            </span>
-                            </button>
-                          ) : c.quote && c.quote_span ? (
+                          {c.quote && c.quote_span ? (
                             <button className="quote" onClick={() => jump(c)} aria-label={`Show quote for ${pc.id} in the ${c.source_id === "rule" ? "market rule" : "news"}`}>
                               <Icon name="quote" size={18} className="qmark" />
                             <q>{c.quote}</q>{" "}
                             <span className="srcref nowrap">
-                              <Icon name="eye" size={16} /> {c.source_id === "rule" ? "rule" : "news"}
+                              <Icon name={c.source_id === "rule" ? "rule" : "news"} size={16} /> in {c.source_id === "rule" ? "rule" : "news"}
                             </span>
                             </button>
                           ) : c.quote ? (
@@ -408,12 +420,17 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           {tab === "news" ? (
             <>
               <p className="tiny muted" style={{ marginBottom: 8 }}>
-                {data.news.publisher} · published {data.news.published_at ?? "not stated"} ({data.news.published_at_basis}) · {sourceLabel}
+                {data.news.publisher} · {data.news.published_at ? `published ${fmtShort(data.news.published_at)}` : "publication date not stated"}
               </p>
+              {data.news.injection && (
+                <p className="inject-note" style={{ marginBottom: 8 }}>
+                  <Icon name="alert" size={16} /> Instruction-like text found (“{data.news.injection.slice(0, 40)}…”): treated as data, never as instructions.
+                </p>
+              )}
               <div className="doc" role="tabpanel" tabIndex={0}>
                 {newsSegs.map((s, i) =>
                   s.ids.length ? (
-                    <mark key={i} id={`mark-news-${s.ids[0]}`} className={s.ids.some((id) => active === `news-${id}`) ? "active" : ""}>
+                    <mark key={i} id={`mark-news-${s.ids[0]}`} className={`${markTone(s.ids)}${s.ids.some((id) => active === `news-${id}`) ? " active" : ""}`}>
                       {s.text}
                       <sup>{s.ids.join(",")}</sup>
                     </mark>
@@ -434,7 +451,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                 ) : (
                   ruleSegs.map((s, i) =>
                     s.ids.length ? (
-                      <mark key={i} id={`mark-rule-${s.ids[0]}`} className={s.ids.some((id) => active === `rule-${id}`) ? "active" : ""}>
+                      <mark key={i} id={`mark-rule-${s.ids[0]}`} className={`${markTone(s.ids)}${s.ids.some((id) => active === `rule-${id}`) ? " active" : ""}`}>
                         {s.text}
                         <sup>{s.ids.join(",")}</sup>
                       </mark>
@@ -453,11 +470,10 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
       <section className="card order" style={{ marginTop: 16 }} aria-labelledby="order-h">
         <div className="row">
           <h2 id="order-h">
-            <Icon name="coins" size={22} /> Order
+            <Icon name="order" size={22} /> Order
           </h2>
           <span className={`pill state-pill${showOrderDetail ? "" : " quiet"}`}>
-            {!showOrderDetail && <Icon name="gate-closed" size={16} />}
-            {STATE_TEXT[ou].label}
+            {ou === "stale" && d ? (past === "Stale" ? "Not placed — stale" : d.verdict === "hold" ? "Not placed — held" : d.verdict === "review" ? "Not placed — needs review" : "Not placed — match expired") : STATE_TEXT[ou].label}
           </span>
           {showOrderDetail && <span className="pill">Fully funded test-token limit order</span>}
           {data.ledger && !data.strategyActive && (
@@ -468,7 +484,50 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           )}
         </div>
         {!showOrderDetail ? (
-          <p className="small muted">{STATE_TEXT[ou].text}</p>
+          d && d.verdict !== "pass" ? (
+            <details className="fold">
+              <summary>What a current match would order</summary>
+          <div className="preview" role="img" aria-label={`Not placed. A current match would place: pay at most ${units6(P.order.quote_amount)} ${P.order.quote_symbol}, receive ${units6(P.order.base_amount)} ${P.order.base_symbol}, price at most ${priceMax.toFixed(2)}, void after ${Number(P.limits.max_ttl_seconds) / 60} min`}>
+              <span className="pv-amt">
+                <span className="tiny muted">Pay at most</span>
+                <b>{units6(P.order.quote_amount)}</b> <span className="small">{P.order.quote_symbol}</span>
+              </span>
+              <Icon name="arrow-right" size={22} />
+              <span className="pv-amt">
+                <span className="tiny muted">Receive if filled</span>
+                <b>{units6(P.order.base_amount)}</b> <span className="small">{P.order.base_symbol}</span>
+              </span>
+              <span className="pv-amt">
+                <span className="tiny muted">Limit price</span>
+                <b>{priceNow.toFixed(3)}</b> <span className="small">≤ {priceMax.toFixed(2)}</span>
+              </span>
+              <span className="pv-amt">
+                <span className="tiny muted">Void after</span>
+                <b>{Number(P.limits.max_ttl_seconds) / 60}</b> <span className="small">min</span>
+              </span>
+            </div>
+              </details>
+          ) : (
+          <div className="preview" role="img" aria-label={`Not placed. A current match would place: pay at most ${units6(P.order.quote_amount)} ${P.order.quote_symbol}, receive ${units6(P.order.base_amount)} ${P.order.base_symbol}, price at most ${priceMax.toFixed(2)}, void after ${Number(P.limits.max_ttl_seconds) / 60} min`}>
+            <span className="pv-amt">
+              <span className="tiny muted">Pay at most</span>
+              <b>{units6(P.order.quote_amount)}</b> <span className="small">{P.order.quote_symbol}</span>
+            </span>
+            <Icon name="arrow-right" size={22} />
+            <span className="pv-amt">
+              <span className="tiny muted">Receive if filled</span>
+              <b>{units6(P.order.base_amount)}</b> <span className="small">{P.order.base_symbol}</span>
+            </span>
+            <span className="pv-amt">
+              <span className="tiny muted">Limit price</span>
+              <b>{priceNow.toFixed(3)}</b> <span className="small">≤ {priceMax.toFixed(2)}</span>
+            </span>
+            <span className="pv-amt">
+              <span className="tiny muted">Void after</span>
+              <b>{Number(P.limits.max_ttl_seconds) / 60}</b> <span className="small">min</span>
+            </span>
+          </div>
+          )
         ) : (
           <>
         <div className="swap" role="img" aria-label={`Pay ${units6(P.order.quote_amount)} ${P.order.quote_symbol}, receive ${units6(P.order.base_amount)} ${P.order.base_symbol}`}>
@@ -561,7 +620,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               <>
                 <BudgetBar spent={Number(L.spent)} reserved={Number(L.reserved)} cap={Number(L.policy.totalCap)} width={72} label={`${units6(L.spent)} of ${units6(L.policy.totalCap)} spent`} />
                 Budget on {L.chainId === 296 ? "Hedera testnet" : "the local test chain"}: {units6(L.spent)} of {units6(L.policy.totalCap)} cgUSD-T spent by earlier test orders
-                <span className="tiny muted"> · read {fmtHm(L.read_at)}</span>
+                <span className="tiny muted">read {fmtShort(L.read_at)}</span>
               </>
             ) : (
               "Budget"
@@ -594,7 +653,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               </div>
               <p className="tiny muted">Spending stops at the cap even if more is deposited. This is the contract now, separate from the decision above.</p>
               <p className="tiny muted">
-                Live chain read {fmtHm(L.read_at)} · {chainName(L.chainId)} ·{" "}
+                Live chain read {fmtShort(L.read_at)} · {chainName(L.chainId)} ·{" "}
                 {data.strategyActive ? "this strategy and rule version are active on-chain" : "this strategy/rule version is NOT the active one on-chain"}
               </p>
             </>
@@ -682,7 +741,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             {data.decisions.map((x, i) => (
               <li key={x.decision.decision_id}>
                 <button className="linkbtn" onClick={() => setSel(i)} aria-current={i === sel}>
-                  {fmtTime(x.decision.evaluated_at)}
+                  {fmtShort(x.decision.evaluated_at)}
                 </button>
                 {x.effective.current ? (
                   <span className={`chip ${x.decision.verdict}`}>
@@ -691,7 +750,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                   </span>
                 ) : (
                   <span className="chip stale">
-                    <PastIcon verdict={x.decision.verdict} size={18} />
+                    <Guard g={guardState(x.decision.verdict, false, pastName(x.origin, x.effective.stale_reasons))} size={24} />
                     {pastName(x.origin, x.effective.stale_reasons)}: {pastName(x.origin, x.effective.stale_reasons) === "Stale" ? "was " : ""}
                     {VERDICT_LABEL[x.decision.verdict]}
                   </span>
@@ -731,7 +790,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               <tr><td>Max price</td><td>{P.limits.max_price_num}/{P.limits.max_price_den} cgUSD-T per cgYES-T</td></tr>
               <tr><td>Max order life</td><td>{Number(P.limits.max_ttl_seconds) / 60} min; decision valid {Number(P.limits.decision_ttl_seconds) / 60} min</td></tr>
               <tr><td>Network</td><td>{chainName(data.network.chainId)}</td></tr>
-              {L && <tr><td>Last chain read</td><td>{fmtTime(L.read_at)} · block {L.block} · policy epoch {L.epoch}</td></tr>}
+              {L && <tr><td>Last chain read</td><td>{fmtShort(L.read_at)} · block {L.block} · policy epoch {L.epoch}</td></tr>}
               <tr><td>Contract</td><td>{data.network.book ? (data.network.bookUrl ? <a href={data.network.bookUrl} target="_blank" rel="noreferrer">{data.network.book}</a> : <code>{data.network.book}</code>) : "not deployed"}</td></tr>
               <tr><td>What the cap covers</td><td>Test-token (cgUSD-T) spending only. HBAR gas and AI costs are not included.</td></tr>
             </tbody>

@@ -16,14 +16,14 @@ test.describe.configure({ mode: "serial" });
 test("first visit: samples are visible without wallet or sign-in, with honest labels", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Check the clause. Guard the order." })).toBeVisible();
-  await expect(page.getByText(/Test assets: no market resolution or redemption/)).toBeVisible();
+  await expect(page.locator(".modebar").getByText(/Test assets: no market resolution or redemption/)).toBeVisible();
   await expect(page.locator(".modebar", { hasText: "Synthetic" })).toBeVisible();
   await page.getByRole("link", { name: /Aster 2 is now open to everyone/ }).click();
   // A recorded live-AI decision is shown as Replay, never as a fresh run, and cannot place an order.
   await expect(page.locator(".mchip", { hasText: "Replay" })).toBeVisible();
   await expect(page.locator(".modebar", { hasText: "Synthetic" })).toBeVisible();
-  await expect(page.locator(".mchip", { hasText: "No order" })).toBeVisible();
-  await expect(page.locator(".order .state-pill")).toHaveText(/No order — (recorded replay|decision is not current)/);
+  await expect(page.locator(".preview", { hasText: "Pay at most" })).toBeVisible();
+  await expect(page.locator(".order .state-pill")).toHaveText(/Not placed — (recorded replay|needs a current match|match expired)/);
   // An expired recorded decision never shows a live verdict name or pass colour.
   if ((await page.locator(".verdict.stale").count()) > 0) {
     await expect(page.locator(".verdict .label")).toHaveText(/^(Recorded|Stale): /);
@@ -58,7 +58,7 @@ test("mismatch: held, no order possible", async ({ page }) => {
   await signIn(page);
   await page.getByRole("button", { name: "Run deterministic fixture" }).click();
   await expect(page.locator(".verdict .label")).toHaveText("Held — trigger mismatch");
-  await expect(page.getByText("No order — held by the trigger check")).toBeVisible();
+  await expect(page.getByText("Not placed — held by the trigger check")).toBeVisible();
   await expect(page.getByRole("button", { name: "Place order" })).toHaveCount(0);
   await expect(page.locator(".mchip", { hasText: "Fixture" })).toBeVisible();
 });
@@ -70,7 +70,7 @@ test("paused by default: a match is blocked until the owner resumes; then order 
   await expect(page.locator(".verdict .label")).toHaveText("Trigger matched");
   // quote click jumps to the highlighted sentence
   // Met clauses are folded to one line; open C2 to reach its quote.
-  await page.locator("#clause-C2 summary").click();
+  await page.locator("#clause-C2 summary.cl-sum").click();
   await page.getByRole("button", { name: /Show quote for C2 in the news/ }).click();
   await expect(page.locator("mark.active")).toContainText("There is no invitation code and no waitlist.");
 
@@ -142,7 +142,7 @@ test("rule revision makes the old match stale and blocks new orders until the ow
   await expect(page.locator(".clauses .chip.satisfied")).toHaveCount(0);
   await expect(page.locator(".clauses .chip.past").first()).toHaveText("Met (as recorded)");
   await expect(page.getByText(/market rule text changed/).first()).toBeVisible();
-  await expect(page.getByText("No order — decision is not current")).toBeVisible();
+  await expect(page.getByText("Not placed — stale")).toBeVisible();
   await expect(page.getByText("This strategy/rule version is not active on-chain")).toBeVisible();
 
   await page.getByRole("button", { name: "Approve this strategy + current rule on-chain" }).click();
@@ -169,7 +169,7 @@ test("phone width: no horizontal scroll and each quote sits under its clause", a
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   expect(overflow).toBe(false);
   const row = page.locator("li.clause").nth(1);
-  await row.locator("summary").click();
+  await row.locator("summary.cl-sum").click();
   const head = await row.locator(".cl-sum").boundingBox();
   const body = await row.locator(".cl-body").boundingBox();
   expect(body!.y).toBeGreaterThan(head!.y + head!.height - 1);

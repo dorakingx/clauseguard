@@ -34,10 +34,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="modebar" aria-label="Data and network on this server">
           <div className="wrap">
             <span className="notice" title="The two tokens are dedicated test ERC-20s. They are not market shares and cannot be redeemed.">
-              <Icon name="coins" size={16} /> Test assets: no market resolution or redemption
+              <Icon name="token" size={16} /> Test assets: no market resolution or redemption
             </span>
             <span>
-              <Icon name="flask" size={16} /> Synthetic
+              <Icon name="flask" size={16} /> Synthetic scenarios
             </span>
             <span>
               <Icon name="chain" size={16} /> {getNetwork(NETWORK).chainId === 296 ? "Hedera testnet" : "Local chain, not Hedera"}
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <footer className="wrap foot">
-          ClauseGuard checks documents against a strategy you approved. It does not verify that news is true, does not know the final market result and does not
+          Test assets: no market resolution or redemption. ClauseGuard checks documents against a strategy you approved. It does not verify that news is true, does not know the final market result and does not
           promise profit. On-chain caps limit test-token spending only (not gas or AI costs).
         </footer>
       </body>

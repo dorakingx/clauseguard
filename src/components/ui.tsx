@@ -45,8 +45,8 @@ export function StatusIcon({ kind, size = 18, past = false }: { kind: ClauseStat
       )}
       {k === "inf" && (
         <>
-          <circle cx="12" cy="12" r="10" fill="none" stroke={color} strokeWidth="2.4" strokeDasharray="4 2.2" />
-          <path d="M7.5 12.5l3 3L16.5 9" fill="none" stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="12" cy="12" r="9.6" fill="var(--surface)" stroke={color} strokeWidth="2.4" strokeDasharray="3.5 2.4" />
+          <path d="M7.5 12.5l3 3L16.5 9" fill="none" stroke={color} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         </>
       )}
       {k === "unk" && (
@@ -69,7 +69,7 @@ export function StatusIcon({ kind, size = 18, past = false }: { kind: ClauseStat
 
 /** Exception clauses are phrased negatively ("none of the exclusions applies"); name the outcome, not a double negative. */
 function clauseWord(status: ClauseStatus, kind?: string): string {
-  if (kind === "exception") return status === "satisfied" ? "No exclusion" : status === "not_satisfied" ? "Exclusion applies" : "Can't tell";
+  if (kind === "exception") return status === "satisfied" ? "No excluded type" : status === "not_satisfied" ? "Excluded type found" : "Can't tell";
   return CLAUSE_LABEL[status];
 }
 

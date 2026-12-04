@@ -3,24 +3,26 @@ import type { ClauseStatus, Verdict } from "@/lib/core/types";
 import { Icon, KIND_ICON, KIND_WORD, type IconName } from "./icons";
 import { StatusIcon } from "./ui";
 
-export type GuardState = { icon: IconName; tone: "pass" | "hold" | "review" | "past" | "none"; word: string; badge: boolean };
+export type GuardState = { icon: IconName; tone: "pass" | "hold" | "review" | "past" | "none"; word: string; badge: "clock" | null; verdict: Verdict | null };
 
 /** The app's single answer as one picture: an open padlock lets an order through, nothing else does. */
 export function guardState(verdict: Verdict | null, current: boolean, past: "Recorded" | "Stale" | null): GuardState {
-  if (!verdict) return { icon: "gate-unknown", tone: "none", word: "Not checked", badge: false };
-  const icon: IconName = verdict === "pass" ? "gate-open" : verdict === "hold" ? "gate-closed" : "gate-unknown";
-  if (current) return { icon, tone: verdict, word: verdict === "pass" ? "Matched" : verdict === "hold" ? "Held" : "Needs review", badge: false };
-  if (past === "Stale") return { icon: "clock", tone: "past", word: "Stale", badge: false };
-  return { icon, tone: "past", word: `Recorded: ${verdict === "pass" ? "Matched" : verdict === "hold" ? "Held" : "Needs review"}`, badge: true };
+  if (!verdict) return { icon: "circle", tone: "none", word: "Not checked", badge: null, verdict: null };
+  // One silhouette per verdict: open lock + check, closed lock + cross, dashed lock + question mark.
+  const icon: IconName = verdict === "pass" ? "lock-pass" : verdict === "hold" ? "lock-hold" : "lock-review";
+  if (current) return { icon, tone: verdict, word: verdict === "pass" ? "Matched" : verdict === "hold" ? "Held" : "Needs review", badge: null, verdict };
+  // History: the same silhouette in grey with a clock badge (it is a record, not a live answer).
+  if (past === "Stale") return { icon, tone: "past", word: "Stale", badge: "clock", verdict };
+  return { icon, tone: "past", word: `Recorded: ${verdict === "pass" ? "Matched" : verdict === "hold" ? "Held" : "Needs review"}`, badge: "clock", verdict };
 }
 
 export function Guard({ g, size = 56 }: { g: GuardState; size?: number }) {
   return (
-    <span className={`guard ${g.tone}`} style={{ width: size, height: size }} aria-hidden="true">
-      <Icon name={g.icon} size={Math.round(size * 0.62)} strokeWidth={2.2} />
+    <span className={`guard ${g.tone}${g.tone === "past" && g.verdict ? ` was-${g.verdict}` : ""}`} style={{ width: size, height: size }} aria-hidden="true">
+      <Icon name={g.icon} size={Math.round(size * 0.64)} strokeWidth={2.2} />
       {g.badge && (
         <span className="guard-badge">
-          <Icon name="clock" size={Math.round(size * 0.3)} strokeWidth={2.4} />
+          <Icon name="clock" size={Math.max(14, Math.round(size * 0.32))} strokeWidth={2.4} />
         </span>
       )}
     </span>
@@ -39,7 +41,7 @@ export function ClauseCell({ c, past = false, size = 34, caption = false }: { c:
         <Icon name={KIND_ICON[c.kind] ?? "rule"} size={Math.round(size * 0.56)} />
         {c.status !== null && (
           <span className="ccell-mark">
-            <StatusIcon kind={c.inferred ? "inferred" : c.status} size={Math.max(13, Math.round(size * 0.42))} past={past} />
+            <StatusIcon kind={c.inferred ? "inferred" : c.status} size={Math.max(16, Math.round(size * 0.46))} past={past} />
           </span>
         )}
       </span>

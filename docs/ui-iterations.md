@@ -210,3 +210,57 @@ text, and keep improving until world-class. Work done before the critique:
 - Metrics now measured by capture (first-screen words / pictures / small targets). Phone first-screen words:
   home 116 → 85; case pages ≈ 115 → ≈ 110–125 (the verdict box got shorter, so more clause rows enter the first
   screen); pictures on the first screen: 9–11 → 25–29.
+
+| Iteration 8 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 3 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 2.8 |
+| Critic B | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 3 | 3 | 2 | 3.0 |
+| Lower of two | 3 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | **2.8** |
+
+New Q10 (visual-first) is the strictest criterion. Both critics, judging icons cold, found **icons with two meanings**
+(closed padlock = Held and "No order"; chain = Local chain and "No order"; dashed-? padlock = Needs review and Not
+checked; eye = "saved text only" and "show in news"), an open padlock on an expired match (reads as "order may
+pass"), "No order" four times, unflagged injected instructions, 10 px status marks, a 1.34:1 dashed border.
+
+## Iteration 9 — 2026-12-04 (fixes from iteration 8)
+
+| Finding | Change |
+|---|---|
+| Icons with two meanings | Padlocks only for verdicts; hollow circle = not checked; new receipt icon = order; token icon = test assets; target icon = your strategy; info icon = limits; eye only for "show in news" |
+| Weak clause pictograms (flag, rosette implied "verified", prohibition clashed with fail) | Stage = steps, Source = megaphone (announcement, not "verified"), Exclusions = list with minus |
+| **Honesty:** open padlock on an expired match | History always shows a **closed** grey padlock; the old result rides along as a badge (check / hollow × / dashed ?) |
+| "No order" ×4; order never shown | One order preview, dashed and labelled "Not placed": pay at most → receive, void after N min; state pill "Not placed — needs a current match" |
+| **Honesty:** injected instructions shown raw | Amber note in the verdict box and above the news text: "Instruction-like text found … treated as data, never as instructions" |
+| Inferred mark looked like a faint pass | Hollow (unfilled) check circle, amber |
+| Status marks ≈ 10 px | ≥ 16 px on cells and padlocks |
+| Dashed border 1.34:1; 4 date formats; mixed disclosure glyphs | Border on the step-idle token (≥ 3:1); one date format ("4 Dec 10:30 UTC"); one chevron for every disclosure |
+| Long clause wording on open rows | Behind "Full clause"; open rows show quote and reason only |
+| Phone header 3 lines; how-it-works 2×2 | "Test assets only" on phones (full sentence on wider screens and in the footer); 4 icons in one row |
+
+| Iteration 9 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 2.8 |
+| Critic B | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 2.9 |
+| Lower of two | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | **2.8** |
+
+Flat at 2.8. Both critics: the grey padlock looked the same for every recorded verdict (only a small badge
+differed); "Not checked" still had a sparkle icon in the judge chip; a clause kind (`additional_condition`) had no
+icon or word ("C3"); "Receive 80" without "if filled"; "needs a current match" on Held implied a re-run would trade;
+all evidence highlighted in one colour; home time read as expiry.
+
+## Iteration 10 — 2026-12-04 (structural: the verdict redrawn)
+
+| Finding | Change |
+|---|---|
+| Verdicts indistinguishable in grey | Each verdict is its own padlock **silhouette with the glyph inside the lock body**: open + ✓, closed + ✕, dashed + ?; history = the same silhouette in grey with a clock badge |
+| Sparkle on "Not checked" | Hollow circle everywhere |
+| "C3" label; weak Stage / Strategy / token icons | Condition = funnel + "Condition"; Stage = rocket; strategy = lightning bolt (trigger); test assets = coin with T |
+| **Honesty:** "Receive 80"; "needs a current match" on Held | "Receive if filled 80 · limit 0.625 ≤ 0.70"; tags "Not placed — held / needs review / match expired / stale"; on Held and Review the preview is folded ("What a current match would order") |
+| **Honesty:** one highlight colour for supporting and contradicting quotes | Evidence marks are teal (supports a met clause), rose (contradicts), amber (unclear) |
+| **Honesty:** "4 Dec 10:00 · expired" read as expiry time | "decided 4 Dec 10:00 UTC · expired 10:30 UTC" |
+| Duplicated "was N met" line | Kept for screen readers only; the five labelled cells carry it visually |
+| "= C1" pointer instead of evidence | The quote is shown in every row that uses it, with a news / rule icon link |
+| Exclusions requirement read as a contradiction | Title prefixed "Needs:"; chip "Excluded type found" / "No excluded type" |
+| Pills looked like buttons; dashed border overused | Flat tags; dashed only for "can't tell" / review |
+| Phone banner lost "no market resolution" | Full sentence on every width again (honesty over words) |
+| Metric over-counted folded text | `capture` now skips closed `<details>` and clipped lines; phone case first screen ≈ 82–103 visible words |

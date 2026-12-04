@@ -15,9 +15,9 @@ const GROUPS: Record<string, string> = {
 
 const HOW: { icon: IconName; word: string; sub: string; tone: string }[] = [
   { icon: "news", word: "News", sub: "saved as a snapshot", tone: "" },
-  { icon: "rule", word: "Clauses", sub: "each needs a quote", tone: "" },
+  { icon: "checklist", word: "Clauses", sub: "each needs a quote", tone: "" },
   { icon: "gate-open", word: "Guard", sub: "opens only on a match", tone: "pass" },
-  { icon: "coins", word: "Order", sub: "capped, test tokens", tone: "" },
+  { icon: "order", word: "Order", sub: "capped, test tokens", tone: "" },
 ];
 
 export default function Home() {
@@ -44,6 +44,9 @@ export default function Home() {
             </li>
           ))}
         </ol>
+        <p className="small muted">
+          <Icon name="info" size={16} /> Saved text only · not proof the news is true · synthetic examples
+        </p>
       </section>
 
       {groups.map((g) => (
@@ -58,7 +61,7 @@ export default function Home() {
               .map(({ s, c, eff }) => (
                 <Link key={s.manifest.case_id} href={`/case/${s.manifest.case_id}`} className="casecard">
                   <span className="card-top">
-                    <Guard g={guardState(s.latest?.decision.verdict ?? null, !!eff?.current, eff && !eff.current ? pastName(s.latest!.origin, eff.stale_reasons) : null)} size={44} />
+                    <Guard g={guardState(s.latest?.decision.verdict ?? null, !!eff?.current, eff && !eff.current ? pastName(s.latest!.origin, eff.stale_reasons) : null)} size={48} />
                     <span className="card-head">
                       {s.latest && eff ? (
                         <VerdictChip verdict={s.latest.decision.verdict} stale={!eff.current} past={eff.current ? "Stale" : pastName(s.latest.origin, eff.stale_reasons)} plain />
@@ -81,17 +84,20 @@ export default function Home() {
                             const inf = inferredClauses(s.latest!.decision.clauses, kinds, c.news.published_at);
                             return s.latest!.decision.clauses
                               .filter((x) => x.required)
-                              .map((x) => <ClauseCell key={x.clause_id} c={{ clause_id: x.clause_id, kind: kinds[x.clause_id] ?? "", status: x.status, inferred: inf.includes(x.clause_id) }} past={!eff.current} size={28} />);
+                              .map((x) => <ClauseCell key={x.clause_id} c={{ clause_id: x.clause_id, kind: kinds[x.clause_id] ?? "", status: x.status, inferred: inf.includes(x.clause_id) }} past={!eff.current} size={30} caption />);
                           })()}
                         </span>
-                        <ClauseStrip
-                          clauses={s.latest.decision.clauses.filter((x) => x.required)}
-                          past={!eff.current}
-                          inferred={inferredClauses(s.latest.decision.clauses, Object.fromEntries(c.policy.clauses.map((x) => [x.id, x.kind])), c.news.published_at)}
-                          cells={false}
-                        />
+                        <span className="sr-only">
+                          <ClauseStrip
+                            clauses={s.latest.decision.clauses.filter((x) => x.required)}
+                            past={!eff.current}
+                            inferred={inferredClauses(s.latest.decision.clauses, Object.fromEntries(c.policy.clauses.map((x) => [x.id, x.kind])), c.news.published_at)}
+                            cells={false}
+                          />
+                        </span>
                         <span className="tiny muted">
-                          <Icon name={s.latest.origin === "replay" ? "replay" : "clock"} size={14} /> {s.latest.origin === "replay" ? "Replay" : "Checked"} · {fmtShort(s.latest.decision.evaluated_at)}
+                          <Icon name={s.latest.origin === "replay" ? "replay" : "clock"} size={14} /> {s.latest.origin === "replay" ? "Replay" : "Checked"} · decided {fmtShort(s.latest.decision.evaluated_at)}
+                          {eff.current ? "" : ` · expired ${fmtShort(s.latest.decision.valid_until).replace(/^\d+ \w+ /, "")}`}
                         </span>
                       </>
                     ) : (
