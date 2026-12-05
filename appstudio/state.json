@@ -12,8 +12,8 @@
   "updated": "2026-12-05T09:54:51+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally. The UI loop restarted with a new method (locked decisions + side-by-side variants): round 69 rose to 3.82 lower-of-two (A 3.91, B 4.00), with aesthetic impact at 4 from both for the first time. A 5-person recognition test is still the only way to reach 4.5 and needs your OK; the Hedera testnet run still needs HBAR.",
-    "ja": "ClauseGuardはローカルで動作中。UIループを新方式（決定の固定＋案の比較）で再開し、69回目は下位3.82（A 3.91、B 4.00）に上昇、初めて両者とも美的インパクト4。4.5到達には5人の認識テストが必要で承認待ち。Hederaテストネット実行はHBAR待ちです。"
+    "en": "ClauseGuard works locally. The UI loop restarted with a new method (locked decisions + side-by-side variants): round 73 reached 3.91 lower-of-two (A 4.00 with every criterion ≥ 4, B 3.91). A 5-person recognition test is still the only way to reach 4.5 and needs your OK; the Hedera testnet run still needs HBAR.",
+    "ja": "ClauseGuardはローカルで動作中。UIループを新方式（決定の固定＋案の比較）で再開し、73回目は下位3.91（Aは全項目4以上で4.00、B 3.91）。4.5到達には5人の認識テストが必要で承認待ち。Hederaテストネット実行はHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1689,6 +1689,14 @@
         "en": "Round 72: 3.82 (both 3.91; Q11 = 4 from both for the 4th round). Iteration 73: contrast regressions fixed with margin, continuous shackle; round-73 critics running.",
         "ja": "72回目3.82（両者3.91、Q11は4回連続で両者4）。73回目：コントラストの退行を余裕を持って修正、シャックルを連続線に。73回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 73: 3.91 (A 4.00 with every criterion ≥ 4; B 3.91 — only the empty desktop check page held Q11 at 3). Iteration 74: two-column check page; round-74 critics running.",
+        "ja": "73回目3.91（Aは全項目4以上で4.00、Bは3.91：デスクトップのチェック画面の空白だけがQ11を3に）。74回目：チェック画面を2列に。74回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2164,6 +2172,11 @@
         "round": 72,
         "label": "#72",
         "mean": 3.82
+      },
+      {
+        "round": 73,
+        "label": "#73",
+        "mean": 3.91
       }
     ],
     "runs": [
