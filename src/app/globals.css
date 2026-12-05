@@ -1968,3 +1968,13 @@ svg.herolock { overflow: visible; }
 .check-page .gate::before { content: ""; position: absolute; left: 28px; right: 28px; top: 27px; border-top: 2px solid var(--step-idle); z-index: 0; }
 .check-page .gate .howicon { position: relative; z-index: 1; }
 .check-page .gate .howicon.later { background: var(--page, var(--bg)) !important; }
+
+/* ── Iteration 78: current step = tint + brand ring (not a second filled button), same box as the others, flush on
+   the axis; hero history padlocks in the same tones as the rows (no opacity); legible Not-checked glyph in the reason
+   line; tag "Recorded 4 Dec" (the clock + dashes already say expired) ── */
+.check-page .gate .howicon, .check-page .gate .howicon.now, .check-page .gate .howicon.later { width: 56px !important; height: 56px !important; box-sizing: border-box; }
+@media (max-width: 600px) { .check-page .gate .howicon, .check-page .gate .howicon.now, .check-page .gate .howicon.later { width: 48px !important; height: 48px !important; } }
+.check-page .gate .howicon.now { background: var(--brand-soft) !important; color: var(--brand) !important; box-shadow: inset 0 0 0 2.5px var(--brand) !important; }
+.hist-row .lr-g .herolock, .hist-row .lr-locks .herolock { opacity: 1 !important; }
+.home-hero .hv-unit .herolock { width: 22px !important; height: 22px !important; }
+.hv-unit .ico { width: 18px !important; height: 18px !important; }

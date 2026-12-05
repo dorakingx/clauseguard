@@ -202,7 +202,7 @@ export function Summary({ counts, live, when, variant = "a", children }: { count
   const groups = ([["pass", counts.pass, "Trigger matched"], ["hold", counts.hold, "Held"], ["review", counts.review, "Needs review"]] as const).filter(([, v]) => v > 0);
   const tag = (
     <span className="chip rec-tag lr-tag">
-      <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
+      <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""}
     </span>
   );
   const nc = counts.none > 0 && (
@@ -224,7 +224,7 @@ export function Summary({ counts, live, when, variant = "a", children }: { count
       {variant === "a" && (
         <p className="hv-unit" aria-hidden="true">
           <Icon name="clock" size={16} /> {counts.pass + counts.hold + counts.review} expired
-          {counts.none ? <> · <HeroLock state="none" size={24} /> {counts.none} not checked</> : null}
+          {counts.none ? <> · <HeroLock state="none" size={40} /> {counts.none} not checked</> : null}
         </p>
       )}
       <div className="hist-row" aria-hidden="true">

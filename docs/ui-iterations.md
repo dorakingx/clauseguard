@@ -1868,3 +1868,25 @@ margin pushed a 320 px caption into the gutter. Same-round agreements: all of th
 | Row kickers look cramped | Small labels in the body face at normal tracking |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 77 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | 3.82 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | **4.00** (every criterion 4) |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | **3.82** |
+
+Same-round agreements: the filled current step tile reads as a second "Operator sign-in" button and is 4 px larger,
+sticking past the axis; the 14 px Not-checked glyph in the reason line; hero history padlocks drawn lighter than the
+row padlocks (shackles at the 3 : 1 floor). Recorded, not applied: one-word labels in the phone history grid (lock #1,
+spec names everywhere).
+
+## Iteration 78 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| Current step reads as a button; oversized | Tint + 2.5 px brand ring (9.44 / 9.53 : 1), same 56 / 48 px box as the others; first tile at the heading's x (196) |
+| Hero padlocks lighter than rows | Same tones as the rows (opacity removed) — shackles 5.4–7.8 : 1 |
+| Not-checked glyph 14 px | ~22 px; clock 18 px |
+| "expired" said three times | Tag shortened to "Recorded 4 Dec" (clock + dashed tag carry it; the reason line says "6 expired") |
+
+Gate: E2E 10/10; 48 shots clean.
