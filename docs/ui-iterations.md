@@ -1732,3 +1732,25 @@ Both critics named the same causes.
 | Unit line repeats "window expired" | "of 7 scenarios · 1 not checked" (the tag says "expired") |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 71 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | 3.82 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 4 | 4 | **4.09** (highest single score so far) |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | **3.82** |
+
+Same-round agreements: no reason next to "0" ("of 7 scenarios" repeats "/7"); ragged phone history grid; check-page
+steps inconsistent / active step looks like a button. A found a real rendering bug: the open shackle's top was cut
+flat by the SVG viewBox (invisible to the gate, since the clip is inside the SVG). Not applied: a 4th "Not checked"
+cell inside the history zone (B) — contradicts lock #4.
+
+## Iteration 72 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| No reason next to "0" | "6 expired · 1 not checked" under the numeral |
+| Open shackle clipped (bug) | `overflow: visible` on the padlock SVG |
+| Ragged phone history grid | Cells centred (padlock, count, word), equal height |
+| Steps inconsistent / button-like | One tile style: inactive outlined, active a brand ring (not filled) |
+
+Gate: E2E 10/10; 48 shots clean.

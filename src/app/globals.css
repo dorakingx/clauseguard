@@ -1879,3 +1879,13 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --past-hue: 34% !important; } }
 :root[data-theme="dark"] { --past-hue: 34% !important; }
 .casecard .card-top + *, .casehead .backlink, .check-page > .backlink { margin-bottom: 14px !important; }
+
+/* ── Iteration 72: the reason under the numeral ("6 expired · 1 not checked"); open shackle never clipped by the SVG box;
+   phone history cells centred with equal height; check steps share one tile (inactive outlined, active as a brand ring) ── */
+svg.herolock { overflow: visible; }
+@media (max-width: 600px) {
+  .hv-a .lr-g { align-items: center !important; text-align: center; min-height: 72px; justify-content: flex-start; }
+  .hv-a .lr-groups { justify-items: stretch; }
+}
+.gate .howicon.now { background: transparent !important; color: var(--brand) !important; box-shadow: inset 0 0 0 2.5px var(--brand) !important; }
+.gate .howicon.later { box-shadow: inset 0 0 0 1.5px var(--step-idle) !important; }
