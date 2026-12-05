@@ -3,7 +3,7 @@ import { loadCase } from "@/lib/sources/cases";
 import { caseSummaries, currentEffective } from "@/lib/service";
 import { ClauseStrip, SHORT_VERDICT, fmtShort, inferredClauses, storyHeadline } from "@/components/ui";
 import { Icon, type IconName } from "@/components/icons";
-import { BarLegend, HeroLock, RecordedTray, SegBar, Summary, heroState } from "@/components/hero";
+import { HeroLock, RecordedTray, SegBar, Summary, heroState } from "@/components/hero";
 import { screenForInjection } from "@/lib/core/aggregate";
 
 export const dynamic = "force-dynamic";
@@ -47,7 +47,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
             when={(() => { const t = rows.map((r) => r.s.latest?.decision.evaluated_at).filter(Boolean).sort().pop(); return t ? fmtShort(t).replace(/ \d{1,2}:\d{2} UTC$/, "") : undefined; })()}
           />
         </section>
-        <BarLegend />
       </div>
 
       {(() => { const renderGroup = (g: string) => (

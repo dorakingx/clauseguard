@@ -2220,3 +2220,16 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
 }
 .linkbtn, .quote .srcref { position: relative; }
 .linkbtn::after, .quote .srcref::after { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
+
+/* ── Iteration 95: Not checked framed as a replay (snapshot time kicker, "replay only", "Would have ordered on a match");
+   bar key back on the "Recorded" line, its right edge over the bar column; one chip shape for "Instruction-like" on every
+   surface; dark Held hue raised so Held ≠ Needs review; phone row padlocks top-aligned; Details rows one height ── */
+@media (min-width: 1000px) {
+  .rec-scope > .rec-tray .bar-legend { display: inline-flex !important; margin-left: auto; margin-right: 80px; }
+  .hero-pair { grid-template-columns: minmax(0, 1fr) !important; }
+}
+.verdict .inject-note, .inject-tag { display: inline-flex !important; width: fit-content !important; max-width: 100%; align-items: center; gap: 6px; padding: 4px 10px !important; border-radius: 999px !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; font-weight: 600; background: var(--amber-soft, color-mix(in oklab, var(--amber) 14%, var(--surface))) !important; color: var(--amber-ink, var(--ink)) !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --past-hue-hold: 36%; } }
+:root[data-theme="dark"] { --past-hue-hold: 36%; }
+@media (max-width: 760px) { .casecard .card-top { align-items: flex-start !important; } }
+.histcard details > summary { min-height: 56px; box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important; display: flex; align-items: center; }

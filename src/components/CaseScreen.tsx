@@ -16,7 +16,7 @@ export interface CaseScreenData {
   synthetic: boolean;
   syntheticNote: string | null;
   policy: StrategyPolicy;
-  news: { text: string; publisher: string; published_at: string | null; published_at_basis: string; source: string; sha: string; injection: string | null };
+  news: { text: string; publisher: string; published_at: string | null; published_at_basis: string; source: string; sha: string; injection: string | null; snapshotAt?: string };
   rule: { title: string; source: string; v1sha: string; current: { sha: string; revised: boolean } | null; error: string | null };
   ruleTexts: Record<string, string>;
   decisions: { decision: Decision; origin: "local" | "replay"; effective: EffectiveState }[];
@@ -255,9 +255,11 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             </span>
           )}
           {!d && (
+            /* Replay framing like every other case (round 94, both critics): the snapshot time, not the source line the
+               news card already shows. No window is claimed — there is no decision to have one. */
             <span className="eyebrow">
-              <span className="nowrap"><Icon name="news" size={14} /> {data.news.publisher}</span>
-              <span className="nowrap muted">{data.news.published_at ? `published ${fmtShort(data.news.published_at)}` : "date not stated"}</span>
+              <span className="nowrap"><Icon name="clock" size={14} /> Replay snapshot</span>
+              {data.news.snapshotAt && <span className="nowrap">{fmtShort(data.news.snapshotAt)}</span>}
             </span>
           )}
           <div className="label">
@@ -344,7 +346,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           {(!d || d.verdict === "pass") && (
           <details className="fold orderline">
             <summary>
-              <span className="ol-main">{d ? "Would have ordered" : "What a match would order"}</span>
+              <span className="ol-main">{d ? "Would have ordered" : "Would have ordered on a match"}</span>
             </summary>
             <div className="wallet example" role="group" aria-label="Example order: nothing pending">
               <span className="w-head">

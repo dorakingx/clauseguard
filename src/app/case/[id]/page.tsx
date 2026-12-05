@@ -40,7 +40,7 @@ export default async function CasePage({ params }: { params: Promise<{ id: strin
     synthetic: c.manifest.synthetic,
     syntheticNote: c.manifest.synthetic_note ?? null,
     policy: c.policy,
-    news: { text: c.news.text, publisher: c.news.publisher, published_at: c.news.published_at, published_at_basis: c.news.published_at_basis, source: c.news.source, sha: c.news.hashes.text_sha256, injection: screenForInjection(c.news.text) },
+    news: { text: c.news.text, publisher: c.news.publisher, published_at: c.news.published_at, published_at_basis: c.news.published_at_basis, source: c.news.source, sha: c.news.hashes.text_sha256, injection: screenForInjection(c.news.text), snapshotAt: c.manifest.evaluation_time },
     rule: { title: c.rule.title, source: c.rule.source, v1sha: c.rule.hashes.text_sha256, current: v.ruleCurrent.ok ? { sha: v.ruleCurrent.text_sha256, revised: v.ruleCurrent.revised } : null, error: v.ruleCurrent.ok ? null : v.ruleCurrent.error },
     ruleTexts,
     decisions: v.decisions.map((d) => ({ decision: d.decision, origin: d.origin, effective: d.effective })),

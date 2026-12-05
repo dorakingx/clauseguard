@@ -26,7 +26,7 @@ function pastTone(state: "pass" | "hold" | "review") {
   const h = HUE[state];
   return {
     // Held sits one luminance step darker than Needs review so the two shut padlocks differ beyond hue.
-    face: state === "hold" ? `color-mix(in oklab, var(--${h}) var(--past-hue), var(--past-held-base))` : `color-mix(in oklab, var(--${h}) var(--past-hue), var(--past-base))`,
+    face: state === "hold" ? `color-mix(in oklab, var(--${h}) var(--past-hue-hold, var(--past-hue)), var(--past-held-base))` : `color-mix(in oklab, var(--${h}) var(--past-hue), var(--past-base))`,
     side: `color-mix(in oklab, var(--${h}-deep) var(--past-hue), var(--past-base-deep))`,
     glyph: "var(--surface)",
   };
@@ -249,7 +249,7 @@ export function Summary({ counts, live, when, variant = "a", children }: { count
       )}
       {variant === "a" && (
         <ul className="hv-acct" aria-hidden="true">
-          {counts.none > 0 && <li className="hv-unit"><HeroLock state="none" size={24} /> {counts.none} not checked</li>}
+          {counts.none > 0 && <li className="hv-unit"><HeroLock state="none" size={24} /> {counts.none} not checked · replay only</li>}
           {recorded > 0 && <li className="hv-unit"><Icon name="clock" size={18} /> {recorded} recorded · window closed</li>}
         </ul>
       )}

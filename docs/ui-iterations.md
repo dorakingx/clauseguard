@@ -2261,3 +2261,27 @@ inline links ~24 px tall (44 px aim).
 | Inline links ~24 px | 44 px hit area (invisible), text unchanged |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 94 | Mean |
+|---|---|
+| Critic A | 3.73 (Q4, Q8, Q11 = 3) |
+| Critic B | 4.09 (Q7 = 5) |
+| Lower of two | **3.73** |
+
+Both name, honesty first: the Not checked case has no time context (publish line instead of a replay kicker, "What a
+match would order" in the present tense, home "1 not checked" apart from "window closed"). Both also: the bar key
+beside the answer card reads as an orphan (requested there in round 93 — moved back to the Recorded line, now over the
+bar column); "Instruction-like" in three shapes; dark Held vs Needs review nearly the same body colour; phone row
+padlocks centred on tall rows; Details rows 55/55/61/53 px.
+
+## Iteration 95 — 2026-12-05
+
+| Finding (both critics) | Change |
+|---|---|
+| Not checked reads as pending | Kicker "◷ Replay snapshot 4 Dec 10:00 UTC" (the case's evaluation time; no window is claimed — there is no decision); home "1 not checked · replay only"; toggle "Would have ordered on a match" |
+| Key orphaned beside the card | Back on the "Recorded 4 Dec" line, right edge over the bar column |
+| "Instruction-like" in three shapes | One amber chip, sentence case, everywhere |
+| Dark Held ≈ Needs review | Dark Held hue 36 % (matched stays 20 %) |
+| Phone padlock centred on tall rows (B) / Details row heights (both, over rounds) | Padlock top-aligned to the label; Details rows 56 px |
+
+Gate: E2E 10/10; 48 shots clean.
