@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narration Recorder</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1c1c1a; --muted:#6b6a65; --line:#dedbd3; --accent:#1f5f4a; --rec:#c0362c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151514; --card:#1f1f1d; --ink:#ecebe6; --muted:#a3a19a; --line:#34332f; --accent:#6fc3a2; --rec:#ff6b5e; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system, "Hiragino Sans", system-ui, sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:16px; display:grid; gap:16px; grid-template-columns: minmax(0,1fr) 320px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  main > * { min-width:0; }
+  select { width:100%; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  p.sub { margin:0; color:var(--muted); font-size:14px; }
+  video { width:100%; border-radius:8px; background:#000; display:block; }
+  #prompter { min-height:150px; }
+  #now { font-size:28px; line-height:1.35; font-weight:600; margin:8px 0; }
+  #next { color:var(--muted); font-size:16px; }
+  #sceneLabel { font-size:13px; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+  .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; }
+  .bar > i { display:block; height:100%; width:0; background:var(--accent); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  button, select { font:inherit; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:10px 14px; min-height:44px; cursor:pointer; }
+  button.primary { background:var(--rec); border-color:var(--rec); color:#fff; font-weight:600; }
+  button:disabled { opacity:.45; cursor:default; }
+  #meter { flex:1; min-width:120px; height:12px; background:var(--line); border-radius:6px; overflow:hidden; }
+  #meter > i { display:block; height:100%; width:0; background:var(--accent); transition:width .05s; }
+  #status { font-size:14px; color:var(--muted); min-height:21px; }
+  #count { position:fixed; inset:0; display:none; place-items:center; font-size:120px; font-weight:700; color:#fff; background:rgba(0,0,0,.55); }
+  ol { margin:8px 0 0; padding-left:20px; font-size:14px; }
+  ol li { margin:2px 0; }
+  .ok { color:var(--accent); font-weight:600; }
+  .tag { font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <section style="display:grid; gap:16px; align-content:start">
+    <div class="card">
+      <h1>ナレーション録音</h1>
+      <p class="sub">動画に合わせて、下の英文を読み上げてください。録音はこの Mac の中だけに保存されます。</p>
+    </div>
+    <div class="card"><video id="v" src="out/clauseguard-demo-silent.mp4" preload="auto" playsinline muted></video></div>
+    <div class="card" id="prompter">
+      <div class="row" style="justify-content:space-between"><span id="sceneLabel">—</span><span id="clock" class="tag">0:00</span></div>
+      <div class="bar"><i id="sceneBar"></i></div>
+      <div id="now">「録音開始」を押すと、3 秒後に動画と録音が始まります。</div>
+      <div id="next"></div>
+    </div>
+  </section>
+
+  <aside style="display:grid; gap:16px; align-content:start">
+    <div class="card" style="display:grid; gap:12px">
+      <label class="tag" for="mode">録る範囲</label>
+      <select id="mode"><option value="full">通し（全シーン, 約 3 分）</option></select>
+      <div class="row"><span class="tag">マイク</span><div id="meter"><i></i></div></div>
+      <div class="row">
+        <button id="rec" class="primary">● 録音開始</button>
+        <button id="stop" disabled>■ 停止</button>
+      </div>
+      <div class="row">
+        <button id="play" disabled>▶ 動画と一緒に聞く</button>
+      </div>
+      <div id="status"></div>
+    </div>
+    <div class="card">
+      <strong style="font-size:14px">保存済みの録音</strong>
+      <ol id="takes"><li class="tag">まだありません</li></ol>
+    </div>
+  </aside>
+</main>
+<div id="count"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const v = $("v");
+let timing = null, stream = null, recorder = null, chunks = [], lastBlobUrl = null, lastTake = null;
+let range = null;            // {start, end, name, scene}
+let recStart = 0, offsetMs = 0, stopTimer = null;
+
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const status = (t) => { $("status").textContent = t; };
+
+async function init() {
+  timing = await (await fetch("out/timing.json")).json();
+  for (const s of timing.scenes) {
+    const o = document.createElement("option");
+    o.value = s.id;
+    o.textContent = `${s.id}（${fmt(s.start)}–${fmt(s.end)}）だけ録り直す`;
+    $("mode").append(o);
+  }
+  await refreshTakes();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: false, channelCount: 1 } });
+    meter(stream);
+    status("マイクの準備ができました。話すと緑のバーが動きます。");
+  } catch (e) {
+    status("マイクを使えません。ブラウザのアドレスバー横からマイクを許可して、再読み込みしてください。");
+    $("rec").disabled = true;
+  }
+  showScene(0);
+}
+
+function meter(s) {
+  const ctx = new AudioContext();
+  const an = ctx.createAnalyser(); an.fftSize = 1024;
+  ctx.createMediaStreamSource(s).connect(an);
+  const buf = new Float32Array(an.fftSize);
+  const bar = $("meter").firstElementChild;
+  (function tick() {
+    an.getFloatTimeDomainData(buf);
+    let peak = 0; for (const x of buf) peak = Math.max(peak, Math.abs(x));
+    bar.style.width = `${Math.min(100, Math.round(peak * 140))}%`;
+    requestAnimationFrame(tick);
+  })();
+}
+
+function sceneAt(t) {
+  const sc = timing.scenes;
+  for (let i = sc.length - 1; i >= 0; i--) if (t >= sc[i].start - 0.05) return i;
+  return 0;
+}
+function showScene(i) {
+  const s = timing.scenes[i], n = timing.scenes[i + 1];
+  $("sceneLabel").textContent = `${i + 1} / ${timing.scenes.length} · ${s.id}`;
+  $("now").textContent = s.say;
+  $("next").textContent = n ? `次: ${n.say}` : "（これで最後です）";
+}
+function update() {
+  if (!timing) return;
+  const t = v.currentTime, i = sceneAt(t), s = timing.scenes[i];
+  if ($("sceneLabel").dataset.i !== String(i)) { $("sceneLabel").dataset.i = i; showScene(i); }
+  $("sceneBar").style.width = `${Math.max(0, Math.min(100, ((t - s.start) / (s.end - s.start)) * 100))}%`;
+  $("clock").textContent = `${fmt(t)} / ${fmt(timing.total)}`;
+}
+["timeupdate", "seeked", "loadeddata"].forEach((e) => v.addEventListener(e, update));
+(function loop() { if (!v.paused) update(); requestAnimationFrame(loop); })();
+
+function pickMime() {
+  for (const m of ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"]) if (MediaRecorder.isTypeSupported(m)) return m;
+  return "";
+}
+
+async function countdown() {
+  const c = $("count"); c.style.display = "grid";
+  for (const n of [3, 2, 1]) { c.textContent = n; await new Promise((r) => setTimeout(r, 1000)); }
+  c.style.display = "none";
+}
+
+$("rec").onclick = async () => {
+  const mode = $("mode").value;
+  if (mode === "full") range = { start: 0, end: timing.total, name: "full", scene: null };
+  else { const s = timing.scenes.find((x) => x.id === mode); range = { start: s.start, end: s.end, name: `scene-${s.id}`, scene: s.id }; }
+  $("rec").disabled = true; $("mode").disabled = true; $("play").disabled = true;
+  v.pause(); v.muted = true; v.currentTime = range.start; showScene(sceneAt(range.start));
+  await countdown();
+  chunks = [];
+  const mime = pickMime();
+  recorder = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 128000 } : {});
+  recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  recorder.onstop = save;
+  // The offset between the recorder start and the moment the video really plays is stored with the take;
+  // the merge script cuts it off so the voice lines up with the picture.
+  recorder.onstart = () => { recStart = performance.now(); v.play(); };
+  v.addEventListener("playing", () => { offsetMs = performance.now() - recStart; }, { once: true });
+  recorder.start(1000);
+  $("stop").disabled = false;
+  status("録音中… 読み終わったら、自動で止まります（途中で止めるなら「停止」）。");
+  const watch = () => {
+    if (!recorder || recorder.state !== "recording") return;
+    if (v.currentTime >= range.end + 0.6 || v.ended) return stopRec();
+    stopTimer = requestAnimationFrame(watch);
+  };
+  watch();
+};
+
+function stopRec() {
+  cancelAnimationFrame(stopTimer);
+  v.pause();
+  if (recorder && recorder.state === "recording") recorder.stop();
+  $("stop").disabled = true;
+}
+$("stop").onclick = stopRec;
+
+async function save() {
+  const type = (recorder.mimeType || "audio/webm").split(";")[0];
+  const blob = new Blob(chunks, { type });
+  if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
+  lastBlobUrl = URL.createObjectURL(blob);
+  lastTake = { ...range, offsetMs };
+  status("保存しています…");
+  const q = new URLSearchParams({ name: range.name, offset_ms: offsetMs.toFixed(1) });
+  if (range.scene) q.set("scene", range.scene);
+  try {
+    const r = await fetch(`/save?${q}`, { method: "POST", headers: { "Content-Type": type }, body: blob });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.status);
+    status(`保存しました: ${j.file}（${Math.round(j.bytes / 1024)} KB）。「動画と一緒に聞く」で確認できます。`);
+  } catch (e) {
+    status(`保存できませんでした（${e.message}）。もう一度録音してください。`);
+  }
+  $("rec").disabled = false; $("mode").disabled = false; $("play").disabled = false;
+  await refreshTakes();
+}
+
+$("play").onclick = () => {
+  if (!lastTake) return;
+  const a = new Audio(lastBlobUrl);
+  v.pause(); v.muted = true; v.currentTime = lastTake.start;
+  a.currentTime = lastTake.offsetMs / 1000;
+  Promise.all([v.play(), a.play()]);
+  const stopAt = () => { if (v.currentTime >= lastTake.end + 0.5 || a.ended) { v.pause(); a.pause(); } else requestAnimationFrame(stopAt); };
+  stopAt();
+  status("再生中… ズレや言い間違いが気になるシーンは、右上の「録る範囲」でそのシーンだけ録り直せます。");
+};
+
+async function refreshTakes() {
+  const list = await (await fetch("/takes")).json();
+  const ol = $("takes"); ol.innerHTML = "";
+  if (!list.length) { ol.innerHTML = '<li class="tag">まだありません</li>'; return; }
+  for (const t of list) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="ok">✓</span> ${t.name === "full" ? "通し" : t.scene} <span class="tag">${t.saved_at}</span>`;
+    ol.append(li);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
