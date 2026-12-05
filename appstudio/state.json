@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T16:35:00+09:00",
+  "updated": "2026-12-05T15:12:00+09:00",
   "status": "awaiting_review",
   "headline": {
     "en": "Not ready to submit yet. The local product is verified (all tests pass, independent review fixed) and the README, submission text and a silent demo video are prepared. Three things only you can unblock: test HBAR for the Hedera run (prize qualification), Gemini quota for the Holdout check, and your own voice + upload + submit. Deadline 2026-12-07 02:00 JST.",
@@ -511,8 +511,8 @@
       "severity": "high",
       "blocker": false,
       "text": {
-        "en": "Gemini quota still exhausted (HTTP 429 on 2026-12-05 15:00–15:20 JST): Holdout not measured, live injection case not run",
-        "ja": "Geminiクォータは未回復（12月5日15:00〜15:20にHTTP 429）：Holdoutは未測定、注入ケースのLive実行も未実施"
+        "en": "Gemini quota still exhausted (HTTP 429 on every call, 2026-12-05 14:44–14:58 JST): Holdout not measured, live injection case not run",
+        "ja": "Geminiクォータは未回復（12月5日14:44〜14:58の全呼出しがHTTP 429）：Holdoutは未測定、注入ケースのLive実行も未実施"
       },
       "mitigation": {
         "en": "Decision D2; failures become 'Needs review', never pass",
@@ -685,7 +685,7 @@
       "value": "0"
     },
     {
-      "date": "2026-12-05T16:35:00+09:00",
+      "date": "2026-12-05T15:12:00+09:00",
       "kind": "test",
       "label": {
         "en": "Verify: forge 36/36, vitest 67/67, Anvil integration 11/11, Playwright 10/10",
@@ -694,7 +694,7 @@
       "value": "all pass"
     },
     {
-      "date": "2026-12-05T16:35:00+09:00",
+      "date": "2026-12-05T15:12:00+09:00",
       "kind": "check",
       "label": {
         "en": "Independent review vs SPEC: 0 critical, 3 major fixed, 9 minor (6 fixed)",
@@ -703,7 +703,7 @@
       "value": "e00a937"
     },
     {
-      "date": "2026-12-05T16:35:00+09:00",
+      "date": "2026-12-05T15:12:00+09:00",
       "kind": "check",
       "label": {
         "en": "axe WCAG A/AA: 0 violations on 36 page runs (after 1 fix)",
@@ -712,7 +712,7 @@
       "value": "0"
     },
     {
-      "date": "2026-12-05T16:35:00+09:00",
+      "date": "2026-12-05T15:12:00+09:00",
       "kind": "check",
       "label": {
         "en": "Lighthouse mobile: 97–98, CLS 0, LCP 2.5–2.6 s",
@@ -721,7 +721,7 @@
       "value": "97-98"
     },
     {
-      "date": "2026-12-05T16:35:00+09:00",
+      "date": "2026-12-05T15:12:00+09:00",
       "kind": "commit",
       "label": {
         "en": "Holdout set frozen by independent QA before the first run",
@@ -730,7 +730,7 @@
       "value": "50b660e"
     },
     {
-      "date": "2026-12-05T16:35:00+09:00",
+      "date": "2026-12-05T15:12:00+09:00",
       "kind": "check",
       "label": {
         "en": "Holdout runs: all HTTP 429, not measured (0 answers, 0 dangerous passes)",
@@ -739,7 +739,7 @@
       "value": "828aec0"
     },
     {
-      "date": "2026-12-05T16:35:00+09:00",
+      "date": "2026-12-05T15:12:00+09:00",
       "kind": "check",
       "label": {
         "en": "Hedera testnet funder re-checked 2026-12-05 14:37 JST: account not found, 0 HBAR",
@@ -748,7 +748,7 @@
       "value": "0"
     },
     {
-      "date": "2026-12-05T16:35:00+09:00",
+      "date": "2026-12-05T15:12:00+09:00",
       "kind": "video",
       "label": {
         "en": "Silent demo recording 181 s, 1280×720, with script and SRT (local file, not uploaded)",
@@ -757,7 +757,7 @@
       "value": "demo/out/clauseguard-demo-silent.mp4"
     },
     {
-      "date": "2026-12-05T16:35:00+09:00",
+      "date": "2026-12-05T15:12:00+09:00",
       "kind": "url",
       "label": {
         "en": "Public repository reachable logged-out (HTTP 200), HEAD verified on remote",

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project code | `clauseguard` |
-| Updated | 2026-12-05 16:10 JST |
+| Updated | 2026-12-05 15:12 JST |
 | Phase | **Verify/QA done on the local build; ship preparation** (nothing published or submitted) |
 | Deadline | "Sunday, December 6th 2026 at 12:00 pm EST" = **2026-12-07 02:00 JST**; late submissions are not accepted |
 | Repo | **public** https://github.com/dorakingx/clauseguard (made public 2026-12-04 on the author's decision; history scanned with gitleaks before publishing: no leaks) |
@@ -71,5 +71,5 @@ signing (not done)**, **Hedera testnet (not done)**.
 - 2026-12-04 18:40–19:20 — contracts + tests, core pipeline, Gemini judge, eval r1–r4, executor + Anvil tests, web UI + E2E.
 - 2026-12-04 — repository made public on the author's decision.
 - 2026-12-04 → 12-05 — UI quality loop (98 rounds), stopped at a plateau on the author's instruction.
-- 2026-12-05 14:35–16:10 — Verify/QA: suites re-run, accessibility / performance / security checks, independent review
+- 2026-12-05 14:35–15:12 — Verify/QA: suites re-run, accessibility / performance / security checks, independent review
   (fixes in `e00a937`), Holdout set written and frozen by an independent QA agent (not measured: quota).
