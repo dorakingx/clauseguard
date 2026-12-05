@@ -2,7 +2,7 @@
 title: "ClauseGuard: an AI agent that reads the clause before it trades (ETHGlobal Agentic Markets)"
 description: "A news-reactive agent that shows clause-by-clause evidence and only then places a capped test-token order on Hedera testnet."
 tags: hackathon, ai, web3, hedera
-cover_image:   # uploaded in the DEV editor: demo video frame (held case on Hedera testnet)
+# cover: generated in the DEV editor with 🍌 Generate Image from docs/social/cover-prompt.txt
 published: false
 ---
 

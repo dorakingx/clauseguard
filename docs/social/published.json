@@ -6,7 +6,13 @@
       "url": "https://dev.to/doraking/clauseguard-an-ai-agent-that-reads-the-clause-before-it-trades-ethglobal-agentic-markets-505a",
       "time": "2026-12-05 20:04 JST",
       "verified_logged_out": "HTTP 200, title matches, YouTube embed present, no Liquid error",
-      "ai_disclosure": "DEV setting: AI Fully Autonomous + disclosure paragraph in the article"
+      "ai_disclosure": "DEV setting: AI Fully Autonomous + disclosure paragraph in the article",
+      "cover": {
+        "method": "DEV editor \ud83c\udf4c Generate Image (AI), prompt in docs/social/cover-prompt.txt",
+        "replaced_at": "2026-12-05 20:21 JST",
+        "public_og_image": "https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/67xvajxx8ku651flr5bi.jpg",
+        "previous": "uploaded video frame (replaced on the author's instruction)"
+      }
     },
     {
       "platform": "bluesky",
