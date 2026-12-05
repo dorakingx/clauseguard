@@ -1737,6 +1737,14 @@
         "en": "Round 78: 4.00 lower-of-two (A 4.00, B 4.09) — first round with every criterion ≥ 4 from both critics. Iteration 79 committed; round-79 critics running.",
         "ja": "78回目は下位4.00（A 4.00、B 4.09）：初めて両批評者の全項目が4以上。79回目をコミット、79回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 79: 4.00 lower-of-two (A 4.00, B 4.09) — second round in a row with every criterion ≥ 4. Iteration 80 committed; round-80 critics running.",
+        "ja": "79回目は下位4.00（A 4.00、B 4.09）：2回連続で全項目4以上。80回目をコミット、80回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2241,6 +2249,11 @@
       {
         "round": 78,
         "label": "#78",
+        "mean": 4.0
+      },
+      {
+        "round": 79,
+        "label": "#79",
         "mean": 4.0
       }
     ],
