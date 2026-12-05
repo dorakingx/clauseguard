@@ -2208,3 +2208,15 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
 @media (min-width: 761px) { .casecard { grid-template-columns: minmax(0, 1fr) 280px !important; column-gap: 40px !important; } }
 .histcard > h2.card-kicker { font-size: 14px !important; font-weight: 600 !important; color: var(--muted) !important; letter-spacing: 0; }
 .check-page .gate .howicon.now { background: var(--surface) !important; }
+
+/* ── Iteration 94: the bar key sits beside the answer card on desktop (one band, card width unchanged); the Not checked
+   row uses the same text label lane as recorded rows; one injection label ("Instruction-like") on every surface;
+   inline links get a 44 px hit area without moving the text ── */
+.hero-pair > .bar-legend { display: none !important; }
+@media (min-width: 1000px) {
+  .hero-pair { grid-template-columns: auto 1fr !important; align-items: end !important; column-gap: 32px !important; }
+  .hero-pair > .bar-legend { display: grid !important; grid-template-columns: auto auto; gap: 8px 24px; justify-self: end; align-self: end; margin-bottom: 4px; }
+  .rec-scope > .rec-tray .bar-legend { display: none !important; }
+}
+.linkbtn, .quote .srcref { position: relative; }
+.linkbtn::after, .quote .srcref::after { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }

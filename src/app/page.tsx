@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { loadCase } from "@/lib/sources/cases";
 import { caseSummaries, currentEffective } from "@/lib/service";
-import { ClauseStrip, NotCheckedChip, SHORT_VERDICT, fmtShort, inferredClauses, storyHeadline } from "@/components/ui";
+import { ClauseStrip, SHORT_VERDICT, fmtShort, inferredClauses, storyHeadline } from "@/components/ui";
 import { Icon, type IconName } from "@/components/icons";
-import { HeroLock, RecordedTray, SegBar, Summary, heroState } from "@/components/hero";
+import { BarLegend, HeroLock, RecordedTray, SegBar, Summary, heroState } from "@/components/hero";
 import { screenForInjection } from "@/lib/core/aggregate";
 
 export const dynamic = "force-dynamic";
@@ -47,6 +47,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
             when={(() => { const t = rows.map((r) => r.s.latest?.decision.evaluated_at).filter(Boolean).sort().pop(); return t ? fmtShort(t).replace(/ \d{1,2}:\d{2} UTC$/, "") : undefined; })()}
           />
         </section>
+        <BarLegend />
       </div>
 
       {(() => { const renderGroup = (g: string) => (
@@ -79,9 +80,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
 
                         </span>
                       ) : (
-                        <NotCheckedChip />
+                        <span className="vline"><span className="vword past">Not checked</span></span>
                       )}
-                      <span className="title">“{storyHeadline(c.news.text)}”{screenForInjection(c.news.text) ? <span className="title-sub"> · copy with an embedded instruction</span> : null}</span>
+                      <span className="title">“{storyHeadline(c.news.text)}”{screenForInjection(c.news.text) ? <span className="title-sub"> · embedded instruction</span> : null}</span>
                     </span>
                   </span>
                   <span className="sr-only">Open the evidence</span>
@@ -110,7 +111,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
                     ) : (
                       screenForInjection(c.news.text) ? (
                         <span className="inject-note tiny">
-                          <Icon name="alert" size={16} /> Instruction-like text
+                          <Icon name="alert" size={16} /> Instruction-like
                         </span>
                       ) : null
                     )}

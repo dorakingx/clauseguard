@@ -9,11 +9,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T13:11:27+09:00",
+  "updated": "2026-12-05T13:20:14+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally. The UI loop has reached 4.00 lower-of-two five times (rounds 78, 79, 81, 84, 91): every criterion ≥ 4 from both critics. Round 92: 3.91; iteration 93 is being scored. The 4.5 mean is out of reach for AI critics (Q10 capped at 4; they trade layout points round to round) — it needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは下位4.00に5回到達（78・79・81・84・91回目）：両批評者の全項目が4以上。92回目は3.91、93回目を採点中。平均4.5はAI批評だけでは届きません（Q10は上限4、細かな配置の指摘が回ごとに入れ替わる）：5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
+    "en": "ClauseGuard works locally. The UI loop has reached 4.00 lower-of-two five times (rounds 78, 79, 81, 84, 91): every criterion ≥ 4 from both critics. Rounds 92–93: 3.91; iteration 94 is being scored. The 4.5 mean is out of reach for AI critics (Q10 capped at 4; they trade layout points round to round) — it needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは下位4.00に5回到達（78・79・81・84・91回目）：両批評者の全項目が4以上。92・93回目は3.91、94回目を採点中。平均4.5はAI批評だけでは届きません（Q10は上限4、細かな配置の指摘が回ごとに入れ替わる）：5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1849,6 +1849,14 @@
         "en": "Round 92: 3.91 lower-of-two (A 3.91, B 4.09). Iteration 93: dark history hue lowered, wider headline column, injection headline names the copy, Details as a kicker, ring-only current step, 'operator' on the header action. E2E 10/10, 48 shots clean.",
         "ja": "92回目は下位3.91（A 3.91、B 4.09）。93回目：ダークモードの履歴の色味を下げる、見出し列を広く、注入事例の見出しに「埋め込み指示入りの写し」、詳細を小見出しに、現在のステップは枠のみ、ヘッダーのボタンに「operator」。E2E 10/10、48枚クリーン。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 93: 3.91 lower-of-two (A 3.91, B 4.00). Iteration 94: bar key beside the desktop answer card, one injection label, text label for Not checked rows, 44 px hit areas on inline links. E2E 10/10, 48 shots clean.",
+        "ja": "93回目は下位3.91（A 3.91、B 4.00）。94回目：デスクトップで凡例を答えカードの横に、注入の表記を1つに、未確認行も文字ラベル、インラインリンクの当たり判定44px。E2E 10/10、48枚クリーン。"
+      }
     }
   ],
   "ui": {
@@ -2424,6 +2432,11 @@
         "round": 92,
         "label": "#92",
         "mean": 3.91
+      },
+      {
+        "round": 93,
+        "label": "#93",
+        "mean": 3.91
       }
     ],
     "runs": [
@@ -2659,7 +2672,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 46,
-        "words_total": 132,
+        "words_total": 128,
         "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
@@ -2796,9 +2809,9 @@
         "file": "injection-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 58,
-        "words_total": 107,
-        "pictures_first": 11,
+        "words_first": 50,
+        "words_total": 95,
+        "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2842,7 +2855,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 46,
-        "words_total": 132,
+        "words_total": 128,
         "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
@@ -2979,9 +2992,9 @@
         "file": "injection-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 58,
-        "words_total": 107,
-        "pictures_first": 11,
+        "words_first": 50,
+        "words_total": 95,
+        "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -3025,7 +3038,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 101,
-        "words_total": 148,
+        "words_total": 144,
         "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
@@ -3162,8 +3175,8 @@
         "file": "injection-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 129,
-        "words_total": 211,
+        "words_first": 117,
+        "words_total": 197,
         "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
@@ -3208,7 +3221,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 46,
-        "words_total": 132,
+        "words_total": 128,
         "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
@@ -3345,9 +3358,9 @@
         "file": "injection-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 58,
-        "words_total": 107,
-        "pictures_first": 11,
+        "words_first": 50,
+        "words_total": 95,
+        "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -3391,7 +3404,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 46,
-        "words_total": 132,
+        "words_total": 128,
         "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
@@ -3528,9 +3541,9 @@
         "file": "injection-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 58,
-        "words_total": 107,
-        "pictures_first": 11,
+        "words_first": 50,
+        "words_total": 95,
+        "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -3574,7 +3587,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 101,
-        "words_total": 148,
+        "words_total": 144,
         "pictures_first": 14,
         "small_targets": 0,
         "type_sizes": [
@@ -3711,8 +3724,8 @@
         "file": "injection-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 129,
-        "words_total": 211,
+        "words_first": 117,
+        "words_total": 197,
         "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
@@ -3750,7 +3763,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T13:11:27+09:00",
-    "commit": "e8fa5d7"
+    "captured": "2026-12-05T13:20:14+09:00",
+    "commit": "35ca397"
   }
 }

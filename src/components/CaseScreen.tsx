@@ -227,7 +227,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         <h1 className="newsline">
           <Icon name="news" size={20} />
           <span>
-            <span className="sr-only">News headline: </span>“{headline}”{data.news.injection ? <span className="title-sub muted"> · copy with an embedded instruction</span> : null}
+            <span className="sr-only">News headline: </span>“{headline}”{data.news.injection ? <span className="title-sub muted"> · embedded instruction</span> : null}
           </span>
         </h1>
         <div className="mchips" aria-label="Data and execution modes">
@@ -289,10 +289,10 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             </>
           ) : (
             <>
-              <p className="why muted">{data.modelConfigured ? "An operator can check the saved snapshot." : "No AI key on this server."}</p>
+              {!data.modelConfigured && <p className="why muted">No AI key on this server.</p>}
               {data.news.injection && (
                 <p className="inject-note">
-                  <Icon name="alert" size={16} /> Instruction-like · data only
+                  <Icon name="alert" size={16} /> Instruction-like
                 </p>
               )}
             </>
@@ -828,7 +828,7 @@ function Plain({ text, inject }: { text: string; inject: string | null }) {
     <span>
       {text.slice(0, lineStart)}
       <mark className="inject">
-        <span className="inject-tag">Screened: data only</span>
+        <span className="inject-tag">Instruction-like</span>
         <Hexwrap text={text.slice(lineStart, lineEnd)} />
       </mark>
       {text.slice(lineEnd).replace(/^\n+/, "\n")}

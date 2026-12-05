@@ -2239,3 +2239,25 @@ check page (filled current step + button). B: the desktop header action dropped 
 | Header action without qualifier (B) | "Check your own text · operator" |
 
 Gate: E2E 10/10; 48 shots clean; phone home 46, injection 58 words.
+
+| Iteration 93 | Mean |
+|---|---|
+| Critic A | 3.91 (Q11 = 3) |
+| Critic B | 4.00 (all 4) |
+| Lower of two | **3.91** |
+
+Both name: the empty band right of the desktop answer card (put the bar key there, card width unchanged); the injection
+state labelled several ways ("Instruction-like text", "Instruction-like · data only", "Screened: data only", a long
+headline suffix, an operator sentence); the Not checked home row uses a pill while recorded rows use a text label;
+inline links ~24 px tall (44 px aim).
+
+## Iteration 94 — 2026-12-05
+
+| Finding (both critics) | Change |
+|---|---|
+| Empty band beside the answer card | Bar key sits at the right end of the answer band on desktop (card width unchanged) |
+| Injection state labelled 4 ways | One label, "Instruction-like", on home, case hero and news; headline suffix "· embedded instruction"; operator sentence dropped |
+| Not checked row uses a pill | Same text label lane as recorded rows |
+| Inline links ~24 px | 44 px hit area (invisible), text unchanged |
+
+Gate: E2E 10/10; 48 shots clean.
