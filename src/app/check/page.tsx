@@ -48,15 +48,16 @@ export default function CheckPage() {
       <h1>Check your own text</h1>
       <ol className="howflow gate" aria-label="Steps">
         {[
-          { icon: "login" as const, word: "Sign in", on: !op },
-          { icon: "clipboard" as const, word: "Paste", on: op },
-          { icon: "search" as const, word: "Check", on: false },
+          { icon: "login" as const, word: "Sign in", sub: "as operator", on: !op },
+          { icon: "clipboard" as const, word: "Paste", sub: "saved as a snapshot", on: op },
+          { icon: "search" as const, word: "Check", sub: "a result per clause, no order", on: false },
         ].map((st, i, arr) => (
           <li key={st.word}>
             <span className={`howicon${st.on ? " brand now" : " later"}`} aria-current={st.on ? "step" : undefined}>
               <Icon name={st.icon} size={24} />
             </span>
             <b className={st.on ? undefined : "later-w"}>{st.word}</b>
+            <span className="step-sub">{st.sub}</span>
             {i < arr.length - 1 && <span className="howarrow" aria-hidden="true" />}
           </li>
         ))}
@@ -164,16 +165,6 @@ export default function CheckPage() {
           </ul>
           {d.issues.length > 0 && <p className="alert warn">Checks: {d.issues.map((i) => i.detail).join("; ")}</p>}
         </section>
-      )}
-      {!res && (
-        <aside className="how-art" aria-label="How a check works">
-          <p className="how-art-h">How a check works</p>
-          <ol>
-            <li><span className="ha-ico"><Icon name="clipboard" size={28} /></span><span>Your text is saved as a snapshot</span></li>
-            <li><span className="ha-ico"><Icon name="checklist" size={28} /></span><span>Each clause needs a quote from it</span></li>
-            <li><span className="ha-ico"><Icon name="order-off" size={28} /></span><span>A result per clause, with no order</span></li>
-          </ol>
-        </aside>
       )}
     </div>
   );

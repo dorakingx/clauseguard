@@ -1820,3 +1820,26 @@ illustration against `ui-decisions.md` before capture.
 | Phone history labels ragged | Fixed two-line label box per cell |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 75 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | 3.82 |
+| Critic B | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 4 | 4 | 3 | 4 | 4.00 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | **3.73** |
+
+B gave Q5 (honesty) = 5. Same-round agreements: history padlocks ~20–22 px with ~5–7 px glyphs; Held and Needs review
+at identical luminance (1.00 : 1); check page — two parallel sequences / current step styled like the focus ring /
+dead space.
+
+## Iteration 76 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| History padlocks too small | 32 px phone, 40 px desktop |
+| Held ≈ Needs review | Held one luminance step darker: 1.26 : 1 (light) / 1.36 : 1 (dark) apart, every body ≥ 3.66 : 1 vs card |
+| Check page: two sequences, focus-ring-like current step, dead space | One sequence with a line under each step; current step a light tint; the separate panel removed; column centred at ≥ 1000 px |
+| (A) phone row bar 7 px off the text column | Bar on the title column (measured 89 = 89) |
+| (B) reason line words only | Clock before "6 expired", outline padlock before "1 not checked" (outside the Recorded group) |
+| (B) opened-clause evidence tint 1.12 : 1 | Stronger tint |
+
+Gate: E2E 10/10; 48 shots clean.

@@ -1920,3 +1920,20 @@ svg.herolock { overflow: visible; }
   .home-hero .summary.hv-a .hv-answer { justify-content: center; }
   .hv-a .lr-g .sg-w { min-height: 2.5em; display: block; }
 }
+
+/* ── Iteration 76: larger history padlocks (32 px phone / 40 px desktop); the reason line draws its statuses (clock,
+   outline padlock); check page = one step sequence with a line under each step, current step a light tint (never the
+   focus-ring look); phone row bars on the text column; stronger evidence tint in opened clauses ── */
+.home-hero .hist-row .lr-g .herolock { width: 40px !important; height: 40px !important; }
+@media (max-width: 600px) { .home-hero .hist-row .lr-g .herolock { width: 32px !important; height: 32px !important; } }
+.hv-unit { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: inherit; }
+.hv-unit .ico { color: var(--muted); }
+.home-hero .hv-unit .herolock { width: 20px !important; height: 20px !important; }
+@media (max-width: 600px) { .hv-unit { justify-content: center; } }
+.step-sub { display: block; font-size: 14px; color: var(--muted); text-align: center; max-width: 11em; line-height: 1.3; }
+.gate { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; max-width: 520px; margin-left: 0 !important; }
+.gate .howicon.now { background: var(--brand-soft) !important; color: var(--brand) !important; box-shadow: none !important; }
+@media (min-width: 1000px) { .check-page { display: flex !important; flex-direction: column; } }
+.cl-body .quote q { background: color-mix(in oklab, var(--brand) 20%, var(--surface)) !important; }
+@media (max-width: 600px) { .casecard .card-foot { margin-left: -8px; } }
+@media (min-width: 1000px) { .check-page { max-width: 640px !important; margin-left: auto !important; margin-right: auto !important; } .check-page .gate { max-width: none; } }

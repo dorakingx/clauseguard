@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T10:03:22+09:00",
+  "updated": "2026-12-05T10:14:10+09:00",
   "status": "in_progress",
   "headline": {
     "en": "ClauseGuard works locally. The UI loop restarted with a new method (locked decisions + side-by-side variants): round 73 reached 3.91 lower-of-two (A 4.00 with every criterion ≥ 4, B 3.91). A 5-person recognition test is still the only way to reach 4.5 and needs your OK; the Hedera testnet run still needs HBAR.",
@@ -2426,7 +2426,7 @@
         "status": 200,
         "words_first": 45,
         "words_total": 156,
-        "pictures_first": 15,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -2585,8 +2585,8 @@
         "file": "check-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 45,
-        "words_total": 45,
+        "words_first": 57,
+        "words_total": 57,
         "pictures_first": 10,
         "small_targets": 0,
         "type_sizes": [
@@ -2610,7 +2610,7 @@
         "status": 200,
         "words_first": 45,
         "words_total": 156,
-        "pictures_first": 15,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -2769,8 +2769,8 @@
         "file": "check-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 45,
-        "words_total": 45,
+        "words_first": 57,
+        "words_total": 57,
         "pictures_first": 10,
         "small_targets": 0,
         "type_sizes": [
@@ -2794,7 +2794,7 @@
         "status": 200,
         "words_first": 111,
         "words_total": 173,
-        "pictures_first": 23,
+        "pictures_first": 25,
         "small_targets": 0,
         "type_sizes": [
           88,
@@ -2953,9 +2953,9 @@
         "file": "check-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 70,
-        "words_total": 70,
-        "pictures_first": 13,
+        "words_first": 57,
+        "words_total": 57,
+        "pictures_first": 10,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -2978,7 +2978,7 @@
         "status": 200,
         "words_first": 45,
         "words_total": 156,
-        "pictures_first": 15,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -3137,8 +3137,8 @@
         "file": "check-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 45,
-        "words_total": 45,
+        "words_first": 57,
+        "words_total": 57,
         "pictures_first": 10,
         "small_targets": 0,
         "type_sizes": [
@@ -3162,7 +3162,7 @@
         "status": 200,
         "words_first": 45,
         "words_total": 156,
-        "pictures_first": 15,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -3321,8 +3321,8 @@
         "file": "check-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 45,
-        "words_total": 45,
+        "words_first": 57,
+        "words_total": 57,
         "pictures_first": 10,
         "small_targets": 0,
         "type_sizes": [
@@ -3346,7 +3346,7 @@
         "status": 200,
         "words_first": 111,
         "words_total": 173,
-        "pictures_first": 23,
+        "pictures_first": 25,
         "small_targets": 0,
         "type_sizes": [
           88,
@@ -3505,9 +3505,9 @@
         "file": "check-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 70,
-        "words_total": 70,
-        "pictures_first": 13,
+        "words_first": 57,
+        "words_total": 57,
+        "pictures_first": 10,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3522,7 +3522,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T10:03:22+09:00",
-    "commit": "a0b7d11"
+    "captured": "2026-12-05T10:14:10+09:00",
+    "commit": "80fc6a7"
   }
 }

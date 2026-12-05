@@ -25,7 +25,8 @@ const HUE: Record<"pass" | "hold" | "review", string> = { pass: "pass", hold: "h
 function pastTone(state: "pass" | "hold" | "review") {
   const h = HUE[state];
   return {
-    face: `color-mix(in oklab, var(--${h}) var(--past-hue), var(--past-base))`,
+    // Held sits one luminance step darker than Needs review so the two shut padlocks differ beyond hue.
+    face: state === "hold" ? `color-mix(in oklab, var(--${h}) var(--past-hue), var(--past-base-deep))` : `color-mix(in oklab, var(--${h}) var(--past-hue), var(--past-base))`,
     side: `color-mix(in oklab, var(--${h}-deep) var(--past-hue), var(--past-base-deep))`,
     glyph: "var(--surface)",
   };
@@ -221,7 +222,8 @@ export function Summary({ counts, live, when, variant = "a", children }: { count
       </div>
       {variant === "a" && (
         <p className="hv-unit" aria-hidden="true">
-          {counts.pass + counts.hold + counts.review} expired{counts.none ? ` · ${counts.none} not checked` : ""}
+          <Icon name="clock" size={16} /> {counts.pass + counts.hold + counts.review} expired
+          {counts.none ? <> · <HeroLock state="none" size={24} /> {counts.none} not checked</> : null}
         </p>
       )}
       <div className="hist-row" aria-hidden="true">
