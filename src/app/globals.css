@@ -2044,8 +2044,26 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
 /* Phones: the history tray is one slim heading that scopes the rows below it ("Recorded 4 Dec · expired"); its padlock
    counts only repeated the rows (both critics, round 81), and the rows drop the repeated date ("Recorded: Held"). */
 @media (max-width: 600px) {
-  .hero-pair > .rec-tray { padding: 10px 14px; }
-  .hero-pair > .rec-tray .rt-list { display: none; }
-  .kdate { display: none; }
-  .rt-rec { display: none; }
 }
+/* The words' side padding must not slide under the clause quote's own quote marks (round 82, measured). */
+.cl-body .quote q::before { margin-right: 0.15em; }
+.cl-body .quote q::after { margin-left: 0.15em; }
+
+/* ── Iteration 83: the answer card owns the hero row and accounts for all 7 ("1 not checked · 6 expired"); history is
+   one plain label scoping the rows ("◷ Recorded 4 Dec · expired"), no counts, no pill; rows "Recorded: <verdict>";
+   clause "Can't tell" is a dotted ring ("?" = Needs review only); check column centred; 320 footer gutter ── */
+.hero-pair { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
+.hv-acct { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; justify-items: inherit; }
+.hv-acct .hv-unit { color: var(--muted); }
+.hv-acct .ico { color: var(--muted); }
+@media (max-width: 999px) { .home-hero .hv-acct { justify-items: center; } }
+@media (min-width: 1000px) {
+  .home-hero .summary.hv-a { display: grid !important; grid-template-columns: auto 1fr !important; column-gap: 40px !important; align-items: center !important; }
+  .home-hero .summary.hv-a > .sum-lead { grid-column: 1 !important; grid-row: 1 !important; }
+  .home-hero .summary.hv-a > .hv-answer { grid-column: 1 !important; grid-row: 2 !important; }
+  .home-hero .summary.hv-a > .hv-acct { grid-column: 2 !important; grid-row: 1 / span 2 !important; align-self: center; justify-items: start; padding-left: 40px; border-left: 1px solid var(--hairline); gap: 12px; }
+}
+.hero-pair > .rec-tray { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0; display: flex !important; align-items: center; gap: 6px; margin: 6px 0 8px; }
+.check-page { margin-left: auto !important; margin-right: auto !important; }
+@media (min-width: 1000px) { body:has(.check-page) footer.foot { margin-left: auto !important; margin-right: auto !important; } }
+@media (max-width: 600px) { body:has(.check-page) footer.foot { padding-left: 16px !important; padding-right: 16px !important; } }

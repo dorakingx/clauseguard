@@ -1971,3 +1971,30 @@ Two evidence drafts were rejected on screenshots before shipping: tint only on t
 links), and word + trailing space (Chrome paints the hanging space at the wrap).
 
 Gate: E2E 10/10; 48 shots clean; phone home 60 words (320 px: 57).
+
+| Iteration 82 | Mean |
+|---|---|
+| Critic A | 3.91 (Q8 = 3, all others 4) |
+| Critic B | 4.09 (Q7 = 5, all others 4) |
+| Lower of two | **3.91** |
+
+Both critics name: the half-covered opening quote mark on clause evidence (the words' side padding slid under it);
+a double space in "Recorded  4 Dec"; the desktop history card's counts repeat the rows and its slab outweighs the
+answer; the phone heading drops "Recorded" and looks like a pill; "?" means both Needs review and Can't tell; the
+check page's right half is empty. Not applied (one critic only): darker history padlocks than the present Not-checked
+mark (A), clause-level recorded cue (B), per-word underline seams (B), phone disclosure-row alignment (A).
+
+## Iteration 83 — 2026-12-05
+
+| Finding (both critics) | Change |
+|---|---|
+| Answer card does not own the row / 0/7 vs "2 Trigger matched" needs working out | The answer card spans the row: "Can order now 0/7" left, "1 not checked · 6 expired" right of a hairline — it accounts for all 7 |
+| History counts repeat the rows; slab with dead space | History is one plain label scoping the rows, "◷ Recorded 4 Dec · expired", on every width; no counts, no card |
+| Phone heading drops "Recorded", reads as a pill | Same plain label on phones |
+| Rows repeat the date | Rows "Recorded: <verdict>" |
+| "?" has two meanings | Clause-level Can't tell is a ring with three dots; "?" is the Needs review verdict only |
+| Quote mark under the tint; double space | Quote marks get their own margin; heading text in one span |
+| Check page right half empty; 320 footer gutter 7 px | Column centred with its footer; phone footer 16 px gutters |
+
+Gate: E2E 10/10 (one run failed first: the heading's accessible name had picked up the breakdown — moved to its own
+screen-reader line); 48 shots clean; phone home 58 words.

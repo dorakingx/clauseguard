@@ -222,10 +222,14 @@ export function Summary({ counts, live, when, variant = "a", children }: { count
         <b className="hv-num">{live}{variant !== "b" && <span className="hv-den">/{total}</span>}</b>
         {variant === "b" && <span className="hv-say">of {total} scenarios can place an order now</span>}
       </div>
-      {variant === "a" && counts.none > 0 && (
-        <p className="hv-unit" aria-hidden="true">
-          <HeroLock state="none" size={24} /> {counts.none} not checked
-        </p>
+      {variant === "a" && (
+        <p className="sr-only">{counts.none} not checked, {recorded} expired.</p>
+      )}
+      {variant === "a" && (
+        <ul className="hv-acct" aria-hidden="true">
+          {counts.none > 0 && <li className="hv-unit"><HeroLock state="none" size={24} /> {counts.none} not checked</li>}
+          {recorded > 0 && <li className="hv-unit"><Icon name="clock" size={18} /> {recorded} expired</li>}
+        </ul>
       )}
       {variant !== "a" && <div className="hist-row" aria-hidden="true">
         {variant === "c" ? (
@@ -269,19 +273,11 @@ export function Summary({ counts, live, when, variant = "a", children }: { count
 /** History, outside the "Can order now" card (its own surface): recorded verdicts grouped, each a greyed padlock with a
  *  clock badge, a count and the spec name. Never counted as "now". */
 export function RecordedTray({ counts, when }: { counts: { pass: number; hold: number; review: number }; when?: string }) {
-  const groups = ([["pass", counts.pass, "Trigger matched"], ["hold", counts.hold, "Held"], ["review", counts.review, "Needs review"]] as const).filter(([, v]) => v > 0);
   const recorded = counts.pass + counts.hold + counts.review;
+  // A plain label that scopes the rows below it; the per-verdict counts only repeated those rows (round 82, both critics).
   return (
-    <section className="rec-tray" aria-label={`${recorded} recorded results, expired: ${counts.pass} trigger matched, ${counts.hold} held, ${counts.review} needs review`}>
-      <h2 className="rt-h"><Icon name="clock" size={16} /> <span className="rt-rec">Recorded </span>{when ? `${when} · ` : ""}expired</h2>
-      <ul className="rt-list">
-        {groups.map(([k, v, w]) => (
-          <li key={k}>
-            <HeroLock state={k} past size={56} />
-            <span><b>{v}</b><span className="rt-w"> {w}</span></span>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <h2 className="rec-tray rt-h" aria-label={`${recorded} recorded results${when ? `, ${when}` : ""}, expired`}>
+      <Icon name="clock" size={16} /><span>Recorded{when ? ` ${when}` : ""} · expired</span>
+    </h2>
   );
 }

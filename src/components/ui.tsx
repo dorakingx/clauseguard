@@ -19,7 +19,7 @@ export function judgeLabel(mode: JudgeMode | "none", origin: "local" | "replay" 
   return `Live AI · ${model ?? "model"}`;
 }
 
-/** Shape + colour + word: check circle, x octagon, question circle, clock. */
+/** Shape + colour + word: check circle, x octagon, dotted ring (can't tell), question circle (needs review), clock. */
 export function StatusIcon({ kind, size = 18, past = false }: { kind: ClauseStatus | Verdict | "stale" | "none" | "inferred"; size?: number; past?: boolean }) {
   const k = kind === "satisfied" || kind === "pass" ? "ok" : kind === "not_satisfied" || kind === "hold" ? "bad" : kind === "stale" ? "stale" : kind === "none" ? "none" : kind === "inferred" ? "inf" : "unk";
   const color = past || k === "stale" || k === "none" ? "var(--grey)" : k === "ok" ? "var(--teal)" : k === "bad" ? "var(--rose)" : "var(--amber)";
@@ -49,7 +49,16 @@ export function StatusIcon({ kind, size = 18, past = false }: { kind: ClauseStat
           <path d="M12 2.4 A9.6 9.6 0 0 0 12 21.6 Z" fill={color} />
         </>
       )}
-      {k === "unk" && (
+      {k === "unk" && kind === "unknown" && (
+        <>
+          {/* Clause-level "Can't tell": a ring with three dots, so "?" stays the Needs review verdict only. */}
+          <circle cx="12" cy="12" r="10" fill="none" stroke={color} strokeWidth="2.4" />
+          <circle cx="7.6" cy="12" r="1.7" fill={color} />
+          <circle cx="12" cy="12" r="1.7" fill={color} />
+          <circle cx="16.4" cy="12" r="1.7" fill={color} />
+        </>
+      )}
+      {k === "unk" && kind !== "unknown" && (
         <>
           <circle cx="12" cy="12" r="10" fill="none" stroke={color} strokeWidth="2.4" />
           <path d="M9.4 9.3a2.7 2.7 0 1 1 3.7 2.5c-.7.3-1.1.9-1.1 1.6v.6" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
