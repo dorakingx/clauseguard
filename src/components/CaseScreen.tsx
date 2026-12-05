@@ -227,7 +227,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         <h1 className="newsline">
           <Icon name="news" size={20} />
           <span>
-            <span className="sr-only">News headline: </span>“{headline}”
+            <span className="sr-only">News headline: </span>“{headline}”{data.news.injection ? <span className="title-sub muted"> · copy with an embedded instruction</span> : null}
           </span>
         </h1>
         <div className="mchips" aria-label="Data and execution modes">
@@ -671,7 +671,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           )}
           {/* History & details */}
         <section className="card stack histcard">
-          <h2>Details</h2>
+          <h2 className="card-kicker">Details</h2>
           <details className="fold">
             <summary>Trigger → market rule</summary>
             <p className="small" style={{ marginTop: 6 }}>

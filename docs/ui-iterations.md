@@ -2215,3 +2215,27 @@ B: the injection band wraps "only" alone at 320 px.
 | Not met chip ≈ Met chip | Not met is an outlined pill, Met stays filled — the clause column separates like the bar |
 
 Also: "Instruction-like · data only" (no orphan at 320). Gate: E2E 10/10; 48 shots clean; phone home 46 words.
+
+| Iteration 92 | Mean |
+|---|---|
+| Critic A | 3.91 (Q11 = 3, check page) |
+| Critic B | 4.09 (Q7 = 5) |
+| Lower of two | **3.91** |
+
+Both name: the dark-mode recorded match padlock (117,159,165) is the most chromatic mass on its page — history louder
+than it should be; desktop headlines wrap early with a gutter before the bars; the injection case reads like the held
+case (same headline, no window/copy cue); the "Details" card title looks like a row. A: two blue focal points on the
+check page (filled current step + button). B: the desktop header action dropped "operator only".
+
+## Iteration 93 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| Dark history hue too strong (both) | Dark-mode history hue 34 % → 20 % |
+| Headlines wrap early (both) | Headline column takes the free width before a fixed bar column |
+| Injection case unnamed (both) | Headline gets "· copy with an embedded instruction" (as on home) |
+| "Details" reads as a row (both) | 14 px muted card kicker |
+| Two accents on check (A) | Current step ring-only; the button is the one accent |
+| Header action without qualifier (B) | "Check your own text · operator" |
+
+Gate: E2E 10/10; 48 shots clean; phone home 46, injection 58 words.
