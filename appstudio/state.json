@@ -12,8 +12,8 @@
   "updated": "2026-12-05T10:55:40+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally. The UI loop restarted with a new method (locked decisions + side-by-side variants): round 73 reached 3.91 lower-of-two (A 4.00 with every criterion ≥ 4, B 3.91). A 5-person recognition test is still the only way to reach 4.5 and needs your OK; the Hedera testnet run still needs HBAR.",
-    "ja": "ClauseGuardはローカルで動作中。UIループを新方式（決定の固定＋案の比較）で再開し、73回目は下位3.91（Aは全項目4以上で4.00、B 3.91）。4.5到達には5人の認識テストが必要で承認待ち。Hederaテストネット実行はHBAR待ちです。"
+    "en": "ClauseGuard works locally. The UI loop (new method: locked decisions + side-by-side variants) reached 4.00 lower-of-two in round 78 — every criterion ≥ 4 from both critics for the first time. The 4.5 mean still needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
+    "ja": "ClauseGuardはローカルで動作中。UIループ（新方式：決定の固定＋案の比較）は78回目に下位4.00へ到達し、初めて両批評者の全項目が4以上に。平均4.5には5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1729,6 +1729,14 @@
         "en": "Round 77: 3.82 lower-of-two (A 3.82; B 4.00 with every criterion at 4). Iteration 78 committed; round-78 critics running.",
         "ja": "77回目は下位3.82（A 3.82、Bは全項目4で4.00）。78回目をコミット、78回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 78: 4.00 lower-of-two (A 4.00, B 4.09) — first round with every criterion ≥ 4 from both critics. Iteration 79 committed; round-79 critics running.",
+        "ja": "78回目は下位4.00（A 4.00、B 4.09）：初めて両批評者の全項目が4以上。79回目をコミット、79回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2229,6 +2237,11 @@
         "round": 77,
         "label": "#77",
         "mean": 3.82
+      },
+      {
+        "round": 78,
+        "label": "#78",
+        "mean": 4.0
       }
     ],
     "runs": [
