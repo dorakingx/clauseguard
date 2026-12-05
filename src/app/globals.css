@@ -2243,3 +2243,17 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
 .chip.st-satisfied, .chip.st-inf, .chip.st-unknown { background: color-mix(in oklab, var(--muted) 30%, var(--surface)) !important; }
 .chip.st-satisfied, .chip.st-inf, .chip.st-unknown { color: color-mix(in oklab, var(--ink) 75%, var(--muted)) !important; }
 @media (max-width: 900px) { .grid2 > .viewer > .docs-toggle { color: var(--muted) !important; } }
+/* Round 96, measured from the screenshot: the card's 12 px stack gap sat between the 57 px rows (dividers 69 px apart,
+   label above centre). Rows now touch; only the kicker keeps its space. */
+.histcard.stack, .histcard { gap: 0 !important; row-gap: 0 !important; }
+.histcard > h2.card-kicker { margin: 0 0 12px !important; }
+
+/* ── Iteration 97: chip containers speak the bar key — Met is the only filled pill, Not met hatched, Can't tell
+   outlined, Inferred half-filled; "Instruction-like" is one chip (⚠ + amber ink on amber tint) on home, hero and news;
+   "Details" kicker in small caps so it is not a fifth row; Details rows touch (stack gap removed, measured pitch 57) ── */
+.chip.st-not_satisfied { background: repeating-linear-gradient(45deg, color-mix(in oklab, var(--muted) 16%, var(--surface)) 0 3px, var(--surface) 3px 7px) !important; box-shadow: inset 0 0 0 1.5px var(--step-idle) !important; }
+.chip.st-unknown { background: var(--surface) !important; box-shadow: inset 0 0 0 1.5px var(--step-idle) !important; }
+.chip.st-inf { background: linear-gradient(90deg, color-mix(in oklab, var(--muted) 30%, var(--surface)) 0 50%, var(--surface) 50% 100%) !important; box-shadow: inset 0 0 0 1.5px var(--step-idle) !important; }
+.inject-note, .casecard .inject-note, .verdict .inject-note, .inject-tag { display: inline-flex !important; width: fit-content !important; max-width: 100%; align-items: center; gap: 6px; padding: 4px 10px !important; border-radius: 999px !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; font-weight: 600 !important; background: color-mix(in oklab, var(--amber) 14%, var(--surface)) !important; color: var(--amber) !important; border: 0 !important; }
+.inject-note .ico, .inject-tag .ico, .inject-note svg, .inject-tag svg { color: var(--amber) !important; }
+.histcard > h2.card-kicker { text-transform: uppercase; letter-spacing: .06em !important; font-weight: 700 !important; }

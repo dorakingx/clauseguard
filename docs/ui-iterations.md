@@ -2307,3 +2307,25 @@ the home Not checked row has no replay cue; the Met pill fill is ~1.15 : 1, so f
 | Met fill invisible | Met / inferred / can't-tell pills 1.61 : 1 (light), 1.73 : 1 (dark) against the card; their text 8.95 / 7.32 : 1 |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 96 | Mean |
+|---|---|
+| Critic A | 3.64 (Q3, Q8, Q10, Q11 = 3) |
+| Critic B | 4.09 (Q7 = 5) |
+| Lower of two | **3.64** |
+
+Both measured Details rows 68–75 px from the screenshots although each row's own box was 57 px: the card's 12 px stack
+gap sat between rows (my check measured row height, not divider pitch). Both also name: chip containers contradict the
+bar key (an outline meant "can't tell" on bars, "Not met" on chips; Met, Inferred and Can't tell shared one fill);
+"Instruction-like" still drawn three ways; the "Details" kicker looks like a fifth row.
+
+## Iteration 97 — 2026-12-05
+
+| Finding (both critics) | Change |
+|---|---|
+| Details divider pitch 69 px | Stack gap removed; divider pitch measured 57 px at 390 and 1440 |
+| Chips contradict the bar key | Met the only filled pill; Not met hatched; Can't tell outlined; Inferred half-filled — the bar's four looks |
+| "Instruction-like" three ways | One chip (⚠, amber ink on amber tint) on home, hero and news |
+| Kicker reads as a row | "DETAILS" in small caps with tracking |
+
+Gate: E2E 10/10; 48 shots clean.

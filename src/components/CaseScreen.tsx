@@ -830,7 +830,7 @@ function Plain({ text, inject }: { text: string; inject: string | null }) {
     <span>
       {text.slice(0, lineStart)}
       <mark className="inject">
-        <span className="inject-tag">Instruction-like</span>
+        <span className="inject-tag"><Icon name="alert" size={16} /> Instruction-like</span>
         <Hexwrap text={text.slice(lineStart, lineEnd)} />
       </mark>
       {text.slice(lineEnd).replace(/^\n+/, "\n")}
