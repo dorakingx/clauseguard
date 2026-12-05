@@ -71,7 +71,7 @@ Built with Claude Code from the author's development spec; `docs/development-pro
 ## Links
 - Repository: https://github.com/dorakingx/clauseguard
 - Live demo: none yet (a public deploy needs the author's approval)
-- Video (2–4 min, own voice, no AI voice-over): **[you]** upload; script and subtitles in `demo/out/`
+- Video (2–4 min): **[you]** upload `demo/out/clauseguard-demo-narrated.mp4` + `.srt`. **Narration: AI voice (Gemini TTS)** — the author's decision on 2026-12-05, although the event page says "DO NOT use a text to speech synthesizer / AI Voiceover" (risk accepted by the author; disclosed on the end card). An own-voice version can still be made with `sh demo/record.sh`.
 
 ## Partner prize **[you]**
 Hedera — "Smartest DeFi Agent". Qualification needs at least one DeFi action executed on Hedera testnet or

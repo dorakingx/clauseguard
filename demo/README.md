@@ -1,7 +1,9 @@
 # Demo video
 
-The official rules forbid text-to-speech and AI voice-over, and a video of text plus music instead of talking. The
-narration is therefore recorded in the author's own voice; these tools only make that easy and line it up.
+The official rules say "DO NOT use a text to speech synthesizer / AI Voiceover". On 2026-12-05 the author chose AI
+narration (Gemini TTS) anyway and accepted that risk; the video discloses it on the end card. Both paths are kept:
+**AI voice**: `node demo/audio/tts.mjs all` → `node demo/audio/locate.mjs` → `python3 demo/audio/split-at.py` →
+`python3 demo/audio/assemble.py` (→ `demo/out/clauseguard-demo-narrated.mp4` + `.srt`). **Own voice**: the table below.
 
 | Step | Command | Result |
 |---|---|---|

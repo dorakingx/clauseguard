@@ -9,11 +9,11 @@
   "web"
  ],
  "hackathon": true,
- "updated": "2026-12-05T17:25:00+09:00",
+ "updated": "2026-12-05T17:52:00+09:00",
  "status": "awaiting_review",
  "headline": {
-  "en": "The agent has now run end to end on Hedera testnet with live AI decisions (order → fill, hold refused, cancel, withdraw), and the unseen Holdout is measured: 7/12 correct, 0 dangerous passes. Left for you: narration (D6; recorder page ready), ETHGlobal project + track, and submit (D7). Deadline 2026-12-07 02:00 JST.",
-  "ja": "Hedera testnet上で、Live AI判定によるエージェントの実行が一通り成功しました（注文→約定、保留の拒否、取消、引き出し）。未見のHoldoutも測定済み：正答7/12、危険な通過0件。残りはあなたの作業：ナレーション（D6、録音ページ準備済み）、ETHGlobalのプロジェクト作成とトラック選択、提出（D7）。締切は2026-12-07 02:00 JST。"
+  "en": "Ready to submit except for your steps: the narrated video is done (3:27, Gemini voice as you decided, disclosed on screen). Left for you: upload the video, create the ETHGlobal project + track, paste the submission text and submit (D7). Note the rules say no AI voice-over — that risk is yours. Deadline 2026-12-07 02:00 JST.",
+  "ja": "あなたの作業を除き、提出の準備ができました。ナレーション入り動画（3分27秒、ご指示どおりGeminiの音声、画面上に明記）が完成。残りはあなたの作業：動画のアップロード、ETHGlobalのプロジェクト作成とトラック選択、提出文の貼り付けと提出（D7）。ルールはAIナレーションを禁止しており、そのリスクはあなたの判断です。締切は2026-12-07 02:00 JST。"
  },
  "current_phase": "ship",
  "phases": [
@@ -393,7 +393,7 @@
   },
   {
    "id": "D6",
-   "status": "open",
+   "status": "decided",
    "title": {
     "en": "Demo video: your narration and upload",
     "ja": "デモ動画：本人のナレーションとアップロード"
@@ -436,8 +436,8 @@
     "en": "B only if there is no time left to record.",
     "ja": "録音の時間がまったくない場合のみB。"
    },
-   "decision": "",
-   "decided": ""
+   "decision": "問題ないです。geminiのAI音声であってもナレーションに使うことを許可します。実行してください。",
+   "decided": "2026-12-05"
   },
   {
    "id": "D7",
@@ -495,6 +495,18 @@
   }
  ],
  "risks": [
+  {
+   "severity": "high",
+   "blocker": false,
+   "text": {
+    "en": "The video uses AI narration (Gemini TTS) although the event page says \"DO NOT use a text to speech synthesizer / AI Voiceover\" — the author's decision; judges may penalise or reject it",
+    "ja": "動画はAIナレーション（Gemini TTS）を使用。イベントページには「DO NOT use a text to speech synthesizer / AI Voiceover」とある。あなたの判断による。減点や失格の可能性あり"
+   },
+   "mitigation": {
+    "en": "Disclosed on the end card and in the submission draft; an own-voice version takes ~10 min with sh demo/record.sh",
+    "ja": "最後の画面と提出文に明記。本人の声版は sh demo/record.sh で約10分で作れる"
+   }
+  },
   {
    "severity": "medium",
    "blocker": false,
@@ -1340,11 +1352,8 @@
     "ja": "デモ動画は上限以内、最初の30秒で問題とユーザー、字幕は外部SRT（焼き込みなし）、音量 −16 LUFS / TP ≤ −1.5 dBTP、各シーンの音声と画面を確認",
     "en": "Demo video within the limit, problem + user in the first 30 s, captions as external SRT (never burned in), −16 LUFS / TP ≤ −1.5 dBTP, voice vs screen checked per scene"
    },
-   "status": "todo",
-   "evidence": {
-    "en": "Silent screen recording ready: 181 s, 1280×720, H.264 (demo/out/, not in git) with narration script and external SRT. Missing: narration in your own voice, final check, upload",
-    "ja": "無音の画面収録を用意：181秒、1280×720、H.264（demo/out/、git対象外）。台本と外部SRT付き。未了：本人の声のナレーション、最終確認、アップロード"
-   },
+   "status": "pass",
+   "evidence": "demo/out/clauseguard-demo-narrated.mp4: 206.7 s, 1280x720, -16 LUFS, SRT 50 cues; Gemini TTS narration (author decision), disclosed; not uploaded",
    "required": true
   },
   {
@@ -1478,12 +1487,12 @@
  },
  "next": {
   "proposal": {
-   "en": "Re-record the silent video with the new Hedera scene after 17:41 JST (so recorded checks read as expired), then you record the narration with the recorder page; I merge it and check length, loudness and subtitles.",
-   "ja": "17:41以降に、Hederaの場面を加えた無音動画を撮り直します（記録済みの判定が期限切れと表示されるため）。その後、録音ページでナレーションを録っていただき、私が合成して長さ・音量・字幕を確認します。"
+   "en": "After you upload: I can check the video link and captions, and do a last pass on the submission text.",
+   "ja": "アップロード後、動画リンクと字幕を確認し、提出文の最終チェックを行えます。"
   },
   "needs_from_you": {
-   "en": "1) D6: record the narration (sh demo/record.sh; guide in demo/out/recording-guide-ja.md). 2) ETHGlobal dashboard: choose the track and create the project. 3) D7: submit; the Hedera prize can now be selected.",
-   "ja": "1) D6：ナレーションを録音（sh demo/record.sh、手順はdemo/out/recording-guide-ja.md）。2) ETHGlobalのダッシュボードでトラックを選びプロジェクトを作成。3) D7：提出。Hedera賞を選べる状態になりました。"
+   "en": "1) Upload demo/out/clauseguard-demo-narrated.mp4 (+ .srt) — e.g. YouTube unlisted. 2) ETHGlobal: choose the track and create the project. 3) Paste docs/submission-form.md, select the Hedera prize, submit (D7).",
+   "ja": "1) demo/out/clauseguard-demo-narrated.mp4（と.srt）をアップロード（YouTubeの限定公開など）。2) ETHGlobal：トラックを選びプロジェクトを作成。3) docs/submission-form.mdを貼り付け、Hedera賞を選んで提出（D7）。"
   },
   "reply": {
    "en": "app-studio clauseguard: Gemini billing enabled",
@@ -2274,6 +2283,14 @@
    "summary": {
     "en": "17:08–17:24 JST: Gemini back; Hedera testnet agent run end to end (13 txs); Holdout 7/12 with 0 dangerous passes; live injection resisted; replay-label UI fix; narration recorder added.",
     "ja": "17:08〜17:24：Gemini回復。Hedera testnetでエージェント実行が一通り成功（tx 13件）。Holdout 7/12、危険な通過0。注入は抵抗。記録表示のUI修正。ナレーション録音ツールを追加。"
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "phase": "ship",
+   "summary": {
+    "en": "17:41–17:52 JST: silent video re-recorded with the Hedera scene; on the author's instruction, Gemini TTS narration generated (one request + one re-generated scene), split, checked by transcription, merged: 206.7 s, -16 LUFS, SRT; disclosure on the end card.",
+    "ja": "17:41〜17:52：Hederaの場面入りで無音動画を撮り直し。ご指示によりGemini TTSでナレーションを生成（1回＋1シーン再生成）、分割、文字起こしで確認、合成：206.7秒、-16 LUFS、SRT。最後の画面にAI音声の明記。"
    }
   }
  ],

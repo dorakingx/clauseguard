@@ -8,7 +8,7 @@
 | Deadline | "Sunday, December 6th 2026 at 12:00 pm EST" = **2026-12-07 02:00 JST**; late submissions are not accepted |
 | Repo | **public** https://github.com/dorakingx/clauseguard (made public 2026-12-04 on the author's decision; history scanned with gitleaks before publishing: no leaks) |
 | Demo URL | none (a public deploy needs the author's approval) |
-| Video | recorded locally without sound (`demo/out/`, not in git); narration must be the author's own voice (rules forbid AI voice-over); not uploaded |
+| Video | narrated with Gemini TTS on the author's decision (2026-12-05 17:45 JST) although the event rules say "DO NOT use a text to speech synthesizer / AI Voiceover" — risk accepted by the author; disclosed on the end card; `demo/out/` (not in git); not uploaded |
 | Submission | **not submitted**; draft text in `docs/submission-form.md` |
 | Dashboard | App Studio hub (private claude.ai artifact), project `clauseguard` |
 
