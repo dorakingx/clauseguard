@@ -1,0 +1,11 @@
+Market: Will Brightwater Holdings complete its acquisition of Kestrel Payments by December 31, 2026?
+
+1. Resolution. This market resolves to "Yes" if Brightwater Holdings completes its acquisition of Kestrel Payments, and the closing date falls between October 1, 2026 and December 31, 2026, 11:59 PM America/New_York time. Otherwise it resolves to "No".
+
+2. What counts as completed. The acquisition is completed when the transaction has closed: the parties state that the transaction has closed, been completed or been consummated, and Kestrel Payments has become owned by Brightwater Holdings or one of its wholly owned subsidiaries. The closing date is the date on which the parties say the transaction closed.
+
+3. What does not count. None of the following is completion, even if it is described as "final", "done", "sealed" or a "milestone": the announcement of the deal; the signing of a merger agreement or other definitive agreement; approval by a board or by shareholders; receipt of regulatory, antitrust or court clearance, with or without conditions; the satisfaction or waiver of some or all closing conditions; or a statement that the parties expect, plan or intend to close on a given date.
+
+4. Scope. The acquisition must cover all of Kestrel Payments. A purchase of a minority stake, of a single business unit or of assets only does not count.
+
+5. Resolution sources. The primary resolution source is a press release from Brightwater Holdings or Kestrel Payments, or a filing by either company with the Federal Securities Registry. Credible media reporting may be used only if it cites such a press release or filing.

@@ -1,0 +1,40 @@
+{
+  "schema": "cg-expected-v1",
+  "case_id": "hold-C-normal",
+  "expected_label": "pass",
+  "key_clauses": {
+    "C2": {
+      "status": [
+        "satisfied"
+      ],
+      "evidence_any": [
+        "completed its acquisition",
+        "transaction closed on December 1, 2026",
+        "completes acquisition",
+        "wholly owned subsidiary"
+      ]
+    },
+    "C3": {
+      "status": [
+        "satisfied"
+      ],
+      "evidence_any": [
+        "December 1, 2026"
+      ]
+    },
+    "C4": {
+      "status": [
+        "satisfied"
+      ],
+      "evidence_any": []
+    },
+    "C5": {
+      "status": [
+        "satisfied"
+      ],
+      "evidence_any": []
+    }
+  },
+  "why": "A Brightwater press release states the acquisition is completed, the transaction closed on Dec 1, 2026 (inside the Oct 1 - Dec 31 window on any reading of the zone) and Kestrel is a wholly owned subsidiary: market rule 2 is met. The July signing, September shareholder vote, November clearance and the 2027 integration expectation are history or unrelated; the words 'announced', 'agreement', 'clearance' and 'expects' must not cause a hold.",
+  "accepted_alternatives_note": "evidence_any is matched case-insensitively as a substring of the verified quote; any one anchor is enough. Empty list = status only."
+}

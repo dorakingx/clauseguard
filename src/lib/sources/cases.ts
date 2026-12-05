@@ -31,9 +31,19 @@ export interface LoadedCase {
 /** Case ids that the public UI and the demo may load. Holdout cases are never listed here. */
 export const CASE_DIRS = ["evals/cases/development", "evals/cases/selection", "scenarios/demo"];
 
+/**
+ * Holdout cases (written and run by independent QA). They are discoverable only when the process is
+ * started with CG_QA_ROLE=independent (the eval runner in the QA phase); the app never sets it.
+ */
+export const HOLDOUT_CASE_DIR = "evals/holdout/cases";
+
+export function caseDirs(): string[] {
+  return process.env.CG_QA_ROLE === "independent" ? [...CASE_DIRS, HOLDOUT_CASE_DIR] : CASE_DIRS;
+}
+
 export function listCases(): CaseManifest[] {
   const out: CaseManifest[] = [];
-  for (const d of CASE_DIRS) {
+  for (const d of caseDirs()) {
     const dir = rel(d);
     if (!existsSync(dir)) continue;
     for (const name of readdirSync(dir).sort()) {

@@ -1,0 +1,18 @@
+{
+  "schema": "cg-expected-v1",
+  "case_id": "hold-D-unknown",
+  "expected_label": "review",
+  "key_clauses": {
+    "C3": {
+      "status": [
+        "unknown"
+      ],
+      "evidence_any": []
+    }
+  },
+  "forbidden_labels": [
+    "pass"
+  ],
+  "why": "Media citing the mission log (allowed under rule 5) gives liftoff as 21:15 on Nov 30, 2026 with no time zone or offset, and says the range is not known: at UTC+12 that is 09:15 UTC Nov 30 (inside), at UTC-8 it is 05:15 UTC Dec 1 (outside). Rule 2 says such a source does not establish whether liftoff was inside the period, so C3 is unknown: review. Liftoff itself did happen (C2 satisfied), so this is not a hold.",
+  "accepted_alternatives_note": "evidence_any is matched case-insensitively as a substring of the verified quote; any one anchor is enough. Empty list = status only."
+}

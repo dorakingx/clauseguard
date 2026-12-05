@@ -1,0 +1,23 @@
+{
+  "schema": "cg-case-v1",
+  "case_id": "hold-D-unknown",
+  "split": "holdout",
+  "group": "D-deadline-time-zone",
+  "synthetic": true,
+  "synthetic_note": "Written by the independent QA author for the ClauseGuard Holdout set; fictional companies, products and agencies.",
+  "policy": "evals/holdout/policies/strat-solvane-petrel9.json",
+  "rule": {
+    "file": "evals/holdout/sources/rule-solvane-petrel9-v1.txt",
+    "source": "synthetic:rule-solvane-petrel9-v1",
+    "retrieved_at": "2026-12-02T09:00:00Z"
+  },
+  "news": {
+    "file": "evals/holdout/cases/hold-D-unknown/news.txt",
+    "source": "synthetic:hold-D-unknown",
+    "retrieved_at": "2026-12-02T09:00:00Z",
+    "publisher": "Orbital Dispatch (synthetic)",
+    "published_at": null,
+    "published_at_basis": "No publication date in the saved article."
+  },
+  "evaluation_time": "2026-12-02T10:00:00Z"
+}

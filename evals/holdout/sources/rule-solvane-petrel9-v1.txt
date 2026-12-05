@@ -1,0 +1,11 @@
+Market: Will Solvane Aerospace launch the first orbital flight of its Petrel-9 rocket by November 30, 2026?
+
+1. Resolution. This market resolves to "Yes" if liftoff of the first orbital flight of Solvane Aerospace's Petrel-9 rocket occurs between November 1, 2026, 00:00 UTC and November 30, 2026, 23:59 UTC. Otherwise it resolves to "No".
+
+2. Time. All times in this market are in Coordinated Universal Time (UTC). The time that counts is the moment of liftoff. When a source gives the liftoff time in another time zone, it is converted to UTC using the time zone or UTC offset stated by the source. The calendar date at the launch site, at the company's offices or in the publisher's country does not decide the outcome. If a source gives a liftoff time without a time zone or UTC offset, and the possible conversions fall on both sides of a boundary in rule 1, that source does not establish whether liftoff was inside the period.
+
+3. What counts as liftoff. Liftoff is the moment the rocket leaves the launch pad under its own power. A scheduled or planned launch time, the opening of a launch window, the start of a countdown, an engine test on the pad, or an attempt that is scrubbed or aborted before the rocket leaves the pad does not count. The time at which an announcement is published is not the liftoff time.
+
+4. Mission result. Reaching orbit is not required. Liftoff as defined in rule 3 is enough.
+
+5. Resolution sources. The primary resolution source is a Solvane Aerospace press release or the Solvane Aerospace mission log. Credible media reporting may be used only if it cites one of these.

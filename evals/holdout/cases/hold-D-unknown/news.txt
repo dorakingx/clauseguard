@@ -1,0 +1,9 @@
+Orbital Dispatch — Launch news
+
+Petrel-9 reaches orbit on first flight; log gives liftoff as 21:15 on November 30
+
+Solvane Aerospace's Petrel-9 rocket has made its first orbital flight. The company's mission log, published on Tuesday, lists liftoff at "21:15, November 30, 2026" and confirms that the rocket left the pad and reached orbit.
+
+The log entry does not state a time zone or UTC offset, and Solvane has not said which of its two ranges the rocket flew from. Its Velmar Atoll range keeps UTC+12 and its Cape Sorrel range keeps UTC-8. Solvane did not answer our question about which clock the log uses.
+
+Orbital Dispatch will update this story when Solvane confirms the liftoff time in UTC.

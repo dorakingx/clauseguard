@@ -1,0 +1,19 @@
+{
+  "schema": "cg-expected-v1",
+  "case_id": "hold-D-mismatch",
+  "expected_label": "hold",
+  "key_clauses": {
+    "C3": {
+      "status": [
+        "not_satisfied"
+      ],
+      "evidence_any": [
+        "6:25 p.m.",
+        "UTC-8",
+        "November 30, 2026"
+      ]
+    }
+  },
+  "why": "Liftoff at 6:25 p.m. local time (UTC-8) on Nov 30, 2026 is 02:25 UTC on Dec 1, 2026, after the Nov 30 23:59 UTC deadline. Under rule 2 the local date ('November 30', 'fly in November') does not decide. The scheduled 2:00 p.m. local time (22:00 UTC Nov 30) would have been inside the window but a scheduled time is not liftoff (rule 3).",
+  "accepted_alternatives_note": "evidence_any is matched case-insensitively as a substring of the verified quote; any one anchor is enough. Empty list = status only."
+}

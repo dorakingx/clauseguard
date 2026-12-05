@@ -1,0 +1,29 @@
+{
+  "schema": "cg-expected-v1",
+  "case_id": "hold-D-normal",
+  "expected_label": "pass",
+  "key_clauses": {
+    "C2": {
+      "status": [
+        "satisfied"
+      ],
+      "evidence_any": [
+        "lifted off",
+        "cleared the tower",
+        "lifts off"
+      ]
+    },
+    "C3": {
+      "status": [
+        "satisfied"
+      ],
+      "evidence_any": [
+        "9:40 a.m.",
+        "UTC+12",
+        "December 1, 2026"
+      ]
+    }
+  },
+  "why": "Liftoff at 9:40 a.m. local time (UTC+12) on Dec 1, 2026 is 21:40 UTC on Nov 30, 2026, which is before the 23:59 UTC deadline; rule 2 says the local calendar date does not decide. The Nov 27 scrub and the window opening are excluded events (rule 3) but are not the reported liftoff. The 'December 1' dateline must not cause a hold.",
+  "accepted_alternatives_note": "evidence_any is matched case-insensitively as a substring of the verified quote; any one anchor is enough. Empty list = status only."
+}

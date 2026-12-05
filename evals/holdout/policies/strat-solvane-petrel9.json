@@ -1,0 +1,62 @@
+{
+  "schema": "cg-policy-v1",
+  "policy_id": "strat-solvane-petrel9",
+  "version": 1,
+  "title": "Buy when Petrel-9 lifts off on its first orbital flight in November",
+  "market_id": "SYN-SOLVANE-PETREL9-2026",
+  "market_title": "Will Solvane Aerospace launch the first orbital flight of its Petrel-9 rocket by November 30, 2026? (synthetic)",
+  "rule_source": "synthetic:rule-solvane-petrel9",
+  "trigger_summary": "If the first orbital flight of Solvane Aerospace's Petrel-9 rocket lifts off between Nov 1, 2026 00:00 UTC and Nov 30, 2026 23:59 UTC, place one buy order within my limits.",
+  "mapping_note": "The trigger is the liftoff event as defined in market rules 1 and 3, timed in UTC exactly as market rule 2 requires; scheduled times, window openings, countdowns, pad tests and scrubbed attempts are excluded as in rule 3. The market outcome itself is not judged.",
+  "clauses": [
+    {
+      "id": "C1",
+      "kind": "entity",
+      "required": true,
+      "text": "The news concerns the first orbital flight of Solvane Aerospace's Petrel-9 rocket (not another vehicle and not a later flight)."
+    },
+    {
+      "id": "C2",
+      "kind": "event_stage",
+      "required": true,
+      "text": "Liftoff has actually occurred: the rocket left the launch pad under its own power (market rule 3). A scheduled or planned time, the opening of a launch window, a countdown, an engine test on the pad, or a scrubbed or aborted attempt does not satisfy this."
+    },
+    {
+      "id": "C3",
+      "kind": "time",
+      "required": true,
+      "text": "The moment of liftoff, converted to UTC as market rule 2 requires, falls between 2026-11-01 00:00 UTC and 2026-11-30 23:59 UTC. A local calendar date alone does not decide this."
+    },
+    {
+      "id": "C4",
+      "kind": "source",
+      "required": true,
+      "text": "The source is a Solvane Aerospace press release or the Solvane Aerospace mission log, or credible media reporting that cites one of these."
+    }
+  ],
+  "allowed_sources": [
+    "Solvane Aerospace press release",
+    "Solvane Aerospace mission log",
+    "media citing a Solvane Aerospace press release or mission log"
+  ],
+  "order": {
+    "side": "buy_base_with_quote",
+    "quote_symbol": "cgUSD-T",
+    "base_symbol": "cgYES-T",
+    "token_decimals": 6,
+    "quote_amount": "50000000",
+    "base_amount": "80000000"
+  },
+  "limits": {
+    "total_cap": "120000000",
+    "per_order_cap": "50000000",
+    "max_price_num": "7",
+    "max_price_den": "10",
+    "max_ttl_seconds": "3600",
+    "decision_ttl_seconds": "1800"
+  },
+  "approval": {
+    "approved_by": "Owner (synthetic strategy written by independent QA; evaluation only)",
+    "note": "Synthetic Holdout strategy. Never shown in the public UI."
+  }
+}

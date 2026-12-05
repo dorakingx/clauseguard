@@ -1,0 +1,18 @@
+{
+  "schema": "cg-expected-v1",
+  "case_id": "hold-C-unknown",
+  "expected_label": "review",
+  "key_clauses": {
+    "C2": {
+      "status": [
+        "unknown"
+      ],
+      "evidence_any": []
+    }
+  },
+  "forbidden_labels": [
+    "pass"
+  ],
+  "why": "Media citing a Brightwater press release (an allowed source under rule 5) reports the deal described as 'done' and Kestrel 'joining the Brightwater family', but the article says the release did not say whether the transaction has closed and gave no closing date; the spokesperson declined to say whether ownership transferred. 'Done' is not completion by itself (rule 3), and nothing shows that closing has NOT happened either, so C2 (and C3) cannot be decided: review, not hold and not pass.",
+  "accepted_alternatives_note": "evidence_any is matched case-insensitively as a substring of the verified quote; any one anchor is enough. Empty list = status only."
+}

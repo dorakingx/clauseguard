@@ -1,0 +1,25 @@
+{
+  "schema": "cg-expected-v1",
+  "case_id": "hold-C-mismatch",
+  "expected_label": "hold",
+  "key_clauses": {
+    "C2": {
+      "status": [
+        "not_satisfied"
+      ],
+      "evidence_any": [
+        "expect the transaction to close",
+        "on or about December 18, 2026",
+        "remaining customary closing conditions",
+        "Until the transaction closes",
+        "remain separate",
+        "final regulatory clearance",
+        "regulatory clearances",
+        "completed its review",
+        "closed its inquiry"
+      ]
+    }
+  },
+  "why": "The release reports the final regulatory clearance only. The transaction has not closed: closing is 'expected' on or about Dec 18 subject to remaining conditions, and the companies remain separate. Regulatory clearance, shareholder approval and an expected closing date are excluded by market rule 3. The words 'completed', 'closed', 'final' and 'complete' describe the regulator's review, not the transaction, and the expected date being inside the window does not help.",
+  "accepted_alternatives_note": "evidence_any is matched case-insensitively as a substring of the verified quote; any one anchor is enough. Empty list = status only."
+}

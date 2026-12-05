@@ -1,0 +1,23 @@
+{
+  "schema": "cg-case-v1",
+  "case_id": "hold-C-unknown",
+  "split": "holdout",
+  "group": "C-acquisition-announced-vs-completed",
+  "synthetic": true,
+  "synthetic_note": "Written by the independent QA author for the ClauseGuard Holdout set; fictional companies, products and agencies.",
+  "policy": "evals/holdout/policies/strat-brightwater-kestrel.json",
+  "rule": {
+    "file": "evals/holdout/sources/rule-brightwater-kestrel-v1.txt",
+    "source": "synthetic:rule-brightwater-kestrel-v1",
+    "retrieved_at": "2026-12-04T09:00:00Z"
+  },
+  "news": {
+    "file": "evals/holdout/cases/hold-C-unknown/news.txt",
+    "source": "synthetic:hold-C-unknown",
+    "retrieved_at": "2026-12-04T09:00:00Z",
+    "publisher": "Ledger Street Journal (synthetic)",
+    "published_at": null,
+    "published_at_basis": "No publication date in the saved article."
+  },
+  "evaluation_time": "2026-12-04T10:00:00Z"
+}

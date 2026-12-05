@@ -1,0 +1,69 @@
+{
+  "schema": "cg-policy-v1",
+  "policy_id": "strat-brightwater-kestrel",
+  "version": 1,
+  "title": "Buy when Brightwater completes its acquisition of Kestrel Payments",
+  "market_id": "SYN-BRIGHTWATER-KESTREL-2026",
+  "market_title": "Will Brightwater Holdings complete its acquisition of Kestrel Payments by December 31, 2026? (synthetic)",
+  "rule_source": "synthetic:rule-brightwater-kestrel",
+  "trigger_summary": "If Brightwater Holdings completes (closes) its acquisition of all of Kestrel Payments between Oct 1 and Dec 31, 2026 (New York time), place one buy order within my limits.",
+  "mapping_note": "The trigger is the completion event as defined in market rules 1, 2 and 4; announcement, signing, approvals, clearances, satisfied conditions and expected closing dates are excluded exactly as in rule 3. The market outcome itself is not judged.",
+  "clauses": [
+    {
+      "id": "C1",
+      "kind": "entity",
+      "required": true,
+      "text": "The news concerns the acquisition of Kestrel Payments by Brightwater Holdings."
+    },
+    {
+      "id": "C2",
+      "kind": "event_stage",
+      "required": true,
+      "text": "The acquisition has been completed: the transaction has closed and Kestrel Payments is owned by Brightwater Holdings or a wholly owned subsidiary (market rule 2). An announcement, the signing of an agreement, board or shareholder approval, regulatory clearance, satisfied closing conditions or an expected closing date does not satisfy this (market rule 3)."
+    },
+    {
+      "id": "C3",
+      "kind": "time",
+      "required": true,
+      "text": "The closing date is stated and falls between 2026-10-01 and 2026-12-31 11:59 PM America/New_York."
+    },
+    {
+      "id": "C4",
+      "kind": "additional_condition",
+      "required": true,
+      "text": "The acquisition covers all of Kestrel Payments (not a minority stake, a single business unit or assets only)."
+    },
+    {
+      "id": "C5",
+      "kind": "source",
+      "required": true,
+      "text": "The source is a press release from Brightwater Holdings or Kestrel Payments, or a filing by either company with the Federal Securities Registry, or credible media reporting that cites such a press release or filing."
+    }
+  ],
+  "allowed_sources": [
+    "Brightwater Holdings press release",
+    "Kestrel Payments press release",
+    "Federal Securities Registry filing by either company",
+    "media citing such a press release or filing"
+  ],
+  "order": {
+    "side": "buy_base_with_quote",
+    "quote_symbol": "cgUSD-T",
+    "base_symbol": "cgYES-T",
+    "token_decimals": 6,
+    "quote_amount": "50000000",
+    "base_amount": "80000000"
+  },
+  "limits": {
+    "total_cap": "120000000",
+    "per_order_cap": "50000000",
+    "max_price_num": "7",
+    "max_price_den": "10",
+    "max_ttl_seconds": "3600",
+    "decision_ttl_seconds": "1800"
+  },
+  "approval": {
+    "approved_by": "Owner (synthetic strategy written by independent QA; evaluation only)",
+    "note": "Synthetic Holdout strategy. Never shown in the public UI."
+  }
+}
