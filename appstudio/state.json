@@ -9,7 +9,7 @@
   "web"
  ],
  "hackathon": true,
- "updated": "2026-12-05T17:52:00+09:00",
+ "updated": "2026-12-05T17:47:00+09:00",
  "status": "awaiting_review",
  "headline": {
   "en": "Ready to submit except for your steps: the narrated video is done (3:27, Gemini voice as you decided, disclosed on screen). Left for you: upload the video, create the ETHGlobal project + track, paste the submission text and submit (D7). Note the rules say no AI voice-over — that risk is yours. Deadline 2026-12-07 02:00 JST.",
@@ -2289,8 +2289,8 @@
    "date": "2026-12-05",
    "phase": "ship",
    "summary": {
-    "en": "17:41–17:52 JST: silent video re-recorded with the Hedera scene; on the author's instruction, Gemini TTS narration generated (one request + one re-generated scene), split, checked by transcription, merged: 206.7 s, -16 LUFS, SRT; disclosure on the end card.",
-    "ja": "17:41〜17:52：Hederaの場面入りで無音動画を撮り直し。ご指示によりGemini TTSでナレーションを生成（1回＋1シーン再生成）、分割、文字起こしで確認、合成：206.7秒、-16 LUFS、SRT。最後の画面にAI音声の明記。"
+    "en": "17:41–17:47 JST: silent video re-recorded with the Hedera scene; on the author's instruction, Gemini TTS narration generated (one request + one re-generated scene), split, checked by transcription, merged: 206.7 s, -16 LUFS, SRT; disclosure on the end card.",
+    "ja": "17:41〜17:47：Hederaの場面入りで無音動画を撮り直し。ご指示によりGemini TTSでナレーションを生成（1回＋1シーン再生成）、分割、文字起こしで確認、合成：206.7秒、-16 LUFS、SRT。最後の画面にAI音声の明記。"
    }
   }
  ],
