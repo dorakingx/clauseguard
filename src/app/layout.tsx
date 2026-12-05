@@ -9,7 +9,8 @@ import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const interTight = Inter_Tight({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-display", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono-g", display: "swap" });
+// Monospace is used only for hashes and addresses (below the fold): not preloaded, so the text fonts and CSS load first.
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono-g", display: "swap", preload: false });
 import "./globals.css";
 
 export const metadata: Metadata = {

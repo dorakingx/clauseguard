@@ -24,8 +24,8 @@ Two of those tiers have no evidence today and are marked **not run**.
 | Accessibility (automated) | axe-core 4.10, WCAG 2.0–2.2 A/AA tags, 9 pages × 390/1440 px × light/dark = 36 runs | 1 violation found (`aria-label` on a `div` without a role) → fixed → **0 violations** |
 | Accessibility (keyboard, zoom, basics) | Tab through home / check / case; 200 % zoom (720 px at 2×); `lang`, title, one `h1`, control names | every stop has a visible focus ring; skip link first; no horizontal scroll; no unnamed control |
 | Accessibility (not done) | screen reader, real users | **not run** — automated checks find only a part of accessibility problems |
-| Performance (lab) | Lighthouse 12, mobile profile with simulated slow 4G, production build | score **96–97**; CLS **0**; TBT **40 ms**; LCP **2.6–2.8 s** (target ≤ 2.5 s: **slightly over** on the throttled mobile profile); INP needs field data (none) |
-| Console | Lighthouse | 1 error (favicon 404) → site icon added → clean |
+| Performance (lab) | Lighthouse 12, mobile profile with simulated slow 4G, production build, 2 runs × 3 pages | score **97–98**; CLS **0**; TBT **20–60 ms**; LCP **2.5–2.6 s** after the monospace font stopped being preloaded (was 2.6–2.8 s). Target ≤ 2.5 s: **at the limit**, not comfortably inside it; INP needs field data (none) |
+| Console | Lighthouse | 1 error (favicon 404) → site icon added → clean (best-practices 100) |
 | Dependency audit | `npm audit --omit=dev` | 2 advisories in `postcss` 8.4.31 bundled inside Next.js 15.5.29 (latest 15.x). They concern processing attacker-supplied CSS / source maps at build time; this app only builds its own CSS. Not fixed (the fix is a breaking upgrade to Next 16). |
 | Secrets | pattern search over the client bundle and tracked files; local paths in tracked files | none found |
 | Response headers | `curl -I` | `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` present; no CSP (not added) |
@@ -70,7 +70,7 @@ scratch copy and probed the aggregation. It did not run the chain or browser sui
 2. No Holdout result, no pass^k, no live injection run (blocked on API quota).
 3. Labels for the 6 scored cases were written by the builder; the Holdout labels by one QA agent, no second annotator.
 4. Accessibility: automated and keyboard checks only.
-5. Performance: lab numbers only; mobile LCP slightly above target.
+5. Performance: lab numbers only; mobile LCP at the 2.5 s limit.
 6. UI: AI critics only (best 4.00 / 5), no real-user test.
 7. Open review items m5, m7 and part of m4, m9.
 8. No public demo deployment; no video uploaded; nothing submitted.

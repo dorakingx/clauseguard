@@ -50,7 +50,7 @@ The full flow, the contract table and what is mechanical vs. semantic: [docs/arc
 | UI flows in a real browser (local chain, fixture judge) | **pass** | Playwright: 10 flows (`npm run e2e`) |
 | Independent review against the spec | **0 critical, 3 major (fixed), 9 minor (6 fixed, 3 open)** | [docs/verify-report.md](docs/verify-report.md) |
 | Accessibility (axe WCAG A/AA on 36 page runs, keyboard, 200 % zoom) | **pass (automated only)** | 0 violations after one fix; no screen-reader or real-user test |
-| Performance (Lighthouse, throttled mobile) | **96–97; LCP 2.6–2.8 s (target 2.5 s)** | lab numbers only |
+| Performance (Lighthouse, throttled mobile) | **97–98; LCP 2.5–2.6 s (target 2.5 s)** | lab numbers only |
 | Live AI on Development + Selection (6 synthetic cases) | **pass, small n** | Baseline 6/6 and Candidate 6/6 on the answered runs. 36 trials were recorded in Build; 18 of them were outages (404 / 429) with no model answer, all of which became review. 0 dangerous passes ([docs/evaluation.md](docs/evaluation.md)) |
 | Holdout (6 cases written by an independent QA agent), pass^2 | **not run** | set frozen in git; every model call returned HTTP 429 (quota), recorded as review |
 | **Hedera testnet** deploy / order / fill / cancel-or-expire / withdraw | **not run** | the test funder holds 0 HBAR; nothing is deployed on Hedera |
