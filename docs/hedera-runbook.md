@@ -5,7 +5,15 @@ Re-measured on a throwaway local chain with the current code: deploy of the thre
 (≈ 6.4 HBAR at the 2026-12-05 testnet gas price of 2e-6 HBAR per gas); owner setup + enable ≈ 0.5 M gas (≈ 1 HBAR);
 createOrder 264 k, fillOrder 133 k, cancelOrder 38 k gas. **One minimal complete run ≈ 9 HBAR.** The funder tool keeps a
 5 HBAR reserve it will not send, so 10 HBAR leaves 5 spendable — not enough to finish even the deployment.
-Recommended: ≥ 20 HBAR on the funder (the official faucet gives 100 per destination per 24 h).
+The official faucet page now offers 10 testnet HBAR per day (the docs still say 100).
+
+Per wallet (owner deploys): **owner ≈ 7.5 HBAR** (deploy 6.4 + setup 0.8 + enable / cancel / withdraw ≈ 0.3),
+agent ≈ 1.1 (two orders), maker ≈ 0.4 (approve + fill).
+15:40 JST: funder → agent 2 HBAR (`0xafe5c0db…`), funder → maker 1 HBAR (`0x800c9873…`). The funder then held 4.69 HBAR:
+besides the 3 HBAR sent, ≈ 2.3 HBAR went on fees, mostly Hedera's automatic account creation for the two new
+addresses. The funder is now below its 5 HBAR reserve and sends nothing more.
+Still needed: ≈ 9 HBAR on the **owner** wallet `0xeCD1a29A9664B3B656d11A7Abbf41196Bb267573` (a faucet can send to it
+directly), and Gemini quota for the live decision that an order on Hedera requires.
 Also: an order on Hedera needs a **live** AI decision (scripted fixture decisions execute on the local chain only), so the
 order steps also wait for Gemini quota.
 
