@@ -9,13 +9,13 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T13:54:34+09:00",
-  "status": "in_progress",
+  "updated": "2026-12-05T16:35:00+09:00",
+  "status": "awaiting_review",
   "headline": {
-    "en": "ClauseGuard works locally. The UI loop is stopped (your instruction, no improvement): lower-of-two peaked at 4.00 (rounds 78, 79, 81, 84, 91) and rounds 89–98 stayed at 3.64–3.91 while the AI critics reversed their own requests. Iteration 98 is the shipped UI. Next real lever: a 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは停止（ご指示：改善なし）。下位スコアの最高は4.00（78・79・81・84・91回目）、89〜98回目は3.64〜3.91で、AI批評は自らの要望を回ごとに反転していました。98回目が確定版のUI。次の実質的な手段は5人の実ユーザー認識テスト（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
+    "en": "Not ready to submit yet. The local product is verified (all tests pass, independent review fixed) and the README, submission text and a silent demo video are prepared. Three things only you can unblock: test HBAR for the Hedera run (prize qualification), Gemini quota for the Holdout check, and your own voice + upload + submit. Deadline 2026-12-07 02:00 JST.",
+    "ja": "まだ提出できる状態ではありません。ローカルの製品は検証済み（全テスト通過、独立レビューの指摘を修正）で、README・提出文・無音のデモ動画も用意済み。あなたにしか解除できない点が3つ：Hedera実行用のテストHBAR（賞の参加条件）、Holdout確認用のGeminiクォータ、本人の声でのナレーション＋アップロード＋提出。期限は12月7日 02:00（日本時間）。"
   },
-  "current_phase": "build",
+  "current_phase": "ship",
   "phases": [
     {
       "id": "brief",
@@ -47,7 +47,8 @@
         "ja": "実装",
         "en": "Build"
       },
-      "status": "in_progress"
+      "status": "approved",
+      "gate_date": "2026-12-05"
     },
     {
       "id": "verify",
@@ -55,7 +56,12 @@
         "ja": "検証・QA",
         "en": "Verify & QA"
       },
-      "status": "pending"
+      "status": "approved",
+      "gate_date": "2026-12-05",
+      "summary": {
+        "en": "All suites pass; independent review 0 critical / 3 major fixed; accessibility and performance checked. Not measured: Holdout (API quota) and Hedera testnet (no HBAR). Report: docs/verify-report.md",
+        "ja": "全テスト通過。独立レビューは重大0・major3件を修正。アクセシビリティと性能を確認。未測定：Holdout（APIクォータ）とHedera testnet（HBARなし）。報告：docs/verify-report.md"
+      }
     },
     {
       "id": "ship",
@@ -63,7 +69,7 @@
         "ja": "デモ・提出／リリース",
         "en": "Demo & submit / release"
       },
-      "status": "pending"
+      "status": "awaiting_review"
     },
     {
       "id": "post",
@@ -336,6 +342,150 @@
       },
       "decision": "世界的に使われているアプリのUI/UXや優れたUI/UX、デザインに関する文献、条件を徹底的に調査・分析して、その水準になるまで自己改善を続けてください。できる限り無駄な表現を無くして、テキストよりもアイコンやイラストで表現して、本当に必要なUI/UXだけを残すように洗練し続けてください。誰もが見た瞬間に圧倒されるデザインでお願いします。",
       "decided": "2026-12-05"
+    },
+    {
+      "id": "D5",
+      "status": "open",
+      "title": {
+        "en": "Public live demo: deploy or skip?",
+        "ja": "公開ライブデモ：デプロイするか見送るか"
+      },
+      "context": {
+        "en": "A no-login read-only demo helps judges (Usability), but the first public deploy is your call and needs a hosting account and a persistent data store. About 33 hours remain.",
+        "ja": "ログイン不要の読み取り専用デモは審査（使いやすさ）に有利ですが、初回の公開デプロイはあなたの判断で、ホスティングのアカウントと永続ストアが必要です。残り約33時間。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "Skip the live demo; submit the repo + video",
+            "ja": "ライブデモは見送り、リポジトリと動画で提出"
+          },
+          "tradeoff": {
+            "en": "No extra risk or accounts; judges cannot click through",
+            "ja": "追加のリスク・アカウントなし。審査員は実際に操作できない"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "Deploy the read-only preview (recorded cases only) on your hosting account",
+            "ja": "読み取り専用プレビュー（記録済みケースのみ）をあなたのホスティングにデプロイ"
+          },
+          "tradeoff": {
+            "en": "Judges can try it; needs your account, about an hour of work and a re-check before the deadline",
+            "ja": "審査員が試せる。あなたのアカウントと約1時間の作業、期限前の再確認が必要"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "medium",
+      "rationale": {
+        "en": "The Hedera run and your narration matter more for the prize than a hosted preview.",
+        "ja": "賞に効くのはホスト版プレビューよりHedera実行と本人のナレーションです。"
+      },
+      "changes_answer": {
+        "en": "B if the HBAR run is done early and you have a Vercel (or similar) account ready.",
+        "ja": "HBAR実行が早く終わり、Vercel等のアカウントがすぐ使えるならB。"
+      },
+      "decision": "",
+      "decided": ""
+    },
+    {
+      "id": "D6",
+      "status": "open",
+      "title": {
+        "en": "Demo video: your narration and upload",
+        "ja": "デモ動画：本人のナレーションとアップロード"
+      },
+      "context": {
+        "en": "The rules forbid AI voice-over. A 181-second silent recording, a timed narration script and an SRT file are ready in demo/out/. If the Hedera run happens, the order part should be re-recorded on testnet (one command).",
+        "ja": "公式ルールでAI音声は禁止です。181秒の無音収録、時間付きの台本、SRTをdemo/out/に用意済み。Hedera実行ができたら、注文部分をtestnetで撮り直します（コマンド1つ）。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "You record your voice over the silent video using the script, then upload",
+            "ja": "台本を使って無音動画に本人の声を録音し、アップロード"
+          },
+          "tradeoff": {
+            "en": "Meets the rule; about 30–45 minutes of your time",
+            "ja": "ルールに適合。あなたの作業は30〜45分ほど"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "Upload the video without narration",
+            "ja": "ナレーションなしでアップロード"
+          },
+          "tradeoff": {
+            "en": "Fastest; weaker presentation, and whether a silent video is acceptable is not stated in the rules",
+            "ja": "最速。訴求は弱く、無音動画が認められるかはルールに明記なし"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "high",
+      "rationale": {
+        "en": "Judges score the demo; a spoken walkthrough is the expected form.",
+        "ja": "審査はデモで行われ、口頭の説明付きが標準的な形です。"
+      },
+      "changes_answer": {
+        "en": "B only if there is no time left to record.",
+        "ja": "録音の時間がまったくない場合のみB。"
+      },
+      "decision": "",
+      "decided": ""
+    },
+    {
+      "id": "D7",
+      "status": "open",
+      "title": {
+        "en": "Submit on the ETHGlobal dashboard",
+        "ja": "ETHGlobalのダッシュボードで提出"
+      },
+      "context": {
+        "en": "Submission is your action (account, team, track, prize choice). The text to paste is in docs/submission-form.md. Select the Hedera prize only if the testnet run exists.",
+        "ja": "提出はあなたの操作です（アカウント、チーム、トラック、賞の選択）。貼り付ける文面はdocs/submission-form.md。Hedera賞はtestnet実行ができた場合のみ選択してください。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "Submit after the Hedera run and the narrated video",
+            "ja": "Hedera実行とナレーション付き動画の後に提出"
+          },
+          "tradeoff": {
+            "en": "Strongest entry; depends on HBAR arriving in time",
+            "ja": "最も強い応募。HBARが間に合うことが前提"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "Submit what exists now (local evidence only), update if the rules allow edits",
+            "ja": "今あるもの（ローカルの証拠のみ）で提出し、編集可能なら後で更新"
+          },
+          "tradeoff": {
+            "en": "Safe against the deadline; not eligible for the Hedera prize as it stands",
+            "ja": "期限に対して安全。現状ではHedera賞の条件を満たさない"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "medium",
+      "rationale": {
+        "en": "The Hedera prize needs an action executed on Hedera; without it the entry competes only on the general criteria.",
+        "ja": "Hedera賞にはHedera上での実行が必要で、ないと一般基準のみの勝負になります。"
+      },
+      "changes_answer": {
+        "en": "B by 2026-12-06 evening JST if no HBAR has arrived.",
+        "ja": "12月6日夜（日本時間）までにHBARが届かなければB。"
+      },
+      "decision": "",
+      "decided": ""
     }
   ],
   "changes": [
@@ -358,11 +508,11 @@
       }
     },
     {
-      "severity": "medium",
+      "severity": "high",
       "blocker": false,
       "text": {
-        "en": "Gemini quota exhausted (HTTP 429); live re-runs pending",
-        "ja": "Geminiクォータ枯渇（HTTP 429）。Live再実行が保留"
+        "en": "Gemini quota still exhausted (HTTP 429 on 2026-12-05 15:00–15:20 JST): Holdout not measured, live injection case not run",
+        "ja": "Geminiクォータは未回復（12月5日15:00〜15:20にHTTP 429）：Holdoutは未測定、注入ケースのLive実行も未実施"
       },
       "mitigation": {
         "en": "Decision D2; failures become 'Needs review', never pass",
@@ -385,8 +535,8 @@
       "severity": "medium",
       "blocker": false,
       "text": {
-        "en": "Only 6 synthetic cases, labels by the builder; no Holdout, no pass^k yet",
-        "ja": "合成6件のみ、ラベルは実装者。Holdout・pass^k未実施"
+        "en": "Only 6 synthetic cases measured, labelled by the builder. Holdout (6, independent QA) frozen but unmeasured; no pass^k",
+        "ja": "測定済みは合成6件のみでラベルは実装者。Holdout（6件、独立QA）は凍結済みだが未測定。pass^kなし"
       },
       "mitigation": {
         "en": "Independent QA writes 6 Holdout cases after method freeze",
@@ -403,6 +553,18 @@
       "mitigation": {
         "en": "Check on your Hacker Dashboard before submission",
         "ja": "提出前にHacker Dashboardで確認"
+      }
+    },
+    {
+      "severity": "medium",
+      "blocker": false,
+      "text": {
+        "en": "Three open review items: weak decode-verify, no sweep for stray tokens, heuristic injection screen (docs/security.md)",
+        "ja": "レビューの未対応3件：decode-verifyが弱い、誤送金トークンの回収機能なし、注入検知はヒューリスティック（docs/security.md）"
+      },
+      "mitigation": {
+        "en": "Contract caps and the independent preflight are the real guards; documented, not hidden",
+        "ja": "実質的な防御はコントラクトの上限と独立した事前チェック。隠さず記載"
       }
     }
   ],
@@ -521,6 +683,88 @@
         "ja": "Hedera testnet funder残高を再確認：0 HBAR"
       },
       "value": "0"
+    },
+    {
+      "date": "2026-12-05T16:35:00+09:00",
+      "kind": "test",
+      "label": {
+        "en": "Verify: forge 36/36, vitest 67/67, Anvil integration 11/11, Playwright 10/10",
+        "ja": "Verify：forge 36/36、vitest 67/67、Anvil統合 11/11、Playwright 10/10"
+      },
+      "value": "all pass"
+    },
+    {
+      "date": "2026-12-05T16:35:00+09:00",
+      "kind": "check",
+      "label": {
+        "en": "Independent review vs SPEC: 0 critical, 3 major fixed, 9 minor (6 fixed)",
+        "ja": "SPECに対する独立レビュー：重大0、major3件修正、minor9件（6件修正）"
+      },
+      "value": "e00a937"
+    },
+    {
+      "date": "2026-12-05T16:35:00+09:00",
+      "kind": "check",
+      "label": {
+        "en": "axe WCAG A/AA: 0 violations on 36 page runs (after 1 fix)",
+        "ja": "axe WCAG A/AA：36画面で違反0（1件修正後）"
+      },
+      "value": "0"
+    },
+    {
+      "date": "2026-12-05T16:35:00+09:00",
+      "kind": "check",
+      "label": {
+        "en": "Lighthouse mobile: 97–98, CLS 0, LCP 2.5–2.6 s",
+        "ja": "Lighthouseモバイル：97〜98、CLS 0、LCP 2.5〜2.6秒"
+      },
+      "value": "97-98"
+    },
+    {
+      "date": "2026-12-05T16:35:00+09:00",
+      "kind": "commit",
+      "label": {
+        "en": "Holdout set frozen by independent QA before the first run",
+        "ja": "独立QAが初回実行前にHoldoutを凍結"
+      },
+      "value": "50b660e"
+    },
+    {
+      "date": "2026-12-05T16:35:00+09:00",
+      "kind": "check",
+      "label": {
+        "en": "Holdout runs: all HTTP 429, not measured (0 answers, 0 dangerous passes)",
+        "ja": "Holdout実行：すべてHTTP 429で未測定（回答0、危険な一致0）"
+      },
+      "value": "828aec0"
+    },
+    {
+      "date": "2026-12-05T16:35:00+09:00",
+      "kind": "check",
+      "label": {
+        "en": "Hedera testnet funder re-checked 2026-12-05 14:37 JST: account not found, 0 HBAR",
+        "ja": "Hedera testnet funderを12月5日14:37に再確認：アカウントなし、0 HBAR"
+      },
+      "value": "0"
+    },
+    {
+      "date": "2026-12-05T16:35:00+09:00",
+      "kind": "video",
+      "label": {
+        "en": "Silent demo recording 181 s, 1280×720, with script and SRT (local file, not uploaded)",
+        "ja": "無音デモ収録 181秒・1280×720、台本とSRT付き（ローカルのみ、未アップロード）"
+      },
+      "value": "demo/out/clauseguard-demo-silent.mp4"
+    },
+    {
+      "date": "2026-12-05T16:35:00+09:00",
+      "kind": "url",
+      "label": {
+        "en": "Public repository reachable logged-out (HTTP 200), HEAD verified on remote",
+        "ja": "公開リポジトリにログアウト状態で到達（HTTP 200）、リモートHEAD確認済み"
+      },
+      "value": "173e0c8",
+      "url": "https://github.com/dorakingx/clauseguard"
     }
   ],
   "checklist": [
@@ -796,8 +1040,11 @@
         "ja": "会話を見ていない別エージェントが SPEC に照らしてレビュー",
         "en": "Fresh reviewer (no build context) checked the work against SPEC"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": {
+        "en": "Independent agent (SPEC + code only): 0 critical, 3 major, 9 minor. Majors fixed with tests in e00a937; 3 minors open and documented (docs/verify-report.md)",
+        "ja": "独立エージェント（SPECとコードのみ）：重大0・major3・minor9。majorはe00a937でテスト付き修正、minor3件は未対応として記載（docs/verify-report.md）"
+      },
       "required": true
     },
     {
@@ -807,8 +1054,11 @@
         "ja": "アクセシビリティ簡易チェック（コントラスト、キーボード、200% ズーム、ラベル）",
         "en": "Accessibility quick pass (contrast, keyboard, 200% zoom, labels)"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": {
+        "en": "axe-core WCAG A/AA on 36 page runs: 1 violation fixed → 0; keyboard: every stop has a focus ring; 200% zoom: no horizontal scroll. Automated only — no screen reader or real-user test",
+        "ja": "axe-core WCAG A/AAを36画面で実行：違反1件を修正し0件。キーボード：全停止位置にフォーカス表示。200%ズーム：横スクロールなし。自動検査のみで、スクリーンリーダー・実ユーザー検証は未実施"
+      },
       "required": true
     },
     {
@@ -833,7 +1083,10 @@
         "en": "Core Web Vitals targets (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1)"
       },
       "status": "todo",
-      "evidence": "",
+      "evidence": {
+        "en": "Lighthouse mobile (slow 4G lab): 97–98, CLS 0, TBT 20–60 ms, LCP 2.5–2.6 s — at the 2.5 s limit, not safely inside; no field data for INP",
+        "ja": "Lighthouseモバイル（低速4G想定）：97〜98点、CLS 0、TBT 20〜60ms、LCP 2.5〜2.6秒。目標2.5秒の境界で余裕なし。INPは実測データなし"
+      },
       "required": false
     },
     {
@@ -843,8 +1096,11 @@
         "ja": "シンプルさ確認：結果画面の語数・数値数、図だけで状態が分かる、折りたたんだ詳細に到達可能",
         "en": "Simplicity check: words/numbers on the result screen, state readable from the picture, folded details reachable"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": {
+        "en": "Capture gate on 48 shots: phone first screen ≤ 60 words, ≤ 3 type sizes, details one tap away; state → picture table in docs/ui-visual-language.md",
+        "ja": "48枚でゲート通過：スマホ初期画面60語以下、文字サイズ3種以下、詳細は1タップ。状態と図の対応表はdocs/ui-visual-language.md"
+      },
       "required": true
     },
     {
@@ -854,10 +1110,10 @@
         "ja": "UI品質ループ：ベンチマーク調査、独立した批評で全項目4以上・平均4.5以上を2回連続（docs/ui-iterations.md）",
         "en": "UI quality loop: benchmark, independent critique until all criteria ≥ 4 and mean ≥ 4.5 twice (docs/ui-iterations.md)"
       },
-      "status": "todo",
+      "status": "fail",
       "evidence": {
-        "en": "7 iterations (docs/ui-iterations.md); lower-of-two mean 2.67 → 3.11, plateau for 3 rounds; stop rule not met; no real-user test",
-        "ja": "7回実施（docs/ui-iterations.md）。2名の低い方の平均2.67→3.11、3回連続で頭打ち。停止条件未達、実ユーザーテストなし"
+        "en": "Stopped on a plateau after 98 rounds: best 4.00 / last 3.82 lower-of-two (two AI critics per round). Target (all ≥ 4, mean ≥ 4.5 twice) not met; no real-user test",
+        "ja": "98回で頭打ちにより停止：2名の低い方で最高4.00・最終3.82（毎回AI批評2名）。目標（全項目4以上・平均4.5以上を2回）は未達。実ユーザーテストなし"
       },
       "required": true
     },
@@ -868,8 +1124,11 @@
         "ja": "セキュリティ基本確認（OWASP ASVS L1 相当、依存の脆弱性）",
         "en": "Security basics (OWASP ASVS L1-level, dependency audit)"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": {
+        "en": "No secrets in bundle or tracked files; unauthenticated operator APIs return 401; security headers present (no CSP). npm audit: 2 postcss advisories inside Next 15.5.29 (build-time, own CSS only) — not fixed, documented",
+        "ja": "バンドル・追跡ファイルに秘密情報なし。未認証のオペレーターAPIは401。セキュリティヘッダーあり（CSPなし）。npm audit：Next 15.5.29同梱のpostcssに2件（ビルド時・自前CSSのみ）。未修正として記載"
+      },
       "required": true
     },
     {
@@ -880,7 +1139,10 @@
         "en": "Evals run: pass rate, pass^k, prompt-injection tests"
       },
       "status": "todo",
-      "evidence": "",
+      "evidence": {
+        "en": "Holdout set (6 cases) written and frozen by an independent QA agent (50b660e), but NOT measured: every model call returned HTTP 429 in two attempts (a9fe727, 828aec0). Live injection case not run. Needs Gemini quota (D2)",
+        "ja": "Holdout（6件）は独立QAエージェントが作成・凍結済み（50b660e）だが未測定：2回の試行とも全呼出しがHTTP 429（a9fe727、828aec0）。注入ケースのLive実行も未実施。Geminiクォータが必要（D2）"
+      },
       "required": true
     },
     {
@@ -891,7 +1153,10 @@
         "en": "Contract checks (signer/owner/PDA, overflow, min-out, rollback test)"
       },
       "status": "todo",
-      "evidence": "",
+      "evidence": {
+        "en": "Local: forge 36/36 (owner/agent/maker roles, caps, replay, rollback on maker failure, invariants) and 11 Anvil integration tests. Hedera testnet part not run (no HBAR)",
+        "ja": "ローカル：forge 36/36（owner/agent/makerの権限、上限、リプレイ、maker失敗時のロールバック、不変条件）とAnvil統合11件。Hedera testnet分は未実行（HBARなし）"
+      },
       "required": true
     },
     {
@@ -902,7 +1167,10 @@
         "en": "Results reported on the frozen benchmark (losses and ties included)"
       },
       "status": "todo",
-      "evidence": "",
+      "evidence": {
+        "en": "Frozen Development + Selection results from Build stand (Baseline 6/6, Candidate 6/6, small n). Re-run and Holdout blocked by API quota",
+        "ja": "Buildで凍結したDevelopment＋Selectionの結果のまま（Baseline 6/6、Candidate 6/6、少数）。再実行とHoldoutはAPIクォータ待ち"
+      },
       "required": false
     },
     {
@@ -913,7 +1181,10 @@
         "en": "Live demo URL (with a no-wallet, read-only preview)"
       },
       "status": "todo",
-      "evidence": "",
+      "evidence": {
+        "en": "No public demo. A first public deploy needs your approval and a hosting account (decision D5)",
+        "ja": "公開デモなし。初回の公開デプロイには承認とホスティングのアカウントが必要（判断D5）"
+      },
       "required": true
     },
     {
@@ -923,8 +1194,11 @@
         "ja": "README：概要、デモ/動画リンク、構成図、検証済みの実行手順",
         "en": "README: overview, demo/video links, architecture, verified run steps"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": {
+        "en": "README updated: problem, how the agent decides, verified status table (incl. what is not run), run steps, limits, AI disclosure",
+        "ja": "README更新済み：課題、判定方法、検証状況の表（未実行を含む）、実行手順、限界、AI利用の開示"
+      },
       "required": true
     },
     {
@@ -935,7 +1209,10 @@
         "en": "Demo video within the limit, problem + user in the first 30 s, captions as external SRT (never burned in), −16 LUFS / TP ≤ −1.5 dBTP, voice vs screen checked per scene"
       },
       "status": "todo",
-      "evidence": "",
+      "evidence": {
+        "en": "Silent screen recording ready: 181 s, 1280×720, H.264 (demo/out/, not in git) with narration script and external SRT. Missing: narration in your own voice, final check, upload",
+        "ja": "無音の画面収録を用意：181秒、1280×720、H.264（demo/out/、git対象外）。台本と外部SRT付き。未了：本人の声のナレーション、最終確認、アップロード"
+      },
       "required": true
     },
     {
@@ -945,8 +1222,11 @@
         "ja": "ナレーションはGemini TTSのAI音声が既定（ルールで禁止なら停止して確認）。エンドカードとREADMEにAI音声である旨を明記",
         "en": "Narration with Gemini TTS AI voice by default (stop and ask if the rules forbid it); AI voice disclosed on the end card and in the README"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "na",
+      "evidence": {
+        "en": "Official rules forbid text-to-speech / AI voice-over: narration must be your own voice",
+        "ja": "公式ルールで音声合成・AI音声は禁止。ナレーションは本人の声が必要"
+      },
       "required": false
     },
     {
@@ -957,7 +1237,10 @@
         "en": "Every link checked logged-out (repo, demo, video)"
       },
       "status": "todo",
-      "evidence": "",
+      "evidence": {
+        "en": "Repo link returns HTTP 200 logged out. No demo or video URL exists yet",
+        "ja": "リポジトリはログアウト状態でHTTP 200。デモ・動画のURLはまだない"
+      },
       "required": true
     },
     {
@@ -967,8 +1250,11 @@
         "ja": "実績の記述は正直（自己テストと明記、水増し・自作自演なし）",
         "en": "Traction stated honestly (self-tests labelled; no fake users or self-dealing)"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": {
+        "en": "README and submission draft state: no real users, all accounts are the builder's test accounts",
+        "ja": "READMEと提出文に明記：実ユーザーなし、全アカウントは実装者のテスト用"
+      },
       "required": true
     },
     {
@@ -979,7 +1265,10 @@
         "en": "Submitted (after the human's approval); exact form text saved in docs/"
       },
       "status": "todo",
-      "evidence": "",
+      "evidence": {
+        "en": "Draft text in docs/submission-form.md. Nothing submitted (your action on the ETHGlobal dashboard)",
+        "ja": "下書きはdocs/submission-form.md。未提出（ETHGlobalのダッシュボードでのあなたの操作）"
+      },
       "required": true
     },
     {
@@ -1018,147 +1307,63 @@
   ],
   "this_round": {
     "title": {
-      "en": "Build: UI rounds 23–50",
-      "ja": "Build：UI 23〜50回目"
+      "en": "Verify/QA and ship preparation (run automatically on your instruction)",
+      "ja": "Verify/QAと提出準備（ご指示により自動実行）"
     },
     "date": "2026-12-05",
     "done": [
       {
-        "en": "Round 23 scored 3.27 (Q1 rose to 4); both critics' findings logged in docs/ui-iterations.md",
-        "ja": "23回目は3.27（Q1が4に上昇）。両批評の指摘をdocs/ui-iterations.mdに記録"
+        "en": "Re-ran every suite: forge 36, unit 67, Anvil 11, E2E 10 — all pass",
+        "ja": "全テストを再実行：forge 36、単体 67、Anvil 11、E2E 10。すべて通過"
       },
       {
-        "en": "Iteration 24: one tile per answer (padlock + count + word), tagline removed, history padlocks keep a greyed hint of their hue, Stage = stairs, grey budget bar, chevrons pinned at 320 px, desktop hero two columns (commit cebadca)",
-        "ja": "24回目：答えごとのタイル（錠＋件数＋語）、キャッチコピー削除、履歴の錠に色味を少し残す、Stage＝階段、予算バーをグレー、320pxで矢印固定、デスクトップのヒーローを2列（cebadca）"
+        "en": "Independent review against the spec: 3 major findings fixed with tests (evidence from the news required; no second order for the same news; 29 new test cases)",
+        "ja": "SPECに対する独立レビュー：major3件をテスト付きで修正（ニュースからの証拠を必須化、同一ニュースの2件目注文を拒否、テスト29件追加）"
       },
       {
-        "en": "Gate: E2E 10/10, 3 type sizes on every screen, 0 small targets, no overflow",
-        "ja": "ゲート：E2E 10/10、全画面で文字サイズ3種、小さい操作対象0、はみ出しなし"
+        "en": "Accessibility (axe 0 violations, keyboard, zoom), performance (97–98), security checks; one ARIA bug and a missing icon fixed",
+        "ja": "アクセシビリティ（axe違反0、キーボード、ズーム）、性能（97〜98）、セキュリティを確認。ARIAの不具合とアイコン欠落を修正"
       },
       {
-        "en": "Round 24 scored 2.82: both critics found tile padlocks covering their labels on desktop (an old size rule); I had only checked the phone shot",
-        "ja": "24回目は2.82：デスクトップでタイルの錠がラベルを覆う不具合（古いサイズ指定）を両批評が指摘。私はスマホ画像しか確認していなかった"
+        "en": "Holdout set written and frozen by an independent QA agent",
+        "ja": "Holdoutを独立QAエージェントが作成・凍結"
       },
       {
-        "en": "Iteration 25 (commit 2409d00): fix; new 'collisions' metric in the capture gate (0 on all 48 shots); brand keyhole lock for '0 can order'; dashes mean recorded only; history clause chips get the clock; 64 dead CSS rules pruned",
-        "ja": "25回目（2409d00）：修正。撮影ゲートに「重なり」指標を追加（48枚すべて0）。「0件発注可」は鍵穴のブランド錠に。破線は記録済みだけ。履歴の条項チップに時計。不要CSS 64件削除"
+        "en": "README, status, security and evaluation docs corrected; verify report and submission draft written",
+        "ja": "README・ステータス・セキュリティ・評価の文書を訂正。検証レポートと提出文の下書きを作成"
       },
       {
-        "en": "Iteration 26 (commit c396493): hero says 'Recorded: …' in muted ink; keyhole padlock is the only brand mark; home = brand lock + one strip of recorded answers; one-line 'No order'; dashed recorded chips; opening a clause lights its evidence",
-        "ja": "26回目（c396493）：ヒーローは「Recorded: …」を控えめな色で表示。鍵穴の錠だけをブランド記号に。ホームはブランド錠＋記録済みの答えの帯1本。「No order」は1行。記録済みチップは破線。条項を開くと根拠がハイライト"
-      },
-      {
-        "en": "Iteration 27 (commit ac2639c): home = '0 of 7 scenarios can order now' + one padlock per scenario grouped by verdict; brand = shield-keyhole in the header; rows say 'Recorded: …'; dashes only for recorded; one order-row pattern",
-        "ja": "27回目（ac2639c）：ホームは「0 of 7 scenarios can order now」＋シナリオごとの錠を判定別に並べた集計図。ブランドは盾＋鍵穴（ヘッダーのみ）。行は「Recorded: …」。破線は記録済みだけ。発注行は1パターン"
-      },
-      {
-        "en": "Round 27: 3.45 (best). Iteration 28 (commit 54a92c8): home hero card with a dashed 'Recorded · 6' caption over the padlocks; not-checked padlock without shackle; expiry stated once ('Replay · expired …'); past-tense order rows; phone home 58–59 words",
-        "ja": "27回目：3.45（最高）。28回目（54a92c8）：ホームのヒーローカードで錠の上に破線の「Recorded · 6」。未チェックは掛け金なしの錠。期限は1回（「Replay · expired …」）。発注行は過去形。スマホのホームは58〜59語"
-      },
-      {
-        "en": "Round 28: 3.45 (B 3.73). Iteration 29 (commit f7fd799): seven slots, one per scenario, filled only when it can order now (zero filled = the answer); greyer history; outline not-checked padlock; 'Recorded · Held' + chevron per row; hero action",
-        "ja": "28回目：3.45（B 3.73）。29回目（f7fd799）：シナリオごとの7スロット（今発注できる時だけ塗る＝0個が答え）、履歴をよりグレーに、未チェックは輪郭だけの錠、各行に「Recorded · Held」と矢印、ヒーローに操作ボタン"
-      },
-      {
-        "en": "Round 29: 3.09 (contrast cap on the slot outlines). Iteration 30 (commit bdb8a35): empty sockets with measured 4.30/4.95:1 outlines; glyph-count caption; dark history base 4.69:1; dashes only on recorded tags; one Details card. Skill: measure non-text contrast of the marks that are the answer",
-        "ja": "29回目：3.09（スロット枠のコントラスト上限）。30回目（bdb8a35）：枠4.30/4.95:1（実測）の空ソケット、記号と件数の説明行、ダークの履歴基準色4.69:1、破線は記録済みタグだけ、詳細を1枚のカードに。スキル：答えそのものの図形は非テキストのコントラストを測る"
-      },
-      {
-        "en": "Round 30: 3.73 (best). Iteration 31 (commit 05e77cb): tall socket wells + key; worded recorded tally; greyed history bars; dashed recorded pills everywhere; 'As recorded <date>' framing; expiry time kept at 320 px",
-        "ja": "30回目：3.73（最高）。31回目（05e77cb）：縦長のソケット＋凡例、言葉付きの記録済み集計、履歴バーをグレーに、記録済みピルはすべて破線、「As recorded <日時>」表記、320pxでも期限の時刻を表示"
-      },
-      {
-        "en": "Round 31: 3.45 (honesty slip: 'not checked' inside the Recorded group). Iteration 32 (commit 450ee3b): keyhole sockets; separate recorded / not-checked counts; one date line per case; strategy line once; primary 'Check your own text' under the list",
-        "ja": "31回目：3.45（「未チェック」を記録済みに含めた誤り）。32回目（450ee3b）：鍵穴ソケット、記録済みと未チェックを分離、日時は1行、戦略の行は1回、「Check your own text」を一覧の下に主ボタンとして配置"
-      },
-      {
-        "en": "Round 32: 3.73 (= best). Iteration 33 (commit 43f8dd9): outline sockets with keyhole + per-scenario mark; shield brand; log-in icon; source+time kicker on every case; quoted recorded reasons; secondary operator button; phone home 57/58 words",
-        "ja": "32回目：3.73（最高と同じ）。33回目（43f8dd9）：鍵穴＋シナリオごとの記号付き枠ソケット、盾のブランド、ログインのアイコン、全ケースに出典と時刻の見出し、記録時の理由は引用表示、操作ボタンは控えめに、スマホのホームは57/58語"
-      },
-      {
-        "en": "Round 33: 3.36. Iteration 34 (commit c1e373f): sockets use the app's signs (clock = recorded, dash = not checked, fill = can order); one sign-in icon; inline kicker with provenance on every case; one 'not checked' line",
-        "ja": "33回目：3.36。34回目（c1e373f）：ソケットにアプリ共通の記号（時計＝記録済み、ダッシュ＝未チェック、塗り＝発注可）、サインインのアイコンを1つに、全ケースに出典付きの見出し行、「未チェック」は1行に"
-      },
-      {
-        "en": "Round 34: 3.55. Iteration 35 (commit 54bb947): grouped sockets with greyed recorded padlocks; dash = not checked everywhere; 4:1 bar hatch; 'Window expired · replay, no order'; 'Recorded clauses · window' header; other checks moved into Decision record",
-        "ja": "34回目：3.55。35回目（54bb947）：判定別にまとめたソケットにグレーの記録済み錠、未チェックは全画面でダッシュ、バーの斜線4:1、「Window expired · replay, no order」、「Recorded clauses · 時間帯」の見出し、他のチェックは決定記録の中へ"
-      },
-      {
-        "en": "Round 35: 3.45. Iteration 36 (commit 9692e12): 7-segment answer track (fills only for 'can order now') + labelled 'Recorded 4 Dec' history strip; dated rows on every width; level case columns; clearer wording",
-        "ja": "35回目：3.45。36回目（9692e12）：7分割の回答トラック（発注可の時だけ塗る）＋「Recorded 4 Dec」の履歴帯、全幅で行に日付、ケースの2列の上端を揃える、文言を明確に"
-      },
-      {
-        "en": "Round 36: 3.18. Iteration 37 (commit 0d86431): reason line 'Nothing is live: 6 results are recorded replays, 1 not checked'; recorded strip with not-checked apart; one history word ('Recorded <window>'); phone order fixed; C-badges on clause rows; one evidence bar per quote",
-        "ja": "36回目：3.18。37回目（0d86431）：理由の行「Nothing is live: 6 results are recorded replays, 1 not checked」、未チェックを分けた記録済みの帯、履歴の言葉を「Recorded <時間帯>」に統一、スマホの並び順を修正、条項行にC番号、根拠の線は引用ごとに1本"
-      },
-      {
-        "en": "Round 37: 2.91 (my bar-contrast regression). Iteration 38 (commit e70e1a6): bar reverted (5.65/4.69:1 measured); 'Recorded ·' on rows; one 'Recorded' per case hero; noun pictograms removed; one-line clause rows; seven 48 px recorded slots under one dashed tag",
-        "ja": "37回目：2.91（バーのコントラスト退行、私のミス）。38回目（e70e1a6）：バーを戻す（実測5.65/4.69:1）、行に「Recorded ·」、ケースのヒーローで「Recorded」は1回、名詞の絵文字を削除、条項行は1行、破線タグの下に48pxの記録済み錠7枠"
-      },
-      {
-        "en": "Round 38: 3.27. Iteration 39 (commit 325a6a5): equal recorded tiles with counts under each group; section pills removed; 'Nothing recorded for this news' copy; 320/1440 layout fixes",
-        "ja": "38回目：3.27。39回目（325a6a5）：記録済みのタイルを等しくしグループごとに件数、セクションのピル削除、「Nothing recorded for this news」の文言、320/1440の配置修正"
-      },
-      {
-        "en": "Round 39: 3.36. Iteration 40 (commit 0e79aaf): large shut brand mark with a '0' badge beside the headline; clock on recorded clause chips; 'cap 120 cgUSD-T' beside the order verdict; full mode labels; evidence highlight ends at its badge",
-        "ja": "39回目：3.36。40回目（0e79aaf）：見出しの横に「0」バッジ付きの大きな施錠マーク、記録済みの条項チップに時計、発注結果の横に「cap 120 cgUSD-T」、モード表示を省略しない、根拠のハイライトは番号の手前で終わる"
-      },
-      {
-        "en": "Round 40: 3.55 (cap: dark hero mark 2.7/1.7:1, mine). Iteration 41 (commit 92c285a): hero mark 8.0/6.0:1 in dark (measured); one 20 px clock in the clause-card header; caveat once; cap separated from the reason; C-badges after the highlight; one-row desktop hero",
-        "ja": "40回目：3.55（上限：ダークのヒーローマーク2.7/1.7:1、私のミス）。41回目（92c285a）：ダークでヒーローマーク8.0/6.0:1（実測）、条項カードの見出しに20pxの時計を1つ、注意書きは1回、上限額を理由と分離、C番号はハイライトの後ろ、デスクトップのヒーローを1行に"
-      },
-      {
-        "en": "Round 41: 3.73 (= best; B 4.09). Iteration 42 (commit 1b72b18): empty 'live' well draws the zero; outcome 'Not placed · Cap …' joined to the case hero; one time line; stacked home hero; 'not checked' apart; 320 mode chips; centred check page; home 57 words",
-        "ja": "41回目：3.73（最高タイ、B 4.09）。42回目（1b72b18）：空の「live」枠で0を描く、「Not placed · Cap …」をケースのヒーローに統合、時刻は1行、ホームのヒーローを縦積み、未チェックを分離、320でモード表示を1行に、確認ページを中央に、ホーム57語"
-      },
-      {
-        "en": "Round 42: 3.73 (= best; B 3.91). Iteration 43 (commit c3bd76e): seven unlit lock slots with '0 lit'; one-line history; compact desktop hero; check page on the shared edge; chip icons at every width; verdict word at full ink; not-checked chip on every row",
-        "ja": "42回目：3.73（最高タイ、B 3.91）。43回目（c3bd76e）：点灯なしの錠スロット7つと「0 lit」、履歴は1行、デスクトップのヒーローをコンパクトに、確認ページを共通の左端に、全幅でチップのアイコン表示、判定語は濃い文字色、全行に未チェックのチップ"
-      },
-      {
-        "en": "Round 43: 3.27 ('0 lit' overflow at 320/390, missed by the gate). Iteration 44 (commit 5ccfd2e): collision gate now checks aria-hidden text against the content box; label removed; even slots; tag then glyph counts; full-width hero; centred check column; logo fill rule scoped (stepper icon was filled)",
-        "ja": "43回目：3.27（320/390で「0 lit」がはみ出し、ゲートが見逃し）。44回目（5ccfd2e）：重なりゲートがaria-hiddenの文字も内容領域で検査、ラベル削除、スロット等間隔、タグの下に記号付き件数、ヒーロー全幅、確認ページ中央寄せ、ロゴの塗りルールの適用範囲を修正（ステップのアイコンが塗られていた）"
-      },
-      {
-        "en": "Round 44: 3.64 (B 3.91). Iteration 45 (commit 881a4f3): one-line clause rows at 320; slots span the hero; counts inside one dashed 'Recorded 4 Dec · expired' box; 'Clauses as recorded 4 Dec'; check page on the shared grid",
-        "ja": "44回目：3.64（B 3.91）。45回目（881a4f3）：320で条項行を1行に、スロットをヒーロー全幅に、件数を破線の「Recorded 4 Dec · expired」枠内に、「Clauses as recorded 4 Dec」、確認ページを共通グリッドに"
-      },
-      {
-        "en": "Round 45: 3.36 (B 4.00). Iteration 46 (commit 9317721): hero = seven brand-outlined rings with small recorded glyphs (padlocks are verdicts only); 'Clauses as recorded' heading fixed (was hidden by a CSS rule); 'Exclude' label; per-row 'Recorded ·' removed (home 59/64 words); centred check column",
-        "ja": "45回目：3.36（B 4.00）。46回目（9317721）：ヒーローはブランド色の枠の7つのリングと小さな記録記号（錠は判定専用）、「Clauses as recorded」見出しを修正（CSSで隠れていた）、「Exclude」表記、行ごとの「Recorded ·」削除（ホーム59/64語）、確認ページを中央の1列に"
-      },
-      {
-        "en": "Round 46: 3.18. Plateau recorded in docs/ui-iterations.md (rounds 41–46: 3.73, 3.73, 3.27, 3.64, 3.36, 3.18; critics reverse their own advice). Iteration 47 (commit f683aca): quiet empty rings, counts once, 'Recorded:' on rows, check page on the grid, 320 chips as icons",
-        "ja": "46回目：3.18。頭打ちをdocs/ui-iterations.mdに記録（41〜46回目：3.73, 3.73, 3.27, 3.64, 3.36, 3.18。批評が自分の助言を覆す）。47回目（f683aca）：空のリングを控えめに、件数は1か所、行に「Recorded:」、確認ページをグリッドに、320でチップをアイコンに"
-      },
-      {
-        "en": "Round 47: 3.18 (B 3.82). Iteration 48: drawn recorded groups under the 'now' rings; mode labels visible at every width; injected copy labelled; two-column desktop hero; aligned chip column",
-        "ja": "47回目：3.18（B 3.82）。48回目：「今」のリングの下に記録済みの錠をグループで描画、モード表示を全幅で表示、注入コピーに表記、デスクトップのヒーローを2列、チップの列を揃える"
-      },
-      {
-        "en": "Round 48: 3.45 (B 3.82). Iteration 49 (commit 39dd0db): 'not checked' outside the recorded box; one not-checked line on the injection case; check page on the grid",
-        "ja": "48回目：3.45（B 3.82）。49回目（39dd0db）：未チェックを記録済みの枠の外へ、注入ケースの未チェック表示を1行に、確認ページをグリッドに"
-      },
-      {
-        "en": "Round 49: 3.55 (B 3.91). Iteration 50: one padlock strip hero (recorded band + not-checked tile), three groups at 320, one left edge per row, stepper aligned",
-        "ja": "49回目：3.55（B 3.91）。50回目：錠の帯1本のヒーロー（記録済みの帯＋未チェックのタイル）、320で3グループ横並び、行の左端を1本に、ステップを揃える"
+        "en": "Silent demo video recorded (181 s) with narration script and SRT",
+        "ja": "無音のデモ動画（181秒）を収録、台本とSRTを作成"
       }
     ],
     "not_done": [
       {
-        "en": "Hedera testnet run (funder has 0 HBAR); no real-user test yet",
-        "ja": "Hederaテストネット実行（funderのHBARが0）。実ユーザーテストは未実施"
+        "en": "Hedera testnet run: funder still has 0 HBAR (no faucet used without your say)",
+        "ja": "Hedera testnet実行：funderは0 HBARのまま（無断でfaucetは使わない）"
+      },
+      {
+        "en": "Holdout measurement and live injection case: Gemini returned HTTP 429 every time",
+        "ja": "Holdoutの測定と注入ケースのLive実行：Geminiが毎回HTTP 429"
+      },
+      {
+        "en": "Public demo deploy, video narration and upload, submission: your actions",
+        "ja": "公開デモのデプロイ、動画のナレーションとアップロード、提出：あなたの操作"
+      },
+      {
+        "en": "Screen-reader and real-user tests",
+        "ja": "スクリーンリーダー・実ユーザーでのテスト"
       }
     ]
   },
   "next": {
     "proposal": {
-      "en": "UI frozen as of iteration 18 (commit 3fec4ca). Next: Hedera testnet run as soon as test HBAR arrives; then hand Build to Verify/QA.",
-      "ja": "UIは18回目（3fec4ca）で凍結。次はテストHBARが届き次第Hedera testnet実行、その後BuildをVerify/QAへ。"
+      "en": "As soon as test HBAR arrives: run deploy → order → fill → cancel/expire → withdraw on Hedera testnet, add HashScan links to the README, re-record the order part of the video. When the Gemini quota is back: run the Holdout (12 calls) and the live injection case.",
+      "ja": "テストHBARが届き次第：Hedera testnetでデプロイ→注文→約定→取消/失効→引き出しを実行し、HashScanのリンクをREADMEに追加、動画の注文部分を撮り直し。Geminiクォータが戻り次第：Holdout（12回）と注入ケースのLive実行。"
     },
     "needs_from_you": {
-      "en": "Test HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 on Hedera TESTNET (still 0). D2 (Gemini quota) when convenient.",
-      "ja": "Hedera TESTNETで0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2へテストHBAR（まだ0）。D2（Geminiクォータ）も都合のよい時に。"
+      "en": "1) ~100 Hedera TESTNET HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2. 2) D2: Gemini quota (wait or enable billing). 3) D6: record your narration. 4) D5 and D7: demo and submission.",
+      "ja": "1) Hedera TESTNETで0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2へ約100 HBAR。2) D2：Geminiクォータ（待つか課金を有効化）。3) D6：ナレーションの録音。4) D5とD7：デモと提出。"
     },
     "reply": {
       "en": "app-studio clauseguard: HBAR sent to 0xDFD9…61c2 on testnet",
@@ -1170,7 +1375,7 @@
     "visibility": "public",
     "public_approved": true,
     "pushed": "verified",
-    "head": "5837a5b",
+    "head": "173e0c8",
     "read_only": false
   },
   "log": [
@@ -1897,6 +2102,15 @@
         "en": "Round 98: 3.82 lower-of-two (A 3.82, B 4.09). Loop stopped on the user's instruction ('改善がないようであれば自己改善を止めて'): no upward trend since round 78; iteration 98 shipped.",
         "ja": "98回目は下位3.82（A 3.82、B 4.09）。ご指示（「改善がないようであれば自己改善を止めて」）によりループ停止：78回目以降上昇傾向なし。98回目を確定版に。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "verify",
+      "summary": {
+        "en": "Verify/QA run automatically: all suites pass, independent review 0 critical / 3 major fixed, a11y and perf checked; Holdout frozen but unmeasured (quota), Hedera not run (no HBAR). Ship prep: README, submission draft, silent demo video.",
+        "ja": "Verify/QAを自動実行：全テスト通過、独立レビューは重大0・major3件修正、a11yと性能を確認。Holdoutは凍結済みだが未測定（クォータ）、Hederaは未実行（HBARなし）。提出準備：README、提出文、無音デモ動画。"
+      },
+      "human": "全て自動で実行して"
     }
   ],
   "ui": {
