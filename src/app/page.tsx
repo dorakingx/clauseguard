@@ -22,7 +22,9 @@ const HOW: { icon: IconName; word: string; sub: string; tone: string }[] = [
 ];
 
 
-export default function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
+  const hv = (await searchParams).hero;
+  const variant = hv === "b" || hv === "c" ? hv : "a";
   const rows = caseSummaries().map((s) => {
     const c = loadCase(s.manifest.case_id);
     const eff = s.latest ? currentEffective(c, s.latest.decision) : null;
@@ -33,6 +35,7 @@ export default function Home() {
     <>
       <section className="hero home-hero">
         <Summary
+          variant={variant}
           counts={{
             pass: rows.filter((r) => r.s.latest?.decision.verdict === "pass").length,
             hold: rows.filter((r) => r.s.latest?.decision.verdict === "hold").length,

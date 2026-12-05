@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T07:06:56+09:00",
+  "updated": "2026-12-05T09:10:28+09:00",
   "status": "awaiting_review",
   "headline": {
     "en": "ClauseGuard works locally. The UI loop is paused at iteration 68: 18 AI-critic rounds sat at 3.55–3.91 and the critics began asking for designs they had rejected, so the 4.5 stop rule cannot be met by AI critique alone. A 5-person recognition test is the remaining lever and needs your OK. The Hedera testnet run still needs HBAR in the shared funder.",
@@ -2346,12 +2346,12 @@
         "file": "home-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 46,
+        "words_first": 38,
         "words_total": 141,
-        "pictures_first": 16,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
-          34,
+          56,
           16,
           14
         ],
@@ -2530,12 +2530,12 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 46,
+        "words_first": 38,
         "words_total": 141,
-        "pictures_first": 16,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
-          34,
+          56,
           16,
           14
         ],
@@ -2719,7 +2719,7 @@
         "pictures_first": 24,
         "small_targets": 0,
         "type_sizes": [
-          34,
+          88,
           16,
           14
         ],
@@ -2898,12 +2898,12 @@
         "file": "home-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 46,
+        "words_first": 38,
         "words_total": 141,
-        "pictures_first": 16,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
-          34,
+          56,
           16,
           14
         ],
@@ -3082,12 +3082,12 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 46,
+        "words_first": 38,
         "words_total": 141,
-        "pictures_first": 16,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
-          34,
+          56,
           16,
           14
         ],
@@ -3271,7 +3271,7 @@
         "pictures_first": 24,
         "small_targets": 0,
         "type_sizes": [
-          34,
+          88,
           16,
           14
         ],
@@ -3444,7 +3444,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T07:06:56+09:00",
-    "commit": "87497f8"
+    "captured": "2026-12-05T09:10:28+09:00",
+    "commit": "01abf68"
   }
 }

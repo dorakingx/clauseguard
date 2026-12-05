@@ -84,7 +84,7 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
       {/* history badge */}
       {past && state !== "none" && (
         <g transform={size < 80 ? "translate(166 166) scale(1.6)" : "translate(156 158)"}>
-          <circle r="22" fill="var(--surface)" />
+          <circle r={size < 80 ? 24 : 22} fill="var(--surface)" />
           <circle r="16" fill="none" stroke={size < 80 ? "var(--muted)" : "var(--recorded)"} strokeWidth={size < 80 ? 6 : 5} />
           <path d="M0 -8 V0 L6 5" stroke={size < 80 ? "var(--muted)" : "var(--recorded)"} strokeWidth={size < 80 ? 6 : 5} strokeLinecap="round" fill="none" />
         </g>
@@ -190,44 +190,67 @@ function NowRow({ live, total }: { live: number; total: number }) {
 /** Home focal mass = the answer, drawn: one socket per scenario. A socket fills (brand colour) only when that scenario
  * can order now, so "0 of 7" is seven visibly empty sockets (outline ≥ 3:1). Recorded verdicts are counted underneath,
  * never drawn inside the sockets (a ticked padlock under "can order now" reads as "go"). */
-export function Summary({ counts, live, when, children }: { counts: { pass: number; hold: number; review: number; none: number }; live: number; when?: string; children?: ReactNode }) {
+export type HeroVariant = "a" | "b" | "c";
+
+/** Home hero. The answer is the numeral (docs/ui-decisions.md #2); history sits apart and is marked as recorded.
+ *  a = display numeral left, verdict groups right · b = numeral + sentence, one compact history line ·
+ *  c = numeral, then one recorded padlock per scenario under the "Recorded" tag. */
+export function Summary({ counts, live, when, variant = "a", children }: { counts: { pass: number; hold: number; review: number; none: number }; live: number; when?: string; variant?: HeroVariant; children?: ReactNode }) {
   const total = counts.pass + counts.hold + counts.review + counts.none;
-  // One padlock per scenario, in the case-page vocabulary: a recorded result is a greyed padlock with a clock badge
-  // (history, not "go"); never checked is the outline padlock with a dash. A scenario that could order now would be the
-  // only full-colour padlock in the row.
-  const marks: ("pass" | "hold" | "review" | "none")[] = [
-    ...Array<"pass">(counts.pass).fill("pass"),
-    ...Array<"hold">(counts.hold).fill("hold"),
-    ...Array<"review">(counts.review).fill("review"),
-    ...Array<"none">(counts.none).fill("none"),
-  ];
+  const groups = ([["pass", counts.pass, "Trigger matched"], ["hold", counts.hold, "Held"], ["review", counts.review, "Needs review"]] as const).filter(([, v]) => v > 0);
+  const tag = (
+    <span className="chip rec-tag lr-tag">
+      <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
+    </span>
+  );
+  const nc = counts.none > 0 && (
+    <span className="lr-nc">
+      <HeroLock state="none" size={56} />
+      <span className="sg-w"><b>{counts.none}</b> Not checked</span>
+    </span>
+  );
   return (
-    <div className="summary one-row">
+    <div className={`summary one-row hv hv-${variant}`}>
       <h1 className="sum-lead">
         <span className="sr-only">{live} of {total} scenarios </span>
         <span className="sl-txt">Can order now</span>
       </h1>
-      <b className="nt-num big-num" aria-hidden="true">{live}/{total}</b>
-      {/* History has its own labelled strip, apart from "Can order now": recorded padlocks are greyed and lighter. */}
+      <div className="hv-answer" aria-hidden="true">
+        <b className="hv-num">{live}{variant !== "b" && <span className="hv-den">/{total}</span>}</b>
+        {variant === "b" && <span className="hv-say">of {total} scenarios can place an order now</span>}
+      </div>
       <div className="hist-row" aria-hidden="true">
-        <span className="chip rec-tag lr-tag">
-          <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""} · expired
-        </span>
-        <span className="lr-locks lr-groups">
-          {([["pass", counts.pass, "Trigger matched"], ["hold", counts.hold, "Held"], ["review", counts.review, "Needs review"]] as const)
-            .filter(([, v]) => v > 0)
-            .map(([k, v, w]) => (
-              <span key={k} className="lr-g">
-                <HeroLock state={k} past={!live} size={56} />
-                <span className="sg-w"><b>{v}</b> {w}</span>
-              </span>
-            ))}
-        </span>
-        {counts.none > 0 && (
-          <span className="lr-nc">
-            <HeroLock state="none" size={56} />
-            <span className="sg-w"><b>{counts.none}</b> Not checked</span>
-          </span>
+        {variant === "c" ? (
+          <>
+            {tag}
+            <span className="lr-locks hv-rail">
+              {groups.flatMap(([k, v]) => Array.from({ length: v }, (_, i) => <HeroLock key={`${k}${i}`} state={k} past={!live} size={56} />))}
+            </span>
+            {nc}
+          </>
+        ) : variant === "b" ? (
+          <>
+            {tag}
+            <span className="hv-line">
+              {groups.map(([k, v, w], i) => (
+                <span key={k}>{i ? " · " : ""}<b>{v}</b> {w}</span>
+              ))}
+            </span>
+            {nc}
+          </>
+        ) : (
+          <>
+            {tag}
+            <span className="lr-locks lr-groups">
+              {groups.map(([k, v, w]) => (
+                <span key={k} className="lr-g">
+                  <HeroLock state={k} past={!live} size={56} />
+                  <span className="sg-w"><b>{v}</b> {w}</span>
+                </span>
+              ))}
+            </span>
+            {nc}
+          </>
         )}
       </div>
       <span className="sr-only">{counts.pass} trigger matched, {counts.hold} held, {counts.review} needs review — recorded and expired; {counts.none} not checked. None can order now.</span>

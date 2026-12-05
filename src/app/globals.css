@@ -1835,3 +1835,30 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
   .home-hero .summary.one-row > .big-num { align-self: start !important; margin-top: 6px; }
   .home-hero .summary.one-row .lr-nc { border-left: 0; padding-left: 0; }
 }
+
+/* ── Iteration 69 (new method): hero variants judged side by side. The numeral is the answer, at display size
+   (the home screen's largest of three type sizes) ── */
+.hv .big-num { display: none; }
+.hv-answer { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.hv-num { font-family: var(--display); font-size: 64px; line-height: .95; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.hv-den { color: var(--muted); font-weight: 700; }
+.hv-say { font-size: 16px; color: var(--muted); max-width: 22ch; }
+.hv-line { font-size: 14px; color: var(--muted); }
+.hv-line b { font-weight: 700; }
+.hv-rail { display: flex; gap: 8px; flex-wrap: nowrap; }
+.home-hero .hv-rail .herolock { width: 36px !important; height: 36px !important; opacity: .74; }
+@media (max-width: 600px) { .hv-num { font-size: 56px; } .home-hero .hv-rail .herolock { width: 32px !important; height: 32px !important; } .hv-rail { gap: 4px; } }
+@media (max-width: 360px) { .home-hero .hv-rail .herolock { width: 28px !important; height: 28px !important; } }
+@media (min-width: 1000px) {
+  .home-hero .summary.hv > .hv-answer { grid-column: 1 !important; grid-row: 2 !important; align-self: start !important; }
+  .home-hero .summary.hv-b > .hv-answer { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+/* ── Iteration 69 winner (both critics chose variant a) + their shared refinements ── */
+.hist-row .lr-g .herolock { opacity: .88 !important; }
+.hist-row .lr-g .herolock > g:first-of-type path { stroke-width: 20; }
+.hv-a .lr-nc { border-left: 0 !important; padding-left: 0 !important; padding-top: 10px; border-top: 1px solid var(--hairline); flex-basis: 100%; }
+@media (max-width: 600px) {
+  .hv-a .lr-groups { flex-direction: column; align-items: flex-start; gap: 6px !important; }
+}
+@media (min-width: 1000px) { .hv-num { font-size: 88px; } .hv-a .lr-nc { flex-basis: auto; } }

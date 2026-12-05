@@ -1660,3 +1660,30 @@ Gate: E2E 10/10; 48 shots clean.
   critique alone.
 - **Next step that can move the score:** a 5-person recognition test (needs the user's approval — it recruits real
   people). Until then the UI stays at iteration 68: honest, accessible, gate clean, every measured mark ≥ 3 : 1.
+
+## Iteration 69 — 2026-12-05 (new method: locked decisions + comparative judgement)
+
+Method: `docs/ui-decisions.md` lists locked decisions (a later contradicting request is recorded, not applied). The
+home hero was built three ways behind `?hero=a|b|c` (a: display numeral + verdict groups; b: "0" + sentence + text
+line; c: display numeral + one recorded padlock per scenario). All three passed the gate. Two critics compared them
+side by side:
+
+| Variant | Critic A (Q1/Q4/Q5/Q10/Q11) | Critic B (Q1/Q4/Q5/Q10/Q11) | Rank |
+|---|---|---|---|
+| a | 4/3/4/4/3 | 4/3/4/4/3 | **1st (both)** |
+| c | 4/4/3/3/4 | 4/4/3/3/3 | 2nd (both) |
+| b | 3/3/4/3/3 | 3/3/3/2/3 | 3rd (both) |
+
+Deciding reason (both, independently): only **a** draws *and* names every recorded verdict, so no open padlock near
+"Can order now" is left to guesswork (c's unlabelled open ✓ padlocks invite "2 can order").
+
+Shipped **a** with the refinements both named:
+
+| Refinement | Change |
+|---|---|
+| Phone groups wrap raggedly | One group per row on a shared left edge |
+| "1 Not checked" reads as a fourth recorded group | Hairline above it, own row |
+| Recorded padlocks weak (body 3.3 : 1, shackle ≈ 2 : 1, badge 1.1 : 1 vs body) | Body 4.42 / 4.12 : 1 (light / dark), 2× shackle stroke at strip size, wider card-colour ring around the badge |
+| (B) desktop numeral not dominant | 88 px at ≥ 1000 px (still one display size; 3 type sizes) |
+
+Gate: E2E 10/10; 48 shots clean; Not-checked 4.30 / 4.95 : 1.
