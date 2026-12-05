@@ -77,10 +77,13 @@ test("demo video", async ({ page }) => {
     await page.mouse.wheel(0, 260);
   });
 
-  await scene(page, { id: "held", say: "Here the news says Aster 2 enters closed beta. My strategy buys only on a public release. Two clauses are met, three are not, so the verdict is Held and no order is possible." }, async () => {
+  await scene(page, { id: "held", say: "Here the news says Aster 2 enters closed beta. My strategy buys only on a public release. On Hedera testnet the live AI found two clauses met, two not met and one it could not tell, so the verdict is Held. When the agent tried to order anyway, the pre-flight check refused it, and nothing was spent." }, async () => {
     await click(page, page.getByRole("link", { name: /Aster 2 enters closed beta/ }).first());
     await expect(page.locator(".verdict .label")).toBeVisible();
-    await pause(page, 2200);
+    await pause(page, 3500);
+    await page.getByText("A pre-execution check or the contract refused this order").scrollIntoViewIfNeeded();
+    await pause(page, 2500);
+    await page.mouse.wheel(0, -2000);
   });
 
   await scene(page, { id: "evidence", say: "Every clause shows its evidence. The stage clause needs a public release; the quoted sentence says closed beta. The quote must exist word for word in the saved news text, or the code turns the decision into Needs review." }, async () => {
@@ -146,8 +149,22 @@ test("demo video", async ({ page }) => {
     await pause(page, 2500);
   });
 
-  await scene(page, { id: "limits", say: "What this is not: the tokens are test assets, this run is on a local chain with a scripted judge, and nothing here proves the news is true. ClauseGuard checks the clause, shows the evidence, and guards the order." }, async () => {
-    await page.mouse.wheel(0, -2000);
+  // The same flow on Hedera testnet (2026-12-05, live Gemini decisions): the real transactions on the public explorer.
+  // HashScan shows a cookie banner in a fresh browser; the recording declines it (the privacy-preserving choice).
+  await scene(page, { id: "hedera", say: "The same agent also ran on Hedera testnet with live Gemini decisions. HashScan shows its order and the maker's fill, both successful. The held decision you saw was refused before any transaction, and a second order was cancelled and the deposit withdrawn." }, async () => {
+    const tx = (h: string) => `https://hashscan.io/testnet/transaction/${h}`;
+    await page.goto(tx("0x66bcb3605eb02b657c9859476b946e705d044f5c05c26350a13467acfd01d108"));
+    const reject = page.getByRole("button", { name: /^reject$/i });
+    await reject.waitFor({ timeout: 15_000 }).then(() => click(page, reject)).catch(() => {});
+    await expect(page.getByText(/SUCCESS/i).first()).toBeVisible({ timeout: 20_000 });
+    await pause(page, 5000);
+    await page.goto(tx("0x1d9099a5329bf0c163f0ef2687e08949a86f636a1f3090faa183fae78fc0b4f8"));
+    await expect(page.getByText(/SUCCESS/i).first()).toBeVisible({ timeout: 20_000 });
+    await pause(page, 4000);
+  });
+
+  await scene(page, { id: "limits", say: "What this is not: the tokens are test assets, the news is synthetic, the local run used a scripted judge, and nothing here proves the news is true. ClauseGuard checks the clause, shows the evidence, and guards the order." }, async () => {
+    await page.goto("/case/dev-A-normal");
     await page.mouse.move(260, 86, { steps: 10 });
     await pause(page, 3000);
   });
