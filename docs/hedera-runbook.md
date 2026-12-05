@@ -9,11 +9,14 @@ The official faucet page now offers 10 testnet HBAR per day (the docs still say 
 
 Per wallet (owner deploys): **owner ≈ 7.5 HBAR** (deploy 6.4 + setup 0.8 + enable / cancel / withdraw ≈ 0.3),
 agent ≈ 1.1 (two orders), maker ≈ 0.4 (approve + fill).
-15:40 JST: funder → agent 2 HBAR (`0xafe5c0db…`), funder → maker 1 HBAR (`0x800c9873…`). The funder then held 4.69 HBAR:
+~15:30 JST: funder → agent 2 HBAR (`0xafe5c0db…`), funder → maker 1 HBAR (`0x800c9873…`). The funder then held 4.69 HBAR:
 besides the 3 HBAR sent, ≈ 2.3 HBAR went on fees, mostly Hedera's automatic account creation for the two new
 addresses. The funder is now below its 5 HBAR reserve and sends nothing more.
-Still needed: ≈ 9 HBAR on the **owner** wallet `0xeCD1a29A9664B3B656d11A7Abbf41196Bb267573` (a faucet can send to it
-directly), and Gemini quota for the live decision that an order on Hedera requires.
+15:34 JST: the author registered on the developer portal and sent 100 HBAR to the funder (104.69 HBAR).
+15:35–15:37 JST: funder → owner 12 HBAR; deploy (3 contracts, 6.09 HBAR incl. owner account creation), approve,
+deposit 200, setPolicy, maker approve, enable. Owner left with 5.15 HBAR, agent 2, maker 0.91. Every transaction is in
+`records/deployments/hedera-testnet.json`. Remaining: the live AI decision → order → fill → cancel / expire → withdraw
+(Gemini quota).
 Also: an order on Hedera needs a **live** AI decision (scripted fixture decisions execute on the local chain only), so the
 order steps also wait for Gemini quota.
 

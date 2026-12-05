@@ -9,11 +9,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T15:45:00+09:00",
+  "updated": "2026-12-05T15:38:00+09:00",
   "status": "awaiting_review",
   "headline": {
-    "en": "Not ready to submit yet. The local product is verified (all tests pass, independent review fixed) and the README, submission text and a silent demo video are prepared. Three things only you can unblock: test HBAR for the Hedera run (prize qualification), Gemini quota for the Holdout check, and your own voice + upload + submit. Deadline 2026-12-07 02:00 JST.",
-    "ja": "まだ提出できる状態ではありません。ローカルの製品は検証済み（全テスト通過、独立レビューの指摘を修正）で、README・提出文・無音のデモ動画も用意済み。あなたにしか解除できない点が3つ：Hedera実行用のテストHBAR（賞の参加条件）、Holdout確認用のGeminiクォータ、本人の声でのナレーション＋アップロード＋提出。期限は12月7日 02:00（日本時間）。"
+    "en": "Contracts are now live on Hedera testnet (deployed, funded, policy set) thanks to your 110 HBAR. One blocker remains for the Hedera prize: the agent's order needs a live AI decision, and the Gemini API returns 429 (quota) — please enable billing or a new quota (D2). Then: narration (D6) and submit (D7). Deadline 2026-12-07 02:00 JST.",
+    "ja": "送っていただいた110 HBARで、Hedera testnet上にコントラクトを稼働させました（デプロイ・入金・ポリシー設定済み）。Hedera賞に残る障害は1つ：エージェントの注文にはLive AI判定が必要で、Gemini APIが429（クォータ）を返します。課金の有効化か新しいクォータをお願いします（D2）。その後、ナレーション（D6）と提出（D7）。期限は12月7日 02:00（日本時間）。"
   },
   "current_phase": "ship",
   "phases": [
@@ -499,8 +499,8 @@
       "severity": "high",
       "blocker": true,
       "text": {
-        "en": "Hedera testnet not run: agent (2 HBAR) and maker (1 HBAR) are funded; the owner wallet needs ≈ 9 HBAR for deploy + setup; orders also need a live AI decision (Gemini quota)",
-        "ja": "Hedera testnet未実行：agent（2 HBAR）とmaker（1 HBAR）は資金済み。ownerはデプロイと初期設定に約9 HBAR必要。注文にはLive AI判定（Geminiクォータ）も必要"
+        "en": "Hedera testnet: contracts deployed, deposit and policy set, execution enabled — but no agent order yet: an order needs a live AI decision and Gemini returns 429",
+        "ja": "Hedera testnet：コントラクトのデプロイ・入金・ポリシー設定・有効化は完了。ただしエージェントの注文はまだ：注文にはLive AI判定が必要で、Geminiは429"
       },
       "mitigation": {
         "en": "Check the sending network and address; faucet at portal.hedera.com → Testnet, paste the EVM address 0x…",
@@ -795,7 +795,7 @@
       "value": "≈9 HBAR"
     },
     {
-      "date": "2026-12-05T15:40:00+09:00",
+      "date": "2026-12-05T15:30:00+09:00",
       "kind": "tx",
       "label": {
         "en": "Hedera testnet: funder → agent 2 HBAR",
@@ -805,7 +805,7 @@
       "url": "https://hashscan.io/testnet/transaction/0xafe5c0dbf6accf1323756878ac000c742fda002886a98137a1785c93a409e123"
     },
     {
-      "date": "2026-12-05T15:40:00+09:00",
+      "date": "2026-12-05T15:30:00+09:00",
       "kind": "tx",
       "label": {
         "en": "Hedera testnet: funder → maker 1 HBAR",
@@ -813,6 +813,56 @@
       },
       "value": "0x800c98731d52b8bc5f7e6c41f9a7537388a54febcf0b06edb203558e41d88595",
       "url": "https://hashscan.io/testnet/transaction/0x800c98731d52b8bc5f7e6c41f9a7537388a54febcf0b06edb203558e41d88595"
+    },
+    {
+      "date": "2026-12-05T15:36:00+09:00",
+      "kind": "tx",
+      "label": {
+        "en": "Hedera testnet: funder → owner 12 HBAR",
+        "ja": "Hedera testnet：funder→owner 12 HBAR"
+      },
+      "value": "0xd3625b99fe38f98bb4c6198d351feb4fc03bb4721a2972725a36a510a4434e99",
+      "url": "https://hashscan.io/testnet/transaction/0xd3625b99fe38f98bb4c6198d351feb4fc03bb4721a2972725a36a510a4434e99"
+    },
+    {
+      "date": "2026-12-05T15:36:00+09:00",
+      "kind": "tx",
+      "label": {
+        "en": "Hedera testnet: ClauseGuardBook deployed (0x17ca9ed6…2487c)",
+        "ja": "Hedera testnet：ClauseGuardBookをデプロイ（0x17ca9ed6…2487c）"
+      },
+      "value": "0xe1a9996a2fde9a6f5542657a550244bae341470ebdc28d34432f20d0edaf978b",
+      "url": "https://hashscan.io/testnet/transaction/0xe1a9996a2fde9a6f5542657a550244bae341470ebdc28d34432f20d0edaf978b"
+    },
+    {
+      "date": "2026-12-05T15:36:00+09:00",
+      "kind": "tx",
+      "label": {
+        "en": "Hedera testnet: owner deposit 200 cgUSD-T",
+        "ja": "Hedera testnet：ownerが200 cgUSD-Tを入金"
+      },
+      "value": "0x3fd2d39eed02e03f3c84a987c63fed776bb6670784192768f06aae6bcd5e163b",
+      "url": "https://hashscan.io/testnet/transaction/0x3fd2d39eed02e03f3c84a987c63fed776bb6670784192768f06aae6bcd5e163b"
+    },
+    {
+      "date": "2026-12-05T15:36:00+09:00",
+      "kind": "tx",
+      "label": {
+        "en": "Hedera testnet: setPolicy (epoch 1, caps 50/120)",
+        "ja": "Hedera testnet：setPolicy（epoch 1、上限50/120）"
+      },
+      "value": "0xc4950d2f8a169ebf415c59a59cec773d028067cb81ad202414d4114867bc83e3",
+      "url": "https://hashscan.io/testnet/transaction/0xc4950d2f8a169ebf415c59a59cec773d028067cb81ad202414d4114867bc83e3"
+    },
+    {
+      "date": "2026-12-05T15:36:00+09:00",
+      "kind": "tx",
+      "label": {
+        "en": "Hedera testnet: execution enabled",
+        "ja": "Hedera testnet：実行を有効化"
+      },
+      "value": "0x2e9a831903f5ab8f2d7f9f9e1e6446561f9073068d9fba43e60b966cafb94ad6",
+      "url": "https://hashscan.io/testnet/transaction/0x2e9a831903f5ab8f2d7f9f9e1e6446561f9073068d9fba43e60b966cafb94ad6"
     }
   ],
   "checklist": [
@@ -1202,8 +1252,8 @@
       },
       "status": "todo",
       "evidence": {
-        "en": "Local: forge 36/36 (owner/agent/maker roles, caps, replay, rollback on maker failure, invariants) and 11 Anvil integration tests. Hedera testnet part not run (no HBAR)",
-        "ja": "ローカル：forge 36/36（owner/agent/makerの権限、上限、リプレイ、maker失敗時のロールバック、不変条件）とAnvil統合11件。Hedera testnet分は未実行（HBARなし）"
+        "en": "Local: forge 36/36 and 11 Anvil integration tests. Hedera testnet: deploy, deposit, policy, enable succeeded and were read back; order/fill/cancel/withdraw not run (needs live AI)",
+        "ja": "ローカル：forge 36/36とAnvil統合11件。Hedera testnet：デプロイ・入金・ポリシー・有効化に成功し読み戻し済み。注文・約定・取消・引き出しは未実行（Live AIが必要）"
       },
       "required": true
     },
@@ -1406,16 +1456,16 @@
   },
   "next": {
     "proposal": {
-      "en": "A watcher checks the test funder every 5 minutes and the Gemini quota every 30 minutes (until 2026-12-06 22:00 JST). When HBAR arrives: Hedera testnet deploy → order → fill → cancel/expire → withdraw, HashScan links in the README, order part of the video re-recorded. When the quota is back: Holdout (12 calls) and the live injection case.",
-      "ja": "監視が5分ごとにfunder、30分ごとにGeminiクォータを確認中（12月6日22:00まで）。HBARが届いたら：Hedera testnetでデプロイ→注文→約定→取消/失効→引き出し、READMEにHashScanリンク、動画の注文部分を撮り直し。クォータが戻ったら：Holdout（12回）と注入ケースのLive実行。"
+      "en": "As soon as Gemini answers: live decision on dev-A-normal → order → maker fill on Hedera testnet; a hold case (no order); a second order → cancel → withdraw; then README links, re-record the order part of the video, Holdout (12 calls) and the live injection case.",
+      "ja": "Geminiが応答し次第：dev-A-normalのLive判定→注文→makerの約定をHedera testnetで実行。保留ケース（注文なし）。2件目の注文→取消→引き出し。その後READMEのリンク追加、動画の注文部分の撮り直し、Holdout（12回）と注入ケースのLive実行。"
     },
     "needs_from_you": {
-      "en": "1) ~10 testnet HBAR from the faucet straight to the OWNER wallet 0xeCD1a29A9664B3B656d11A7Abbf41196Bb267573 (if today's claim is used up, tomorrow). 2) D2: Gemini quota — needed for the order on Hedera. 3) ETHGlobal dashboard: track (Building from Scratch) + project. 4) D6: narration. 5) D7: submit.",
-      "ja": "1) Faucetからownerウォレット 0xeCD1a29A9664B3B656d11A7Abbf41196Bb267573 へ直接 約10 testnet HBAR（今日の分を使い切っていれば明日）。2) D2：Geminiクォータ（Hedera上の注文に必要）。3) ETHGlobalのダッシュボード：トラック（Building from Scratch）とプロジェクト作成。4) D6：ナレーション。5) D7：提出。"
+      "en": "1) D2: make the Gemini key usable (enable billing with a spend limit in Google AI Studio, or a key with quota) — this is now the only blocker for the Hedera order. 2) ETHGlobal dashboard: choose the track (Building from Scratch) and create the project. 3) D6: narration. 4) D7: submit.",
+      "ja": "1) D2：Geminiキーを使える状態に（Google AI Studioで上限付きの課金を有効化、またはクォータのあるキー）。Hedera上の注文に残る唯一の障害です。2) ETHGlobalのダッシュボード：トラック選択（Building from Scratch）とプロジェクト作成。3) D6：ナレーション。4) D7：提出。"
     },
     "reply": {
-      "en": "app-studio clauseguard: sent HBAR to the owner wallet",
-      "ja": "app-studio clauseguard: ownerウォレットにHBARを送付済み"
+      "en": "app-studio clauseguard: Gemini billing enabled",
+      "ja": "app-studio clauseguard: Geminiの課金を有効化した"
     }
   },
   "repo": {
@@ -2186,6 +2236,15 @@
         "ja": "Faucetは1日10 HBARに変更。funderからagentへ2、makerへ1を送金（アカウント作成手数料が約2.3 HBAR）。ownerはまだ約9 HBAR必要。監視がそれかGeminiクォータを待機。"
       },
       "human": "Receive 10 testnet HBAR per day と書かれています。"
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "ship",
+      "summary": {
+        "en": "Author sent 100 HBAR (developer portal). Deployed to Hedera testnet at 15:35–15:37 JST: 3 contracts, deposit 200, setPolicy, enable; state read back; 8 HashScan links committed. Order steps wait for Gemini quota.",
+        "ja": "開発者ポータルから100 HBARの送付あり。15:35〜15:37にHedera testnetへデプロイ：コントラクト3件、入金200、setPolicy、有効化。状態を読み戻し、HashScanリンク8件をコミット。注文はGeminiクォータ待ち。"
+      },
+      "human": "アカウント登録して、100送りました"
     }
   ],
   "ui": {

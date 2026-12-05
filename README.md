@@ -53,7 +53,8 @@ The full flow, the contract table and what is mechanical vs. semantic: [docs/arc
 | Performance (Lighthouse, throttled mobile) | **97–98; LCP 2.5–2.6 s (target 2.5 s)** | lab numbers only |
 | Live AI on Development + Selection (6 synthetic cases) | **pass, small n** | Baseline 6/6 and Candidate 6/6 on the answered runs. 36 trials were recorded in Build; 18 of them were outages (404 / 429) with no model answer, all of which became review. 0 dangerous passes ([docs/evaluation.md](docs/evaluation.md)) |
 | Holdout (6 cases written by an independent QA agent), pass^2 | **not run** | set frozen in git; every model call returned HTTP 429 (quota), recorded as review |
-| **Hedera testnet** deploy / order / fill / cancel-or-expire / withdraw | **not run** | the test funder holds 0 HBAR; nothing is deployed on Hedera |
+| **Hedera testnet** deploy, deposit, policy, enable | **pass (2026-12-05)** | `ClauseGuardBook` [`0x17ca9ed6…2487c`](https://hashscan.io/testnet/contract/0x17ca9ed664a546fba0160f7da22eb2427862487c); all 8 transactions with HashScan links in [`records/deployments/hedera-testnet.json`](records/deployments/hedera-testnet.json); state read back from chain |
+| **Hedera testnet** AI decision → order → fill → cancel/expire → withdraw | **not run yet** | an order needs a fresh **live** AI decision and the Gemini API returns HTTP 429 (quota); scripted decisions are refused on public chains by design |
 | Browser-wallet signing, public demo, video | **not run** | signing uses server-held test keys; deploy and upload need the author's approval |
 
 The repository is public: https://github.com/dorakingx/clauseguard.
@@ -95,7 +96,7 @@ Hedera testnet: `CG_NETWORK=hedera-testnet` with test keys in the Keychain
 | `src/app/`, `src/components/` | Next.js UI and operator-gated API |
 | `evals/` | frozen cases, grader-side labels, grader, runner, holdout plan |
 | `scenarios/` | synthetic strategies, rule texts, fixtures, injection case |
-| `records/` | committed recorded decisions (replay); testnet deployment records will be added when a testnet run exists |
+| `records/` | committed recorded decisions (replay) and the Hedera testnet deployment record |
 | `docs/` | spec input, official rules, evaluation, architecture, security, AI usage, status |
 
 ## Limits

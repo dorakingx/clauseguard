@@ -1,0 +1,54 @@
+{
+  "network": "hedera-testnet",
+  "chainId": 296,
+  "book": "0x17ca9ed664a546fba0160f7da22eb2427862487c",
+  "quote": "0xb15eebf47fe4e5eebc8bcc49bb37471e93ed96ee",
+  "base": "0xdf05bc5b116a824b1549acfde48103e02ca339c1",
+  "owner": "0xeCD1a29A9664B3B656d11A7Abbf41196Bb267573",
+  "agent": "0xD7ee6873AE06a1de9925253bCFe915e090c6A910",
+  "maker": "0x07069334d7d65267959aCa79c69c4665Bc03AaC3",
+  "deployedAt": "2026-12-05T06:35:51.156Z",
+  "txs": [
+    {
+      "action": "deploy cgUSD-T",
+      "hash": "0x28fdf6b74a45bc72af77612a8cb52f01adf5baea0c52ab37ee8c67bac7f1061e",
+      "explorer_url": "https://hashscan.io/testnet/transaction/0x28fdf6b74a45bc72af77612a8cb52f01adf5baea0c52ab37ee8c67bac7f1061e"
+    },
+    {
+      "action": "deploy cgYES-T",
+      "hash": "0x404de5295038c1c76e11b0cfbc8aa230d7d0b1cf700f3cc3a96122261cc037e1",
+      "explorer_url": "https://hashscan.io/testnet/transaction/0x404de5295038c1c76e11b0cfbc8aa230d7d0b1cf700f3cc3a96122261cc037e1"
+    },
+    {
+      "action": "deploy ClauseGuardBook",
+      "hash": "0xe1a9996a2fde9a6f5542657a550244bae341470ebdc28d34432f20d0edaf978b",
+      "explorer_url": "https://hashscan.io/testnet/transaction/0xe1a9996a2fde9a6f5542657a550244bae341470ebdc28d34432f20d0edaf978b"
+    },
+    {
+      "action": "owner approve cgUSD-T (exact 200)",
+      "hash": "0x87982475817de60d15022ff19047f86e175ef740d91cfca3d6c58666bdf7411c",
+      "explorer_url": "https://hashscan.io/testnet/transaction/0x87982475817de60d15022ff19047f86e175ef740d91cfca3d6c58666bdf7411c"
+    },
+    {
+      "action": "owner deposit 200 cgUSD-T",
+      "hash": "0x3fd2d39eed02e03f3c84a987c63fed776bb6670784192768f06aae6bcd5e163b",
+      "explorer_url": "https://hashscan.io/testnet/transaction/0x3fd2d39eed02e03f3c84a987c63fed776bb6670784192768f06aae6bcd5e163b"
+    },
+    {
+      "action": "owner setPolicy (epoch 1, caps 50 / 120, max price 0.7, max TTL 3600 s)",
+      "hash": "0xc4950d2f8a169ebf415c59a59cec773d028067cb81ad202414d4114867bc83e3",
+      "explorer_url": "https://hashscan.io/testnet/transaction/0xc4950d2f8a169ebf415c59a59cec773d028067cb81ad202414d4114867bc83e3"
+    },
+    {
+      "action": "maker approve cgYES-T (400)",
+      "hash": "0x655f9d6622a567e1a3bfaad889ef334a64cc3698b408d508d6101efcb3592083",
+      "explorer_url": "https://hashscan.io/testnet/transaction/0x655f9d6622a567e1a3bfaad889ef334a64cc3698b408d508d6101efcb3592083"
+    },
+    {
+      "action": "owner enable execution (setPaused false)",
+      "hash": "0x2e9a831903f5ab8f2d7f9f9e1e6446561f9073068d9fba43e60b966cafb94ad6",
+      "explorer_url": "https://hashscan.io/testnet/transaction/0x2e9a831903f5ab8f2d7f9f9e1e6446561f9073068d9fba43e60b966cafb94ad6"
+    }
+  ],
+  "note": "Hedera testnet (chain 296). Read back 2026-12-05 06:36:38Z at block 43951964: free 200 cgUSD-T, reserved 0, spent 0, total cap 120, epoch 1, not paused. Orders need a live AI decision (scripted decisions execute on the local chain only); not placed yet."
+}

@@ -63,7 +63,7 @@ Built with Claude Code from the author's development spec; `docs/development-pro
 
 ## Honest status (paste as-is; update the Hedera line if the testnet run happens)
 - Works end to end on a local chain: decision → pre-flight → order → fill → balances read back.
-- Hedera testnet (chain 296) deploy / order / fill / cancel-or-expire / withdraw: **NOT RUN as of 2026-12-05 16:10 JST** (the test funder holds 0 HBAR). Replace this line with the HashScan links once the run exists; do not claim Hedera execution before that.
+- Hedera testnet (chain 296): contracts deployed, 200 test tokens deposited, policy set and execution enabled (HashScan links in `records/deployments/hedera-testnet.json`). **The agent has not yet placed an order on Hedera** — that needs a live AI decision and the API quota was exhausted. Update this line if the order runs before submitting.
 - Live-AI evaluation: synthetic cases only, small n; labels for Development/Selection written by the builder;
   Holdout written by an independent QA agent. Numbers: Baseline 6/6 and Candidate 6/6 on 6 synthetic cases (one answered run each; 18 of 36 recorded trials were API outages that became review); 0 dangerous passes. The Holdout set (6 cases) is frozen but **not measured** — every call returned HTTP 429.
 - No real users; all demo accounts are the builder's own test accounts (not traction).

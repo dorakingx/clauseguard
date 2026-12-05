@@ -9,7 +9,7 @@ Two of those tiers have no evidence today and are marked **not run**.
 | Question | Answer |
 |---|---|
 | Is the local product ready to show? | **Yes.** All suites pass; the independent review found no critical issue; its 3 major findings are fixed and tested. |
-| Is it ready to claim the Hedera prize qualification ("executes at least one DeFi action on Hedera testnet")? | **No.** Nothing has run on Hedera testnet: the test funder holds 0 HBAR. |
+| Is it ready to claim the Hedera prize qualification ("executes at least one DeFi action on Hedera testnet")? | **Not yet.** Contracts are deployed and configured on Hedera testnet (deposit and policy are on chain), but the agent has not placed an order there: that needs a live AI decision and the Gemini API returns 429. |
 | Is the AI step measured on unseen cases? | **No.** The Holdout set exists and is frozen, but every model call returned HTTP 429 (quota). |
 
 ## QA table
@@ -34,7 +34,7 @@ Two of those tiers have no evidence today and are marked **not run**.
 | Live AI on Development + Selection | Build runs r2–r4 | Baseline 6/6, Candidate 6/6, one run each (small n, builder-written labels) |
 | Holdout (6 cases, written by an independent QA agent) | `CG_QA_ROLE=independent npm run eval -- --split holdout --method baseline --trials 2` | **not run**: 12 / 12 trials failed with HTTP 429 in each of two attempts and were recorded as review (0 dangerous passes, 0 answers) |
 | Live injection case | — | **not run** (quota) |
-| Hedera testnet (A9) | — | **not run**: funder `0xDFD9…61c2` has 0 HBAR and does not exist on testnet (mirror node "Not found", RPC balance 0, checked 2026-12-05 14:37 JST) |
+| Hedera testnet (A9) | `cg.ts deploy / setup / enable` on chain 296 | **partial**: deploy, deposit 200, setPolicy, enable succeeded and were read back (15:35–15:37 JST, `records/deployments/hedera-testnet.json`); order / fill / cancel / withdraw **not run** (needs a live decision) |
 | Browser-wallet signing | — | **not run** (the demo signs with server-held test keys) |
 
 ## Independent review (fresh agent, SPEC + code only)
@@ -66,7 +66,7 @@ scratch copy and probed the aggregation. It did not run the chain or browser sui
 
 ## Known gaps (not hidden)
 
-1. No Hedera testnet evidence (blocked on test HBAR).
+1. Hedera testnet: contracts and policy only; no agent order yet (blocked on API quota).
 2. No Holdout result, no pass^k, no live injection run (blocked on API quota).
 3. Labels for the 6 scored cases were written by the builder; the Holdout labels by one QA agent, no second annotator.
 4. Accessibility: automated and keyboard checks only.

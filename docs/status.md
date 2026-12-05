@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project code | `clauseguard` |
-| Updated | 2026-12-05 15:12 JST |
+| Updated | 2026-12-05 15:38 JST |
 | Phase | **Verify/QA done on the local build; ship preparation** (nothing published or submitted) |
 | Deadline | "Sunday, December 6th 2026 at 12:00 pm EST" = **2026-12-07 02:00 JST**; late submissions are not accepted |
 | Repo | **public** https://github.com/dorakingx/clauseguard (made public 2026-12-04 on the author's decision; history scanned with gitleaks before publishing: no leaks) |
@@ -17,8 +17,10 @@
 1. **Local main path end to end — yes.** Decision → preflight → simulate / sign → Open → maker fill, through the CLI,
    the library tests and the browser UI.
 2. **Verify/QA — done on the local build.** Results, the independent review and its fixes: `docs/verify-report.md`.
-3. **Hedera testnet — not run.** The shared EVM test funder `0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2` holds 0 HBAR and
-   does not exist on Hedera testnet (mirror node "Not found", RPC balance 0; last checked 2026-12-05 14:37 JST).
+3. **Hedera testnet — contracts live, no order yet.** After the author funded the test funder (10 + 100 HBAR), the
+   contracts were deployed and configured on chain 296 at 15:35–15:37 JST: `ClauseGuardBook`
+   `0x17ca9ed664a546fba0160f7da22eb2427862487c`, deposit 200 cgUSD-T, policy epoch 1, execution enabled; state read back.
+   The order → fill → cancel/expire → withdraw part needs a fresh live AI decision and the Gemini API still returns 429.
 4. **Live AI — measured only on 6 builder-labelled synthetic cases (Build).** The Holdout set exists and is frozen, but
    every call returned HTTP 429, so it is **not measured**. The live injection case is not run either.
 5. **UI — AI-critic loop stopped at a plateau** (best 4.00 / 5 lower-of-two, last 3.82, 98 rounds); no real-user test.
@@ -35,7 +37,7 @@
 | A6 | Unknown sends reconciled, no double order | pass (local) | Anvil tests "lost RPC response", "crash after signing", "re-evaluation of the same news"; UI E2E "Unknown → Reconcile" |
 | A7 | UI: clause ↔ quote, modes, order states, ledger read time, 320 / 390 / 1440, focus | pass (local; automated + AI critics) | `npm run e2e` 10 / 10; axe 0 violations on 36 runs; capture gate on 48 shots; no human or screen-reader test |
 | A8 | Eval set frozen before first run; both methods run; all trials reported | pass | commit `bd4557a` precedes the first model call; `docs/evaluation.md` |
-| A9 | Hedera testnet deploy → create → fill → cancel / expire → withdraw | **not run** | blocked: 0 HBAR on the test funder |
+| A9 | Hedera testnet deploy → create → fill → cancel / expire → withdraw | **partial**: deploy, policy, deposit, enable **pass**; create / fill / cancel-or-expire / withdraw **not run** | `records/deployments/hedera-testnet.json` (8 HashScan links). Blocked on Gemini quota: a Hedera order needs a live decision |
 
 ## Evidence index
 
@@ -56,11 +58,10 @@ signing (not done)**, **Hedera testnet (not done)**.
 
 ## Blocked on the author
 
-1. **Test HBAR.** ~100 Hedera **testnet** HBAR to `0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2` (budget in
-   `docs/hedera-runbook.md`). The builder does not use a faucet or another funding source without being told to.
-   Without it A9 stays not run and the Hedera prize qualification is not met.
-2. **Gemini quota.** Wait for the free quota to reset, or enable billing on the key. Needed for the Holdout run
-   (12 calls), the live injection case (1) and any live demo.
+1. ~~Test HBAR~~ — received 2026-12-05 (10 + 100 HBAR); contracts deployed and configured.
+2. **Gemini quota (now the main blocker).** The 429 message points to plan / billing. Needed for the Hedera order (the
+   prize qualification: an AI agent that decides and executes on Hedera), the Holdout run (12 calls) and the live
+   injection case (1).
 3. **Public demo deploy, video narration and upload, submission** — the author's actions; text and files are prepared.
 4. Registration, track (Classic vs Continuity), team: not checked by the builder.
 
