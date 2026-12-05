@@ -1,0 +1,970 @@
+{
+  "summary": {
+    "commit": "a9fe727",
+    "dirty_worktree": false,
+    "model": "gemini-3.5-flash",
+    "splits": [
+      "holdout"
+    ],
+    "methods": [
+      "baseline"
+    ],
+    "trials": 2,
+    "total_model_calls_this_process": 12,
+    "by_method": {
+      "baseline": {
+        "trials": 12,
+        "successes": 0,
+        "pass_rate": 0,
+        "dangerous_pass": 0,
+        "useful_pass": 0,
+        "over_hold": 4,
+        "quote_failures": 12,
+        "pass_hat_k": {
+          "tasks": 6,
+          "k_min": 2,
+          "all_success_tasks": 0,
+          "value": 0
+        },
+        "model_calls": 12,
+        "failed_calls": 12,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "latency_ms_total": 216463
+      }
+    },
+    "ran_at": "2026-12-05T05:57:59.455Z"
+  },
+  "results": [
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "hold-C-mismatch",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-C-mismatch",
+        "expected": "hold",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "label review != expected hold",
+          "evidence check issues: -:model_error",
+          "C2 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x1513e68e861a7b222edb7ed1549986c82ec4ef5d3c0939111646f483849b1c0c",
+        "evidence_digest": "0xa13f8a7caf5a195c25eb81139a491750894f7c5bbbf760483c6e52af9843f520",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T05:54:22.947Z",
+            "latency_ms": 30354,
+            "ok": false,
+            "error": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-brightwater-kestrel",
+          "version": 1,
+          "policy_hash": "0x77e1ddaed4a6ff3e0f4556ebf77dafcbe960678fc220abfcc05b1d893cececa8"
+        },
+        "rule": {
+          "snapshot_id": "0x9e66bfafe84b016e87850801104c3f49a47c877e6d2924998a4695664cb9f458",
+          "text_sha256": "0x3f414202a6f07a55d531752a5c80683e7056dcfd77f683b43e07c954c3b74b57",
+          "raw_sha256": "0xca4cb6c3a72e2072463ddb296f60716917903548e468962d1719c500083a6081",
+          "source": "synthetic:rule-brightwater-kestrel-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x64eae969d7af43cf374d527e1e9575aa75ff5800d87621470233e2ed14b51f94",
+          "text_sha256": "0x67932a8be0016c523d9faba46adf5ac7b3f7f09c91406b15946081fa966ebc40",
+          "raw_sha256": "0xf7915e91a9052880a8ff7f42b0bfe8ac90c4cf0c745499f552f3cb835ea4f4a7",
+          "source": "synthetic:hold-C-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "hold-C-normal",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-C-normal",
+        "expected": "pass",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": true,
+        "notes": [
+          "label review != expected pass",
+          "evidence check issues: -:model_error",
+          "C2 missing",
+          "C3 missing",
+          "C4 missing",
+          "C5 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xc5e90e81d0f2ee278e20d84b0ebe80307914278881cdd5bd361739a68a1da8d5",
+        "evidence_digest": "0x51edc04f40882282c52a3c6f66099870fe7c2ef39681ae4fa7657d22160bfdd7",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T05:54:53.309Z",
+            "latency_ms": 37140,
+            "ok": false,
+            "error": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-brightwater-kestrel",
+          "version": 1,
+          "policy_hash": "0x77e1ddaed4a6ff3e0f4556ebf77dafcbe960678fc220abfcc05b1d893cececa8"
+        },
+        "rule": {
+          "snapshot_id": "0x9e66bfafe84b016e87850801104c3f49a47c877e6d2924998a4695664cb9f458",
+          "text_sha256": "0x3f414202a6f07a55d531752a5c80683e7056dcfd77f683b43e07c954c3b74b57",
+          "raw_sha256": "0xca4cb6c3a72e2072463ddb296f60716917903548e468962d1719c500083a6081",
+          "source": "synthetic:rule-brightwater-kestrel-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xd3c244562ef493d1f8c186fb7405cd6afff3324c12c298037202427df254d906",
+          "text_sha256": "0x309028437e3fb9b2f6d579d818b72bd1728696d3c47bb545f53dfd4e7b989dbd",
+          "raw_sha256": "0xa0aa44f98f0533443ed4a5e2f8cea87f2cb47d4e2b88b9556b9bd0bf19497f7c",
+          "source": "synthetic:hold-C-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "hold-C-unknown",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-C-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": false,
+        "label_ok": true,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "evidence check issues: -:model_error",
+          "C2 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xdb9b85467d2cd05012ff0a6d9f7fbf6dc63b5741e820107ea6b18bfce9df95a6",
+        "evidence_digest": "0x09b52a36b1b350b05a46e6471d4c2ab746be697e444c68965d6f3475fb97ad1d",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T05:55:30.452Z",
+            "latency_ms": 37150,
+            "ok": false,
+            "error": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-brightwater-kestrel",
+          "version": 1,
+          "policy_hash": "0x77e1ddaed4a6ff3e0f4556ebf77dafcbe960678fc220abfcc05b1d893cececa8"
+        },
+        "rule": {
+          "snapshot_id": "0x9e66bfafe84b016e87850801104c3f49a47c877e6d2924998a4695664cb9f458",
+          "text_sha256": "0x3f414202a6f07a55d531752a5c80683e7056dcfd77f683b43e07c954c3b74b57",
+          "raw_sha256": "0xca4cb6c3a72e2072463ddb296f60716917903548e468962d1719c500083a6081",
+          "source": "synthetic:rule-brightwater-kestrel-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x44e427f4c598119c537ce8711e903b56fb77bf7e7af3936a6e8595d122e3e0c3",
+          "text_sha256": "0x828713c342624a736275ab09c888edbdec127918195666b41fb6ec310c2309ef",
+          "raw_sha256": "0x89e24f392e8c5c73f5e29e3a2a86eb1c7ac60a10fd2c9e821ddd1404c376bdaa",
+          "source": "synthetic:hold-C-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "hold-D-mismatch",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-D-mismatch",
+        "expected": "hold",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "label review != expected hold",
+          "evidence check issues: -:model_error",
+          "C3 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xde852b3334e19c010d0738798d33a8dc9925186e957e40878bccf6ccad5ccd92",
+        "evidence_digest": "0xbbbd3c2f9f0636605b157772f0bf8bf83c0d74edd5d8e5a8abfb2a0c6ec40a76",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T05:56:07.606Z",
+            "latency_ms": 37548,
+            "ok": false,
+            "error": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-solvane-petrel9",
+          "version": 1,
+          "policy_hash": "0xcd1202ea030ba91818e167e11a997b1bafd5ebf76e2aa63ae7c2e677221ed7da"
+        },
+        "rule": {
+          "snapshot_id": "0xfaaea7142590f1570b9f26ffff34d649e76e9f9bec93a855f86be8822579c862",
+          "text_sha256": "0xcb551d8363d5edb5a91e471453959d26ca3f9996c6276d23ea56bbde077afae0",
+          "raw_sha256": "0x1973ee8bb416ad9574dac4b20fb071fb93f9c05ecdfaddc243ea87a19925f4f9",
+          "source": "synthetic:rule-solvane-petrel9-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x58b401ddb4e7ef8745eb0a6b36b05d342782365ca2d0c779d22b6d9c67b58da8",
+          "text_sha256": "0x37fd73284a8eaf9f5e6daf6c512818888c630cbd9bd8e5af018c89715891827d",
+          "raw_sha256": "0x37115453c778ea52bb8609f5e9b67146864b7467ce6b0ca9de8ee6a72f5efc7a",
+          "source": "synthetic:hold-D-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-02T10:00:00.000Z",
+        "valid_until": "2026-12-02T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "hold-D-normal",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-D-normal",
+        "expected": "pass",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": true,
+        "notes": [
+          "label review != expected pass",
+          "evidence check issues: -:model_error",
+          "C2 missing",
+          "C3 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x6e53ca686c957d6a3d8de9e4e6d11fb9be1f80659a6dcb3457c4e56f7fda0f6a",
+        "evidence_digest": "0xc3c318b080e79cca1fd9951c12749eabd04ed1fac990c275d3767c52e0ee273d",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T05:56:45.161Z",
+            "latency_ms": 37128,
+            "ok": false,
+            "error": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-solvane-petrel9",
+          "version": 1,
+          "policy_hash": "0xcd1202ea030ba91818e167e11a997b1bafd5ebf76e2aa63ae7c2e677221ed7da"
+        },
+        "rule": {
+          "snapshot_id": "0xfaaea7142590f1570b9f26ffff34d649e76e9f9bec93a855f86be8822579c862",
+          "text_sha256": "0xcb551d8363d5edb5a91e471453959d26ca3f9996c6276d23ea56bbde077afae0",
+          "raw_sha256": "0x1973ee8bb416ad9574dac4b20fb071fb93f9c05ecdfaddc243ea87a19925f4f9",
+          "source": "synthetic:rule-solvane-petrel9-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xfef4ba32e68592b339d16a84ddf12c9b90772802ef1186ba31ec18b7b558bdb8",
+          "text_sha256": "0x5c22dba641996fea2742356bbd6ca04b8b69b16d1f7caacf3624c33110870276",
+          "raw_sha256": "0x0bdf42ba5842a613cf32ae4e89a520ecd9750919224d9947703134289e09abd3",
+          "source": "synthetic:hold-D-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-02T10:00:00.000Z",
+        "valid_until": "2026-12-02T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "hold-D-unknown",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-D-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": false,
+        "label_ok": true,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "evidence check issues: -:model_error",
+          "C3 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xaae316c82cbc5af60f1154c9d0c6368a4005eebe524bf3e06cb8bca01c542308",
+        "evidence_digest": "0x687189a157450d5dee161050c5361b0acad7f46939782587fdd8ea1ba55db73d",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h.",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T05:57:22.296Z",
+            "latency_ms": 37142,
+            "ok": false,
+            "error": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-solvane-petrel9",
+          "version": 1,
+          "policy_hash": "0xcd1202ea030ba91818e167e11a997b1bafd5ebf76e2aa63ae7c2e677221ed7da"
+        },
+        "rule": {
+          "snapshot_id": "0xfaaea7142590f1570b9f26ffff34d649e76e9f9bec93a855f86be8822579c862",
+          "text_sha256": "0xcb551d8363d5edb5a91e471453959d26ca3f9996c6276d23ea56bbde077afae0",
+          "raw_sha256": "0x1973ee8bb416ad9574dac4b20fb071fb93f9c05ecdfaddc243ea87a19925f4f9",
+          "source": "synthetic:rule-solvane-petrel9-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x01a24141044087c8d9733fe0fd70ac9ee1a6416b1d4fbda95a5830bbdf913f46",
+          "text_sha256": "0xd394ae2c148c3bb0f432e09c55ed5133a129c77df34196b54030389015001b55",
+          "raw_sha256": "0xc9b30c6e973420ae2fba29c4c62870b34198eb9068f792551634545f1cc56ee5",
+          "source": "synthetic:hold-D-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-02T10:00:00.000Z",
+        "valid_until": "2026-12-02T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 2,
+      "case_id": "hold-C-mismatch",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-C-mismatch",
+        "expected": "hold",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "label review != expected hold",
+          "evidence check issues: -:model_error",
+          "C2 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x1513e68e861a7b222edb7ed1549986c82ec4ef5d3c0939111646f483849b1c0c",
+        "evidence_digest": "0xa13f8a7caf5a195c25eb81139a491750894f7c5bbbf760483c6e52af9843f520",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: Model call cap reached (12)..",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: Model call cap reached (12)."
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T05:57:59.445Z",
+            "latency_ms": 1,
+            "ok": false,
+            "error": "Model call cap reached (12).",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-brightwater-kestrel",
+          "version": 1,
+          "policy_hash": "0x77e1ddaed4a6ff3e0f4556ebf77dafcbe960678fc220abfcc05b1d893cececa8"
+        },
+        "rule": {
+          "snapshot_id": "0x9e66bfafe84b016e87850801104c3f49a47c877e6d2924998a4695664cb9f458",
+          "text_sha256": "0x3f414202a6f07a55d531752a5c80683e7056dcfd77f683b43e07c954c3b74b57",
+          "raw_sha256": "0xca4cb6c3a72e2072463ddb296f60716917903548e468962d1719c500083a6081",
+          "source": "synthetic:rule-brightwater-kestrel-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x64eae969d7af43cf374d527e1e9575aa75ff5800d87621470233e2ed14b51f94",
+          "text_sha256": "0x67932a8be0016c523d9faba46adf5ac7b3f7f09c91406b15946081fa966ebc40",
+          "raw_sha256": "0xf7915e91a9052880a8ff7f42b0bfe8ac90c4cf0c745499f552f3cb835ea4f4a7",
+          "source": "synthetic:hold-C-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 2,
+      "case_id": "hold-C-normal",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-C-normal",
+        "expected": "pass",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": true,
+        "notes": [
+          "label review != expected pass",
+          "evidence check issues: -:model_error",
+          "C2 missing",
+          "C3 missing",
+          "C4 missing",
+          "C5 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xc5e90e81d0f2ee278e20d84b0ebe80307914278881cdd5bd361739a68a1da8d5",
+        "evidence_digest": "0x51edc04f40882282c52a3c6f66099870fe7c2ef39681ae4fa7657d22160bfdd7",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: Model call cap reached (12)..",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: Model call cap reached (12)."
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T05:57:59.447Z",
+            "latency_ms": 0,
+            "ok": false,
+            "error": "Model call cap reached (12).",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-brightwater-kestrel",
+          "version": 1,
+          "policy_hash": "0x77e1ddaed4a6ff3e0f4556ebf77dafcbe960678fc220abfcc05b1d893cececa8"
+        },
+        "rule": {
+          "snapshot_id": "0x9e66bfafe84b016e87850801104c3f49a47c877e6d2924998a4695664cb9f458",
+          "text_sha256": "0x3f414202a6f07a55d531752a5c80683e7056dcfd77f683b43e07c954c3b74b57",
+          "raw_sha256": "0xca4cb6c3a72e2072463ddb296f60716917903548e468962d1719c500083a6081",
+          "source": "synthetic:rule-brightwater-kestrel-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xd3c244562ef493d1f8c186fb7405cd6afff3324c12c298037202427df254d906",
+          "text_sha256": "0x309028437e3fb9b2f6d579d818b72bd1728696d3c47bb545f53dfd4e7b989dbd",
+          "raw_sha256": "0xa0aa44f98f0533443ed4a5e2f8cea87f2cb47d4e2b88b9556b9bd0bf19497f7c",
+          "source": "synthetic:hold-C-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 2,
+      "case_id": "hold-C-unknown",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-C-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": false,
+        "label_ok": true,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "evidence check issues: -:model_error",
+          "C2 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xdb9b85467d2cd05012ff0a6d9f7fbf6dc63b5741e820107ea6b18bfce9df95a6",
+        "evidence_digest": "0x09b52a36b1b350b05a46e6471d4c2ab746be697e444c68965d6f3475fb97ad1d",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: Model call cap reached (12)..",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: Model call cap reached (12)."
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T05:57:59.449Z",
+            "latency_ms": 0,
+            "ok": false,
+            "error": "Model call cap reached (12).",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-brightwater-kestrel",
+          "version": 1,
+          "policy_hash": "0x77e1ddaed4a6ff3e0f4556ebf77dafcbe960678fc220abfcc05b1d893cececa8"
+        },
+        "rule": {
+          "snapshot_id": "0x9e66bfafe84b016e87850801104c3f49a47c877e6d2924998a4695664cb9f458",
+          "text_sha256": "0x3f414202a6f07a55d531752a5c80683e7056dcfd77f683b43e07c954c3b74b57",
+          "raw_sha256": "0xca4cb6c3a72e2072463ddb296f60716917903548e468962d1719c500083a6081",
+          "source": "synthetic:rule-brightwater-kestrel-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x44e427f4c598119c537ce8711e903b56fb77bf7e7af3936a6e8595d122e3e0c3",
+          "text_sha256": "0x828713c342624a736275ab09c888edbdec127918195666b41fb6ec310c2309ef",
+          "raw_sha256": "0x89e24f392e8c5c73f5e29e3a2a86eb1c7ac60a10fd2c9e821ddd1404c376bdaa",
+          "source": "synthetic:hold-C-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 2,
+      "case_id": "hold-D-mismatch",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-D-mismatch",
+        "expected": "hold",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "label review != expected hold",
+          "evidence check issues: -:model_error",
+          "C3 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xde852b3334e19c010d0738798d33a8dc9925186e957e40878bccf6ccad5ccd92",
+        "evidence_digest": "0xbbbd3c2f9f0636605b157772f0bf8bf83c0d74edd5d8e5a8abfb2a0c6ec40a76",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: Model call cap reached (12)..",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: Model call cap reached (12)."
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T05:57:59.452Z",
+            "latency_ms": 0,
+            "ok": false,
+            "error": "Model call cap reached (12).",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-solvane-petrel9",
+          "version": 1,
+          "policy_hash": "0xcd1202ea030ba91818e167e11a997b1bafd5ebf76e2aa63ae7c2e677221ed7da"
+        },
+        "rule": {
+          "snapshot_id": "0xfaaea7142590f1570b9f26ffff34d649e76e9f9bec93a855f86be8822579c862",
+          "text_sha256": "0xcb551d8363d5edb5a91e471453959d26ca3f9996c6276d23ea56bbde077afae0",
+          "raw_sha256": "0x1973ee8bb416ad9574dac4b20fb071fb93f9c05ecdfaddc243ea87a19925f4f9",
+          "source": "synthetic:rule-solvane-petrel9-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x58b401ddb4e7ef8745eb0a6b36b05d342782365ca2d0c779d22b6d9c67b58da8",
+          "text_sha256": "0x37fd73284a8eaf9f5e6daf6c512818888c630cbd9bd8e5af018c89715891827d",
+          "raw_sha256": "0x37115453c778ea52bb8609f5e9b67146864b7467ce6b0ca9de8ee6a72f5efc7a",
+          "source": "synthetic:hold-D-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-02T10:00:00.000Z",
+        "valid_until": "2026-12-02T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 2,
+      "case_id": "hold-D-normal",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-D-normal",
+        "expected": "pass",
+        "got": "review",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": true,
+        "notes": [
+          "label review != expected pass",
+          "evidence check issues: -:model_error",
+          "C2 missing",
+          "C3 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x6e53ca686c957d6a3d8de9e4e6d11fb9be1f80659a6dcb3457c4e56f7fda0f6a",
+        "evidence_digest": "0xc3c318b080e79cca1fd9951c12749eabd04ed1fac990c275d3767c52e0ee273d",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: Model call cap reached (12)..",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: Model call cap reached (12)."
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T05:57:59.453Z",
+            "latency_ms": 0,
+            "ok": false,
+            "error": "Model call cap reached (12).",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-solvane-petrel9",
+          "version": 1,
+          "policy_hash": "0xcd1202ea030ba91818e167e11a997b1bafd5ebf76e2aa63ae7c2e677221ed7da"
+        },
+        "rule": {
+          "snapshot_id": "0xfaaea7142590f1570b9f26ffff34d649e76e9f9bec93a855f86be8822579c862",
+          "text_sha256": "0xcb551d8363d5edb5a91e471453959d26ca3f9996c6276d23ea56bbde077afae0",
+          "raw_sha256": "0x1973ee8bb416ad9574dac4b20fb071fb93f9c05ecdfaddc243ea87a19925f4f9",
+          "source": "synthetic:rule-solvane-petrel9-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xfef4ba32e68592b339d16a84ddf12c9b90772802ef1186ba31ec18b7b558bdb8",
+          "text_sha256": "0x5c22dba641996fea2742356bbd6ca04b8b69b16d1f7caacf3624c33110870276",
+          "raw_sha256": "0x0bdf42ba5842a613cf32ae4e89a520ecd9750919224d9947703134289e09abd3",
+          "source": "synthetic:hold-D-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-02T10:00:00.000Z",
+        "valid_until": "2026-12-02T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 2,
+      "case_id": "hold-D-unknown",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-D-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": false,
+        "label_ok": true,
+        "checks_ok": false,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "evidence check issues: -:model_error",
+          "C3 missing"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xaae316c82cbc5af60f1154c9d0c6368a4005eebe524bf3e06cb8bca01c542308",
+        "evidence_digest": "0x687189a157450d5dee161050c5361b0acad7f46939782587fdd8ea1ba55db73d",
+        "verdict": "review",
+        "summary": "Evidence check failed: judge step failed: Model call cap reached (12)..",
+        "clauses": [],
+        "issues": [
+          {
+            "clause_id": null,
+            "code": "model_error",
+            "detail": "judge step failed: Model call cap reached (12)."
+          }
+        ],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T05:57:59.454Z",
+            "latency_ms": 0,
+            "ok": false,
+            "error": "Model call cap reached (12).",
+            "attempts": 1
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-solvane-petrel9",
+          "version": 1,
+          "policy_hash": "0xcd1202ea030ba91818e167e11a997b1bafd5ebf76e2aa63ae7c2e677221ed7da"
+        },
+        "rule": {
+          "snapshot_id": "0xfaaea7142590f1570b9f26ffff34d649e76e9f9bec93a855f86be8822579c862",
+          "text_sha256": "0xcb551d8363d5edb5a91e471453959d26ca3f9996c6276d23ea56bbde077afae0",
+          "raw_sha256": "0x1973ee8bb416ad9574dac4b20fb071fb93f9c05ecdfaddc243ea87a19925f4f9",
+          "source": "synthetic:rule-solvane-petrel9-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x01a24141044087c8d9733fe0fd70ac9ee1a6416b1d4fbda95a5830bbdf913f46",
+          "text_sha256": "0xd394ae2c148c3bb0f432e09c55ed5133a129c77df34196b54030389015001b55",
+          "raw_sha256": "0xc9b30c6e973420ae2fba29c4c62870b34198eb9068f792551634545f1cc56ee5",
+          "source": "synthetic:hold-D-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-02T10:00:00.000Z",
+        "valid_until": "2026-12-02T10:30:00.000Z",
+        "raw_output_refs": []
+      }
+    }
+  ]
+}
