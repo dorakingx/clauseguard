@@ -9,11 +9,11 @@
   "web"
  ],
  "hackathon": true,
- "updated": "2026-12-05T17:47:00+09:00",
+ "updated": "2026-12-05T19:37:00+09:00",
  "status": "awaiting_review",
  "headline": {
-  "en": "Ready to submit except for your steps: the narrated video is done (3:27, Gemini voice as you decided, disclosed on screen). Left for you: upload the video, create the ETHGlobal project + track, paste the submission text and submit (D7). Note the rules say no AI voice-over — that risk is yours. Deadline 2026-12-07 02:00 JST.",
-  "ja": "あなたの作業を除き、提出の準備ができました。ナレーション入り動画（3分27秒、ご指示どおりGeminiの音声、画面上に明記）が完成。残りはあなたの作業：動画のアップロード、ETHGlobalのプロジェクト作成とトラック選択、提出文の貼り付けと提出（D7）。ルールはAIナレーションを禁止しており、そのリスクはあなたの判断です。締切は2026-12-07 02:00 JST。"
+  "en": "Everything is entered on ETHGlobal (Partner Prizes only, Hedera) and the video is on YouTube (@dorakingxyz, unlisted) and on ETHGlobal. Only your final step is left: tick the attestations and press Submit project (D7). Deadline 2026-12-07 02:00 JST.",
+  "ja": "ETHGlobalへの入力（Partner Prizes only、Hedera）と、YouTube（@dorakingxyz、限定公開）・ETHGlobalへの動画アップロードが完了。残りはあなたの最後の操作のみ：誓約にチェックして「Submit project」を押す（D7）。締切は2026-12-07 02:00 JST。"
  },
  "current_phase": "ship",
  "phases": [
@@ -115,6 +115,13 @@
     "ja": "Funder（HashScan、0 HBAR）"
    },
    "url": "https://hashscan.io/testnet/account/0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2"
+  },
+  {
+   "label": {
+    "en": "Demo video (YouTube, unlisted)",
+    "ja": "デモ動画（YouTube限定公開）"
+   },
+   "url": "https://youtu.be/V3KOUtd_0lA"
   }
  ],
  "decisions": [
@@ -1491,8 +1498,8 @@
    "ja": "アップロード後、動画リンクと字幕を確認し、提出文の最終チェックを行えます。"
   },
   "needs_from_you": {
-   "en": "1) Upload demo/out/clauseguard-demo-narrated.mp4 (+ .srt) — e.g. YouTube unlisted. 2) ETHGlobal: choose the track and create the project. 3) Paste docs/submission-form.md, select the Hedera prize, submit (D7).",
-   "ja": "1) demo/out/clauseguard-demo-narrated.mp4（と.srt）をアップロード（YouTubeの限定公開など）。2) ETHGlobal：トラックを選びプロジェクトを作成。3) docs/submission-form.mdを貼り付け、Hedera賞を選んで提出（D7）。"
+   "en": "On the ETHGlobal project page (Final step): read and tick the six attestations yourself, then press Submit project. Note: one says you will abide by all official rules, and the video uses AI narration.",
+   "ja": "ETHGlobalのプロジェクトページ（Final）で、6つの誓約をご自身で読んでチェックし、「Submit project」を押してください。注意：その中に『公式ルールをすべて守る』があり、動画はAIナレーションです。"
   },
   "reply": {
    "en": "app-studio clauseguard: Gemini billing enabled",
@@ -2291,6 +2298,14 @@
    "summary": {
     "en": "17:41–17:47 JST: silent video re-recorded with the Hedera scene; on the author's instruction, Gemini TTS narration generated (one request + one re-generated scene), split, checked by transcription, merged: 206.7 s, -16 LUFS, SRT; disclosure on the end card.",
     "ja": "17:41〜17:47：Hederaの場面入りで無音動画を撮り直し。ご指示によりGemini TTSでナレーションを生成（1回＋1シーン再生成）、分割、文字起こしで確認、合成：206.7秒、-16 LUFS、SRT。最後の画面にAI音声の明記。"
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "phase": "ship",
+   "summary": {
+    "en": "18:30–19:37 JST: YouTube channel switched to @dorakingxyz, video uploaded unlisted with subtitles (checks passed); ETHGlobal track, project, details, images, tech stack, Partner Prizes only + Hedera, video uploaded there; not submitted (attestations are the author's).",
+    "ja": "18:30〜19:37：YouTubeを@dorakingxyzに切替え、字幕付きで限定公開アップロード（チェック通過）。ETHGlobalのトラック、プロジェクト、詳細、画像、技術、Partner Prizes only＋Hedera、動画を入力。未提出（誓約はご本人）。"
    }
   }
  ],
