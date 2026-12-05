@@ -1665,6 +1665,14 @@
         "en": "New method (locked decisions + side-by-side variants): both critics chose hero a. Round 69: 3.82 lower-of-two (A 3.91, B 4.00), first Q11 = 4 from both. Iteration 70 committed; round-70 critics running.",
         "ja": "新方式（決定の固定＋案の比較）：両者がヒーロー案aを選択。69回目は下位3.82（A 3.91、B 4.00）、初めて両者ともQ11=4。70回目をコミット、70回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 70: 3.73 (A 3.91, B 3.73) — my phone change dropped words and used 'now' ink for history counts. Fixed in iteration 71; round-71 critics running.",
+        "ja": "70回目3.73（A 3.91、B 3.73）：スマホの変更で言葉が消え、履歴の数字が「今」と同じ濃さに。71回目で修正、71回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2125,6 +2133,11 @@
         "round": 69,
         "label": "#69",
         "mean": 3.82
+      },
+      {
+        "round": 70,
+        "label": "#70",
+        "mean": 3.73
       }
     ],
     "runs": [
