@@ -79,6 +79,32 @@ export function buildDecision(input: {
   };
 }
 
+/**
+ * Recomputes the evidence digest and the decision id from a stored decision's own fields. A stored record
+ * whose verdict, clauses, times or hashes were edited after the fact no longer matches its ids.
+ */
+export function recomputeIds(d: Decision): { evidence_digest: Hex; decision_id: Hex } {
+  const evidence = {
+    rule_text_sha256: d.rule.text_sha256,
+    news_text_sha256: d.news.text_sha256,
+    policy_hash: d.policy.policy_hash,
+    clauses: d.clauses.map((c) => ({ id: c.clause_id, status: c.status, source_id: c.source_id, span: c.quote_span ? [c.quote_span.start, c.quote_span.end] : null })),
+  };
+  const evidence_digest = hashCanonical(evidence);
+  const decision_id = hashCanonical({
+    schema: "cg-decision-v1",
+    evidence_digest,
+    verdict: d.verdict,
+    method: d.method,
+    model: d.model,
+    prompt_version: d.prompt_version,
+    evaluated_at: d.evaluated_at,
+    valid_until: d.valid_until,
+    raw_output_refs: d.raw_output_refs,
+  });
+  return { evidence_digest, decision_id };
+}
+
 export type EffectiveState =
   | { label: "pass"; current: true }
   | { label: "hold" | "review"; current: true }
@@ -95,7 +121,9 @@ export function effectiveState(
   current: { policy_hash: Hex; rule_text_sha256: Hex | null; news_text_sha256: Hex | null },
 ): EffectiveState {
   const reasons: string[] = [];
-  if (now.getTime() >= Date.parse(d.valid_until)) reasons.push("decision expired");
+  const validUntil = Date.parse(d.valid_until);
+  // An unparseable validity time is treated as expired, never as "valid for ever".
+  if (!Number.isFinite(validUntil) || now.getTime() >= validUntil) reasons.push("decision expired");
   if (current.policy_hash !== d.policy.policy_hash) reasons.push("strategy changed");
   if (current.rule_text_sha256 === null) reasons.push("rule text could not be re-read");
   else if (current.rule_text_sha256 !== d.rule.text_sha256) reasons.push("market rule text changed");

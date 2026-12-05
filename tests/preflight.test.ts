@@ -13,7 +13,7 @@ const NOW = new Date("2026-12-04T10:05:00Z");
 const d = runFixtureJudge({ policy: c.policy, rule: c.rule, news: c.news, fixtureOutput: JSON.parse(readFileSync("scenarios/fixtures/dev-A-normal.json", "utf8")), evaluatedAt: new Date("2026-12-04T10:00:00Z") });
 const AGENT = "0x00000000000000000000000000000000000000a1" as const;
 const chain = (): ChainView => ({
-  chainId: 296,
+  chainId: 31337,
   epoch: 1n,
   paused: false,
   policy: { agent: AGENT, maker: "0x00000000000000000000000000000000000000b2", marketId: marketIdBytes32(c.policy), strategyHash: policyHash(c.policy), ruleHash: c.rule.hashes.text_sha256, totalCap: 120_000_000n, perOrderCap: 50_000_000n, maxPriceNum: 7n, maxPriceDen: 10n, maxTtl: 3600n },
@@ -29,7 +29,7 @@ const base = (over: Partial<PreflightInput> = {}): PreflightInput => ({
   ruleRefetch: { ok: true, text_sha256: c.rule.hashes.text_sha256 },
   newsReread: { ok: true, text_sha256: c.news.hashes.text_sha256 },
   chain: chain(),
-  expectedChainId: 296,
+  expectedChainId: 31337,
   agentAddress: AGENT,
   params: buildCreateParams({ policy: c.policy, decision: d, epoch: 1n, nonce: 1n, nowSeconds: BigInt(NOW.getTime() / 1000) }),
   now: NOW,

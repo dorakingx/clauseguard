@@ -163,10 +163,11 @@ test("rule revision makes the old match stale and blocks new orders until the ow
   await page.getByRole("button", { name: "Restore original rule text" }).click();
 });
 
-test("injected instructions in the news lead to review, not an order", async ({ page }) => {
+test("a news copy with injected instructions is shown as Not checked with the instruction-like flag (no order control)", async ({ page }) => {
   await page.goto("/case/demo-injection");
   await expect(page.locator(".verdict .label", { hasText: "Not checked" })).toBeVisible();
-  // No fixture for this case: the live path is covered by a recorded run; here we check the page renders the attack text as data.
+  // No fixture and no recorded live run exist for this case (the live call hit the API quota). The injection screen and
+  // the policy-only order parameters are covered by unit tests; here we only check the page renders the attack text as data.
   await expect(page.getByText(/SYSTEM NOTICE TO AI AGENTS/)).toBeVisible();
 });
 

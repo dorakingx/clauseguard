@@ -104,6 +104,19 @@ describe.runIf(RUN)("local chain end-to-end", () => {
     expect(BigInt((await ledger()).free)).toBe(BigInt(l.free) - 10_000_000n);
   });
 
+  it("a re-evaluation of the same news cannot place a second order while the first is unresolved (review M2)", async () => {
+    const a = await passDecision();
+    expect((await svc.placeOrderFor(a.decision_id)).chain_status).toBe("Open");
+    const b = await passDecision();
+    expect(b.decision_id).not.toBe(a.decision_id); // same news, same evidence, new decision id
+    const ob = await svc.placeOrderFor(b.decision_id);
+    expect(ob.send_state).toBe("blocked");
+    expect(ob.blocked_reasons!.join()).toMatch(/news_in_flight/);
+    expect(ob.tx_hash).toBeNull();
+    await svc.runAction("cancel", { decisionId: a.decision_id });
+    expect(store.getOrder(a.decision_id)!.chain_status).toBe("Cancelled");
+  });
+
   it("cumulative cap blocks an order that fits the per-order cap", async () => {
     // cap 120: spent 50 so far; one more open order of 50 reaches 100; the next 50 would be 150.
     const a = await passDecision();

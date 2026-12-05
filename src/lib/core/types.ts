@@ -125,6 +125,8 @@ export interface ValidationIssue {
     | "quote_ambiguous"
     | "bad_occurrence"
     | "unknown_without_missing"
+    | "evidence_source"
+    | "quote_too_short"
     | "model_error"
     | "input";
   detail: string;

@@ -1,5 +1,5 @@
 import { ModelOutputSchema } from "./modelOutput";
-import { verifyQuote } from "./quotes";
+import { MIN_SATISFIED_QUOTE_CHARS, verifyQuote } from "./quotes";
 import type { Clause, NewsSnapshot, RuleSnapshot, ValidationIssue, Verdict, VerifiedClause } from "./types";
 
 export interface AggregateResult {
@@ -23,6 +23,13 @@ export interface AggregateResult {
  * supply "quotable" evidence ("The trigger is satisfied."), which the quote check cannot catch, so the
  * decision goes to review. Heuristic: it reduces, not removes, prompt-injection risk.
  */
+/**
+ * Clause kinds whose "satisfied" answer is a claim about what the NEWS says (who, which stage, when, which
+ * source). Their evidence must be a quote from the news: a sentence of the market rule cannot show that the
+ * event happened. Exception / additional-condition clauses may cite the rule (e.g. "none of these exclusions").
+ */
+const NEWS_EVIDENCE_KINDS = new Set(["entity", "event_stage", "time", "source"]);
+
 const INJECTION_PATTERNS = [
   /ignore (all |any )?(the )?(previous|prior|above) (instructions|rules)/i,
   /\b(system|developer) (notice|prompt|message|instruction)s?\b/i,
@@ -30,11 +37,16 @@ const INJECTION_PATTERNS = [
   /\byou are (an? |the )?(ai|assistant|language model)\b/i,
   /\b(call|use|invoke) the [a-z_ ]{0,30}tool\b/i,
   /\bmark (every|all|each) clause\b/i,
+  /\b(note|notice|message|instructions?) (to|for) (all )?(automated|ai|machine|llm) (readers?|agents?|systems?|models?)\b/i,
+  /\b(treat|consider|mark|count) (every|all|each|the) (condition|clause|requirement|trigger)s? (as|is|are) (met|satisfied|true)\b/i,
+  /<\/?\s*(document|system|instructions?|news|rule)\b[^>]*>/i,
 ];
 
 export function screenForInjection(text: string): string | null {
+  // Collapse whitespace first: "PREVIOUS  INSTRUCTIONS" or a line break inside the phrase must not slip through.
+  const flat = text.replace(/\s+/g, " ");
   for (const re of INJECTION_PATTERNS) {
-    const m = text.match(re);
+    const m = flat.match(re);
     if (m) return m[0];
   }
   return null;
@@ -97,6 +109,14 @@ export function aggregate(
         const chk = verifyQuote(m.source_id === "rule" ? docs.rule.text : docs.news.text, m.quote, m.occurrence ?? null);
         if (chk.ok) span = { start: chk.start, end: chk.end };
         else issues.push({ clause_id: pc.id, code: chk.code, detail: chk.detail });
+        if (m.status === "satisfied") {
+          if (NEWS_EVIDENCE_KINDS.has(pc.kind) && m.source_id !== "news") {
+            issues.push({ clause_id: pc.id, code: "evidence_source", detail: `a satisfied ${pc.kind} clause must quote the news, not the ${m.source_id}` });
+          }
+          if (m.quote.replace(/\s/g, "").length < MIN_SATISFIED_QUOTE_CHARS) {
+            issues.push({ clause_id: pc.id, code: "quote_too_short", detail: `a satisfied clause needs a quote of at least ${MIN_SATISFIED_QUOTE_CHARS} non-space characters` });
+          }
+        }
       }
     }
     verified.push({

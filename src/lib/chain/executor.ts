@@ -3,7 +3,7 @@ import { buildCreateParams, type CreateParams } from "../core/order";
 import { preflight } from "../core/preflight";
 import type { Decision, Hex, OrderRecord, StrategyPolicy, TxRef } from "../core/types";
 import { refetchRule, rereadNews, type CaseManifest } from "../sources/cases";
-import { getOrder, saveOrder } from "../store/decisions";
+import { getDecision, getOrder, listOrders, saveOrder } from "../store/decisions";
 import { allocateNonce } from "../store/fileStore";
 import { bookAbi, tokenAbi } from "./artifacts";
 import { getDeployment, type Deployment } from "./deployment";
@@ -65,6 +65,23 @@ async function snapshotBalances(ctx: Ctx) {
 }
 
 /**
+ * Another local order for the same approved strategy and the same news text that is not finished: its send
+ * outcome is unknown or in progress, or it is Open on-chain. Used by preflight to refuse a second order that a
+ * fresh decision id would otherwise allow.
+ */
+export function inFlightOrderForSameNews(decision: Decision, chainId: number): Hex | null {
+  for (const o of listOrders()) {
+    if (o.origin !== "local" || o.decision_id === decision.decision_id) continue;
+    if (o.chain_id !== chainId) continue;
+    const unresolved = ["prepared", "simulated", "sending", "pending", "unknown"].includes(o.send_state) || (o.send_state === "confirmed" && o.chain_status === "Open");
+    if (!unresolved) continue;
+    const other = getDecision(o.decision_id as Hex)?.decision;
+    if (other && other.policy.policy_hash === decision.policy.policy_hash && other.news.text_sha256 === decision.news.text_sha256) return o.decision_id as Hex;
+  }
+  return null;
+}
+
+/**
  * Places the order for a PASS decision. Order of operations:
  *  existing record? -> reconcile only (never a second order) ·
  *  allocate + persist business nonce · read chain · build params from policy · independent preflight ·
@@ -111,6 +128,7 @@ export async function placeOrder(input: { ctx: Ctx; decision: Decision; policy: 
   const pf = preflight({
     decision,
     policy,
+    inFlightOrderForSameNews: inFlightOrderForSameNews(decision, ctx.network.chainId),
     ruleRefetch: refetchRule(manifest),
     newsReread: rereadNews(manifest),
     chain: view,

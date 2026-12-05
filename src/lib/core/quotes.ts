@@ -7,6 +7,11 @@
  */
 export const MIN_QUOTE_CHARS = 4;
 export const MAX_QUOTE_CHARS = 500;
+/**
+ * A quote that carries a "satisfied" answer must be a real sentence fragment, not a keyword: a 4-character
+ * quote such as "beta" exists in almost any text and proves nothing (independent review, 2026-12-05).
+ */
+export const MIN_SATISFIED_QUOTE_CHARS = 20;
 
 export type QuoteCheck =
   | { ok: true; start: number; end: number; count: number }

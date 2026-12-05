@@ -18,10 +18,6 @@
     "abi": "tsx scripts/export-abi.ts",
     "eval": "tsx evals/run.ts",
     "grade:selftest": "vitest run evals",
-    "chain:local": "tsx scripts/local-chain.ts",
-    "deploy": "tsx scripts/deploy.ts",
-    "owner": "tsx scripts/owner.ts",
-    "agent": "tsx scripts/agent.ts",
     "e2e": "playwright test",
     "test:chain": "CG_LOCAL_CHAIN=1 vitest run tests/chain.local.test.ts"
   },
