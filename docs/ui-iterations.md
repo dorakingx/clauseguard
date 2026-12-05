@@ -1712,3 +1712,23 @@ inside the history zone (A; lock #4). Contested and **not** applied (cycling ite
 | Focus ring crowds | 14 px under the back link |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 70 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3.91 |
+| Critic B | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3.73 |
+| Lower of two | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | **3.73** |
+
+**My regression again:** the phone hero history became padlock + number only, with the numbers in "now" ink
+(17.3 : 1, same as the live "0"), and an old clipping rule from iteration 65 still hid the row count words on phones.
+Both critics named the same causes.
+
+## Iteration 71 — 2026-12-05
+
+| Finding (round 70, both critics) | Change |
+|---|---|
+| Phone history counts in "now" ink | History ink (muted) at every width |
+| Phone history / row counts without words | 3-column grid with the word under each padlock; the stale clipping rule removed, so row counts read "2 met · 3 not met" |
+| Unit line repeats "window expired" | "of 7 scenarios · 1 not checked" (the tag says "expired") |
+
+Gate: E2E 10/10; 48 shots clean.

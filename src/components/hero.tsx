@@ -221,7 +221,7 @@ export function Summary({ counts, live, when, variant = "a", children }: { count
       </div>
       {variant === "a" && (
         <p className="hv-unit" aria-hidden="true">
-          of {total} scenarios · {counts.pass + counts.hold + counts.review} recorded, window expired{counts.none ? ` · ${counts.none} not checked` : ""}
+          of {total} scenarios{counts.none ? ` · ${counts.none} not checked` : ""}
         </p>
       )}
       <div className="hist-row" aria-hidden="true">

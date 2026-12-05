@@ -1787,9 +1787,7 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 .casecard .card-top .herolock, .casecard .herolock { width: 40px !important; height: 40px !important; }
 .gate b.later-w { color: var(--muted) !important; font-weight: 600; }
 /* phone home rows: bar counts as glyph + number (words stay for screen readers and on the case page) */
-@media (max-width: 600px) { .casecard .sb-labels .sb-w { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .sb-sr { display: none; }
-@media (max-width: 600px) { .casecard .sb-labels .sb-w { display: none !important; } .casecard .sb-labels .sb-sr { display: inline; } }
 
 /* ── Iteration 66: "0/7" stands alone under "Can order now"; recorded padlocks move to their own strip headed by the
    "Recorded 4 Dec · expired" tag, drawn lighter (≈ 3.4 : 1, still ≥ 3 : 1); padlocks larger at 320; check card capped ── */
@@ -1869,9 +1867,10 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
 .hv-unit { margin: 0; font-size: 16px; color: var(--muted); }
 @media (min-width: 1000px) { .home-hero .summary.hv > .hv-unit { grid-column: 1 !important; grid-row: 3 !important; } .home-hero .summary.hv > .hist-row { grid-row: 1 / span 3 !important; } }
 @media (max-width: 600px) {
-  .hv-a .lr-groups { flex-direction: row !important; flex-wrap: nowrap; gap: 4px 14px !important; }
-  .hv-a .lr-g .sg-word { display: none; }
-  .hv-a .lr-g .sg-w b { color: var(--ink); }
+  .hv-a .lr-groups { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px !important; width: 100%; }
+  .hv-a .lr-g { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .hv-a .lr-g .sg-w { white-space: normal; line-height: 1.25; }
+  .hv-a .lr-g .sg-w b { color: var(--muted); }
   .casecard .sb-labels .sb-w { display: inline !important; }
   .casecard .sb-labels .sb-sr { display: none !important; }
   .hist-row { gap: 8px 12px !important; }
