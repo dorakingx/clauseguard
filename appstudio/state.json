@@ -9,7 +9,7 @@
   "web"
  ],
  "hackathon": true,
- "updated": "2026-12-05T19:45:00+09:00",
+ "updated": "2026-12-05T20:16:00+09:00",
  "status": "done",
  "headline": {
   "en": "Submitted: ClauseGuard is in for ETHGlobal Agentic Markets (Partner Prizes only, Hedera), confirmed on the Hacker Dashboard at 19:45 JST. Edits stay possible until 2026-12-07 02:00 JST.",
@@ -120,6 +120,11 @@
    "kind": "video",
    "label": "Demo video (YouTube, public)",
    "url": "https://youtu.be/V3KOUtd_0lA"
+  },
+  {
+   "kind": "docs",
+   "label": "DEV write-up",
+   "url": "https://dev.to/doraking/clauseguard-an-ai-agent-that-reads-the-clause-before-it-trades-ethglobal-agentic-markets-505a"
   }
  ],
  "decisions": [
@@ -917,6 +922,42 @@
     "ja": "Holdout（独立エージェント）：7/12、危険な通過0、pass^2 3/6"
    },
    "value": "artifacts/evals/2026-12-05T08-17-30-140Z-qa-holdout"
+  },
+  {
+   "date": "2026-12-05T20:14:00+09:00",
+   "kind": "url",
+   "label": {
+    "en": "Write-up: DEV article",
+    "ja": "解説: DEV article"
+   },
+   "url": "https://dev.to/doraking/clauseguard-an-ai-agent-that-reads-the-clause-before-it-trades-ethglobal-agentic-markets-505a"
+  },
+  {
+   "date": "2026-12-05T20:14:00+09:00",
+   "kind": "url",
+   "label": {
+    "en": "Write-up: X post",
+    "ja": "解説: X post"
+   },
+   "url": "https://x.com/dorakingxyz/status/2129172327476916290"
+  },
+  {
+   "date": "2026-12-05T20:14:00+09:00",
+   "kind": "url",
+   "label": {
+    "en": "Write-up: Bluesky post",
+    "ja": "解説: Bluesky post"
+   },
+   "url": "https://bsky.app/profile/doraking.bsky.social/post/3n3w6c7wi2k2t"
+  },
+  {
+   "date": "2026-12-05T20:14:00+09:00",
+   "kind": "url",
+   "label": {
+    "en": "Write-up: Substack note",
+    "ja": "解説: Substack note"
+   },
+   "url": "https://substack.com/@doraking/note/c-404735602"
   }
  ],
  "checklist": [
@@ -1445,6 +1486,17 @@
    },
    "status": "todo",
    "evidence": "",
+   "required": false
+  },
+  {
+   "id": "p-writeup",
+   "phase": "post",
+   "item": {
+    "en": "English write-up on DEV, shared on X, Bluesky, Substack",
+    "ja": "英語の解説記事をDEVに投稿し、X・Bluesky・Substackで共有"
+   },
+   "status": "pass",
+   "evidence": "docs/social/published.json",
    "required": false
   }
  ],
@@ -2309,6 +2361,14 @@
    "summary": {
     "en": "The author submitted on ETHGlobal; confirmed on the Hacker Dashboard at 19:45 JST (Hedera prize applied).",
     "ja": "ETHGlobalでご本人が提出。19:45にHacker Dashboardで確認（Hedera賞に応募）。"
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "phase": "post",
+   "summary": {
+    "en": "20:00–20:14 JST: write-up published on DEV (doraking, AI disclosure: Fully Autonomous) and shared on Bluesky, X (@dorakingxyz) and Substack Notes after the author approved the texts.",
+    "ja": "20:00〜20:14：DEVに解説記事を公開（doraking、AI開示：Fully Autonomous）。承認済みの文面でBluesky、X（@dorakingxyz）、Substack Notesに共有。"
    }
   }
  ],

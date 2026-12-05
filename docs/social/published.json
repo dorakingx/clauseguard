@@ -7,6 +7,34 @@
       "time": "2026-12-05 20:04 JST",
       "verified_logged_out": "HTTP 200, title matches, YouTube embed present, no Liquid error",
       "ai_disclosure": "DEV setting: AI Fully Autonomous + disclosure paragraph in the article"
+    },
+    {
+      "platform": "bluesky",
+      "account": "doraking.bsky.social",
+      "url": "https://bsky.app/profile/doraking.bsky.social/post/3n3w6c7wi2k2t",
+      "time": "2026-12-05 20:12 JST",
+      "text_sha256_16": "bd15c3d443cd9961",
+      "verified": "public API getAuthorFeed shows the text and the link card to the article; URL 200 logged-out",
+      "method": "browser (bsky.app)"
+    },
+    {
+      "platform": "x",
+      "account": "dorakingxyz",
+      "url": "https://x.com/dorakingxyz/status/2129172327476916290",
+      "time": "2026-12-05 20:13 JST",
+      "text_sha256_16": "002a5291af24dfba",
+      "verified": "found via signed-in search from:dorakingxyz; URL 200 logged-out (X serves an app shell; content not readable without login)",
+      "method": "browser (x.com)"
+    },
+    {
+      "platform": "substack",
+      "account": "doraking",
+      "url": "https://substack.com/@doraking/note/c-404735602",
+      "time": "2026-12-05 20:14 JST",
+      "text_sha256_16": "a37cfa29656904e4",
+      "verified": "own notes feed shows the note; URL 200 logged-out",
+      "method": "browser (substack.com/notes)"
     }
-  ]
+  ],
+  "devto_url": "https://dev.to/doraking/clauseguard-an-ai-agent-that-reads-the-clause-before-it-trades-ethglobal-agentic-markets-505a"
 }
