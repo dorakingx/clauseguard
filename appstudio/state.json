@@ -1705,6 +1705,14 @@
         "en": "Round 74: 3.73 — my new check-page panel reused a padlock (lock violation), capping Q10 at 2 for both. Fixed in iteration 75; round-75 critics running.",
         "ja": "74回目3.73：新しいチェック画面のパネルで南京錠を流用（固定決定に違反）し、両者のQ10が2に。75回目で修正、75回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 75: 3.73 lower-of-two (A 3.82, B 4.00 with honesty at 5). Iteration 76 committed; round-76 critics running.",
+        "ja": "75回目は下位3.73（A 3.82、Bは誠実さ5で4.00）。76回目をコミット、76回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2189,6 +2197,11 @@
       {
         "round": 74,
         "label": "#74",
+        "mean": 3.73
+      },
+      {
+        "round": 75,
+        "label": "#75",
         "mean": 3.73
       }
     ],
