@@ -110,9 +110,13 @@ export function SegBar({ clauses, inferred = [], past = false, width = 240, tall
   return (
     <span className={`segbar${past ? " past" : ""}`} style={{ width }}>
       <span className="sb-row" aria-hidden="true">
-        {/* One cell per clause (2 px gaps), so "2 of 5" can be counted from the drawing and each pattern starts whole. */}
+        {/* One cell per clause (2 px gaps), in clause order, so "2 of 5" can be counted and cell n is clause n. */}
         <span className="sb-track sb-cells">
-          {segs.flatMap((s) => Array.from({ length: s.v }, (_, i) => <span key={`${s.k}${i}`} className={`sb-cell sb-${s.k}`} />))}
+          {clauses.map((c) => {
+            // Clause order (C1, C2, …), so cell n is clause n — the same order as the clause list beside it.
+            const k = c.status === "satisfied" ? (inferred.includes(c.clause_id) ? "inf" : "met") : c.status === "not_satisfied" ? "bad" : "unk";
+            return <span key={c.clause_id} className={`sb-cell sb-${k}`} />;
+          })}
         </span>
         {!tallies && <span className="sb-count">{met}/{clauses.length}</span>}
       </span>
@@ -248,6 +252,12 @@ export function Summary({ counts, live, when, variant = "a", children }: { count
           {counts.none > 0 && <li className="hv-unit"><HeroLock state="none" size={24} /> {counts.none} not checked</li>}
           {recorded > 0 && <li className="hv-unit"><Icon name="clock" size={18} /> {recorded} expired</li>}
         </ul>
+      )}
+      {variant === "a" && recorded > 0 && (
+        <div className="hv-key" aria-hidden="true">
+          <span className="hv-key-h">One cell per clause</span>
+          <BarLegend />
+        </div>
       )}
       {variant !== "a" && <div className="hist-row" aria-hidden="true">
         {variant === "c" ? (

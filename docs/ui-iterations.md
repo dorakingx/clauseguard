@@ -2070,3 +2070,31 @@ the check page's data line off the content column.
 | Check page data line on its own axis | Data line on the 640 px column (header keeps the global grid) |
 
 Also: "Not placed · Window expired · Cap …" with separators (A). Gate: E2E 10/10; 48 shots clean; phone home 46 words.
+
+| Iteration 86 | Mean |
+|---|---|
+| Critic A | 3.73 (Q4, Q8, Q11 = 3) |
+| Critic B | 3.91 (Q11 = 3) |
+| Lower of two | **3.73** |
+
+Both critics name, honesty first: the bar cells were sorted by result, so cell n was not clause n (Held page: bar
+met-met-not-not-not, list C1 Met · C2 Not met …). Also both: inferred cell fill 1.83 : 1 and a full tint unlike its
+half-filled chip; "Window expired" repeats the kicker (requested in round 84, now judged duplicate) and leading "·"
+orphans at phone widths; the content-width home card leaves the desktop row empty (requested in round 84); key wraps
+"can't tell" alone at 320 px; quote marks ~4–6 px off the tint; check page two left edges.
+
+## Iteration 87 — 2026-12-05
+
+| Finding (both critics) | Change |
+|---|---|
+| Cells sorted, not in clause order | Cells in clause order everywhere (C1…C5) |
+| Inferred cell 1.83 : 1, unlike its chip | Half-filled cell (left half solid, outlined), the chip's shape |
+| Expiry said twice; orphan "·" | Kicker owns the expiry; the meta line is "Not placed  Cap …" as gap-separated items |
+| Desktop row empty beside the card | Answer card is a full-width band: numeral · 1 not checked / 6 expired · bar key ("One cell per clause") |
+| Key wraps alone at 320 | Key 2 × 2 below 420 px |
+| Quote marks far from the tint | 2 px beyond the tint's padding |
+| Check page two axes | Check page uses the global content width; step labels centred under their tiles |
+
+Pattern noted: the desktop card width (rounds 81 → 82 → 84 → 86) and "Window expired" (84 → 86) flipped on both critics'
+requests; the band with the key is the version that fills the row with content instead of space.
+Gate: E2E 10/10; 48 shots clean; phone home 46 words.
