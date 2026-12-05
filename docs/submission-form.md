@@ -71,7 +71,7 @@ Built with Claude Code from the author's development spec; `docs/development-pro
 ## Links
 - Repository: https://github.com/dorakingx/clauseguard
 - Live demo: none yet (a public deploy needs the author's approval)
-- Video (2–4 min): https://youtu.be/V3KOUtd_0lA (YouTube, unlisted, channel @dorakingxyz, English subtitles; uploaded 2026-12-05 18:40 JST). ETHGlobal also asks for the video to be uploaded to ETHGlobal.com in the form: use `demo/out/clauseguard-demo-narrated.mp4`. **Narration: AI voice (Gemini TTS)** — the author's decision on 2026-12-05, although the event page says "DO NOT use a text to speech synthesizer / AI Voiceover" (risk accepted by the author; disclosed on the end card). An own-voice version can still be made with `sh demo/record.sh`.
+- Video (2–4 min): https://youtu.be/V3KOUtd_0lA (YouTube, public since 2026-12-05 19:46 JST, channel @dorakingxyz, English subtitles; uploaded 2026-12-05 18:40 JST). ETHGlobal also asks for the video to be uploaded to ETHGlobal.com in the form: use `demo/out/clauseguard-demo-narrated.mp4`. **Narration: AI voice (Gemini TTS)** — the author's decision on 2026-12-05, although the event page says "DO NOT use a text to speech synthesizer / AI Voiceover" (risk accepted by the author; disclosed on the end card). An own-voice version can still be made with `sh demo/record.sh`.
 
 ## Partner prize **[you]**
 Hedera — "Smartest DeFi Agent". Qualification needs at least one DeFi action executed on Hedera testnet or

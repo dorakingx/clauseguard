@@ -118,7 +118,7 @@
   },
   {
    "kind": "video",
-   "label": "Demo video (YouTube, unlisted)",
+   "label": "Demo video (YouTube, public)",
    "url": "https://youtu.be/V3KOUtd_0lA"
   }
  ],
@@ -1493,8 +1493,8 @@
    "ja": "審査後：フィードバックと結果を記録します（post フェーズ）。"
   },
   "needs_from_you": {
-   "en": "Nothing required. Optional: keep the repo public and the video unlisted until judging ends.",
-   "ja": "必須の作業はありません。任意：審査が終わるまでリポジトリの公開と動画の限定公開を維持してください。"
+   "en": "Nothing required. Keep the repo public until judging ends.",
+   "ja": "必須の作業はありません。審査が終わるまでリポジトリは公開のままにしてください。"
   },
   "reply": {
    "en": "app-studio clauseguard: Gemini billing enabled",

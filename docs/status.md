@@ -8,7 +8,7 @@
 | Deadline | "Sunday, December 6th 2026 at 12:00 pm EST" = **2026-12-07 02:00 JST**; late submissions are not accepted |
 | Repo | **public** https://github.com/dorakingx/clauseguard (made public 2026-12-04 on the author's decision; history scanned with gitleaks before publishing: no leaks) |
 | Demo URL | none (a public deploy needs the author's approval) |
-| Video | narrated with Gemini TTS on the author's decision (2026-12-05 17:45 JST) although the event rules say "DO NOT use a text to speech synthesizer / AI Voiceover" — risk accepted by the author; disclosed on the end card; `demo/out/` (not in git); uploaded unlisted to YouTube (@dorakingxyz): https://youtu.be/V3KOUtd_0lA |
+| Video | narrated with Gemini TTS on the author's decision (2026-12-05 17:45 JST) although the event rules say "DO NOT use a text to speech synthesizer / AI Voiceover" — risk accepted by the author; disclosed on the end card; `demo/out/` (not in git); on YouTube (@dorakingxyz, public since 19:46 JST): https://youtu.be/V3KOUtd_0lA |
 | Submission | **submitted** by the author on 2026-12-05 (confirmed 19:45 JST): ETHGlobal Agentic Markets, Building from Scratch, Partner Prizes only — Hedera; editable until the deadline |
 | Dashboard | App Studio hub (private claude.ai artifact), project `clauseguard` |
 
