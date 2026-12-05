@@ -20,6 +20,10 @@ measured failure (contrast, target, overflow, honesty) forces it. Each line cite
 7. Evidence = tint + dotted underline (≥ 3 : 1) on every surface (r57–r61).
 8. Home rows: quoted headlines, "Recorded: <verdict>" kicker, lower-ink bars (r57, r62).
 
+9. Desktop home answer card is sized to its content; the bar key sits in the "◷ Recorded <date>" lane. Both critics
+   flipped this four times (r81 full → r82 narrow → r84 content → r86 full band → r87 content → r88 full): settled. (r81–r88)
+10. Bar cells are one per clause, in clause order, with a met/total count on home rows. (r85–r87)
+
 ## Method from iteration 69
 - Big changes are judged **comparatively**: 2–3 variants side by side, each critic picks one; the winner ships.
 - Absolute rounds are run only on the shipped version, for the record.

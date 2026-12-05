@@ -2123,3 +2123,28 @@ met cell (5.65 vs 4.3 : 1) — fixed.
 | Second group without a marker | Rows read "Recorded 4 Dec: <verdict>" |
 
 Also (B, measured): inferred half uses the met cell's ink on home rows. Gate: E2E 10/10; 48 shots clean; phone home 52.
+
+| Iteration 88 | Mean |
+|---|---|
+| Critic A | 3.91 (Q8 = 3) |
+| Critic B | 3.91 (Q7 = 5; Q8, Q11 = 3) |
+| Lower of two | **3.82** |
+
+My regression, named by both: the iteration-88 16 px clock badge covered half the verdict glyph on every home-row
+padlock; at 320 px the step captions merged into one phrase. Both also name: check card mixes a centred rail with a
+left-aligned action; phone case cards use two row systems (clause rows full-bleed vs Details inset; chevrons at three
+x positions); the case hero bar sits 8–10 px under the headline. B: home never says why recorded rows cannot order.
+Both again asked to flip the desktop answer-card width — now locked (ui-decisions #9).
+
+## Iteration 89 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| Badge covers the glyph (both; my regression) | Badge on the padlock's bottom-right corner, glyph whole (3× crops checked) |
+| 320 captions merge (both) | Step captions hidden below 360 px |
+| Check card two axes (both) | Sign-in action centred under the rail, one axis |
+| Two row systems on phone cases (both) | Details and the full-news toggle use the clause rows' inset, full-bleed dividers and chevron column (measured equal at 320 and 390) |
+| Hero bar tight (both) | 16 px above and below the bar |
+| Why 0? (B) | Hero: "◷ 6 recorded · window closed" |
+
+Gate: E2E 10/10; 48 shots clean; phone home 52 words.

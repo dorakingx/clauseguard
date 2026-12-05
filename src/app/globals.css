@@ -2137,3 +2137,15 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
 .check-page > .stepcard > .gate { margin: 0 !important; }
 .check-page > .stepcard > .gatecard { border: 0 !important; background: none !important; padding: 0 !important; box-shadow: none !important; border-top: 1px solid var(--hairline) !important; padding-top: 20px !important; border-radius: 0 !important; }
 @media (max-width: 600px) { .check-page > .stepcard { padding: 18px 14px; } }
+/* Below 360 px the step sub-captions ran together ("as operator as a snapshot per clause", round 88, measured): hidden there. */
+@media (max-width: 359px) { .check-page .gate .step-sub { display: none !important; } }
+
+/* ── Iteration 89: row badge on the padlock's corner, glyph whole; 320 step captions hidden; check card action centred
+   on the rail's axis; phone case cards share one row system (clause rows, Details, full-news toggle: same 16 px text
+   inset, same chevron column, full-bleed dividers); 16 px around the hero bar ── */
+.check-page > .stepcard > .gatecard { display: grid !important; justify-items: center; text-align: center; gap: 10px; }
+.verdict.hero > .segbar { margin-top: 6px !important; margin-bottom: 6px !important; }
+@media (max-width: 900px) {
+  .histcard details, .histcard .fold { margin-left: -18px !important; margin-right: -18px !important; padding-left: 16px !important; padding-right: 0 !important; }
+  .grid2 > .viewer > .docs-toggle { margin-left: -18px !important; margin-right: -18px !important; padding-left: 16px !important; padding-right: 9px !important; width: calc(100% + 36px) !important; box-sizing: border-box; }
+}
