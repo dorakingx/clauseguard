@@ -8,7 +8,7 @@ Every write asserts chain id 296 and goes through simulate → decode-verify →
 Keys: macOS Keychain `testnet-wallet/evm/clauseguard/{owner,agent,maker}` (owner also deploys).
 
 ```bash
-TW=~/.claude/skills/app-studio/blockchain/bin/tw
+TW=tw   # the builder's capped test-wallet CLI (keys in the macOS Keychain; testnets only)
 $TW funder hedera-testnet                                     # must show a balance
 $TW fund hedera-testnet clauseguard/owner 10 25 --label "clauseguard owner"
 $TW fund hedera-testnet clauseguard/agent 3 8  --label "clauseguard agent"

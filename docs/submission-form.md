@@ -1,0 +1,85 @@
+# Submission form — draft text (ETHGlobal Agentic Markets 2026)
+
+**Status: DRAFT. Nothing has been submitted.** Submitting is the human author's action on the ETHGlobal
+Hacker Dashboard; this file is the exact text to paste, kept in the repo so what was sent can be checked later.
+Re-read `docs/official-rules.md` (and the live rules page) before submitting: deadline
+"Sunday, December 6th 2026 at 12:00 pm EST" = 2026-12-07 02:00 JST; late submissions are not accepted.
+
+Fields marked **[you]** can only be filled by the human (account, team, track, prize choice, video upload).
+
+## Project name
+ClauseGuard
+
+## Tagline (one line)
+Check the clause. Guard the order.
+
+## Short description (≈ 240 characters)
+An agent that checks whether a news story really matches a trading trigger you approved — clause by clause,
+with exact quotes as evidence — and only then places a capped, fully funded test-token limit order.
+
+## Description
+People who trade on news must not confuse *announced* with *done*, *accepted for review* with *approved*, or
+*closed beta* with *public release*. A keyword bot that buys on "beta" or "approved" gets this wrong; reading
+every market rule by hand under time pressure is slow.
+
+ClauseGuard turns the trader's own pre-approved strategy into clauses (who, which stage, when, which sources,
+which exclusions) and checks a saved news text against those clauses **and** the market's full rule text.
+For every clause it shows Met / Not met / Inferred / Can't tell with the exact sentence it relied on, linked
+to the place in the news or the rule. The verdict is computed by code, not by the model: any required clause
+not met → **Held**; anything that cannot be told → **Needs review**; all met → **Trigger matched**. A quote that
+does not exist word for word in the saved text, a schema error, or instruction-like text aimed at AI systems
+turns the decision into Needs review.
+
+Only a current, valid match can become an order. Before signing, independent checks re-read the rule source,
+compare hashes with the decision and with the on-chain policy, and check pause state, caps, deposit, price and
+expiry. Amount, price, expiry and counterparty come from the owner's approved policy — never from model output.
+The `ClauseGuardBook` contract enforces the limits: the agent key can only create orders inside the owner's caps;
+it cannot withdraw, change the policy or choose a recipient. Execution starts paused until the owner enables it.
+
+What it is not: the tokens are dedicated test ERC-20s (no market resolution, no redemption); the AI does not
+verify that news is true and does not predict outcomes; nothing here is audited.
+
+## How it's made
+- **Contracts** (Solidity, Foundry, OpenZeppelin 5.6.1): `ClauseGuardBook` — deposit, policy with epoch,
+  pause, capped `createOrder` by the agent, atomic full fill by a registered maker, cancel / expire / withdraw.
+  36 Foundry tests including fuzz and an invariant handler over random create / fill / cancel / expire / policy
+  sequences.
+- **Agent core** (TypeScript): text snapshots with raw and normalised hashes, canonical policy hashing, an
+  exact-quote checker, verdict aggregation, deterministic order building, pre-flight checks, reconcile after an
+  unknown send (no second order). 67 unit tests; 11 integration tests through the real executor on a local chain.
+- **AI step**: one bounded Gemini call (`gemini-3.5-flash`, temperature 0, JSON schema, no tools). The news is
+  wrapped as untrusted data; a pre-screen flags instruction-like text.
+- **Evaluation**: 6 synthetic Development + Selection cases frozen in git before the first model call; a
+  6-case Holdout set written and frozen by an independent QA agent the builder never read (`docs/evaluation.md`:
+  every trial reported, including the outages that left the Holdout unmeasured).
+- **Independent review**: a separate agent reviewed the code against the spec — 0 critical, 3 major (fixed with
+  tests), 9 minor (`docs/verify-report.md`).
+- **Web app** (Next.js 15, React 19, viem): clause ↔ quote view, verdict as a padlock, order state, ledger read
+  from chain; operator-gated API for paid or signing actions. Playwright E2E (10 flows), axe accessibility pass.
+- **Execution evidence so far**: local chain (Anvil) end to end. **Hedera testnet: see "Honest status" below.**
+
+Built with Claude Code from the author's development spec; `docs/development-prompt.md`, `SPEC.md` and
+`docs/ai-usage.md` are included as required for spec-driven submissions.
+
+## Honest status (paste as-is; update the Hedera line if the testnet run happens)
+- Works end to end on a local chain: decision → pre-flight → order → fill → balances read back.
+- Hedera testnet (chain 296) deploy / order / fill / cancel-or-expire / withdraw: **NOT RUN as of 2026-12-05 16:10 JST** (the test funder holds 0 HBAR). Replace this line with the HashScan links once the run exists; do not claim Hedera execution before that.
+- Live-AI evaluation: synthetic cases only, small n; labels for Development/Selection written by the builder;
+  Holdout written by an independent QA agent. Numbers: Baseline 6/6 and Candidate 6/6 on 6 synthetic cases (one answered run each; 18 of 36 recorded trials were API outages that became review); 0 dangerous passes. The Holdout set (6 cases) is frozen but **not measured** — every call returned HTTP 429.
+- No real users; all demo accounts are the builder's own test accounts (not traction).
+
+## Links
+- Repository: https://github.com/dorakingx/clauseguard
+- Live demo: none yet (a public deploy needs the author's approval)
+- Video (2–4 min, own voice, no AI voice-over): **[you]** upload; script and subtitles in `demo/out/`
+
+## Partner prize **[you]**
+Hedera — "Smartest DeFi Agent". Qualification needs at least one DeFi action executed on Hedera testnet or
+mainnet: **only select this if the testnet run has happened** and the HashScan links are in the README.
+
+## Team / track / registration **[you]**
+Not checked by the builder: registration status, Classic vs Continuity track, solo or team.
+
+## AI-tool attribution (required by the rules)
+Code, tests, scenarios and docs were written with Claude Code (Anthropic) under the author's spec and review;
+details per area in `docs/ai-usage.md`. The AI judge inside the product is Google Gemini.

@@ -9,7 +9,7 @@ testnet.**
 
 ![Case screen: verdict, clause-by-clause quotes linked to the saved news text, and the order panel](docs/screenshot-case.png)
 
-*Real screen of the local build (synthetic scenario, deterministic-fixture judge, local Anvil execution).*
+*Real screen of the local build (synthetic scenario, recorded decision shown as history, local chain).*
 
 ## The problem
 
@@ -40,18 +40,23 @@ rule text — without pretending to know the market's final outcome.
 
 The full flow, the contract table and what is mechanical vs. semantic: [docs/architecture.md](docs/architecture.md).
 
-## Status (Build phase, 2026-12-04) — what is verified and what is not
+## Status (Verify/QA, 2026-12-05) — what is verified and what is not
 
 | Item | State | Evidence |
 |---|---|---|
 | Contract invariants, direct-call refusals, recovery | **pass** | `forge test`: 36 tests incl. fuzz, invariant handler, 600-step random sequence |
-| Core logic (hashing, quotes, aggregation, preflight, injection, SSRF guard) | **pass** | `npm test`: 36 unit tests + grader self-test |
-| End-to-end on a local chain (Anvil) through the real executor | **pass** | 10 integration tests (`CG_LOCAL_CHAIN=1 npm test`) |
-| UI flows in a real browser (local chain, fixture judge) | **pass** | Playwright: 9 flows (`npm run e2e`) |
-| Live AI on Development + Selection (6 synthetic cases) | **pass, small n** | Baseline 6/6 and Candidate 6/6; 0 dangerous passes in 36 trials; quota failures became review ([docs/evaluation.md](docs/evaluation.md)) |
-| **Hedera testnet** deploy / order / fill / cancel-or-expire / withdraw | **not run** | waiting for test HBAR on the shared test funder |
-| Holdout (6 cases), pass^k, independent QA | **not run** | later phase, by design |
-| Browser-wallet signing, public demo, public repo, video | **not run** | later phase / needs the human's decision |
+| Core logic (hashing, quotes, aggregation, preflight, injection screen, SSRF guard) | **pass** | `npm test`: 67 unit + grader tests |
+| End-to-end on a local chain (Anvil) through the real executor | **pass** | 11 integration tests (`CG_LOCAL_CHAIN=1 npx vitest run tests/chain.local.test.ts`) |
+| UI flows in a real browser (local chain, fixture judge) | **pass** | Playwright: 10 flows (`npm run e2e`) |
+| Independent review against the spec | **0 critical, 3 major (fixed), 9 minor (6 fixed, 3 open)** | [docs/verify-report.md](docs/verify-report.md) |
+| Accessibility (axe WCAG A/AA on 36 page runs, keyboard, 200 % zoom) | **pass (automated only)** | 0 violations after one fix; no screen-reader or real-user test |
+| Performance (Lighthouse, throttled mobile) | **96–97; LCP 2.6–2.8 s (target 2.5 s)** | lab numbers only |
+| Live AI on Development + Selection (6 synthetic cases) | **pass, small n** | Baseline 6/6 and Candidate 6/6 on the answered runs. 36 trials were recorded in Build; 18 of them were outages (404 / 429) with no model answer, all of which became review. 0 dangerous passes ([docs/evaluation.md](docs/evaluation.md)) |
+| Holdout (6 cases written by an independent QA agent), pass^2 | **not run** | set frozen in git; every model call returned HTTP 429 (quota), recorded as review |
+| **Hedera testnet** deploy / order / fill / cancel-or-expire / withdraw | **not run** | the test funder holds 0 HBAR; nothing is deployed on Hedera |
+| Browser-wallet signing, public demo, video | **not run** | signing uses server-held test keys; deploy and upload need the author's approval |
+
+The repository is public: https://github.com/dorakingx/clauseguard.
 
 Evidence ledger: [docs/status.md](docs/status.md).
 
@@ -72,7 +77,7 @@ Operator actions (running the AI, signing) need the operator token, stored in th
 (`CLAUSEGUARD_OPERATOR_TOKEN`; the serve script loads it). The Gemini key is read from the Keychain
 (`GEMINI_API_KEY`) at call time. Without either, the app still shows samples and recorded decisions.
 
-Other commands: `CG_LOCAL_CHAIN=1 npm test` (Anvil integration), `npm run e2e` (Playwright),
+Other commands: `CG_LOCAL_CHAIN=1 npx vitest run tests/chain.local.test.ts` (Anvil integration), `npm run e2e` (Playwright),
 `npm run eval -- --split development,selection --method both` (live model eval, capped and paced),
 `npx tsx scripts/cg.ts help`.
 
@@ -90,7 +95,7 @@ Hedera testnet: `CG_NETWORK=hedera-testnet` with test keys in the Keychain
 | `src/app/`, `src/components/` | Next.js UI and operator-gated API |
 | `evals/` | frozen cases, grader-side labels, grader, runner, holdout plan |
 | `scenarios/` | synthetic strategies, rule texts, fixtures, injection case |
-| `records/` | committed recorded decisions (replay) and testnet deployment records |
+| `records/` | committed recorded decisions (replay); testnet deployment records will be added when a testnet run exists |
 | `docs/` | spec input, official rules, evaluation, architecture, security, AI usage, status |
 
 ## Limits

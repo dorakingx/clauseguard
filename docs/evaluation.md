@@ -142,6 +142,19 @@ Reading the table:
 - Cost: Gemini API usage is on the existing key; the provider's price was not checked in Build, so no money figure is
   claimed. Free-tier per-minute quotas caused the 429s; calls are now paced (7 s) with a 30 s back-off on 429.
 
+## Holdout (Verify/QA, 2026-12-05) — written and frozen, **not measured**
+
+- An independent QA agent (not the builder) wrote the 6 Holdout cases (groups C and D) and their labels without using
+  the model, and committed them before the first run: `50b660e` (README status `597a254`). The builder has not read
+  the cases or labels. Discovery is gated: the app and the normal runner never list them (`CG_QA_ROLE=independent`).
+- Runs: `a9fe727` and a single retry `828aec0`, Baseline only (the adopted method; running both methods exceeds the
+  default 24-call cap), 2 trials per case, clean tree. **Every request returned HTTP 429 (quota exhausted).**
+  12 / 12 trials in the first run and 6 / 6 attempted in the retry were recorded as review with `model_error`.
+- Therefore: **no Holdout pass rate, no pass^2, no answer to grade.** Dangerous passes: 0 (trivially — there were no
+  answers). The numbers in the result files (0 / 6 tasks) describe the outage, not the method.
+- To finish: API quota (or billing enabled by the key's owner), then
+  `CG_QA_ROLE=independent npm run eval -- --split holdout --method baseline --trials 2`.
+
 ## Change log
 
 - 2026-12-04: initial version (before first model run).
@@ -152,3 +165,10 @@ Reading the table:
 - 2026-12-04 18:59 JST: added call pacing (7 s) and a 30 s back-off on HTTP 429 after r2's Candidate hit the quota.
 - 2026-12-04 19:20 JST: added a deterministic injection screen to the aggregation (instruction-like text aimed at AI
   systems in the news ⇒ review). It does not match any Development/Selection text; r4 re-ran Baseline on this code.
+- 2026-12-05 (Verify): after an independent review, the aggregation outside the model became stricter: a *satisfied*
+  entity / event-stage / time / source clause must quote the **news** (not the rule), and a satisfied clause needs a
+  quote of at least 20 non-space characters; the injection screen collapses whitespace and has three more patterns.
+  Reason: the reviewer produced a pass for the closed-beta case using rule sentences only, and with the quote "beta".
+  No prompt, model id, case or label changed. All recorded Development / Selection answers still aggregate to the same
+  verdicts under the new rule (shortest satisfied quote: 33 characters, all from the news). The Holdout set was already
+  frozen and no Holdout answer existed when this change was made.

@@ -18,6 +18,11 @@ eval runs are kept under `artifacts/evals/*/raw/`.
 | Claude Code (Anthropic, model Claude Opus 5.5) in the Claude desktop app, with the App Studio skill | Wrote essentially all code, tests, synthetic scenarios, eval cases and docs in this repository from the human's development spec; ran the tests, the eval and the local chain; drafted this disclosure |
 | Gemini API | Runtime judge (above) and the eval runs |
 
+In Verify/QA (2026-12-05) the same tool ran with Claude Fable 5.2 and started separate agents that did not share the
+builder's context: one reviewed the code against `SPEC.md` (findings in `docs/verify-report.md`), one wrote and ran the
+Holdout set (the builder never read it), and pairs of critic agents scored UI screenshots (`docs/ui-iterations.md`).
+These are AI reviewers, not human review.
+
 Commits created by Claude Code carry a `Co-Authored-By: Claude` trailer.
 
 Files that are AI-written: all of `src/`, `contracts/src`, `contracts/test`, `scripts/`, `evals/`, `e2e/`, `tests/`,
