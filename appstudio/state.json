@@ -1745,6 +1745,14 @@
         "en": "Round 79: 4.00 lower-of-two (A 4.00, B 4.09) — second round in a row with every criterion ≥ 4. Iteration 80 committed; round-80 critics running.",
         "ja": "79回目は下位4.00（A 4.00、B 4.09）：2回連続で全項目4以上。80回目をコミット、80回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 80: 3.64 lower-of-two (A 3.64, B 4.09) — single-critic variance; both named history inside the 'now' card. Iteration 81 moves it to its own surface; round-81 critics running.",
+        "ja": "80回目は下位3.64（A 3.64、B 4.09）：片方の批評者のぶれ。両者とも「今」のカード内の履歴を指摘。81回目で履歴を別の面に分離、81回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2255,6 +2263,11 @@
         "round": 79,
         "label": "#79",
         "mean": 4.0
+      },
+      {
+        "round": 80,
+        "label": "#80",
+        "mean": 3.64
       }
     ],
     "runs": [
