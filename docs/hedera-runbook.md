@@ -51,3 +51,12 @@ npx tsx scripts/cg.ts status
 After the run: copy `data/deployments/hedera-testnet.json` to `records/deployments/`, and the decision/order records
 of the run to `records/decisions/` and `records/orders/` (they contain hashes and public tx ids only), so the public
 UI can show them as Replay with HashScan links. Mirror-node / HashScan pages can lag a few seconds behind receipts.
+
+## Agent run — 2026-12-05 17:08–17:10 JST
+
+The Gemini daily quota reset at 17:00 JST. With `CG_NETWORK=hedera-testnet`:
+`evaluate --case dev-A-normal` (live, pass) → `order` → `fill`; `evaluate --case dev-A-mismatch` (live, hold) → `order`
+refused by preflight (`not_pass`, `verdict_recompute`; no transaction); `evaluate --case dev-A-normal` again (pass) →
+`order` → `cancel`; `withdraw --amount all --yes` (150 cgUSD-T). Read back: book free 0, reserved 0, spent 50 of 120;
+owner 950 cgUSD-T + 80 cgYES-T, maker 50 cgUSD-T + 920 cgYES-T. HBAR left: owner 4.96, agent 1.03, maker 0.66.
+Records: `records/deployments/hedera-testnet.json` (`run`), `records/orders/`, `records/decisions/*-hedera-*`.
