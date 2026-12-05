@@ -230,7 +230,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             <span className="sr-only">News headline: </span>“{headline}”{data.news.injection ? <span className="title-sub muted"> · embedded instruction</span> : null}
           </span>
         </h1>
-        <div className="mchips" aria-label="Data and execution modes">
+        <div className="mchips" role="group" aria-label="Data and execution modes">
           {!data.synthetic && <ModeChip icon="flask" word="Saved snapshot" title={`Source: ${sourceLabel}`} />}
           {d && !(cur?.origin === "replay" && stale) && <ModeChip
             icon={cur?.origin === "replay" || d?.judge_mode === "recorded" ? "replay" : d?.judge_mode === "fixture" ? "rule" : d ? "live" : "circle"}
