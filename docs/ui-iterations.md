@@ -1914,3 +1914,24 @@ history labels; two stacked disclosure cards on phone case pages; check-page foo
 | Check footer wider than the column | Footer on the column width |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 79 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | **4.00** |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 4 | 4 | **4.09** |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | **4.00** (second round in a row with every criterion ≥ 4) |
+
+Same-round agreements: the desktop history tray outweighs (and repeats) the present; check footer 16 px inside the
+column edge (both measured); 6 px bar textures hard to tell apart; evidence highlights run over trailing spaces / leave a
+lone "2.".
+
+## Iteration 80 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| Desktop tray outweighs "now" | Answer 1.5 : tray 1 (~40 %), groups stacked and left-aligned (a stray wrap/align-content rule was centring them) |
+| Check footer 16 px off | Footer text on the column edge (measured 196 = 196, 16 = 16) |
+| Bar textures indistinct | Bars 9 px |
+| Evidence stubs / lone "2." | Marks trimmed to the quoted words; a short final token is glued to the word before it |
+
+Gate: E2E 10/10; 48 shots clean.

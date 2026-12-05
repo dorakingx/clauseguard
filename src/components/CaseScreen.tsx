@@ -118,7 +118,16 @@ function segments(text: string, clauses: VerifiedClause[], source: "rule" | "new
       continue;
     }
     if (s.start > pos) out.push({ text: text.slice(pos, s.start), ids: [] });
-    out.push({ text: text.slice(s.start, s.end), ids: [s.id] });
+    // Highlight only the quoted words: surrounding spaces stay outside the mark (no tinted stubs at line ends), and a
+    // short final token is glued to the word before it (no lone "2." on its own line).
+    const raw = text.slice(s.start, s.end);
+    const lead = raw.length - raw.trimStart().length;
+    const trail = raw.length - raw.trimEnd().length;
+    let core = raw.trim();
+    core = core.replace(/ (\S{1,3})$/, "\u00a0$1");
+    if (lead) out.push({ text: raw.slice(0, lead), ids: [] });
+    out.push({ text: core, ids: [s.id] });
+    if (trail) out.push({ text: raw.slice(raw.length - trail), ids: [] });
     pos = s.end;
   }
   if (pos < text.length) out.push({ text: text.slice(pos), ids: [] });

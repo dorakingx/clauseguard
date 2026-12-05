@@ -1997,3 +1997,14 @@ svg.herolock { overflow: visible; }
 }
 body:has(.check-page) footer.foot { max-width: 640px; margin-left: max(16px, calc((100% - 1048px) / 2)); }
 @media (min-width: 1000px) { .home-hero .summary.hv-a > .hist-row { align-items: flex-start !important; justify-content: center !important; border-left: 1px solid var(--hairline) !important; padding-left: 20px !important; } .hv-a .lr-groups { justify-content: flex-start !important; } }
+
+/* ── Iteration 80: desktop history tray ≤ 40 % (groups stacked, left-aligned) so the present outweighs history; taller
+   bars (9 px) so hatch / dots / empty read apart; check footer on the column edge ── */
+@media (min-width: 1000px) {
+  .home-hero .summary.hv { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important; }
+  .hv-a .lr-groups { flex-direction: column !important; flex-wrap: nowrap !important; align-items: flex-start; gap: 6px !important; }
+}
+.sb-track, .casecard .segbar.past .sb-track { height: 9px !important; border-radius: 4px !important; }
+body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0 !important; }
+@media (min-width: 1000px) { .home-hero .summary.hv-a > .hist-row { flex-wrap: nowrap !important; align-content: flex-start !important; } }
+@media (max-width: 600px) { .hv-a .hist-row { flex-wrap: nowrap !important; align-content: flex-start !important; } }
