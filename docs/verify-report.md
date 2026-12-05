@@ -17,7 +17,7 @@ Two of those tiers have no evidence today and are marked **not run**.
 | Check | How | Result |
 |---|---|---|
 | Contract tests | `cd contracts && forge test` | **36 / 36** (fuzz + invariant handler) |
-| Unit + grader tests | `npm test` | **67 / 67** (29 added in this phase; 11 chain tests skipped without `CG_LOCAL_CHAIN`) |
+| Unit + grader tests | `npm test` | **68 / 68** (30 added in this phase; 11 chain tests skipped without `CG_LOCAL_CHAIN`) |
 | Local-chain integration through the real executor | `CG_LOCAL_CHAIN=1 npx vitest run tests/chain.local.test.ts` | **11 / 11** (1 added: second order for the same news is refused) |
 | Browser E2E (isolated stack, fixture judge, Anvil dev keys) | `npm run e2e` | **10 / 10** |
 | Phone width | E2E at 320 px; capture gate at 320 / 390 / 1440 px, light and dark (48 shots) | no overflow, no clipped marks, targets ≥ 24 px |

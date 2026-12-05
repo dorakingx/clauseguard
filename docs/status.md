@@ -47,7 +47,7 @@
 | Kind | What | Where |
 |---|---|---|
 | test | Foundry 36 / 36 | `contracts/test/*` |
-| test | Vitest 67 / 67 unit + grader; 11 / 11 Anvil integration | `tests/`, `evals/grader.test.ts` |
+| test | Vitest 68 / 68 unit + grader; 11 / 11 Anvil integration | `tests/`, `evals/grader.test.ts` |
 | test | Playwright 10 / 10 UI flows (local chain, fixture judge) | `e2e/flows.spec.ts` |
 | review | Independent review: 0 critical, 3 major fixed, 9 minor (6 fixed, 3 open) | `docs/verify-report.md` |
 | qa | axe, keyboard, zoom, Lighthouse, audit, bundle and header checks | `docs/verify-report.md` |
