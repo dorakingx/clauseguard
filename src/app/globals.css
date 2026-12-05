@@ -1889,3 +1889,10 @@ svg.herolock { overflow: visible; }
 }
 .gate .howicon.now { background: transparent !important; color: var(--brand) !important; box-shadow: inset 0 0 0 2.5px var(--brand) !important; }
 .gate .howicon.later { box-shadow: inset 0 0 0 1.5px var(--step-idle) !important; }
+
+/* ── Iteration 73: continuous history shackle; phone history counts on their own line (baselines align); evidence
+   underline ≥ 3 : 1 on its tint; hatched not-met stripes one step darker; inactive step outline ≥ 3 : 1 (my r72 regression) ── */
+@media (max-width: 600px) { .hv-a .lr-g .sg-w b { display: block; } }
+.doc mark.m-past, .doc mark.m-ok, .doc mark.m-bad, .doc mark.m-unk, .cl-body .quote q { text-decoration-color: color-mix(in oklab, var(--ink) 55%, var(--muted)) !important; }
+.sb-bad, .segbar.past .sb-bad { background: repeating-linear-gradient(45deg, color-mix(in oklab, var(--ink) 35%, var(--muted)) 0 4px, var(--surface) 4px 8px) !important; }
+.gate .howicon.later { box-shadow: inset 0 0 0 2px var(--muted) !important; }

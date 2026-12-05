@@ -43,9 +43,9 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
       <g transform={open ? "translate(18 -14) rotate(14 128 62)" : undefined}>
         {past && state !== "none" ? (
           <>
-            {/* history: solid apex (never a spinner arc), dashed legs */}
-            <path d="M62 64 a38 38 0 0 1 76 0" fill="none" stroke={t.face} strokeWidth="16" strokeLinecap="butt" />
-            <path d="M62 92 V64 M138 64 V92" fill="none" stroke={t.face} strokeWidth="16" strokeLinecap="butt" strokeDasharray="9 5" />
+            {/* history: one continuous shackle in the greyed tone (breaks read as a broken lock); the clock badge and the
+                greyed body carry "recorded" */}
+            <path d="M62 92 V64 a38 38 0 0 1 76 0 V92" fill="none" stroke={t.face} strokeWidth="16" strokeLinecap="round" />
           </>
         ) : (
           <path

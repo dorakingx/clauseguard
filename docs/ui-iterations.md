@@ -1754,3 +1754,26 @@ cell inside the history zone (B) — contradicts lock #4.
 | Steps inconsistent / button-like | One tile style: inactive outlined, active a brand ring (not filled) |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 72 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 3.91 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3.91 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 4 | **3.82** |
+
+Q11 = 4 from both for the fourth round running. A measured my r72 step-tile outline at 1.86 : 1 (regression) and the
+evidence underline at 2.91 : 1 against its tint. Same-round agreements: the broken history shackle reads as a broken
+lock; phone history labels wrap unevenly; the hatched stripe has no margin. Not applied: a drawn Not-checked cell next
+to the history (B; lock #4), "now" lines / as-of time (each critic a different fix).
+
+## Iteration 73 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| Inactive step outline 1.86 : 1 (my regression) | 2 px muted ring — measured 6.22 : 1 light / 8.42 : 1 dark |
+| Evidence underline 2.91 : 1 on its tint | Darker underline — ≈ 9 : 1 on the tint |
+| Broken history shackle | One continuous shackle; the clock badge and greyed body carry "recorded" |
+| Phone history labels uneven | Count on its own line in every cell (baselines align) |
+| Hatched stripe at 3.43 : 1 | One step darker — 6.98 : 1 light / 7.46 : 1 dark |
+
+Gate: E2E 10/10; 48 shots clean.
