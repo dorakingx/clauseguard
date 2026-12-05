@@ -636,7 +636,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                         <>
                           {c.quote && c.quote_span ? (
                             <button className="quote" onClick={() => jump(c)} aria-label={`Show quote for ${pc.id} in the ${c.source_id === "rule" ? "market rule" : "news"}`}>
-                            <q>{c.quote}</q>{" "}
+                            <q><Words text={c.quote} /></q>{" "}
                             <span className="srcref nowrap">
                               <Icon name={c.source_id === "rule" ? "rule" : "news"} size={16} /> in {c.source_id === "rule" ? "rule" : "news"}
                             </span>
@@ -770,7 +770,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                     <span key={i}>
                       {s.text.match(/^\s*/)?.[0]}
                       <mark id={`mark-news-${s.ids[0]}`} className={`${markTone(s.ids)}${s.ids.some((id) => active === `news-${id}`) ? " active" : ""}`}>
-                        {s.text.trim()}
+                        <Words text={s.text.trim()} />
                       </mark>
                       <sup className="cbadge">{s.ids.join(", ")}</sup>
                       {s.text.match(/\s*$/)?.[0]}
@@ -795,7 +795,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                       <span key={i}>
                         {s.text.match(/^\s*/)?.[0]}
                         <mark id={`mark-rule-${s.ids[0]}`} className={`${markTone(s.ids)}${s.ids.some((id) => active === `rule-${id}`) ? " active" : ""}`}>
-                          {s.text.trim()}
+                          <Words text={s.text.trim()} />
                         </mark>
                         <sup className="cbadge">{s.ids.join(", ")}</sup>
                         {s.text.match(/\s*$/)?.[0]}
@@ -834,6 +834,14 @@ function Plain({ text, inject }: { text: string; inject: string | null }) {
       {text.slice(lineEnd).replace(/^\n+/, "\n")}
     </span>
   );
+}
+
+/** Evidence words in their own spans, so highlight tint and underline never cover the space at a line wrap. */
+function Words({ text }: { text: string }) {
+  // Spaces stay outside the word spans; each word's small side padding bridges the gap within a line, so a wrap
+  // never drags tint or underline past the last word.
+  const parts = text.split(/(\s+)/);
+  return <>{parts.map((p, i) => (/^\s+$/.test(p) ? p : p ? <span key={i} className="ew">{p}</span> : null))}</>;
 }
 
 /** Long hex strings (addresses) in monospace, breakable only between 4-character groups. */

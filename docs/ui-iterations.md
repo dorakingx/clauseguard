@@ -1952,3 +1952,22 @@ history tray sits *inside* the "Can order now" card, so the card's "now" framing
 | History inside the "now" card | The answer card holds only "Can order now · 0/7 · 1 not checked"; history is its own surface ("◷ Recorded 4 Dec · expired" + three groups) beside it at ≥ 1000 px and below it on phones; both cards share top and bottom edges |
 
 Gate: E2E 10/10; 48 shots clean; phone home 54 words.
+
+Round 81 (on iteration 81): Critic A 4.00, Critic B 4.09, **lower of two 4.00** — every criterion ≥ 4 from both
+critics again (third time, after rounds 78 and 79). Both name: the desktop answer card is ~70 % empty while history is
+cramped; the phone history card repeats the rows; recorded rows do not say when they expired; evidence tint runs under
+the space at a wrap and the clause-quote tint covers the quote marks.
+
+## Iteration 82 — 2026-12-05
+
+| Finding (both critics) | Change |
+|---|---|
+| Desktop answer card mostly empty | Answer 0.62 : history 1; history groups side by side, 40 px padlocks |
+| Phone history card repeats the rows | One slim heading "◷ 4 Dec · expired" scopes the rows; its padlock counts are gone |
+| Rows do not say when | Desktop rows read "Recorded 4 Dec: Held"; phones keep "Recorded: Held" under the dated heading (60-word gate) |
+| Evidence tint past a wrap / over quote marks | Evidence is drawn word by word (tint + dotted border per word, small side padding bridges the gaps inside a line); quote marks sit outside the tint |
+
+Two evidence drafts were rejected on screenshots before shipping: tint only on the words (gaps read as separate
+links), and word + trailing space (Chrome paints the hanging space at the wrap).
+
+Gate: E2E 10/10; 48 shots clean; phone home 60 words (320 px: 57).

@@ -272,13 +272,13 @@ export function RecordedTray({ counts, when }: { counts: { pass: number; hold: n
   const groups = ([["pass", counts.pass, "Trigger matched"], ["hold", counts.hold, "Held"], ["review", counts.review, "Needs review"]] as const).filter(([, v]) => v > 0);
   const recorded = counts.pass + counts.hold + counts.review;
   return (
-    <section className="rec-tray" aria-label={`${recorded} recorded results, expired`}>
-      <h2 className="rt-h"><Icon name="clock" size={16} /> Recorded{when ? ` ${when}` : ""} · expired</h2>
+    <section className="rec-tray" aria-label={`${recorded} recorded results, expired: ${counts.pass} trigger matched, ${counts.hold} held, ${counts.review} needs review`}>
+      <h2 className="rt-h"><Icon name="clock" size={16} /> <span className="rt-rec">Recorded </span>{when ? `${when} · ` : ""}expired</h2>
       <ul className="rt-list">
         {groups.map(([k, v, w]) => (
           <li key={k}>
             <HeroLock state={k} past size={56} />
-            <span><b>{v}</b> {w}</span>
+            <span><b>{v}</b><span className="rt-w"> {w}</span></span>
           </li>
         ))}
       </ul>

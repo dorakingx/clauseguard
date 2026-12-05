@@ -9,11 +9,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T11:12:54+09:00",
+  "updated": "2026-12-05T11:27:04+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally. The UI loop (new method: locked decisions + side-by-side variants) reached 4.00 lower-of-two in round 78 — every criterion ≥ 4 from both critics for the first time. The 4.5 mean still needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
-    "ja": "ClauseGuardはローカルで動作中。UIループ（新方式：決定の固定＋案の比較）は78回目に下位4.00へ到達し、初めて両批評者の全項目が4以上に。平均4.5には5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
+    "en": "ClauseGuard works locally. The UI loop has reached 4.00 lower-of-two three times (rounds 78, 79, 81): every criterion ≥ 4 from both critics. Iteration 82 (content-width answer card, dated history rows, word-by-word evidence) is being scored. The 4.5 mean still needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは下位4.00に3回到達（78・79・81回目）：両批評者の全項目が4以上。82回目（答えカードを内容幅に、履歴行に日付、根拠を単語ごとに強調）を採点中。平均4.5には5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1753,6 +1753,14 @@
         "en": "Round 80: 3.64 lower-of-two (A 3.64, B 4.09) — single-critic variance; both named history inside the 'now' card. Iteration 81 moves it to its own surface; round-81 critics running.",
         "ja": "80回目は下位3.64（A 3.64、B 4.09）：片方の批評者のぶれ。両者とも「今」のカード内の履歴を指摘。81回目で履歴を別の面に分離、81回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 81: 4.00 lower-of-two (A 4.00, B 4.09). Iteration 82 applies the four fixes both named: content-width answer card with history groups side by side, one slim dated history heading on phones, dated rows on desktop, word-by-word evidence. E2E 10/10, 48 shots clean. Round-82 critics running.",
+        "ja": "81回目は下位4.00（A 4.00、B 4.09）。82回目で両者共通の4点を反映：答えカードを内容幅にし履歴の3群を横並び、スマホは日付入りの細い見出し1行、デスクトップの行に日付、根拠を単語ごとに強調。E2E 10/10、48枚クリーン。82回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2268,6 +2276,11 @@
         "round": 80,
         "label": "#80",
         "mean": 3.64
+      },
+      {
+        "round": 81,
+        "label": "#81",
+        "mean": 4.0
       }
     ],
     "runs": [
@@ -2502,8 +2515,8 @@
         "file": "home-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 54,
-        "words_total": 168,
+        "words_first": 57,
+        "words_total": 159,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -2686,9 +2699,9 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 54,
-        "words_total": 168,
-        "pictures_first": 15,
+        "words_first": 60,
+        "words_total": 159,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -2870,8 +2883,8 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 123,
-        "words_total": 185,
+        "words_first": 133,
+        "words_total": 197,
         "pictures_first": 24,
         "small_targets": 0,
         "type_sizes": [
@@ -2893,7 +2906,7 @@
         "file": "case-match-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 144,
+        "words_first": 126,
         "words_total": 249,
         "pictures_first": 17,
         "small_targets": 0,
@@ -3054,8 +3067,8 @@
         "file": "home-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 54,
-        "words_total": 168,
+        "words_first": 57,
+        "words_total": 159,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -3238,9 +3251,9 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 54,
-        "words_total": 168,
-        "pictures_first": 15,
+        "words_first": 60,
+        "words_total": 159,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -3422,8 +3435,8 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 123,
-        "words_total": 185,
+        "words_first": 133,
+        "words_total": 197,
         "pictures_first": 24,
         "small_targets": 0,
         "type_sizes": [
@@ -3445,7 +3458,7 @@
         "file": "case-match-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 144,
+        "words_first": 126,
         "words_total": 249,
         "pictures_first": 17,
         "small_targets": 0,
@@ -3600,7 +3613,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T11:12:54+09:00",
-    "commit": "0618784"
+    "captured": "2026-12-05T11:27:04+09:00",
+    "commit": "870e897"
   }
 }

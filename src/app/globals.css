@@ -2023,3 +2023,29 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
 .hero-pair > .home-hero { padding: 0 !important; display: grid !important; }
 .hero-pair > .home-hero > .summary { height: 100%; box-sizing: border-box; margin: 0 !important; }
 .hero-pair { margin-top: 20px; margin-bottom: 20px; }
+
+/* ── Iteration 82: content-width answer card and a wider history surface on desktop (groups side by side); phones: one
+   compact history line; every recorded row dated ("Recorded 4 Dec: Held"); evidence highlighted word by word ── */
+@media (min-width: 1000px) {
+  .hero-pair { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr) !important; }
+  .rt-list { grid-auto-flow: column; justify-content: start; gap: 8px 28px; }
+  .rec-tray .herolock { width: 40px !important; height: 40px !important; }
+}
+@media (max-width: 600px) {
+  .rec-tray { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 14px; }
+  .rt-list { display: flex; gap: 14px; }
+  .rt-list .rt-w { display: none; }
+  .rec-tray .herolock { width: 28px !important; height: 28px !important; }
+}
+.doc mark.m-past, .doc mark.m-ok, .doc mark.m-bad, .doc mark.m-unk, .cl-body .quote q { background: none !important; text-decoration: none !important; padding: 0 !important; }
+.doc mark .ew, .cl-body .quote q .ew { background: color-mix(in oklab, var(--brand) 12%, var(--surface)); text-decoration: underline dotted 2px color-mix(in oklab, var(--ink) 55%, var(--muted)); text-underline-offset: 4px; }
+.cl-body .quote q .ew { background: color-mix(in oklab, var(--brand) 20%, var(--surface)); }
+.doc mark .ew, .cl-body .quote q .ew { text-decoration: none; padding: 0 0.15em 2px; margin: 0 -0.15em; border-bottom: 2px dotted color-mix(in oklab, var(--ink) 55%, var(--muted)); }
+/* Phones: the history tray is one slim heading that scopes the rows below it ("Recorded 4 Dec · expired"); its padlock
+   counts only repeated the rows (both critics, round 81), and the rows drop the repeated date ("Recorded: Held"). */
+@media (max-width: 600px) {
+  .hero-pair > .rec-tray { padding: 10px 14px; }
+  .hero-pair > .rec-tray .rt-list { display: none; }
+  .kdate { display: none; }
+  .rt-rec { display: none; }
+}
