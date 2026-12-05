@@ -26,7 +26,7 @@ function pastTone(state: "pass" | "hold" | "review") {
   const h = HUE[state];
   return {
     // Held sits one luminance step darker than Needs review so the two shut padlocks differ beyond hue.
-    face: state === "hold" ? `color-mix(in oklab, var(--${h}) var(--past-hue), var(--past-base-deep))` : `color-mix(in oklab, var(--${h}) var(--past-hue), var(--past-base))`,
+    face: state === "hold" ? `color-mix(in oklab, var(--${h}) var(--past-hue), var(--past-held-base))` : `color-mix(in oklab, var(--${h}) var(--past-hue), var(--past-base))`,
     side: `color-mix(in oklab, var(--${h}-deep) var(--past-hue), var(--past-base-deep))`,
     glyph: "var(--surface)",
   };
@@ -54,7 +54,8 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
             fill="none"
             stroke={state === "none" ? "var(--step-idle)" : t.side}
             strokeWidth={state === "none" ? (size < 40 ? 17 : 10) : 16}
-            strokeLinecap="round"
+            strokeLinecap={state === "none" ? "butt" : "round"}
+            strokeDasharray={state === "none" ? "14 10" : undefined}
           />
         )}
         {state !== "none" && <path d="M62 92 V64 a38 38 0 0 1 76 0 V92" fill="none" stroke="var(--surface)" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" transform="translate(-3 -2)" />}
@@ -84,7 +85,7 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
       </g>
       {/* history badge */}
       {past && state !== "none" && (
-        <g transform={size < 80 ? "translate(166 166) scale(1.6)" : "translate(156 158)"}>
+        <g transform={size < 80 ? "translate(166 166) scale(1.6)" : "translate(160 160) scale(1.45)"}>
           <circle r={size < 80 ? 24 : 22} fill="var(--surface)" />
           <circle r="16" fill="none" stroke={size < 80 ? "var(--muted)" : "var(--recorded)"} strokeWidth={size < 80 ? 6 : 5} />
           <path d="M0 -8 V0 L6 5" stroke={size < 80 ? "var(--muted)" : "var(--recorded)"} strokeWidth={size < 80 ? 6 : 5} strokeLinecap="round" fill="none" />

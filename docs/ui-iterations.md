@@ -1843,3 +1843,28 @@ dead space.
 | (B) opened-clause evidence tint 1.12 : 1 | Stronger tint |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 76 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 4 | 3 | 3.64 |
+| Critic B | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | 3.73 |
+| Lower of two | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 4 | 3 | **3.64** |
+
+**My regressions:** the darker Held base made the dark-mode Held shackle 2.71 : 1; the tinted current step was 1.10 : 1
+(weaker than the future steps); the check column sat on a different axis from the chips and footer; a stale negative
+margin pushed a 320 px caption into the gutter. Same-round agreements: all of the above, plus the desktop home hero's
+~380 px dead middle, the Not-checked padlock reading as a shut (Held) padlock, and the small case-hero clock badge.
+
+## Iteration 77 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| Dark Held shackle 2.71 : 1 (my regression) | Held base token per scheme — measured 5.70 : 1 light / 4.41 : 1 dark |
+| Current step 1.10 : 1 (my regression) | Filled brand tile with ring — 9.44 / 9.53 : 1; future steps outlined |
+| Check page on two axes; caption in the 320 gutter | Column on the 196 px grid with the chips and footer; step row flush to the card edges on one rail; stale negative margin removed; one-line captions ("as operator · as a snapshot · per clause") |
+| Desktop hero dead middle | Answer zone 0.7 : history 1.3; history groups on one row |
+| Not checked reads as shut | Outline padlock with a dashed shackle |
+| Case-hero clock badge small | ~1.45× larger on hero-size padlocks |
+| Row kickers look cramped | Small labels in the body face at normal tracking |
+
+Gate: E2E 10/10; 48 shots clean.

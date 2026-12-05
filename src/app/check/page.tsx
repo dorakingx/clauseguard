@@ -49,8 +49,8 @@ export default function CheckPage() {
       <ol className="howflow gate" aria-label="Steps">
         {[
           { icon: "login" as const, word: "Sign in", sub: "as operator", on: !op },
-          { icon: "clipboard" as const, word: "Paste", sub: "saved as a snapshot", on: op },
-          { icon: "search" as const, word: "Check", sub: "a result per clause, no order", on: false },
+          { icon: "clipboard" as const, word: "Paste", sub: "as a snapshot", on: op },
+          { icon: "search" as const, word: "Check", sub: "per clause", on: false },
         ].map((st, i, arr) => (
           <li key={st.word}>
             <span className={`howicon${st.on ? " brand now" : " later"}`} aria-current={st.on ? "step" : undefined}>

@@ -1937,3 +1937,34 @@ svg.herolock { overflow: visible; }
 .cl-body .quote q { background: color-mix(in oklab, var(--brand) 20%, var(--surface)) !important; }
 @media (max-width: 600px) { .casecard .card-foot { margin-left: -8px; } }
 @media (min-width: 1000px) { .check-page { max-width: 640px !important; margin-left: auto !important; margin-right: auto !important; } .check-page .gate { max-width: none; } }
+
+/* ── Iteration 77: fixes for my r76 regressions + both critics' shared points ── */
+:root { --past-held-base: var(--past-base-deep); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --past-held-base: #77808f; } }
+:root[data-theme="dark"] { --past-held-base: #77808f; }
+/* check page: one axis with the chips and footer (the 196 px grid), the step row spans the card, the current step is the
+   strongest mark (filled), captions inside the gutter */
+@media (min-width: 1000px) { .check-page { max-width: 640px !important; margin-left: 0 !important; margin-right: 0 !important; } }
+.check-page .gate { margin-left: 0 !important; max-width: none !important; width: 100%; }
+.gate .howicon.now { background: var(--brand) !important; color: var(--surface) !important; box-shadow: 0 0 0 2px var(--brand) !important; }
+.gate .howicon.later { background: transparent !important; color: var(--muted) !important; box-shadow: inset 0 0 0 1.5px var(--step-idle) !important; }
+.step-sub { white-space: nowrap; }
+/* desktop home hero: no dead middle — answer zone narrower, history on one row */
+@media (min-width: 1000px) {
+  .home-hero .summary.hv { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr) !important; }
+  .hv-a .lr-groups { flex-wrap: nowrap !important; }
+}
+/* small labels in the body face (the display face looked cramped at 14 px) */
+.vword, .sl-txt, .lr-g .sg-w, .hv-unit { font-family: var(--font) !important; letter-spacing: 0 !important; }
+/* step row on the column's left and right edges: first step flush left, last flush right, one rail behind the tiles */
+.check-page .gatecard { max-width: none !important; }
+.check-page .gate { display: flex !important; justify-content: space-between; position: relative; gap: 0 !important; }
+.check-page .gate li { flex: none; }
+.check-page .gate li:first-child { align-items: flex-start; text-align: left; }
+.check-page .gate li:last-child { align-items: flex-end; text-align: right; }
+.check-page .gate li:first-child .step-sub { text-align: left; }
+.check-page .gate li:last-child .step-sub { text-align: right; }
+.check-page .gate .howarrow { display: none !important; }
+.check-page .gate::before { content: ""; position: absolute; left: 28px; right: 28px; top: 27px; border-top: 2px solid var(--step-idle); z-index: 0; }
+.check-page .gate .howicon { position: relative; z-index: 1; }
+.check-page .gate .howicon.later { background: var(--page, var(--bg)) !important; }
