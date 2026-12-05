@@ -142,18 +142,31 @@ Reading the table:
 - Cost: Gemini API usage is on the existing key; the provider's price was not checked in Build, so no money figure is
   claimed. Free-tier per-minute quotas caused the 429s; calls are now paced (7 s) with a 30 s back-off on 429.
 
-## Holdout (Verify/QA, 2026-12-05) — written and frozen, **not measured**
+## Holdout (Verify/QA, 2026-12-05) — measured once, 17:17 JST
 
 - An independent QA agent (not the builder) wrote the 6 Holdout cases (groups C and D) and their labels without using
   the model, and committed them before the first run: `50b660e` (README status `597a254`). The builder has not read
   the cases or labels. Discovery is gated: the app and the normal runner never list them (`CG_QA_ROLE=independent`).
-- Runs: `a9fe727` and a single retry `828aec0`, Baseline only (the adopted method; running both methods exceeds the
-  default 24-call cap), 2 trials per case, clean tree. **Every request returned HTTP 429 (quota exhausted).**
-  12 / 12 trials in the first run and 6 / 6 attempted in the retry were recorded as review with `model_error`.
-- Therefore: **no Holdout pass rate, no pass^2, no answer to grade.** Dangerous passes: 0 (trivially — there were no
-  answers). The numbers in the result files (0 / 6 tasks) describe the outage, not the method.
-- To finish: API quota (or billing enabled by the key's owner), then
-  `CG_QA_ROLE=independent npm run eval -- --split holdout --method baseline --trials 2`.
+- Earlier attempts `a9fe727` and `828aec0` got HTTP 429 on every call (recorded as review; they measure the outage).
+- **Measured run** (after the daily quota reset): `artifacts/evals/2026-12-05T08-17-30-140Z-qa-holdout`, commit
+  `c6a8e41`, clean tree, `gemini-3.5-flash`, Baseline (the adopted method), 2 trials × 6 cases, 12 / 12 calls answered,
+  0 errors. Run by an independent agent; the builder saw only these aggregate numbers and per-case outcome categories.
+
+| Measure | Result |
+|---|---|
+| Verdict accuracy, trial 1 / trial 2 / overall | 4 / 6 · 3 / 6 · **7 / 12 (58 %)** |
+| **Dangerous passes** (pass where the label is not pass) | **0** |
+| pass^2 (case correct in both trials) | **3 / 6** |
+| Useful passes · over-holds | 2 · 2 |
+| Quote failures · reviews caused by errors | 0 · 0 |
+
+- Per case: 3 correct in both trials; `hold-D-normal` over-held in both (a missed opportunity, not a loss);
+  `hold-C-unknown` wrong in both and `hold-D-unknown` wrong in one trial — neither as a pass. Every wrong case also failed
+  the key-clause check.
+- Reading: on unseen cases the AI step is **safe but not accurate**. It never produced a pass that should not have been
+  one, but it is right on about 6 of 10 verdicts and unstable on the "text does not say enough" cases. Development /
+  Selection (6 / 6) overstated quality: those labels were written by the builder and the set is small.
+- These cases are now used. Any fix based on them would need a new independent Holdout before claiming improvement.
 
 ## Change log
 
@@ -172,3 +185,5 @@ Reading the table:
   No prompt, model id, case or label changed. All recorded Development / Selection answers still aggregate to the same
   verdicts under the new rule (shortest satisfied quote: 33 characters, all from the news). The Holdout set was already
   frozen and no Holdout answer existed when this change was made.
+- 2026-12-05 17:17 JST: Holdout measured once by an independent agent (Baseline, k=2): 7 / 12, 0 dangerous passes,
+  pass^2 3 / 6. No change to the method after seeing it.

@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Brightwater Holdings said in a short press release on Thursday, December 3, 2026 that its $2.1 billion acquisition of all of Kestrel Payments is \"done\" and that Kestrel is \"joining the Brightwater family\".",
+      "occurrence": 1,
+      "reason": "The news text confirms that the report concerns the acquisition of Kestrel Payments by Brightwater Holdings.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "The three-sentence release did not say whether the transaction has closed, and it gave no closing date.",
+      "occurrence": 1,
+      "reason": "The press release does not state that the transaction has closed, and ownership transfer details have not been confirmed.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "unknown",
+      "source_id": "news",
+      "quote": "The three-sentence release did not say whether the transaction has closed, and it gave no closing date.",
+      "occurrence": 1,
+      "reason": "The news text explicitly notes that no closing date was given.",
+      "missing": "Confirmation of the specific closing date."
+    },
+    {
+      "clause_id": "C4",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Brightwater Holdings said in a short press release on Thursday, December 3, 2026 that its $2.1 billion acquisition of all of Kestrel Payments is \"done\" and that Kestrel is \"joining the Brightwater family\".",
+      "occurrence": 1,
+      "reason": "The news text specifies that the acquisition is for all of Kestrel Payments.",
+      "missing": null
+    },
+    {
+      "clause_id": "C5",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Brightwater Holdings said in a short press release on Thursday, December 3, 2026 that its $2.1 billion acquisition of all of Kestrel Payments is \"done\" and that Kestrel is \"joining the Brightwater family\".",
+      "occurrence": 1,
+      "reason": "The article is from media reporting that directly cites a press release from Brightwater Holdings.",
+      "missing": null
+    }
+  ],
+  "summary": "The trigger is not satisfied because the news explicitly states that it is unknown whether the transaction has officially closed and provides no closing date."
+}

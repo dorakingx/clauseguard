@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Brightwater Holdings today announced that it has completed its acquisition of Kestrel Payments.",
+      "occurrence": 1,
+      "reason": "The news text concerns the acquisition of Kestrel Payments by Brightwater Holdings.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Kestrel Payments is now a wholly owned subsidiary of Brightwater Holdings, and Kestrel shares no longer trade on the Northgate Exchange.",
+      "occurrence": 1,
+      "reason": "The news states that the transaction closed and Kestrel Payments is now a wholly owned subsidiary of Brightwater Holdings.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "The transaction closed on December 1, 2026.",
+      "occurrence": 1,
+      "reason": "The closing date is stated as December 1, 2026, which falls within the required window.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Kestrel Payments is now a wholly owned subsidiary of Brightwater Holdings, and Kestrel shares no longer trade on the Northgate Exchange.",
+      "occurrence": 1,
+      "reason": "The acquisition covers all of Kestrel Payments, making it a wholly owned subsidiary.",
+      "missing": null
+    },
+    {
+      "clause_id": "C5",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Brightwater Holdings — Press release",
+      "occurrence": 1,
+      "reason": "The text is an official press release from Brightwater Holdings.",
+      "missing": null
+    }
+  ],
+  "summary": "Brightwater Holdings has completed its acquisition of Kestrel Payments on December 1, 2026, satisfying all clauses."
+}

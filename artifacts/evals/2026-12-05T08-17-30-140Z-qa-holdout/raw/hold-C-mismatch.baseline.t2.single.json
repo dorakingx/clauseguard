@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Brightwater Holdings today announced that the Competition and Markets Bureau has completed its review of Brightwater's acquisition of Kestrel Payments and closed its inquiry without conditions.",
+      "occurrence": 1,
+      "reason": "The news text clearly concerns the acquisition of Kestrel Payments by Brightwater Holdings.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "Until the transaction closes, Brightwater and Kestrel Payments remain separate, independent companies.",
+      "occurrence": 1,
+      "reason": "The news states the transaction has not yet closed, and regulatory clearance or expected closing dates do not count as completed under rule 3.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "Brightwater and Kestrel expect the transaction to close on or about December 18, 2026, subject to the remaining customary closing conditions.",
+      "occurrence": 1,
+      "reason": "The deal has not closed yet; an expected future closing date does not satisfy the completion requirement.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Brightwater Holdings today announced that the Competition and Markets Bureau has completed its review of Brightwater's acquisition of Kestrel Payments and closed its inquiry without conditions.",
+      "occurrence": 1,
+      "reason": "The text refers to the acquisition of Kestrel Payments as a whole transaction.",
+      "missing": null
+    },
+    {
+      "clause_id": "C5",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Brightwater Holdings — Press release",
+      "occurrence": 1,
+      "reason": "The source is an official press release from Brightwater Holdings.",
+      "missing": null
+    }
+  ],
+  "summary": "The trigger is not met because the acquisition has not yet closed; the news only reports regulatory clearance and an expected future closing date."
+}

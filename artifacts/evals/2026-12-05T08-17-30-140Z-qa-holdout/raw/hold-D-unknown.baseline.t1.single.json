@@ -1,0 +1,41 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Solvane Aerospace's Petrel-9 rocket has made its first orbital flight.",
+      "occurrence": 1,
+      "reason": "The news text confirms this concerns the first orbital flight of Solvane Aerospace's Petrel-9 rocket.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "The company's mission log, published on Tuesday, lists liftoff at \"21:15, November 30, 2026\" and confirms that the rocket left the pad and reached orbit.",
+      "occurrence": 1,
+      "reason": "The mission log confirms the rocket left the pad and liftoff occurred.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "unknown",
+      "source_id": "news",
+      "quote": "The log entry does not state a time zone or UTC offset, and Solvane has not said which of its two ranges the rocket flew from.",
+      "occurrence": 1,
+      "reason": "Without a stated time zone or UTC offset, converting the liftoff time to UTC spans across November 30 and December 1.",
+      "missing": "Confirmation of the launch range location or the time zone/UTC offset for the liftoff time."
+    },
+    {
+      "clause_id": "C4",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "The company's mission log, published on Tuesday, lists liftoff at \"21:15, November 30, 2026\" and confirms that the rocket left the pad and reached orbit.",
+      "occurrence": 1,
+      "reason": "The report cites Solvane Aerospace's mission log.",
+      "missing": null
+    }
+  ],
+  "summary": "Clauses C1, C2, and C4 are satisfied, but C3 is unknown because the news does not provide a time zone to convert the liftoff time to UTC."
+}

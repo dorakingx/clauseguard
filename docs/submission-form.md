@@ -65,7 +65,7 @@ Built with Claude Code from the author's development spec; `docs/development-pro
 - Works end to end on a local chain: decision → pre-flight → order → fill → balances read back.
 - Hedera testnet (chain 296): contracts deployed, 200 test tokens deposited, policy set, execution enabled; then on 2026-12-05 the agent ran end to end on testnet with **live** Gemini decisions: pass → createOrder → maker fill (50 cgUSD-T for 80 cgYES-T); a hold was refused before any transaction; a second pass → createOrder → cancel; owner withdraw. All 13 transactions have HashScan links in `records/deployments/hedera-testnet.json` and `records/orders/`. Test tokens only; synthetic news.
 - Live-AI evaluation: synthetic cases only, small n; labels for Development/Selection written by the builder;
-  Holdout written by an independent QA agent. Numbers: Baseline 6/6 and Candidate 6/6 on 6 synthetic cases (one answered run each; 18 of 36 recorded trials were API outages that became review); 0 dangerous passes. The Holdout set (6 cases) is frozen but **not measured** — every call returned HTTP 429.
+  Holdout written by an independent QA agent. Numbers: Baseline 6/6 and Candidate 6/6 on 6 synthetic cases (one answered run each; 18 of 36 recorded trials were API outages that became review); 0 dangerous passes. On the Holdout set (6 unseen cases written by an independent QA agent, 2 trials): **7 / 12 correct, 0 dangerous passes, pass^2 3 / 6** — the agent was never wrong in the direction of placing an order, but it is not yet accurate on unseen cases.
 - No real users; all demo accounts are the builder's own test accounts (not traction).
 
 ## Links

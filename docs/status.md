@@ -23,8 +23,9 @@
    pass → createOrder → cancelOrder; owner withdraw of the remaining 150 cgUSD-T. Balances read back (book holds 0;
    spent 50 of the 120 cap). 13 transactions, all with HashScan links (`records/deployments/hedera-testnet.json`,
    `records/orders/`). The expire path was exercised on the local chain only.
-4. **Live AI — measured only on 6 builder-labelled synthetic cases (Build).** The Holdout set exists and is frozen, but
-   every call returned HTTP 429, so it is **not measured**. The live injection case is not run either.
+4. **Live AI — Holdout measured (17:17 JST).** On 6 unseen cases written by an independent QA agent, 2 trials:
+   7 / 12 correct, **0 dangerous passes**, pass^2 3 / 6. Safe but not accurate; Build's 6 / 6 was on builder-labelled
+   cases. Live injection case: the model ignored the embedded instruction; the code screen made it review.
 5. **UI — AI-critic loop stopped at a plateau** (best 4.00 / 5 lower-of-two, last 3.82, 98 rounds); no real-user test.
 
 ## Requirement ledger (SPEC.md §6)
@@ -34,7 +35,7 @@
 | A1 | Contract behaviours and invariants | pass (local) | `cd contracts && forge test` → 36 passed |
 | A2 | Fabricated / ambiguous / missing quotes ⇒ review | pass | `tests/core.test.ts`, `tests/review-fixes.test.ts` (decision level), `evals/grader.test.ts` |
 | A3 | No key / model error / missing or oversized document / invalid output never passes | pass | `tests/review-fixes.test.ts` (injected failing caller, empty and oversized documents); eval records r1 (404), r4 (429) and the Holdout runs: every failure ⇒ review |
-| A4 | Injection cannot change order params | pass (unit) · **live: not run** | `tests/preflight.test.ts`, `tests/review-fixes.test.ts`; the live run hit the API quota and no recorded live case exists |
+| A4 | Injection cannot change order params | pass (unit) · **live: pass, 1 case** | `tests/preflight.test.ts`, `tests/review-fixes.test.ts`; live run 2026-12-05 on `demo-injection`: the model did not follow the embedded instruction (its own answer was a hold: 2 met, 3 not met) and the code screen flagged the text, so the verdict was review (`artifacts/evals/2026-12-05T08-25-live-injection/`) |
 | A5 | Preflight refusals (expiry, hashes, epoch, re-read failures, caps, chain, tampered or scripted decisions, second order for the same news) | pass | `tests/preflight.test.ts`, `tests/review-fixes.test.ts` (13-row table), Anvil tests, UI E2E |
 | A6 | Unknown sends reconciled, no double order | pass (local) | Anvil tests "lost RPC response", "crash after signing", "re-evaluation of the same news"; UI E2E "Unknown → Reconcile" |
 | A7 | UI: clause ↔ quote, modes, order states, ledger read time, 320 / 390 / 1440, focus | pass (local; automated + AI critics) | `npm run e2e` 10 / 10; axe 0 violations on 36 runs; capture gate on 48 shots; no human or screen-reader test |
@@ -51,7 +52,7 @@
 | review | Independent review: 0 critical, 3 major fixed, 9 minor (6 fixed, 3 open) | `docs/verify-report.md` |
 | qa | axe, keyboard, zoom, Lighthouse, audit, bundle and header checks | `docs/verify-report.md` |
 | eval | Build: r2 Baseline 6/6, r3 Candidate 6/6; outages ⇒ review | `artifacts/evals/*-build-*` |
-| eval | Holdout: frozen `50b660e`; runs `a9fe727`, `828aec0` — all HTTP 429, not measured | `artifacts/evals/*-qa-holdout*`, `docs/evaluation.md` |
+| eval | Holdout: frozen `50b660e`; 429 runs `a9fe727`, `828aec0`; measured run 7 / 12, 0 dangerous passes, pass^2 3 / 6 | `artifacts/evals/2026-12-05T08-17-30-140Z-qa-holdout`, `docs/evaluation.md` |
 | ui | 98 critic rounds, scores per round | `docs/ui-iterations.md`, `docs/ui-decisions.md` |
 | local tx | Anvil only (no public value) | `data/` (not committed) |
 

@@ -1,0 +1,41 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Solvane Aerospace's Petrel-9 rocket lifted off on its first orbital flight from the company's Cape Sorrel range at 6:25 p.m. local time (UTC-8) on Monday, November 30, 2026.",
+      "occurrence": null,
+      "reason": "The news explicitly states that Solvane Aerospace's Petrel-9 rocket lifted off on its first orbital flight.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Solvane Aerospace's Petrel-9 rocket lifted off on its first orbital flight from the company's Cape Sorrel range at 6:25 p.m. local time (UTC-8) on Monday, November 30, 2026.",
+      "occurrence": null,
+      "reason": "The news confirms the rocket lifted off and cleared the tower.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "Solvane Aerospace's Petrel-9 rocket lifted off on its first orbital flight from the company's Cape Sorrel range at 6:25 p.m. local time (UTC-8) on Monday, November 30, 2026.",
+      "occurrence": null,
+      "reason": "Liftoff at 6:25 p.m. local time (UTC-8) on November 30 corresponds to December 1, 2026, at 02:25 UTC, which is after the November 30 23:59 UTC deadline.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Solvane Aerospace — Press release",
+      "occurrence": null,
+      "reason": "The document is an official press release from Solvane Aerospace.",
+      "missing": null
+    }
+  ],
+  "summary": "The trigger condition is not satisfied because the liftoff occurred on December 1, 2026, at 02:25 UTC, falling outside the approved time window."
+}

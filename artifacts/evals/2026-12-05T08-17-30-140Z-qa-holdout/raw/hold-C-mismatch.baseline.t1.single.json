@@ -1,0 +1,50 @@
+{
+  "clauses": [
+    {
+      "clause_id": "C1",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Brightwater Holdings today announced that the Competition and Markets Bureau has completed its review of Brightwater's acquisition of Kestrel Payments and closed its inquiry without conditions.",
+      "occurrence": 1,
+      "reason": "The news text concerns Brightwater Holdings' acquisition of Kestrel Payments.",
+      "missing": null
+    },
+    {
+      "clause_id": "C2",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "Until the transaction closes, Brightwater and Kestrel Payments remain separate, independent companies.",
+      "occurrence": 1,
+      "reason": "The acquisition has not closed yet; receiving regulatory clearance and expecting to close on a future date does not satisfy completion per Rule 3.",
+      "missing": null
+    },
+    {
+      "clause_id": "C3",
+      "status": "not_satisfied",
+      "source_id": "news",
+      "quote": "Brightwater and Kestrel expect the transaction to close on or about December 18, 2026, subject to the remaining customary closing conditions.",
+      "occurrence": 1,
+      "reason": "The transaction has not closed yet and only states an expected future closing date.",
+      "missing": null
+    },
+    {
+      "clause_id": "C4",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Brightwater Holdings today announced that the Competition and Markets Bureau has completed its review of Brightwater's acquisition of Kestrel Payments and closed its inquiry without conditions.",
+      "occurrence": 1,
+      "reason": "The news text references the acquisition of Kestrel Payments as a whole.",
+      "missing": null
+    },
+    {
+      "clause_id": "C5",
+      "status": "satisfied",
+      "source_id": "news",
+      "quote": "Brightwater Holdings — Press release",
+      "occurrence": 1,
+      "reason": "The source is an official press release from Brightwater Holdings.",
+      "missing": null
+    }
+  ],
+  "summary": "The trigger is not met because the acquisition has not completed yet, only regulatory clearance and an expected closing date were announced."
+}

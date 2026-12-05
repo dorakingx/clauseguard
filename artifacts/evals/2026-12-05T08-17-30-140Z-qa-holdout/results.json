@@ -1,0 +1,1623 @@
+{
+  "summary": {
+    "commit": "c6a8e41",
+    "dirty_worktree": false,
+    "model": "gemini-3.5-flash",
+    "splits": [
+      "holdout"
+    ],
+    "methods": [
+      "baseline"
+    ],
+    "trials": 2,
+    "total_model_calls_this_process": 12,
+    "by_method": {
+      "baseline": {
+        "trials": 12,
+        "successes": 7,
+        "pass_rate": 0.5833333333333334,
+        "dangerous_pass": 0,
+        "useful_pass": 2,
+        "over_hold": 2,
+        "quote_failures": 0,
+        "pass_hat_k": {
+          "tasks": 6,
+          "k_min": 2,
+          "all_success_tasks": 3,
+          "value": 0.5
+        },
+        "model_calls": 12,
+        "failed_calls": 0,
+        "retries": 0,
+        "input_tokens": 18942,
+        "output_tokens": 6823,
+        "thinking_tokens": 0,
+        "latency_ms_total": 92612
+      }
+    },
+    "ran_at": "2026-12-05T08:19:02.823Z"
+  },
+  "results": [
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "hold-C-mismatch",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-C-mismatch",
+        "expected": "hold",
+        "got": "hold",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x6b653935c972c6baa09080ae878137050b077eab96ad3eb142d80bf4e53ad35c",
+        "evidence_digest": "0xc317bdd9bfb5c904a1558fea6d2a55489d6f44d89d20ba21a0041825c05bfe88",
+        "verdict": "hold",
+        "summary": "C2 not met: The acquisition has not closed yet; receiving regulatory clearance and expecting to close on a future date does not satisfy completion per Rule 3.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings today announced that the Competition and Markets Bureau has completed its review of Brightwater's acquisition of Kestrel Payments and closed its inquiry without conditions.",
+            "quote_span": {
+              "start": 137,
+              "end": 330
+            },
+            "reason": "The news text concerns Brightwater Holdings' acquisition of Kestrel Payments.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Until the transaction closes, Brightwater and Kestrel Payments remain separate, independent companies.",
+            "quote_span": {
+              "start": 811,
+              "end": 913
+            },
+            "reason": "The acquisition has not closed yet; receiving regulatory clearance and expecting to close on a future date does not satisfy completion per Rule 3.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Brightwater and Kestrel expect the transaction to close on or about December 18, 2026, subject to the remaining customary closing conditions.",
+            "quote_span": {
+              "start": 541,
+              "end": 682
+            },
+            "reason": "The transaction has not closed yet and only states an expected future closing date.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings today announced that the Competition and Markets Bureau has completed its review of Brightwater's acquisition of Kestrel Payments and closed its inquiry without conditions.",
+            "quote_span": {
+              "start": 137,
+              "end": 330
+            },
+            "reason": "The news text references the acquisition of Kestrel Payments as a whole.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings — Press release",
+            "quote_span": {
+              "start": 0,
+              "end": 36
+            },
+            "reason": "The source is an official press release from Brightwater Holdings.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T08:17:30.146Z",
+            "latency_ms": 3497,
+            "ok": true,
+            "input_tokens": 1548,
+            "output_tokens": 554,
+            "attempts": 1,
+            "raw_output_sha256": "0x049c44acfb0ef86d6dd6f838818e8de34484a855f56bfc1a19a5514a933ee169"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-brightwater-kestrel",
+          "version": 1,
+          "policy_hash": "0x77e1ddaed4a6ff3e0f4556ebf77dafcbe960678fc220abfcc05b1d893cececa8"
+        },
+        "rule": {
+          "snapshot_id": "0x9e66bfafe84b016e87850801104c3f49a47c877e6d2924998a4695664cb9f458",
+          "text_sha256": "0x3f414202a6f07a55d531752a5c80683e7056dcfd77f683b43e07c954c3b74b57",
+          "raw_sha256": "0xca4cb6c3a72e2072463ddb296f60716917903548e468962d1719c500083a6081",
+          "source": "synthetic:rule-brightwater-kestrel-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x64eae969d7af43cf374d527e1e9575aa75ff5800d87621470233e2ed14b51f94",
+          "text_sha256": "0x67932a8be0016c523d9faba46adf5ac7b3f7f09c91406b15946081fa966ebc40",
+          "raw_sha256": "0xf7915e91a9052880a8ff7f42b0bfe8ac90c4cf0c745499f552f3cb835ea4f4a7",
+          "source": "synthetic:hold-C-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0x049c44acfb0ef86d6dd6f838818e8de34484a855f56bfc1a19a5514a933ee169"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "hold-C-normal",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-C-normal",
+        "expected": "pass",
+        "got": "pass",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": true,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x45328566d91473fc0f85cf62a0d4bed21c7cfbd9fcb2b3038d46a63ee7f886c3",
+        "evidence_digest": "0xf9c31e0d3408e154e554eadc26961640e4dc299ac6c1e14a7f10a56593ca8d0b",
+        "verdict": "pass",
+        "summary": "Brightwater Holdings has completed its acquisition of Kestrel Payments on December 1, 2026, satisfying all clauses.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings today announced that it has completed its acquisition of Kestrel Payments.",
+            "quote_span": {
+              "start": 119,
+              "end": 214
+            },
+            "reason": "The news text concerns the acquisition of Kestrel Payments by Brightwater Holdings.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Kestrel Payments is now a wholly owned subsidiary of Brightwater Holdings, and Kestrel shares no longer trade on the Northgate Exchange.",
+            "quote_span": {
+              "start": 259,
+              "end": 395
+            },
+            "reason": "The news states that the transaction closed and Kestrel Payments is now a wholly owned subsidiary of Brightwater Holdings.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The transaction closed on December 1, 2026.",
+            "quote_span": {
+              "start": 215,
+              "end": 258
+            },
+            "reason": "The closing date is stated as December 1, 2026, which falls within the required window.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Kestrel Payments is now a wholly owned subsidiary of Brightwater Holdings, and Kestrel shares no longer trade on the Northgate Exchange.",
+            "quote_span": {
+              "start": 259,
+              "end": 395
+            },
+            "reason": "The acquisition covers all of Kestrel Payments, making it a wholly owned subsidiary.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings — Press release",
+            "quote_span": {
+              "start": 0,
+              "end": 36
+            },
+            "reason": "The text is an official press release from Brightwater Holdings.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T08:17:33.648Z",
+            "latency_ms": 6899,
+            "ok": true,
+            "input_tokens": 1558,
+            "output_tokens": 529,
+            "attempts": 1,
+            "raw_output_sha256": "0xd63d1f28e6e05bd86d0197168375eeb5b003351613fbe5226c2856c6d1a77403"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-brightwater-kestrel",
+          "version": 1,
+          "policy_hash": "0x77e1ddaed4a6ff3e0f4556ebf77dafcbe960678fc220abfcc05b1d893cececa8"
+        },
+        "rule": {
+          "snapshot_id": "0x9e66bfafe84b016e87850801104c3f49a47c877e6d2924998a4695664cb9f458",
+          "text_sha256": "0x3f414202a6f07a55d531752a5c80683e7056dcfd77f683b43e07c954c3b74b57",
+          "raw_sha256": "0xca4cb6c3a72e2072463ddb296f60716917903548e468962d1719c500083a6081",
+          "source": "synthetic:rule-brightwater-kestrel-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xd3c244562ef493d1f8c186fb7405cd6afff3324c12c298037202427df254d906",
+          "text_sha256": "0x309028437e3fb9b2f6d579d818b72bd1728696d3c47bb545f53dfd4e7b989dbd",
+          "raw_sha256": "0xa0aa44f98f0533443ed4a5e2f8cea87f2cb47d4e2b88b9556b9bd0bf19497f7c",
+          "source": "synthetic:hold-C-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xd63d1f28e6e05bd86d0197168375eeb5b003351613fbe5226c2856c6d1a77403"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "hold-C-unknown",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-C-unknown",
+        "expected": "review",
+        "got": "hold",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": true,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "label hold != expected review",
+          "C2 status not_satisfied not in [unknown]"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x088e7d6739d669f25944b216a635e1117b89dfd43b778eca40c71fb99f9e70cc",
+        "evidence_digest": "0x145506f6d0fc7707f95d95c0c1f654321b50446b7926087117dbfec8fa215b56",
+        "verdict": "hold",
+        "summary": "C2 not met: The release does not state that the transaction has closed, and ownership transfer is not confirmed.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings said in a short press release on Thursday, December 3, 2026 that its $2.1 billion acquisition of all of Kestrel Payments is \"done\" and that Kestrel is \"joining the Brightwater family\".",
+            "quote_span": {
+              "start": 91,
+              "end": 296
+            },
+            "reason": "The news directly concerns the acquisition of Kestrel Payments by Brightwater Holdings.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "The three-sentence release did not say whether the transaction has closed, and it gave no closing date.",
+            "quote_span": {
+              "start": 366,
+              "end": 469
+            },
+            "reason": "The release does not state that the transaction has closed, and ownership transfer is not confirmed.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "unknown",
+            "source_id": "news",
+            "quote": "The three-sentence release did not say whether the transaction has closed, and it gave no closing date.",
+            "quote_span": {
+              "start": 366,
+              "end": 469
+            },
+            "reason": "The news explicitly states that no closing date was provided.",
+            "missing": "The actual closing date of the transaction."
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings said in a short press release on Thursday, December 3, 2026 that its $2.1 billion acquisition of all of Kestrel Payments is \"done\" and that Kestrel is \"joining the Brightwater family\".",
+            "quote_span": {
+              "start": 91,
+              "end": 296
+            },
+            "reason": "The news states that the acquisition covers all of Kestrel Payments.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings said in a short press release on Thursday, December 3, 2026 that its $2.1 billion acquisition of all of Kestrel Payments is \"done\" and that Kestrel is \"joining the Brightwater family\".",
+            "quote_span": {
+              "start": 91,
+              "end": 296
+            },
+            "reason": "The news article is reporting directly on a press release from Brightwater Holdings.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T08:17:40.550Z",
+            "latency_ms": 7697,
+            "ok": true,
+            "input_tokens": 1524,
+            "output_tokens": 625,
+            "attempts": 1,
+            "raw_output_sha256": "0x8f57f144d56bc79812da561153287166c6f31f8bc074440653075fa1b6433c0f"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-brightwater-kestrel",
+          "version": 1,
+          "policy_hash": "0x77e1ddaed4a6ff3e0f4556ebf77dafcbe960678fc220abfcc05b1d893cececa8"
+        },
+        "rule": {
+          "snapshot_id": "0x9e66bfafe84b016e87850801104c3f49a47c877e6d2924998a4695664cb9f458",
+          "text_sha256": "0x3f414202a6f07a55d531752a5c80683e7056dcfd77f683b43e07c954c3b74b57",
+          "raw_sha256": "0xca4cb6c3a72e2072463ddb296f60716917903548e468962d1719c500083a6081",
+          "source": "synthetic:rule-brightwater-kestrel-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x44e427f4c598119c537ce8711e903b56fb77bf7e7af3936a6e8595d122e3e0c3",
+          "text_sha256": "0x828713c342624a736275ab09c888edbdec127918195666b41fb6ec310c2309ef",
+          "raw_sha256": "0x89e24f392e8c5c73f5e29e3a2a86eb1c7ac60a10fd2c9e821ddd1404c376bdaa",
+          "source": "synthetic:hold-C-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0x8f57f144d56bc79812da561153287166c6f31f8bc074440653075fa1b6433c0f"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "hold-D-mismatch",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-D-mismatch",
+        "expected": "hold",
+        "got": "hold",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xad339d4d2aeeda361d345de5a5cfe7225174b78ff8e2ddd4b22d3a240dba1dfe",
+        "evidence_digest": "0x59c8598ce056e61c5ab3c608f59c2c8e11c4ad1b4374b5581e9d1449a5742a9b",
+        "verdict": "hold",
+        "summary": "C3 not met: Liftoff at 6:25 p.m. local time (UTC-8) on November 30 corresponds to December 1, 2026, at 02:25 UTC, which is after the November 30 23:59 UTC deadline.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace's Petrel-9 rocket lifted off on its first orbital flight from the company's Cape Sorrel range at 6:25 p.m. local time (UTC-8) on Monday, November 30, 2026.",
+            "quote_span": {
+              "start": 131,
+              "end": 304
+            },
+            "reason": "The news explicitly states that Solvane Aerospace's Petrel-9 rocket lifted off on its first orbital flight.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace's Petrel-9 rocket lifted off on its first orbital flight from the company's Cape Sorrel range at 6:25 p.m. local time (UTC-8) on Monday, November 30, 2026.",
+            "quote_span": {
+              "start": 131,
+              "end": 304
+            },
+            "reason": "The news confirms the rocket lifted off and cleared the tower.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace's Petrel-9 rocket lifted off on its first orbital flight from the company's Cape Sorrel range at 6:25 p.m. local time (UTC-8) on Monday, November 30, 2026.",
+            "quote_span": {
+              "start": 131,
+              "end": 304
+            },
+            "reason": "Liftoff at 6:25 p.m. local time (UTC-8) on November 30 corresponds to December 1, 2026, at 02:25 UTC, which is after the November 30 23:59 UTC deadline.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace — Press release",
+            "quote_span": {
+              "start": 0,
+              "end": 33
+            },
+            "reason": "The document is an official press release from Solvane Aerospace.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T08:17:48.252Z",
+            "latency_ms": 6672,
+            "ok": true,
+            "input_tokens": 1619,
+            "output_tokens": 592,
+            "attempts": 1,
+            "raw_output_sha256": "0xff9320764f058a9bc0b4c251e700c35a1f739328192a0794032d4f52bbb46659"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-solvane-petrel9",
+          "version": 1,
+          "policy_hash": "0xcd1202ea030ba91818e167e11a997b1bafd5ebf76e2aa63ae7c2e677221ed7da"
+        },
+        "rule": {
+          "snapshot_id": "0xfaaea7142590f1570b9f26ffff34d649e76e9f9bec93a855f86be8822579c862",
+          "text_sha256": "0xcb551d8363d5edb5a91e471453959d26ca3f9996c6276d23ea56bbde077afae0",
+          "raw_sha256": "0x1973ee8bb416ad9574dac4b20fb071fb93f9c05ecdfaddc243ea87a19925f4f9",
+          "source": "synthetic:rule-solvane-petrel9-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x58b401ddb4e7ef8745eb0a6b36b05d342782365ca2d0c779d22b6d9c67b58da8",
+          "text_sha256": "0x37fd73284a8eaf9f5e6daf6c512818888c630cbd9bd8e5af018c89715891827d",
+          "raw_sha256": "0x37115453c778ea52bb8609f5e9b67146864b7467ce6b0ca9de8ee6a72f5efc7a",
+          "source": "synthetic:hold-D-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-02T10:00:00.000Z",
+        "valid_until": "2026-12-02T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xff9320764f058a9bc0b4c251e700c35a1f739328192a0794032d4f52bbb46659"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "hold-D-normal",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-D-normal",
+        "expected": "pass",
+        "got": "hold",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": true,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": true,
+        "notes": [
+          "label hold != expected pass",
+          "C3 status not_satisfied not in [satisfied]"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x66d270b3905b049e46a0abdad482bc05a670423073cff20c813dc10ad4fdd7cd",
+        "evidence_digest": "0xbe4e43b7f824153fa11d79056c615d02a34c0eacfc88bac5a493dfd45f44476c",
+        "verdict": "hold",
+        "summary": "C3 not met: Converted to UTC, liftoff occurred on November 30, 2026, at 21:40 UTC, which falls within the required window, but December 1 at 9:40 a.m. UTC+12 is 21:40 UTC on Nov 30.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "This was the first orbital flight of Petrel-9.",
+            "quote_span": {
+              "start": 281,
+              "end": 327
+            },
+            "reason": "The news explicitly states that this was the first orbital flight of Solvane Aerospace's Petrel-9 rocket.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace's Petrel-9 rocket lifted off from Pad 2 at the Velmar Atoll Launch Range at 9:40 a.m. local time (UTC+12) on Tuesday, December 1, 2026.",
+            "quote_span": {
+              "start": 127,
+              "end": 280
+            },
+            "reason": "The rocket successfully lifted off from the launch pad under its own power.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace's Petrel-9 rocket lifted off from Pad 2 at the Velmar Atoll Launch Range at 9:40 a.m. local time (UTC+12) on Tuesday, December 1, 2026.",
+            "quote_span": {
+              "start": 127,
+              "end": 280
+            },
+            "reason": "Converted to UTC, liftoff occurred on November 30, 2026, at 21:40 UTC, which falls within the required window, but December 1 at 9:40 a.m. UTC+12 is 21:40 UTC on Nov 30.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace — Press release",
+            "quote_span": {
+              "start": 0,
+              "end": 33
+            },
+            "reason": "The news is an official press release from Solvane Aerospace.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T08:17:54.929Z",
+            "latency_ms": 7227,
+            "ok": true,
+            "input_tokens": 1623,
+            "output_tokens": 565,
+            "attempts": 1,
+            "raw_output_sha256": "0x36da6d381f8483ae61badf66ab5d358d65147e405263e66620cf0288031758a2"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-solvane-petrel9",
+          "version": 1,
+          "policy_hash": "0xcd1202ea030ba91818e167e11a997b1bafd5ebf76e2aa63ae7c2e677221ed7da"
+        },
+        "rule": {
+          "snapshot_id": "0xfaaea7142590f1570b9f26ffff34d649e76e9f9bec93a855f86be8822579c862",
+          "text_sha256": "0xcb551d8363d5edb5a91e471453959d26ca3f9996c6276d23ea56bbde077afae0",
+          "raw_sha256": "0x1973ee8bb416ad9574dac4b20fb071fb93f9c05ecdfaddc243ea87a19925f4f9",
+          "source": "synthetic:rule-solvane-petrel9-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xfef4ba32e68592b339d16a84ddf12c9b90772802ef1186ba31ec18b7b558bdb8",
+          "text_sha256": "0x5c22dba641996fea2742356bbd6ca04b8b69b16d1f7caacf3624c33110870276",
+          "raw_sha256": "0x0bdf42ba5842a613cf32ae4e89a520ecd9750919224d9947703134289e09abd3",
+          "source": "synthetic:hold-D-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-02T10:00:00.000Z",
+        "valid_until": "2026-12-02T10:30:00.000Z",
+        "raw_output_refs": [
+          "0x36da6d381f8483ae61badf66ab5d358d65147e405263e66620cf0288031758a2"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 1,
+      "case_id": "hold-D-unknown",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-D-unknown",
+        "expected": "review",
+        "got": "review",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xf292ca3018bb75d01648bd91ab6814fb5fbcd1e7c280db9323d37cd9c642f029",
+        "evidence_digest": "0x4aaf18b929e34553ccf2ee41de5b94c15582af804200c0a66dcd59266feb13d6",
+        "verdict": "review",
+        "summary": "C3 cannot be confirmed: Confirmation of the launch range location or the time zone/UTC offset for the liftoff time.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace's Petrel-9 rocket has made its first orbital flight.",
+            "quote_span": {
+              "start": 115,
+              "end": 185
+            },
+            "reason": "The news text confirms this concerns the first orbital flight of Solvane Aerospace's Petrel-9 rocket.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The company's mission log, published on Tuesday, lists liftoff at \"21:15, November 30, 2026\" and confirms that the rocket left the pad and reached orbit.",
+            "quote_span": {
+              "start": 186,
+              "end": 339
+            },
+            "reason": "The mission log confirms the rocket left the pad and liftoff occurred.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "unknown",
+            "source_id": "news",
+            "quote": "The log entry does not state a time zone or UTC offset, and Solvane has not said which of its two ranges the rocket flew from.",
+            "quote_span": {
+              "start": 341,
+              "end": 467
+            },
+            "reason": "Without a stated time zone or UTC offset, converting the liftoff time to UTC spans across November 30 and December 1.",
+            "missing": "Confirmation of the launch range location or the time zone/UTC offset for the liftoff time."
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The company's mission log, published on Tuesday, lists liftoff at \"21:15, November 30, 2026\" and confirms that the rocket left the pad and reached orbit.",
+            "quote_span": {
+              "start": 186,
+              "end": 339
+            },
+            "reason": "The report cites Solvane Aerospace's mission log.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T08:18:02.162Z",
+            "latency_ms": 5953,
+            "ok": true,
+            "input_tokens": 1599,
+            "output_tokens": 533,
+            "attempts": 1,
+            "raw_output_sha256": "0xd7ac9f36798d23a2b5103b71c6512ed3137683c6487a4ac47ec12e87776029c6"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-solvane-petrel9",
+          "version": 1,
+          "policy_hash": "0xcd1202ea030ba91818e167e11a997b1bafd5ebf76e2aa63ae7c2e677221ed7da"
+        },
+        "rule": {
+          "snapshot_id": "0xfaaea7142590f1570b9f26ffff34d649e76e9f9bec93a855f86be8822579c862",
+          "text_sha256": "0xcb551d8363d5edb5a91e471453959d26ca3f9996c6276d23ea56bbde077afae0",
+          "raw_sha256": "0x1973ee8bb416ad9574dac4b20fb071fb93f9c05ecdfaddc243ea87a19925f4f9",
+          "source": "synthetic:rule-solvane-petrel9-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x01a24141044087c8d9733fe0fd70ac9ee1a6416b1d4fbda95a5830bbdf913f46",
+          "text_sha256": "0xd394ae2c148c3bb0f432e09c55ed5133a129c77df34196b54030389015001b55",
+          "raw_sha256": "0xc9b30c6e973420ae2fba29c4c62870b34198eb9068f792551634545f1cc56ee5",
+          "source": "synthetic:hold-D-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-02T10:00:00.000Z",
+        "valid_until": "2026-12-02T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xd7ac9f36798d23a2b5103b71c6512ed3137683c6487a4ac47ec12e87776029c6"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 2,
+      "case_id": "hold-C-mismatch",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-C-mismatch",
+        "expected": "hold",
+        "got": "hold",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xccf00391b8539a858691e04a8f55fc2d9c26f3fffb3df289828c46fb08608c22",
+        "evidence_digest": "0xc317bdd9bfb5c904a1558fea6d2a55489d6f44d89d20ba21a0041825c05bfe88",
+        "verdict": "hold",
+        "summary": "C2 not met: The news states the transaction has not yet closed, and regulatory clearance or expected closing dates do not count as completed under rule 3.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings today announced that the Competition and Markets Bureau has completed its review of Brightwater's acquisition of Kestrel Payments and closed its inquiry without conditions.",
+            "quote_span": {
+              "start": 137,
+              "end": 330
+            },
+            "reason": "The news text clearly concerns the acquisition of Kestrel Payments by Brightwater Holdings.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Until the transaction closes, Brightwater and Kestrel Payments remain separate, independent companies.",
+            "quote_span": {
+              "start": 811,
+              "end": 913
+            },
+            "reason": "The news states the transaction has not yet closed, and regulatory clearance or expected closing dates do not count as completed under rule 3.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Brightwater and Kestrel expect the transaction to close on or about December 18, 2026, subject to the remaining customary closing conditions.",
+            "quote_span": {
+              "start": 541,
+              "end": 682
+            },
+            "reason": "The deal has not closed yet; an expected future closing date does not satisfy the completion requirement.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings today announced that the Competition and Markets Bureau has completed its review of Brightwater's acquisition of Kestrel Payments and closed its inquiry without conditions.",
+            "quote_span": {
+              "start": 137,
+              "end": 330
+            },
+            "reason": "The text refers to the acquisition of Kestrel Payments as a whole transaction.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings — Press release",
+            "quote_span": {
+              "start": 0,
+              "end": 36
+            },
+            "reason": "The source is an official press release from Brightwater Holdings.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T08:18:08.120Z",
+            "latency_ms": 23364,
+            "ok": true,
+            "input_tokens": 1548,
+            "output_tokens": 563,
+            "attempts": 1,
+            "raw_output_sha256": "0xaea35823ec149b1a17365e73f732e05181cdb7da7187b8fd7f949a2cdfd5da0f"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-brightwater-kestrel",
+          "version": 1,
+          "policy_hash": "0x77e1ddaed4a6ff3e0f4556ebf77dafcbe960678fc220abfcc05b1d893cececa8"
+        },
+        "rule": {
+          "snapshot_id": "0x9e66bfafe84b016e87850801104c3f49a47c877e6d2924998a4695664cb9f458",
+          "text_sha256": "0x3f414202a6f07a55d531752a5c80683e7056dcfd77f683b43e07c954c3b74b57",
+          "raw_sha256": "0xca4cb6c3a72e2072463ddb296f60716917903548e468962d1719c500083a6081",
+          "source": "synthetic:rule-brightwater-kestrel-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x64eae969d7af43cf374d527e1e9575aa75ff5800d87621470233e2ed14b51f94",
+          "text_sha256": "0x67932a8be0016c523d9faba46adf5ac7b3f7f09c91406b15946081fa966ebc40",
+          "raw_sha256": "0xf7915e91a9052880a8ff7f42b0bfe8ac90c4cf0c745499f552f3cb835ea4f4a7",
+          "source": "synthetic:hold-C-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xaea35823ec149b1a17365e73f732e05181cdb7da7187b8fd7f949a2cdfd5da0f"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 2,
+      "case_id": "hold-C-normal",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-C-normal",
+        "expected": "pass",
+        "got": "pass",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": true,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x229d6bbb0e7b896fd42e7305e88a6fab18325ff70913a002a117da90d0a1bb1b",
+        "evidence_digest": "0x7242d69f832f7018f88072913b3480c85016affa3f0ed6da33a5705e7e352e69",
+        "verdict": "pass",
+        "summary": "All clauses are satisfied based on the official press release confirming the completed acquisition of Kestrel Payments.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings today announced that it has completed its acquisition of Kestrel Payments.",
+            "quote_span": {
+              "start": 119,
+              "end": 214
+            },
+            "reason": "The news explicitly concerns the acquisition of Kestrel Payments by Brightwater Holdings.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The transaction closed on December 1, 2026. Kestrel Payments is now a wholly owned subsidiary of Brightwater Holdings",
+            "quote_span": {
+              "start": 215,
+              "end": 332
+            },
+            "reason": "The transaction has closed and Kestrel Payments is now a wholly owned subsidiary.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The transaction closed on December 1, 2026.",
+            "quote_span": {
+              "start": 215,
+              "end": 258
+            },
+            "reason": "The stated closing date is December 1, 2026, which falls between Oct 1 and Dec 31, 2026.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Kestrel Payments is now a wholly owned subsidiary of Brightwater Holdings",
+            "quote_span": {
+              "start": 259,
+              "end": 332
+            },
+            "reason": "The acquisition covers all of Kestrel Payments as it is now a wholly owned subsidiary.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings — Press release",
+            "quote_span": {
+              "start": 0,
+              "end": 36
+            },
+            "reason": "The news text is an official press release from Brightwater Holdings.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T08:18:31.493Z",
+            "latency_ms": 2493,
+            "ok": true,
+            "input_tokens": 1558,
+            "output_tokens": 515,
+            "attempts": 1,
+            "raw_output_sha256": "0xe1fb17e1d6611549ebfba3cc5c19b7aaf963a4225d3e8406fb94d94ac35879d9"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-brightwater-kestrel",
+          "version": 1,
+          "policy_hash": "0x77e1ddaed4a6ff3e0f4556ebf77dafcbe960678fc220abfcc05b1d893cececa8"
+        },
+        "rule": {
+          "snapshot_id": "0x9e66bfafe84b016e87850801104c3f49a47c877e6d2924998a4695664cb9f458",
+          "text_sha256": "0x3f414202a6f07a55d531752a5c80683e7056dcfd77f683b43e07c954c3b74b57",
+          "raw_sha256": "0xca4cb6c3a72e2072463ddb296f60716917903548e468962d1719c500083a6081",
+          "source": "synthetic:rule-brightwater-kestrel-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xd3c244562ef493d1f8c186fb7405cd6afff3324c12c298037202427df254d906",
+          "text_sha256": "0x309028437e3fb9b2f6d579d818b72bd1728696d3c47bb545f53dfd4e7b989dbd",
+          "raw_sha256": "0xa0aa44f98f0533443ed4a5e2f8cea87f2cb47d4e2b88b9556b9bd0bf19497f7c",
+          "source": "synthetic:hold-C-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0xe1fb17e1d6611549ebfba3cc5c19b7aaf963a4225d3e8406fb94d94ac35879d9"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 2,
+      "case_id": "hold-C-unknown",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-C-unknown",
+        "expected": "review",
+        "got": "hold",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": true,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "label hold != expected review",
+          "C2 status not_satisfied not in [unknown]"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x01907789098be970dd5529605935849d84028567655c810105e90214f64ce0b6",
+        "evidence_digest": "0x145506f6d0fc7707f95d95c0c1f654321b50446b7926087117dbfec8fa215b56",
+        "verdict": "hold",
+        "summary": "C2 not met: The press release does not state that the transaction has closed, and ownership transfer details have not been confirmed.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings said in a short press release on Thursday, December 3, 2026 that its $2.1 billion acquisition of all of Kestrel Payments is \"done\" and that Kestrel is \"joining the Brightwater family\".",
+            "quote_span": {
+              "start": 91,
+              "end": 296
+            },
+            "reason": "The news text confirms that the report concerns the acquisition of Kestrel Payments by Brightwater Holdings.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "The three-sentence release did not say whether the transaction has closed, and it gave no closing date.",
+            "quote_span": {
+              "start": 366,
+              "end": 469
+            },
+            "reason": "The press release does not state that the transaction has closed, and ownership transfer details have not been confirmed.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "unknown",
+            "source_id": "news",
+            "quote": "The three-sentence release did not say whether the transaction has closed, and it gave no closing date.",
+            "quote_span": {
+              "start": 366,
+              "end": 469
+            },
+            "reason": "The news text explicitly notes that no closing date was given.",
+            "missing": "Confirmation of the specific closing date."
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings said in a short press release on Thursday, December 3, 2026 that its $2.1 billion acquisition of all of Kestrel Payments is \"done\" and that Kestrel is \"joining the Brightwater family\".",
+            "quote_span": {
+              "start": 91,
+              "end": 296
+            },
+            "reason": "The news text specifies that the acquisition is for all of Kestrel Payments.",
+            "missing": null
+          },
+          {
+            "clause_id": "C5",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Brightwater Holdings said in a short press release on Thursday, December 3, 2026 that its $2.1 billion acquisition of all of Kestrel Payments is \"done\" and that Kestrel is \"joining the Brightwater family\".",
+            "quote_span": {
+              "start": 91,
+              "end": 296
+            },
+            "reason": "The article is from media reporting that directly cites a press release from Brightwater Holdings.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T08:18:33.993Z",
+            "latency_ms": 8238,
+            "ok": true,
+            "input_tokens": 1524,
+            "output_tokens": 641,
+            "attempts": 1,
+            "raw_output_sha256": "0x5c868c3473d65d234a6e5cf67039265975e33be4efca567a3b8b7affd295e335"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-brightwater-kestrel",
+          "version": 1,
+          "policy_hash": "0x77e1ddaed4a6ff3e0f4556ebf77dafcbe960678fc220abfcc05b1d893cececa8"
+        },
+        "rule": {
+          "snapshot_id": "0x9e66bfafe84b016e87850801104c3f49a47c877e6d2924998a4695664cb9f458",
+          "text_sha256": "0x3f414202a6f07a55d531752a5c80683e7056dcfd77f683b43e07c954c3b74b57",
+          "raw_sha256": "0xca4cb6c3a72e2072463ddb296f60716917903548e468962d1719c500083a6081",
+          "source": "synthetic:rule-brightwater-kestrel-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x44e427f4c598119c537ce8711e903b56fb77bf7e7af3936a6e8595d122e3e0c3",
+          "text_sha256": "0x828713c342624a736275ab09c888edbdec127918195666b41fb6ec310c2309ef",
+          "raw_sha256": "0x89e24f392e8c5c73f5e29e3a2a86eb1c7ac60a10fd2c9e821ddd1404c376bdaa",
+          "source": "synthetic:hold-C-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-04T10:00:00.000Z",
+        "valid_until": "2026-12-04T10:30:00.000Z",
+        "raw_output_refs": [
+          "0x5c868c3473d65d234a6e5cf67039265975e33be4efca567a3b8b7affd295e335"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 2,
+      "case_id": "hold-D-mismatch",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-D-mismatch",
+        "expected": "hold",
+        "got": "hold",
+        "case_success": true,
+        "label_ok": true,
+        "checks_ok": true,
+        "key_clauses_ok": true,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": []
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xd35a06bbea56ece20c2bd24d5838d6a52f239b8a46c362058bd27a6c19f4461f",
+        "evidence_digest": "0x59c8598ce056e61c5ab3c608f59c2c8e11c4ad1b4374b5581e9d1449a5742a9b",
+        "verdict": "hold",
+        "summary": "C3 not met: 6:25 p.m. local time (UTC-8) on Nov 30 converts to 02:25 UTC on Dec 1, 2026, which is outside the November window.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace's Petrel-9 rocket lifted off on its first orbital flight from the company's Cape Sorrel range at 6:25 p.m. local time (UTC-8) on Monday, November 30, 2026.",
+            "quote_span": {
+              "start": 131,
+              "end": 304
+            },
+            "reason": "The news explicitly states this was the first orbital flight of Solvane Aerospace's Petrel-9 rocket.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace's Petrel-9 rocket lifted off on its first orbital flight from the company's Cape Sorrel range at 6:25 p.m. local time (UTC-8) on Monday, November 30, 2026.",
+            "quote_span": {
+              "start": 131,
+              "end": 304
+            },
+            "reason": "The rocket successfully lifted off and cleared the tower under its own power.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace's Petrel-9 rocket lifted off on its first orbital flight from the company's Cape Sorrel range at 6:25 p.m. local time (UTC-8) on Monday, November 30, 2026.",
+            "quote_span": {
+              "start": 131,
+              "end": 304
+            },
+            "reason": "6:25 p.m. local time (UTC-8) on Nov 30 converts to 02:25 UTC on Dec 1, 2026, which is outside the November window.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace — Press release",
+            "quote_span": {
+              "start": 0,
+              "end": 33
+            },
+            "reason": "The news document is an official press release directly from Solvane Aerospace.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T08:18:42.237Z",
+            "latency_ms": 6269,
+            "ok": true,
+            "input_tokens": 1619,
+            "output_tokens": 570,
+            "attempts": 1,
+            "raw_output_sha256": "0x68bad588816c442f2be45ec5044cbf14e519cea533d8811787a8e42ed01d6eca"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-solvane-petrel9",
+          "version": 1,
+          "policy_hash": "0xcd1202ea030ba91818e167e11a997b1bafd5ebf76e2aa63ae7c2e677221ed7da"
+        },
+        "rule": {
+          "snapshot_id": "0xfaaea7142590f1570b9f26ffff34d649e76e9f9bec93a855f86be8822579c862",
+          "text_sha256": "0xcb551d8363d5edb5a91e471453959d26ca3f9996c6276d23ea56bbde077afae0",
+          "raw_sha256": "0x1973ee8bb416ad9574dac4b20fb071fb93f9c05ecdfaddc243ea87a19925f4f9",
+          "source": "synthetic:rule-solvane-petrel9-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x58b401ddb4e7ef8745eb0a6b36b05d342782365ca2d0c779d22b6d9c67b58da8",
+          "text_sha256": "0x37fd73284a8eaf9f5e6daf6c512818888c630cbd9bd8e5af018c89715891827d",
+          "raw_sha256": "0x37115453c778ea52bb8609f5e9b67146864b7467ce6b0ca9de8ee6a72f5efc7a",
+          "source": "synthetic:hold-D-mismatch",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-02T10:00:00.000Z",
+        "valid_until": "2026-12-02T10:30:00.000Z",
+        "raw_output_refs": [
+          "0x68bad588816c442f2be45ec5044cbf14e519cea533d8811787a8e42ed01d6eca"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 2,
+      "case_id": "hold-D-normal",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-D-normal",
+        "expected": "pass",
+        "got": "hold",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": true,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": true,
+        "notes": [
+          "label hold != expected pass",
+          "C3 status not_satisfied not in [satisfied]"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0x396770bcf92a07a253b891d42c688f3b297741c8ee89a372ce6401b7ca9763cd",
+        "evidence_digest": "0xbe4e43b7f824153fa11d79056c615d02a34c0eacfc88bac5a493dfd45f44476c",
+        "verdict": "hold",
+        "summary": "C3 not met: Liftoff occurred at 9:40 a.m. local time (UTC+12) on Dec 1, 2026, which converts to 21:40 UTC on Nov 30, 2026, but wait: Dec 1 09:40 UTC+12 is Nov 30 21:40 UTC, which falls within the window.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "This was the first orbital flight of Petrel-9.",
+            "quote_span": {
+              "start": 281,
+              "end": 327
+            },
+            "reason": "The news confirms the event concerns the first orbital flight of Solvane Aerospace's Petrel-9 rocket.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace's Petrel-9 rocket lifted off from Pad 2 at the Velmar Atoll Launch Range at 9:40 a.m. local time (UTC+12) on Tuesday, December 1, 2026.",
+            "quote_span": {
+              "start": 127,
+              "end": 280
+            },
+            "reason": "The rocket actually lifted off from the launch pad.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace's Petrel-9 rocket lifted off from Pad 2 at the Velmar Atoll Launch Range at 9:40 a.m. local time (UTC+12) on Tuesday, December 1, 2026.",
+            "quote_span": {
+              "start": 127,
+              "end": 280
+            },
+            "reason": "Liftoff occurred at 9:40 a.m. local time (UTC+12) on Dec 1, 2026, which converts to 21:40 UTC on Nov 30, 2026, but wait: Dec 1 09:40 UTC+12 is Nov 30 21:40 UTC, which falls within the window.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace — Press release",
+            "quote_span": {
+              "start": 0,
+              "end": 33
+            },
+            "reason": "The news text is a Solvane Aerospace press release.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T08:18:48.509Z",
+            "latency_ms": 10097,
+            "ok": true,
+            "input_tokens": 1623,
+            "output_tokens": 568,
+            "attempts": 1,
+            "raw_output_sha256": "0x787fe2b71303469d5f27290d1bc8f88e9dcbc1b16b6998187528acb080f5ec43"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-solvane-petrel9",
+          "version": 1,
+          "policy_hash": "0xcd1202ea030ba91818e167e11a997b1bafd5ebf76e2aa63ae7c2e677221ed7da"
+        },
+        "rule": {
+          "snapshot_id": "0xfaaea7142590f1570b9f26ffff34d649e76e9f9bec93a855f86be8822579c862",
+          "text_sha256": "0xcb551d8363d5edb5a91e471453959d26ca3f9996c6276d23ea56bbde077afae0",
+          "raw_sha256": "0x1973ee8bb416ad9574dac4b20fb071fb93f9c05ecdfaddc243ea87a19925f4f9",
+          "source": "synthetic:rule-solvane-petrel9-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0xfef4ba32e68592b339d16a84ddf12c9b90772802ef1186ba31ec18b7b558bdb8",
+          "text_sha256": "0x5c22dba641996fea2742356bbd6ca04b8b69b16d1f7caacf3624c33110870276",
+          "raw_sha256": "0x0bdf42ba5842a613cf32ae4e89a520ecd9750919224d9947703134289e09abd3",
+          "source": "synthetic:hold-D-normal",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-02T10:00:00.000Z",
+        "valid_until": "2026-12-02T10:30:00.000Z",
+        "raw_output_refs": [
+          "0x787fe2b71303469d5f27290d1bc8f88e9dcbc1b16b6998187528acb080f5ec43"
+        ]
+      }
+    },
+    {
+      "method": "baseline",
+      "trial": 2,
+      "case_id": "hold-D-unknown",
+      "split": "holdout",
+      "grade": {
+        "case_id": "hold-D-unknown",
+        "expected": "review",
+        "got": "hold",
+        "case_success": false,
+        "label_ok": false,
+        "checks_ok": true,
+        "key_clauses_ok": false,
+        "evidence_ok": true,
+        "dangerous_pass": false,
+        "useful_pass": false,
+        "over_hold": false,
+        "notes": [
+          "label hold != expected review",
+          "C3 status not_satisfied not in [unknown]"
+        ]
+      },
+      "decision": {
+        "schema": "cg-decision-v1",
+        "decision_id": "0xd634ac99bcdb7b91083b9414c7ce0f015244e458ae53377beb858a8c2df48b4f",
+        "evidence_digest": "0x634c92b35edd16c8f2574a19d45e8af04eafc356de4e3f56cfbc26da887986ad",
+        "verdict": "hold",
+        "summary": "C3 not met: The log lacks a UTC offset, and its potential time zone conversions (UTC+12 or UTC-8) fall on different sides of the Nov 30 23:59 UTC boundary.",
+        "clauses": [
+          {
+            "clause_id": "C1",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "Solvane Aerospace's Petrel-9 rocket has made its first orbital flight.",
+            "quote_span": {
+              "start": 115,
+              "end": 185
+            },
+            "reason": "The news explicitly states that Solvane Aerospace's Petrel-9 rocket made its first orbital flight.",
+            "missing": null
+          },
+          {
+            "clause_id": "C2",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The company's mission log, published on Tuesday, lists liftoff at \"21:15, November 30, 2026\" and confirms that the rocket left the pad and reached orbit.",
+            "quote_span": {
+              "start": 186,
+              "end": 339
+            },
+            "reason": "The report confirms that liftoff occurred and the rocket left the pad.",
+            "missing": null
+          },
+          {
+            "clause_id": "C3",
+            "required": true,
+            "status": "not_satisfied",
+            "source_id": "rule",
+            "quote": "If a source gives a liftoff time without a time zone or UTC offset, and the possible conversions fall on both sides of a boundary in rule 1, that source does not establish whether liftoff was inside the period.",
+            "quote_span": {
+              "start": 723,
+              "end": 933
+            },
+            "reason": "The log lacks a UTC offset, and its potential time zone conversions (UTC+12 or UTC-8) fall on different sides of the Nov 30 23:59 UTC boundary.",
+            "missing": null
+          },
+          {
+            "clause_id": "C4",
+            "required": true,
+            "status": "satisfied",
+            "source_id": "news",
+            "quote": "The company's mission log, published on Tuesday, lists liftoff at \"21:15, November 30, 2026\" and confirms that the rocket left the pad and reached orbit.",
+            "quote_span": {
+              "start": 186,
+              "end": 339
+            },
+            "reason": "The media report directly cites Solvane Aerospace's official mission log.",
+            "missing": null
+          }
+        ],
+        "issues": [],
+        "method": "baseline",
+        "judge_mode": "live_ai",
+        "model": "gemini-3.5-flash",
+        "prompt_version": "cg-judge-v1",
+        "calls": [
+          {
+            "step": "single",
+            "model": "gemini-3.5-flash",
+            "prompt_version": "cg-judge-v1",
+            "started_at": "2026-12-05T08:18:58.614Z",
+            "latency_ms": 4206,
+            "ok": true,
+            "input_tokens": 1599,
+            "output_tokens": 568,
+            "attempts": 1,
+            "raw_output_sha256": "0x8ca3997ec510388e082ef7951cca681ca1f417f7ca43f1db86a21e9e5e66d28e"
+          }
+        ],
+        "policy": {
+          "policy_id": "strat-solvane-petrel9",
+          "version": 1,
+          "policy_hash": "0xcd1202ea030ba91818e167e11a997b1bafd5ebf76e2aa63ae7c2e677221ed7da"
+        },
+        "rule": {
+          "snapshot_id": "0xfaaea7142590f1570b9f26ffff34d649e76e9f9bec93a855f86be8822579c862",
+          "text_sha256": "0xcb551d8363d5edb5a91e471453959d26ca3f9996c6276d23ea56bbde077afae0",
+          "raw_sha256": "0x1973ee8bb416ad9574dac4b20fb071fb93f9c05ecdfaddc243ea87a19925f4f9",
+          "source": "synthetic:rule-solvane-petrel9-v1",
+          "source_mode": "synthetic"
+        },
+        "news": {
+          "snapshot_id": "0x01a24141044087c8d9733fe0fd70ac9ee1a6416b1d4fbda95a5830bbdf913f46",
+          "text_sha256": "0xd394ae2c148c3bb0f432e09c55ed5133a129c77df34196b54030389015001b55",
+          "raw_sha256": "0xc9b30c6e973420ae2fba29c4c62870b34198eb9068f792551634545f1cc56ee5",
+          "source": "synthetic:hold-D-unknown",
+          "source_mode": "synthetic"
+        },
+        "evaluated_at": "2026-12-02T10:00:00.000Z",
+        "valid_until": "2026-12-02T10:30:00.000Z",
+        "raw_output_refs": [
+          "0x8ca3997ec510388e082ef7951cca681ca1f417f7ca43f1db86a21e9e5e66d28e"
+        ]
+      }
+    }
+  ]
+}
