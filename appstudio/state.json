@@ -117,10 +117,8 @@
    "url": "https://hashscan.io/testnet/account/0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2"
   },
   {
-   "label": {
-    "en": "Demo video (YouTube, unlisted)",
-    "ja": "デモ動画（YouTube限定公開）"
-   },
+   "kind": "video",
+   "label": "Demo video (YouTube, unlisted)",
    "url": "https://youtu.be/V3KOUtd_0lA"
   }
  ],
