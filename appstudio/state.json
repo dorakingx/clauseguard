@@ -9,11 +9,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T11:47:32+09:00",
+  "updated": "2026-12-05T11:57:42+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally. The UI loop has reached 4.00 lower-of-two three times (rounds 78, 79, 81); rounds 82–83 scored 3.91 (one critic's Craft = 3). Iteration 84 puts Not checked outside the recorded group, gives each clause glyph one word and aligns the check page; round-84 critics running. The 4.5 mean still needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは下位4.00に3回到達（78・79・81回目）。82・83回目は3.91（片方の批評者の仕上げ項目が3）。84回目で未確認を記録グループの外へ、各記号に1語、確認ページの軸を統一。84回目の批評を実行中。平均4.5には5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
+    "en": "ClauseGuard works locally. The UI loop has reached 4.00 lower-of-two four times (rounds 78, 79, 81, 84): every criterion ≥ 4 from both critics. Iteration 85 (rows draw each result once with a shared key, reasons beside 'Not placed') is being scored. The 4.5 mean still needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは下位4.00に4回到達（78・79・81・84回目）：両批評者の全項目が4以上。85回目（各行の結果を1回だけ描き共通の凡例、「未発注」の横に理由）を採点中。平均4.5には5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1777,6 +1777,14 @@
         "en": "Round 83: 3.91 lower-of-two (A 3.91, B 4.09). Iteration 84: the recorded label heads only recorded groups (lock 4), Met / Not met on every clause chip, content-width answer card, check page on one axis, 16 px phone footer gutter, 20 px tally glyphs. E2E 10/10, 48 shots clean.",
         "ja": "83回目は下位3.91（A 3.91、B 4.09）。84回目：記録ラベルは記録グループのみ（固定4）、全条項チップを達成／未達に統一、答えカードを内容幅に、確認ページを1軸に、スマホのフッター余白16px、集計記号20px。E2E 10/10、48枚クリーン。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 84: 4.00 lower-of-two (A 4.00, B 4.09), every criterion ≥ 4 from both for the fourth time. Iteration 85: bar-only rows with one shared key, filled recorded Not-met octagon, 'Not placed · Window expired', content-width answer card, global header on the check page. E2E 10/10, 48 shots clean.",
+        "ja": "84回目は下位4.00（A 4.00、B 4.09）、両者の全項目が4以上は4回目。85回目：行は棒グラフのみ＋共通の凡例、記録済みの未達八角形を塗りに、「未発注・期限切れ」、答えカードを内容幅に、確認ページも共通ヘッダー。E2E 10/10、48枚クリーン。"
+      }
     }
   ],
   "ui": {
@@ -2307,6 +2315,11 @@
         "round": 83,
         "label": "#83",
         "mean": 3.91
+      },
+      {
+        "round": 84,
+        "label": "#84",
+        "mean": 4.0
       }
     ],
     "runs": [
@@ -2541,9 +2554,9 @@
         "file": "home-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 57,
-        "words_total": 159,
-        "pictures_first": 16,
+        "words_first": 46,
+        "words_total": 133,
+        "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -2564,8 +2577,8 @@
         "file": "case-match-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 52,
-        "words_total": 105,
+        "words_first": 54,
+        "words_total": 107,
         "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
@@ -2587,8 +2600,8 @@
         "file": "case-held-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 102,
+        "words_first": 55,
+        "words_total": 104,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -2610,8 +2623,8 @@
         "file": "case-review-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 52,
-        "words_total": 104,
+        "words_first": 54,
+        "words_total": 106,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -2633,8 +2646,8 @@
         "file": "case-open-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 188,
+        "words_first": 55,
+        "words_total": 190,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -2656,8 +2669,8 @@
         "file": "case-focus-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 102,
+        "words_first": 55,
+        "words_total": 104,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -2725,9 +2738,9 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 60,
-        "words_total": 159,
-        "pictures_first": 17,
+        "words_first": 50,
+        "words_total": 133,
+        "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -2748,9 +2761,9 @@
         "file": "case-match-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 55,
-        "words_total": 105,
-        "pictures_first": 13,
+        "words_first": 54,
+        "words_total": 107,
+        "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -2771,8 +2784,8 @@
         "file": "case-held-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 102,
+        "words_first": 55,
+        "words_total": 104,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -2794,8 +2807,8 @@
         "file": "case-review-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 56,
-        "words_total": 104,
+        "words_first": 58,
+        "words_total": 106,
         "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
@@ -2817,8 +2830,8 @@
         "file": "case-open-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 188,
+        "words_first": 55,
+        "words_total": 190,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -2840,8 +2853,8 @@
         "file": "case-focus-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 102,
+        "words_first": 55,
+        "words_total": 104,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -2909,9 +2922,9 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 114,
-        "words_total": 176,
-        "pictures_first": 22,
+        "words_first": 93,
+        "words_total": 150,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           88,
@@ -2932,8 +2945,8 @@
         "file": "case-match-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 125,
-        "words_total": 248,
+        "words_first": 127,
+        "words_total": 250,
         "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
@@ -2955,8 +2968,8 @@
         "file": "case-held-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 158,
-        "words_total": 243,
+        "words_first": 160,
+        "words_total": 245,
         "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
@@ -2978,8 +2991,8 @@
         "file": "case-review-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 135,
-        "words_total": 212,
+        "words_first": 137,
+        "words_total": 214,
         "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
@@ -3001,8 +3014,8 @@
         "file": "case-open-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 232,
-        "words_total": 329,
+        "words_first": 234,
+        "words_total": 331,
         "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
@@ -3024,8 +3037,8 @@
         "file": "case-focus-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 158,
-        "words_total": 243,
+        "words_first": 160,
+        "words_total": 245,
         "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
@@ -3093,9 +3106,9 @@
         "file": "home-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 57,
-        "words_total": 159,
-        "pictures_first": 16,
+        "words_first": 46,
+        "words_total": 133,
+        "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -3116,8 +3129,8 @@
         "file": "case-match-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 52,
-        "words_total": 105,
+        "words_first": 54,
+        "words_total": 107,
         "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
@@ -3139,8 +3152,8 @@
         "file": "case-held-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 102,
+        "words_first": 55,
+        "words_total": 104,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -3162,8 +3175,8 @@
         "file": "case-review-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 52,
-        "words_total": 104,
+        "words_first": 54,
+        "words_total": 106,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -3185,8 +3198,8 @@
         "file": "case-open-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 188,
+        "words_first": 55,
+        "words_total": 190,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -3208,8 +3221,8 @@
         "file": "case-focus-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 102,
+        "words_first": 55,
+        "words_total": 104,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -3277,9 +3290,9 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 60,
-        "words_total": 159,
-        "pictures_first": 17,
+        "words_first": 50,
+        "words_total": 133,
+        "pictures_first": 11,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -3300,9 +3313,9 @@
         "file": "case-match-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 55,
-        "words_total": 105,
-        "pictures_first": 13,
+        "words_first": 54,
+        "words_total": 107,
+        "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
           28,
@@ -3323,8 +3336,8 @@
         "file": "case-held-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 102,
+        "words_first": 55,
+        "words_total": 104,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -3346,8 +3359,8 @@
         "file": "case-review-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 56,
-        "words_total": 104,
+        "words_first": 58,
+        "words_total": 106,
         "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
@@ -3369,8 +3382,8 @@
         "file": "case-open-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 188,
+        "words_first": 55,
+        "words_total": 190,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -3392,8 +3405,8 @@
         "file": "case-focus-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 53,
-        "words_total": 102,
+        "words_first": 55,
+        "words_total": 104,
         "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
@@ -3461,9 +3474,9 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 114,
-        "words_total": 176,
-        "pictures_first": 22,
+        "words_first": 93,
+        "words_total": 150,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           88,
@@ -3484,8 +3497,8 @@
         "file": "case-match-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 125,
-        "words_total": 248,
+        "words_first": 127,
+        "words_total": 250,
         "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
@@ -3507,8 +3520,8 @@
         "file": "case-held-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 158,
-        "words_total": 243,
+        "words_first": 160,
+        "words_total": 245,
         "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
@@ -3530,8 +3543,8 @@
         "file": "case-review-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 135,
-        "words_total": 212,
+        "words_first": 137,
+        "words_total": 214,
         "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
@@ -3553,8 +3566,8 @@
         "file": "case-open-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 232,
-        "words_total": 329,
+        "words_first": 234,
+        "words_total": 331,
         "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
@@ -3576,8 +3589,8 @@
         "file": "case-focus-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 158,
-        "words_total": 243,
+        "words_first": 160,
+        "words_total": 245,
         "pictures_first": 19,
         "small_targets": 0,
         "type_sizes": [
@@ -3639,7 +3652,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T11:47:32+09:00",
-    "commit": "6773da2"
+    "captured": "2026-12-05T11:57:42+09:00",
+    "commit": "b949de2"
   }
 }

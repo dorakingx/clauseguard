@@ -96,7 +96,7 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
 }
 
 /** One axis, one bar: how the clauses came out. Segments are labelled outside the bar (never colour alone). */
-export function SegBar({ clauses, inferred = [], past = false, width = 240 }: { clauses: { clause_id: string; status: ClauseStatus }[]; inferred?: string[]; past?: boolean; width?: number | string }) {
+export function SegBar({ clauses, inferred = [], past = false, width = 240, tallies = true }: { clauses: { clause_id: string; status: ClauseStatus }[]; inferred?: string[]; past?: boolean; width?: number | string; tallies?: boolean }) {
   const n = clauses.length || 1;
   const met = clauses.filter((c) => c.status === "satisfied" && !inferred.includes(c.clause_id)).length;
   const inf = clauses.filter((c) => c.status === "satisfied" && inferred.includes(c.clause_id)).length;
@@ -117,6 +117,9 @@ export function SegBar({ clauses, inferred = [], past = false, width = 240 }: { 
           ))}
         </span>
       </span>
+      {!tallies ? (
+        <span className="sr-only">{segs.map((s) => s.label).join(", ")} of {clauses.length} clauses</span>
+      ) : (
       <span className="sb-labels">
         {segs.map((s) => (
           <span key={s.k} className={`sb-l sb-l-${s.k}`}>
@@ -128,6 +131,22 @@ export function SegBar({ clauses, inferred = [], past = false, width = 240 }: { 
         ))}
         <span className="sr-only"> of {clauses.length} clauses{inf ? ` (${inf} inferred)` : ""}</span>
       </span>
+      )}
+    </span>
+  );
+}
+
+/** One shared key for the home bars, so each row draws its clauses once (bar only, no repeated tally). */
+export function BarLegend() {
+  const keys = [["met", "met"], ["bad", "not met"], ["inf", "inferred"], ["unk", "can't tell"]] as const;
+  return (
+    <span className="segbar past bar-legend" aria-hidden="true">
+      {keys.map(([k, w]) => (
+        <span key={k} className="bl-item">
+          <span className="sb-track"><span className={`sb-${k}`} style={{ width: "100%" }} /></span>
+          {w}
+        </span>
+      ))}
     </span>
   );
 }
@@ -276,8 +295,11 @@ export function RecordedTray({ counts, when }: { counts: { pass: number; hold: n
   const recorded = counts.pass + counts.hold + counts.review;
   // A plain label that scopes the rows below it; the per-verdict counts only repeated those rows (round 82, both critics).
   return (
-    <h2 className="rec-tray rt-h" aria-label={`${recorded} recorded results${when ? `, ${when}` : ""}, expired`}>
-      <Icon name="clock" size={16} /><span>Recorded{when ? ` ${when}` : ""}</span>
-    </h2>
+    <div className="rec-tray">
+      <h2 className="rt-h" aria-label={`${recorded} recorded results${when ? `, ${when}` : ""}, expired`}>
+        <Icon name="clock" size={16} /><span>Recorded{when ? ` ${when}` : ""}</span>
+      </h2>
+      <BarLegend />
+    </div>
   );
 }

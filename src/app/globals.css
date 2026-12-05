@@ -2046,8 +2046,8 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
 @media (max-width: 600px) {
 }
 /* The words' side padding must not slide under the clause quote's own quote marks (round 82, measured). */
-.cl-body .quote q::before { margin-right: 0.15em; }
-.cl-body .quote q::after { margin-left: 0.15em; }
+.cl-body .quote q::before { margin-right: 0.25em; }
+.cl-body .quote q::after { margin-left: 0.25em; }
 
 /* ── Iteration 83: the answer card owns the hero row and accounts for all 7 ("1 not checked · 6 expired"); history is
    one plain label scoping the rows ("◷ Recorded 4 Dec · expired"), no counts, no pill; rows "Recorded: <verdict>";
@@ -2073,8 +2073,17 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
    chip says Met / Not met; tally glyphs 20 px ── */
 .rec-scope > .rec-tray { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0; display: flex !important; align-items: center; gap: 6px; margin: 6px 0 8px; }
 .nc-groups { margin-top: 28px; padding-top: 4px; border-top: 1px solid var(--hairline); }
-@media (min-width: 1000px) { .hero-pair > .home-hero { justify-self: start; min-width: 520px; } }
-@media (min-width: 1000px) {
-  body:has(.check-page) .topbar > .wrap, body:has(.check-page) .modebar > .wrap { max-width: 640px !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; }
-}
+@media (min-width: 1000px) { .hero-pair > .home-hero { justify-self: start; } }
+/* (iteration 85: the check page keeps the global header grid; only its content column is centred) */
 .sb-l svg { flex: none; }
+
+/* ── Iteration 85: rows draw their clauses once (bar; one shared key under "◷ Recorded 4 Dec"); recorded Not met octagon
+   filled; "Not placed · Window expired"; label tied to the list (24 px above, 8 px below); content-width answer card ── */
+.rec-scope > .rec-tray { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; margin: 24px 0 8px !important; background: none !important; border: 0 !important; padding: 0 !important; }
+.rec-scope > .rec-tray .rt-h { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.bar-legend { display: inline-flex !important; flex-direction: row !important; flex-wrap: wrap; max-width: none !important; gap: 4px 14px; align-items: center; width: auto !important; font-size: 14px; color: var(--muted); }
+.bar-legend .bl-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.bar-legend .sb-track { width: 22px; height: 9px; display: inline-flex; }
+.bar-legend .sb-track > span { display: block; height: 100%; }
+.hero-pair { margin-bottom: 0 !important; }
+@media (min-width: 1000px) { .home-hero .summary.hv-a { width: max-content; max-width: 100%; } }

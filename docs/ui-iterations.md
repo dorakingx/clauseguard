@@ -2024,3 +2024,26 @@ also sat above the Not checked group, against lock 4.
 
 The label now reads "◷ Recorded 4 Dec" ("expired" is in the answer card; 60-word gate after the larger glyphs).
 Gate: E2E 10/10; 48 shots clean; phone home 60 words.
+
+| Iteration 84 | Mean |
+|---|---|
+| Critic A | 4.00 (all 4) |
+| Critic B | 4.09 (Q7 = 5, all others 4) |
+| Lower of two | **4.00** — every criterion ≥ 4 from both (fourth time: rounds 78, 79, 81, 84) |
+
+Both critics name: home rows draw each result twice (bar + tally); the recorded Not met octagon (outline) reads as a
+circle and the failing clauses look lightest; "Not placed" gives no reason next to "Trigger matched"; the answer card
+is not truly content-width; the "Recorded 4 Dec" label floats between card and list; the check page's header differs
+from every other page (A: brand jumps 197 → 400; B: header not the same).
+
+## Iteration 85 — 2026-12-05
+
+| Finding (both critics) | Change |
+|---|---|
+| Bar + tally on every row | Rows draw the bar only; one shared key ("met · not met · inferred · can't tell") sits beside "◷ Recorded 4 Dec"; screen readers still get each row's counts |
+| Recorded Not met octagon reads as a circle | Filled octagon, same weight as the recorded ✓ circle |
+| "Not placed" without a reason | "Not placed · Window expired · Cap …" on expired cases |
+| Card not content-width; label floats | Card sized to its content at ≥ 1000 px; label 24 px under the card, 8 px above the list |
+| Check page header differs | Global header grid kept on every page; only the content column is centred |
+
+Also: 0.25 em between the clause quote marks and the tint (B). Gate: E2E 10/10; 48 shots clean; phone home 50 words.

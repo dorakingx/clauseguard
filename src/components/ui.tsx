@@ -39,8 +39,9 @@ export function StatusIcon({ kind, size = 18, past = false }: { kind: ClauseStat
       )}
       {k === "bad" && past && (
         <>
-          <path d="M8.4 3h7.2l5.4 5.4v7.2L15.6 21H8.4L3 15.6V8.4z" fill="none" stroke={color} strokeWidth="2.2" strokeLinejoin="round" />
-          <path d="M9 9l6 6M15 9l-6 6" stroke={color} strokeWidth="2.4" strokeLinecap="round" />
+          {/* Filled like the recorded ✓ circle, so Not met weighs the same as Met and its flat sides read at 20 px. */}
+          <path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill={color} />
+          <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--surface)" strokeWidth="2.6" strokeLinecap="round" />
         </>
       )}
       {k === "inf" && (

@@ -95,6 +95,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
                           inferred={inferredClauses(s.latest.decision.clauses, Object.fromEntries(c.policy.clauses.map((x) => [x.id, x.kind])), c.news.published_at)}
                           past={!eff.current}
                           width="100%"
+                          tallies={false}
                         />
                         <span className="sr-only">
                           <ClauseStrip
