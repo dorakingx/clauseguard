@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T15:12:00+09:00",
+  "updated": "2026-12-05T15:25:00+09:00",
   "status": "awaiting_review",
   "headline": {
     "en": "Not ready to submit yet. The local product is verified (all tests pass, independent review fixed) and the README, submission text and a silent demo video are prepared. Three things only you can unblock: test HBAR for the Hedera run (prize qualification), Gemini quota for the Holdout check, and your own voice + upload + submit. Deadline 2026-12-07 02:00 JST.",
@@ -1367,12 +1367,12 @@
   },
   "next": {
     "proposal": {
-      "en": "As soon as test HBAR arrives: run deploy → order → fill → cancel/expire → withdraw on Hedera testnet, add HashScan links to the README, re-record the order part of the video. When the Gemini quota is back: run the Holdout (12 calls) and the live injection case.",
-      "ja": "テストHBARが届き次第：Hedera testnetでデプロイ→注文→約定→取消/失効→引き出しを実行し、HashScanのリンクをREADMEに追加、動画の注文部分を撮り直し。Geminiクォータが戻り次第：Holdout（12回）と注入ケースのLive実行。"
+      "en": "A watcher checks the test funder every 5 minutes and the Gemini quota every 30 minutes (until 2026-12-06 22:00 JST). When HBAR arrives: Hedera testnet deploy → order → fill → cancel/expire → withdraw, HashScan links in the README, order part of the video re-recorded. When the quota is back: Holdout (12 calls) and the live injection case.",
+      "ja": "監視が5分ごとにfunder、30分ごとにGeminiクォータを確認中（12月6日22:00まで）。HBARが届いたら：Hedera testnetでデプロイ→注文→約定→取消/失効→引き出し、READMEにHashScanリンク、動画の注文部分を撮り直し。クォータが戻ったら：Holdout（12回）と注入ケースのLive実行。"
     },
     "needs_from_you": {
-      "en": "1) ~100 Hedera TESTNET HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2. 2) D2: Gemini quota (wait or enable billing). 3) D6: record your narration. 4) D5 and D7: demo and submission.",
-      "ja": "1) Hedera TESTNETで0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2へ約100 HBAR。2) D2：Geminiクォータ（待つか課金を有効化）。3) D6：ナレーションの録音。4) D5とD7：デモと提出。"
+      "en": "1) ~100 Hedera TESTNET HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 (ETHGlobal's faucet has no Hedera). 2) D2: Gemini quota — the 429 message points to plan/billing. 3) On the ETHGlobal dashboard: choose the track (Building from Scratch fits) and create the project. 4) D6: record your narration. 5) D7: submit.",
+      "ja": "1) Hedera TESTNETで0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2へ約100 HBAR（ETHGlobalのFaucetにHederaはなし）。2) D2：Geminiクォータ（429のメッセージはプラン・課金の確認を案内）。3) ETHGlobalのダッシュボードでトラック選択（Building from Scratchが該当）とプロジェクト作成。4) D6：ナレーション録音。5) D7：提出。"
     },
     "reply": {
       "en": "app-studio clauseguard: HBAR sent to 0xDFD9…61c2 on testnet",
@@ -2118,6 +2118,15 @@
       "summary": {
         "en": "Verify/QA run automatically: all suites pass, independent review 0 critical / 3 major fixed, a11y and perf checked; Holdout frozen but unmeasured (quota), Hedera not run (no HBAR). Ship prep: README, submission draft, silent demo video.",
         "ja": "Verify/QAを自動実行：全テスト通過、独立レビューは重大0・major3件修正、a11yと性能を確認。Holdoutは凍結済みだが未測定（クォータ）、Hederaは未実行（HBARなし）。提出準備：README、提出文、無音デモ動画。"
+      },
+      "human": "全て自動で実行して"
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "ship",
+      "summary": {
+        "en": "Re-checked blockers on 'run everything automatically': funder still 0 HBAR, Gemini still 429. Rules unchanged; registration confirmed, no track or project yet. Wrong timestamps corrected. Background watcher started for HBAR and quota.",
+        "ja": "「全て自動で実行して」を受けて再確認：funderは0 HBARのまま、Geminiも429のまま。ルールに変更なし、登録確定・トラックとプロジェクトは未作成。誤った時刻を訂正。HBARとクォータの監視をバックグラウンドで開始。"
       },
       "human": "全て自動で実行して"
     }
