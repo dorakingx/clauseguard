@@ -1,5 +1,14 @@
 # Hedera testnet runbook (chain id 296)
 
+**2026-12-05 15:23 JST:** the author sent 10 test HBAR; the funder now exists as `0.0.11740960` with 10.0 HBAR.
+Re-measured on a throwaway local chain with the current code: deploy of the three contracts = 3,206,177 gas
+(≈ 6.4 HBAR at the 2026-12-05 testnet gas price of 2e-6 HBAR per gas); owner setup + enable ≈ 0.5 M gas (≈ 1 HBAR);
+createOrder 264 k, fillOrder 133 k, cancelOrder 38 k gas. **One minimal complete run ≈ 9 HBAR.** The funder tool keeps a
+5 HBAR reserve it will not send, so 10 HBAR leaves 5 spendable — not enough to finish even the deployment.
+Recommended: ≥ 20 HBAR on the funder (the official faucet gives 100 per destination per 24 h).
+Also: an order on Hedera needs a **live** AI decision (scripted fixture decisions execute on the local chain only), so the
+order steps also wait for Gemini quota.
+
 Measured 2026-12-04: `eth_gasPrice` on testnet.hashio.io = 1,830 gwei-equivalent (1.83e-6 HBAR per gas).
 Estimated need for the full Build run: ~40 HBAR (3 deployments ≈ 10, owner setup/actions ≈ 15, ~6 orders + fills +
 cancel/expire ≈ 10, margin). Requested from the human: ~100 test HBAR to the shared test funder.

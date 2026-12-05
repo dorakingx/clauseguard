@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T15:25:00+09:00",
+  "updated": "2026-12-05T15:35:00+09:00",
   "status": "awaiting_review",
   "headline": {
     "en": "Not ready to submit yet. The local product is verified (all tests pass, independent review fixed) and the README, submission text and a silent demo video are prepared. Three things only you can unblock: test HBAR for the Hedera run (prize qualification), Gemini quota for the Holdout check, and your own voice + upload + submit. Deadline 2026-12-07 02:00 JST.",
@@ -499,8 +499,8 @@
       "severity": "high",
       "blocker": true,
       "text": {
-        "en": "Hedera testnet not run: no HBAR has arrived at funder 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 on any Hedera network (A9 not met)",
-        "ja": "Hedera testnet未実行：funder 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 にどのHederaネットワークでもHBARが未着（A9未達）"
+        "en": "Hedera testnet not run: the funder has 10 HBAR (received 15:23 JST), but one run needs ≈ 9 HBAR and the funder tool keeps a 5 HBAR reserve; orders also need a live AI decision (Gemini quota)",
+        "ja": "Hedera testnet未実行：funderは10 HBAR（15:23着金）だが、1回の実行に約9 HBAR必要で、funderツールは5 HBARを予備として送金しない。注文にはLive AI判定（Geminiクォータ）も必要"
       },
       "mitigation": {
         "en": "Check the sending network and address; faucet at portal.hedera.com → Testnet, paste the EVM address 0x…",
@@ -774,6 +774,25 @@
         "ja": "公式ルール再確認：変更なし。ダッシュボード：登録確定、トラック未選択、プロジェクト未作成、ソロ"
       },
       "url": "https://ethglobal.com/events/agenticmarkets/info/details"
+    },
+    {
+      "date": "2026-12-05T15:23:00+09:00",
+      "kind": "check",
+      "label": {
+        "en": "10 test HBAR arrived on the funder (account 0.0.11740960)",
+        "ja": "funderにテスト10 HBARが着金（アカウント0.0.11740960）"
+      },
+      "value": "10",
+      "url": "https://hashscan.io/testnet/account/0.0.11740960"
+    },
+    {
+      "date": "2026-12-05T15:30:00+09:00",
+      "kind": "check",
+      "label": {
+        "en": "Gas re-measured locally: deploy 3.21 M gas ≈ 6.4 HBAR; one full run ≈ 9 HBAR",
+        "ja": "ローカルで再計測：デプロイ321万gas≈6.4 HBAR、1回の実行一式≈9 HBAR"
+      },
+      "value": "≈9 HBAR"
     }
   ],
   "checklist": [
@@ -1371,12 +1390,12 @@
       "ja": "監視が5分ごとにfunder、30分ごとにGeminiクォータを確認中（12月6日22:00まで）。HBARが届いたら：Hedera testnetでデプロイ→注文→約定→取消/失効→引き出し、READMEにHashScanリンク、動画の注文部分を撮り直し。クォータが戻ったら：Holdout（12回）と注入ケースのLive実行。"
     },
     "needs_from_you": {
-      "en": "1) ~100 Hedera TESTNET HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 (ETHGlobal's faucet has no Hedera). 2) D2: Gemini quota — the 429 message points to plan/billing. 3) On the ETHGlobal dashboard: choose the track (Building from Scratch fits) and create the project. 4) D6: record your narration. 5) D7: submit.",
-      "ja": "1) Hedera TESTNETで0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2へ約100 HBAR（ETHGlobalのFaucetにHederaはなし）。2) D2：Geminiクォータ（429のメッセージはプラン・課金の確認を案内）。3) ETHGlobalのダッシュボードでトラック選択（Building from Scratchが該当）とプロジェクト作成。4) D6：ナレーション録音。5) D7：提出。"
+      "en": "1) ~20 more Hedera TESTNET HBAR to 0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2 (official faucet: 100 per 24 h). 2) D2: Gemini quota — needed for the order on Hedera too. 3) ETHGlobal dashboard: choose the track (Building from Scratch) and create the project. 4) D6: narration. 5) D7: submit.",
+      "ja": "1) Hedera TESTNETで0xDFD9eeD2f81e53D0E0931bbf546B582De1a461c2へ追加で約20 HBAR（公式Faucetは24時間で100）。2) D2：Geminiクォータ（Hedera上の注文にも必要）。3) ETHGlobalのダッシュボードでトラック選択（Building from Scratch）とプロジェクト作成。4) D6：ナレーション。5) D7：提出。"
     },
     "reply": {
-      "en": "app-studio clauseguard: HBAR sent to 0xDFD9…61c2 on testnet",
-      "ja": "app-studio clauseguard: testnetで0xDFD9…61c2へHBAR送付済み"
+      "en": "app-studio clauseguard: sent more HBAR on testnet",
+      "ja": "app-studio clauseguard: testnetで追加のHBARを送付済み"
     }
   },
   "repo": {
@@ -2129,6 +2148,15 @@
         "ja": "「全て自動で実行して」を受けて再確認：funderは0 HBARのまま、Geminiも429のまま。ルールに変更なし、登録確定・トラックとプロジェクトは未作成。誤った時刻を訂正。HBARとクォータの監視をバックグラウンドで開始。"
       },
       "human": "全て自動で実行して"
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "ship",
+      "summary": {
+        "en": "10 test HBAR received. Re-measured: one Hedera run ≈ 9 HBAR plus the funder's 5 HBAR reserve, so not started; orders also need live AI (Gemini still 429). Watcher now waits for ≥ 20 HBAR or the quota.",
+        "ja": "テスト10 HBARが着金。再計測でHedera実行1回≈9 HBAR＋funderの予備5 HBARのため未着手。注文にはLive AIも必要（Geminiは429のまま）。監視は20 HBAR以上またはクォータ回復を待機。"
+      },
+      "human": "10HBARを送りました"
     }
   ],
   "ui": {
