@@ -544,11 +544,11 @@
       }
     },
     {
-      "severity": "low",
+      "severity": "medium",
       "blocker": false,
       "text": {
-        "en": "Registration / track / team not confirmed; nothing submitted",
-        "ja": "参加登録・トラック・チームは未確認。提出なし"
+        "en": "Registration confirmed, but no track selected and no project created on the ETHGlobal dashboard yet (checked 2026-12-05 15:20 JST)",
+        "ja": "参加登録は確定済み。ただしETHGlobalのダッシュボードでトラック未選択・プロジェクト未作成（12月5日15:20確認）"
       },
       "mitigation": {
         "en": "Check on your Hacker Dashboard before submission",
@@ -765,6 +765,15 @@
       },
       "value": "173e0c8",
       "url": "https://github.com/dorakingx/clauseguard"
+    },
+    {
+      "date": "2026-12-05T15:20:00+09:00",
+      "kind": "check",
+      "label": {
+        "en": "Official rules re-checked: unchanged; dashboard: registration confirmed, no track, no project, solo",
+        "ja": "公式ルール再確認：変更なし。ダッシュボード：登録確定、トラック未選択、プロジェクト未作成、ソロ"
+      },
+      "url": "https://ethglobal.com/events/agenticmarkets/info/details"
     }
   ],
   "checklist": [

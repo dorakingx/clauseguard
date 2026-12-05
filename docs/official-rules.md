@@ -61,3 +61,19 @@ Technicality, Originality, Practicality, Usability (UI/UX/DX), WOW Factor. Final
 | U5 | Exact labels of the event-page date ranges. | Only the submission deadline above is used. |
 
 The official workshop video was not watched in this Build session (not-run).
+
+## Re-check before submission — 2026-12-05 15:20 JST (author's signed-in browser, read only)
+
+- **info/details unchanged** on every recorded fact: deadline "Sunday, December 6th 2026 at 12:00 pm EST"
+  (= 2026-12-07 02:00 JST; the dashboard countdown agreed: 1 day 10 h 40 min left at 15:20 JST); video 2–4 min,
+  ≥ 720p, no speed-up, no phone recording, "DO NOT use a text to speech synthesizer / AI Voiceover"; AI tools with
+  attribution; spec files and prompts must be included.
+- Also on the page (not recorded before): "DO NOT play music with text on the video describing your project (instead of
+  talking)"; slides are suggested to summarise key points; for each partner prize the form asks how the partner's tools
+  were used plus feedback.
+- **U1 answered in part (Hacker Dashboard):** the author is "fully confirmed to attend this event". **No track is
+  selected yet** (Building from Scratch vs Continuity), **no project has been created**, and the author is not in a team
+  (solo). Creating the project and choosing the track are the author's actions; nothing was changed.
+- ETHGlobal's testnet faucet (part of the claimed Hacker Pack) lists 13 chains and **no Hedera network**, so it is not a
+  source of test HBAR.
+
