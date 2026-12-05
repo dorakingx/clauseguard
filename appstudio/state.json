@@ -10,10 +10,10 @@
   ],
   "hackathon": true,
   "updated": "2026-12-05T09:20:18+09:00",
-  "status": "awaiting_review",
+  "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally. The UI loop is paused at iteration 68: 18 AI-critic rounds sat at 3.55–3.91 and the critics began asking for designs they had rejected, so the 4.5 stop rule cannot be met by AI critique alone. A 5-person recognition test is the remaining lever and needs your OK. The Hedera testnet run still needs HBAR in the shared funder.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは68回目で一時停止：AI批評18回が3.55〜3.91で横ばい、以前却下した案の再提案が始まったため、AI批評だけでは停止基準4.5に届きません。残る手段は5人の認識テストで、承認が必要です。Hederaテストネット実行は共有funderのHBAR待ちです。"
+    "en": "ClauseGuard works locally. The UI loop restarted with a new method (locked decisions + side-by-side variants): round 69 rose to 3.82 lower-of-two (A 3.91, B 4.00), with aesthetic impact at 4 from both for the first time. A 5-person recognition test is still the only way to reach 4.5 and needs your OK; the Hedera testnet run still needs HBAR.",
+    "ja": "ClauseGuardはローカルで動作中。UIループを新方式（決定の固定＋案の比較）で再開し、69回目は下位3.82（A 3.91、B 4.00）に上昇、初めて両者とも美的インパクト4。4.5到達には5人の認識テストが必要で承認待ち。Hederaテストネット実行はHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1657,6 +1657,14 @@
         "en": "Round 68: 3.55 lower-of-two (each critic 3.73). AI-critic loop paused: 18 rounds at 3.55–3.91 and the critics now ask for designs they rejected earlier. A real-user test is the remaining lever (needs your OK).",
         "ja": "68回目は下位3.55（各3.73）。AI批評ループを一時停止：18回連続で3.55〜3.91、批評は以前却下した案を再提案。残る手段は実ユーザーテスト（承認が必要）。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "New method (locked decisions + side-by-side variants): both critics chose hero a. Round 69: 3.82 lower-of-two (A 3.91, B 4.00), first Q11 = 4 from both. Iteration 70 committed; round-70 critics running.",
+        "ja": "新方式（決定の固定＋案の比較）：両者がヒーロー案aを選択。69回目は下位3.82（A 3.91、B 4.00）、初めて両者ともQ11=4。70回目をコミット、70回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2112,6 +2120,11 @@
         "round": 68,
         "label": "#68",
         "mean": 3.55
+      },
+      {
+        "round": 69,
+        "label": "#69",
+        "mean": 3.82
       }
     ],
     "runs": [
