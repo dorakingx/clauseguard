@@ -1721,6 +1721,14 @@
         "en": "Round 76: 3.64 — regressions from my check-page and Held changes. Iteration 77 fixes them (all re-measured) plus the shared points; round-77 critics running.",
         "ja": "76回目3.64：チェック画面とHeldの変更による退行。77回目で修正（すべて再測定）し共通指摘も反映。77回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 77: 3.82 lower-of-two (A 3.82; B 4.00 with every criterion at 4). Iteration 78 committed; round-78 critics running.",
+        "ja": "77回目は下位3.82（A 3.82、Bは全項目4で4.00）。78回目をコミット、78回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2216,6 +2224,11 @@
         "round": 76,
         "label": "#76",
         "mean": 3.64
+      },
+      {
+        "round": 77,
+        "label": "#77",
+        "mean": 3.82
       }
     ],
     "runs": [
