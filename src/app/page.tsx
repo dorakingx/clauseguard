@@ -27,7 +27,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
   const variant = hv === "b" || hv === "c" ? hv : "a";
   const rows = caseSummaries().map((s) => {
     const c = loadCase(s.manifest.case_id);
-    const eff = s.latest ? currentEffective(c, s.latest.decision) : null;
+    const eff = s.latest ? currentEffective(c, s.latest.decision, s.latest.origin) : null;
     return { s, c, eff };
   });
   const groups = [...new Set(rows.map((r) => r.s.manifest.group))];

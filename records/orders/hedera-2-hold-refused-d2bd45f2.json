@@ -1,0 +1,44 @@
+{
+ "schema": "cg-order-v1",
+ "decision_id": "0xd2bd45f23e3991f1b86ca8808e6a2f3734ed22c13d952aa433b541fa9fded597",
+ "business_nonce": "2",
+ "chain_id": 296,
+ "execution_mode": "hedera_testnet",
+ "book": "0x17ca9ed664a546fba0160f7da22eb2427862487c",
+ "agent": "0xD7ee6873AE06a1de9925253bCFe915e090c6A910",
+ "order_id": null,
+ "params": {
+  "epoch": "1",
+  "marketId": "0x489cbc4bdc0f9bca06a25ffef40fd2a695f1cbad62b4898a43ae28ae58f1b6af",
+  "strategyHash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3",
+  "ruleHash": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+  "quoteAmount": "50000000",
+  "baseAmount": "80000000",
+  "expiry": "1796459952",
+  "nonce": "2",
+  "decisionId": "0xd2bd45f23e3991f1b86ca8808e6a2f3734ed22c13d952aa433b541fa9fded597",
+  "evidenceDigest": "0x0bf791bb7e232ff5b660597c578143419eee47f1e5a9882b54e1c45f3b0a2e64"
+ },
+ "send_state": "blocked",
+ "eoa_nonce": null,
+ "tx_hash": null,
+ "chain_status": null,
+ "chain_read_at": null,
+ "txs": [],
+ "history": [
+  {
+   "at": "2026-12-05T08:09:53.346Z",
+   "event": "prepared",
+   "detail": "business nonce 2"
+  },
+  {
+   "at": "2026-12-05T08:09:53.626Z",
+   "event": "blocked",
+   "detail": "not_pass: decision verdict is hold; verdict_recompute: the stored clauses do not add up to a pass"
+  }
+ ],
+ "blocked_reasons": [
+  "not_pass: decision verdict is hold",
+  "verdict_recompute: the stored clauses do not add up to a pass"
+ ]
+}

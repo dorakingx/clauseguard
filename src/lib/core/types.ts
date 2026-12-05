@@ -227,3 +227,6 @@ export interface OrderRecord {
   history: { at: string; event: string; detail?: string }[];
   blocked_reasons?: string[];
 }
+
+/** Reason given when a committed record (Replay) is still inside its validity window: history, never "can order now". */
+export const REPLAY_REASON = "recorded replay: evaluate again to act on it";

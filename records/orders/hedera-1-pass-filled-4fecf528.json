@@ -1,0 +1,100 @@
+{
+ "schema": "cg-order-v1",
+ "decision_id": "0x4fecf5286ff9e60bdd64389a7e58d405b4ede2ff1cbb79833daa99a631ceb2d8",
+ "business_nonce": "1",
+ "chain_id": 296,
+ "execution_mode": "hedera_testnet",
+ "book": "0x17ca9ed664a546fba0160f7da22eb2427862487c",
+ "agent": "0xD7ee6873AE06a1de9925253bCFe915e090c6A910",
+ "order_id": "0xfa3fb04c3561c732366b7ad71bdcee699117de79a2025361365e5d0ffb9fe45d",
+ "params": {
+  "epoch": "1",
+  "marketId": "0x489cbc4bdc0f9bca06a25ffef40fd2a695f1cbad62b4898a43ae28ae58f1b6af",
+  "strategyHash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3",
+  "ruleHash": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+  "quoteAmount": "50000000",
+  "baseAmount": "80000000",
+  "expiry": "1796459909",
+  "nonce": "1",
+  "decisionId": "0x4fecf5286ff9e60bdd64389a7e58d405b4ede2ff1cbb79833daa99a631ceb2d8",
+  "evidenceDigest": "0x6b0368c286a685f53c0e970b3958e513dc21a3416ae1bcccc711badf9e1ac772"
+ },
+ "send_state": "confirmed",
+ "eoa_nonce": 0,
+ "tx_hash": "0x66bcb3605eb02b657c9859476b946e705d044f5c05c26350a13467acfd01d108",
+ "chain_status": "Filled",
+ "chain_read_at": "2026-12-05T08:09:30.231Z",
+ "txs": [
+  {
+   "action": "createOrder",
+   "hash": "0x66bcb3605eb02b657c9859476b946e705d044f5c05c26350a13467acfd01d108",
+   "status": "success",
+   "block": "43954675",
+   "gas_used": "263870",
+   "explorer_url": "https://hashscan.io/testnet/transaction/0x66bcb3605eb02b657c9859476b946e705d044f5c05c26350a13467acfd01d108",
+   "at": "2026-12-05T08:09:17.946Z"
+  },
+  {
+   "action": "fillOrder",
+   "hash": "0x1d9099a5329bf0c163f0ef2687e08949a86f636a1f3090faa183fae78fc0b4f8",
+   "status": "success",
+   "block": "43954681",
+   "gas_used": "132735",
+   "explorer_url": "https://hashscan.io/testnet/transaction/0x1d9099a5329bf0c163f0ef2687e08949a86f636a1f3090faa183fae78fc0b4f8",
+   "at": "2026-12-05T08:09:29.841Z"
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-05T08:09:11.330Z",
+   "event": "prepared",
+   "detail": "business nonce 1"
+  },
+  {
+   "at": "2026-12-05T08:09:11.736Z",
+   "event": "preflight_ok"
+  },
+  {
+   "at": "2026-12-05T08:09:13.056Z",
+   "event": "signed",
+   "detail": "hash 0x66bcb3605eb02b657c9859476b946e705d044f5c05c26350a13467acfd01d108 (persisted before broadcast)"
+  },
+  {
+   "at": "2026-12-05T08:09:17.946Z",
+   "event": "confirmed",
+   "detail": "block 43954675"
+  },
+  {
+   "at": "2026-12-05T08:09:29.843Z",
+   "event": "fillOrder",
+   "detail": "success"
+  }
+ ],
+ "balances": {
+  "before": {
+   "owner.quote": "800000000",
+   "owner.base": "0",
+   "maker.quote": "0",
+   "maker.base": "1000000000",
+   "book.quote": "200000000",
+   "book.free": "200000000",
+   "book.reserved": "0",
+   "book.spent": "0",
+   "read_at": "2026-12-05T08:09:12.138Z",
+   "block": "43954672"
+  },
+  "after": {
+   "owner.quote": "800000000",
+   "owner.base": "80000000",
+   "maker.quote": "50000000",
+   "maker.base": "920000000",
+   "book.quote": "150000000",
+   "book.free": "150000000",
+   "book.reserved": "0",
+   "book.spent": "50000000",
+   "read_at": "2026-12-05T08:09:30.463Z",
+   "block": "43954680"
+  },
+  "read_at": "2026-12-05T08:09:30.463Z"
+ }
+}

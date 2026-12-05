@@ -1,4 +1,5 @@
 import type { ClauseStatus, ExecutionMode, JudgeMode, SourceMode, Verdict } from "@/lib/core/types";
+import { REPLAY_REASON } from "@/lib/core/types";
 
 export const VERDICT_LABEL: Record<Verdict, string> = { pass: "Trigger matched", hold: "Held — trigger mismatch", review: "Needs review" };
 export const SHORT_VERDICT: Record<Verdict, string> = { pass: "Trigger matched", hold: "Held", review: "Needs review" };
@@ -6,7 +7,9 @@ export const SHORT_VERDICT: Record<Verdict, string> = { pass: "Trigger matched",
 /** How a non-current decision is named: one that only expired is history ("Recorded"); one invalidated by a
  *  strategy / rule / news change is "Stale". The origin (replay or local) does not change the name. */
 export function pastName(_origin: "local" | "replay" | null, reasons: string[]): "Recorded" | "Stale" {
-  return reasons.length === 1 && reasons[0] === "decision expired" ? "Recorded" : "Stale";
+  // Expired, or a committed record still inside its window (history either way, never "can order now").
+  const history = new Set(["decision expired", REPLAY_REASON]);
+  return reasons.length > 0 && reasons.every((r) => history.has(r)) ? "Recorded" : "Stale";
 }
 export const CLAUSE_LABEL: Record<ClauseStatus, string> = { satisfied: "Met", not_satisfied: "Not met", unknown: "Can't tell" };
 export const SOURCE_MODE_LABEL: Record<SourceMode, string> = { synthetic: "Synthetic scenario", saved_snapshot: "Saved source snapshot", live_fetch: "Live fetched source" };

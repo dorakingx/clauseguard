@@ -50,5 +50,41 @@
       "explorer_url": "https://hashscan.io/testnet/transaction/0x2e9a831903f5ab8f2d7f9f9e1e6446561f9073068d9fba43e60b966cafb94ad6"
     }
   ],
-  "note": "Hedera testnet (chain 296). Read back 2026-12-05 06:36:38Z at block 43951964: free 200 cgUSD-T, reserved 0, spent 0, total cap 120, epoch 1, not paused. Orders need a live AI decision (scripted decisions execute on the local chain only); not placed yet."
+  "note": "Hedera testnet (chain 296). Setup read back 2026-12-05 06:36:38Z. Agent run 2026-12-05 08:08-08:10Z (17:08-17:10 JST): live AI decision -> order -> fill; hold -> refused; second order -> cancel; owner withdraw. See 'run'.",
+  "run": {
+    "at": "2026-12-05 17:08-17:10 JST",
+    "decisions": {
+      "0x4fecf5286ff9e60bdd64389a7e58d405b4ede2ff1cbb79833daa99a631ceb2d8": "dev-A-normal, live Gemini, pass -> order #1 -> filled",
+      "0xd2bd45f23e3991f1b86ca8808e6a2f3734ed22c13d952aa433b541fa9fded597": "dev-A-mismatch, live Gemini, hold -> preflight refused (not_pass, verdict_recompute), no transaction",
+      "0xd140847ec90623e5b149bab9e6347bb456241c8d8a04b8aead3047227f07eb38": "dev-A-normal re-checked, live Gemini, pass -> order #2 -> cancelled"
+    },
+    "txs": [
+      {
+        "action": "agent createOrder #1 (live decision 0x4fecf528\u2026, pass): 50 cgUSD-T for 80 cgYES-T",
+        "hash": "0x66bcb3605eb02b657c9859476b946e705d044f5c05c26350a13467acfd01d108",
+        "explorer_url": "https://hashscan.io/testnet/transaction/0x66bcb3605eb02b657c9859476b946e705d044f5c05c26350a13467acfd01d108"
+      },
+      {
+        "action": "maker fillOrder #1 (full fill)",
+        "hash": "0x1d9099a5329bf0c163f0ef2687e08949a86f636a1f3090faa183fae78fc0b4f8",
+        "explorer_url": "https://hashscan.io/testnet/transaction/0x1d9099a5329bf0c163f0ef2687e08949a86f636a1f3090faa183fae78fc0b4f8"
+      },
+      {
+        "action": "agent createOrder #2 (fresh live decision 0xd140847e\u2026, pass)",
+        "hash": "0x96e960ba0ae574279165ce904953c1d248ca104a711eb38e4b0f003c142f51d7",
+        "explorer_url": "https://hashscan.io/testnet/transaction/0x96e960ba0ae574279165ce904953c1d248ca104a711eb38e4b0f003c142f51d7"
+      },
+      {
+        "action": "cancelOrder #2 (reserved 50 returned to free)",
+        "hash": "0xb1b7c7214673be93dfcae94face41e83ab49cd7ee650d76f76544fc68ac0c4ae",
+        "explorer_url": "https://hashscan.io/testnet/transaction/0xb1b7c7214673be93dfcae94face41e83ab49cd7ee650d76f76544fc68ac0c4ae"
+      },
+      {
+        "action": "owner withdraw all (150 cgUSD-T)",
+        "hash": "0x966b8b553c019d8d6c001b4597b2488047f845471bd8700be3b657346b1ea934",
+        "explorer_url": "https://hashscan.io/testnet/transaction/0x966b8b553c019d8d6c001b4597b2488047f845471bd8700be3b657346b1ea934"
+      }
+    ],
+    "read_back": "after withdraw: book free 0, reserved 0, spent 50 (cap 120); owner 950 cgUSD-T + 80 cgYES-T, maker 50 cgUSD-T + 920 cgYES-T; book holds 0. createOrder #1 confirmed SUCCESS on the mirror node."
+  }
 }

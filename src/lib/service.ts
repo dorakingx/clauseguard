@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import path from "node:path";
 import { effectiveState, type EffectiveState } from "./core/decision";
 import { formatUnits6, policyHash, toOnchainPolicy } from "./core/policy";
-import type { Decision, Hex } from "./core/types";
+import { REPLAY_REASON, type Decision, type Hex } from "./core/types";
 import { getDeployment } from "./chain/deployment";
 import { bookAction, context, placeOrder, reconcileOrder, retryOrder, type Ctx } from "./chain/executor";
 import { getNetwork, publicClientFor, type NetworkName } from "./chain/network";
@@ -25,14 +25,18 @@ export async function evaluateCase(caseId: string, opts: { method?: Method; fixt
   return saveDecision(caseId, run.decision, run.raw_outputs);
 }
 
-export function currentEffective(c: LoadedCase, d: Decision): EffectiveState {
+export function currentEffective(c: LoadedCase, d: Decision, origin: "local" | "replay" = "local"): EffectiveState {
   const rf = refetchRule(c.manifest);
   const nr = rereadNews(c.manifest);
-  return effectiveState(d, new Date(), {
+  const eff = effectiveState(d, new Date(), {
     policy_hash: policyHash(c.policy),
     rule_text_sha256: rf.ok ? rf.text_sha256 : null,
     news_text_sha256: nr.ok ? nr.text_sha256 : null,
   });
+  // A committed record is history even inside its validity window (it may already have an order on chain):
+  // it never counts as "can order now"; acting on it needs a fresh evaluation (caseForDecision refuses replays).
+  if (origin === "replay" && eff.current) return { label: "review", current: false, stale_reasons: [REPLAY_REASON], original: d.verdict };
+  return eff;
 }
 
 export async function tryLedger(network: NetworkName = NETWORK): Promise<{ ok: true; ledger: Ledger } | { ok: false; error: string }> {
@@ -130,7 +134,7 @@ export interface CaseView {
 export function caseView(caseId: string): CaseView {
   const c = loadCase(caseId);
   const rf = refetchRule(c.manifest);
-  const decisions = decisionsForCase(caseId).map((d) => ({ ...d, effective: currentEffective(c, d.decision) }));
+  const decisions = decisionsForCase(caseId).map((d) => ({ ...d, effective: currentEffective(c, d.decision, d.origin) }));
   return {
     c,
     decisions,

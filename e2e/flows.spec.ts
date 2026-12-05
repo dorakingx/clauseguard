@@ -22,16 +22,18 @@ test("first visit: samples are visible without wallet or sign-in, with honest la
   await expect(page.locator(".modebar", { hasText: "Synthetic" })).toBeVisible();
   await page.getByRole("link", { name: /Aster 2 is now open to everyone/ }).click();
   // A recorded live-AI decision is shown as Replay, never as a fresh run, and cannot place an order.
-  await expect(page.locator(".verdict .eyebrow")).toHaveText(/^\s*Expired.+UTC$/);
+  // "Recorded" while a committed record is still inside its 30-minute window, "Expired" after it.
+  await expect(page.locator(".verdict .eyebrow")).toHaveText(/^\s*(Expired|Recorded).+UTC$/);
   await expect(page.locator(".modebar", { hasText: "Synthetic" })).toBeVisible();
-  // A recorded (expired) match never shows a live-looking order: the preview is folded and says so.
-  // A recorded (expired) match never shows a live-looking order: the order card is an example and says so.
-  await expect(page.locator(".wallet.example .stamp")).toHaveText(/Example · nothing pending/);
-  await expect(page.locator(".swap")).toHaveCount(0);
-  await expect(page.locator(".order .state-pill")).toHaveText(/^Not placed/);
+  // The latest record of this case is the Hedera testnet run (records/orders): its order is shown as recorded, with
+  // its own chain and HashScan links, never mixed with this server's local-chain budget, and with no order controls.
+  await expect(page.locator(".order .state-pill")).toHaveText(/^Cancelled/);
+  await expect(page.getByRole("link", { name: /on HashScan/ }).first()).toHaveAttribute("href", /^https:\/\/hashscan\.io\/testnet\/transaction\/0x[0-9a-f]{64}$/);
+  await expect(page.getByText(/no live budget is shown for this order/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /place order|cancel order|fill/i })).toHaveCount(0);
   // An expired recorded decision never shows a live verdict name or pass colour.
   if ((await page.locator(".verdict.stale").count()) > 0) {
-    await expect(page.locator(".verdict .eyebrow")).toHaveText(/^\s*(Expired.+UTC|Stale · can't order)$/);
+    await expect(page.locator(".verdict .eyebrow")).toHaveText(/^\s*((Expired|Recorded).+UTC|Stale · can't order)$/);
     await expect(page.locator(".clauses .chip.satisfied")).toHaveCount(0);
     // The history row for the shown decision uses the same state name as the verdict box.
     const name = (await page.locator(".verdict .why").count()) && ((await page.locator(".verdict .why").textContent()) ?? "").includes("was ") ? "Stale" : "Recorded";

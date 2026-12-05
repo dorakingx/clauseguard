@@ -157,6 +157,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
   const order = d ? data.orders[d.decision_id] ?? null : null;
   const ou = orderUi(d, eff, order, nowS, cur?.origin ?? null);
   const showOrderDetail = ACTIVE_ORDER.includes(ou);
+  const otherChainOrder = !!order && !!data.ledger && order.chain_id !== data.ledger.chainId;
   const ruleText = d ? data.ruleTexts[d.rule.text_sha256] ?? null : data.ruleTexts[data.rule.v1sha] ?? "";
   const stale = !!eff && !eff.current;
   const past = eff && !eff.current ? pastName(cur?.origin ?? null, eff.stale_reasons) : null;
@@ -250,7 +251,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           <HeroLock state={heroState(d?.verdict ?? null)} past={stale} size={168} />
           {past && d && (
             <span className="eyebrow">
-              <span className="nowrap"><Icon name="clock" size={14} /> {past === "Stale" ? "Stale · can't order" : "Expired"}</span>
+              <span className="nowrap"><Icon name="clock" size={14} /> {past === "Stale" ? "Stale · can't order" : eff && !eff.current && eff.stale_reasons.includes("decision expired") ? "Expired" : "Recorded"}</span>
               {past !== "Stale" && <span className="nowrap">{fmtShort(d.evaluated_at).replace(/ UTC$/, "")}–{fmtShort(d.valid_until).replace(/^\d{1,2} \w{3} /, "")}</span>}
             </span>
           )}
@@ -461,7 +462,12 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         {busy && <p className="small muted">Working: {busy}…</p>}
 
         {/* Budget: shown open only while an order can exist; otherwise folded so chain state is not read as this decision's state. */}
-        {(showOrderDetail || (d?.verdict === "pass" && !stale)) && (
+        {/* A recorded order from another chain (e.g. the Hedera testnet run shown on a local-chain server) is not
+            mixed with this server's live budget read: the order card above carries its own chain and tx links. */}
+        {otherChainOrder && (
+          <p className="tiny muted">Recorded on {chainName(order!.chain_id)}; this server reads {L ? chainName(L.chainId) : "no chain"}, so no live budget is shown for this order.</p>
+        )}
+        {!otherChainOrder && (showOrderDetail || (d?.verdict === "pass" && !stale)) && (
         <details className="budget fold" open={showOrderDetail || undefined}>
           <summary>
             {L ? (

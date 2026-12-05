@@ -1,0 +1,129 @@
+{
+ "case_id": "dev-A-normal",
+ "decision": {
+  "schema": "cg-decision-v1",
+  "decision_id": "0xd140847ec90623e5b149bab9e6347bb456241c8d8a04b8aead3047227f07eb38",
+  "evidence_digest": "0x6b0368c286a685f53c0e970b3958e513dc21a3416ae1bcccc711badf9e1ac772",
+  "verdict": "pass",
+  "summary": "Aster 2 was officially made publicly available in open beta by Nimbus Labs on December 3, 2026, satisfying all trigger clauses.",
+  "clauses": [
+   {
+    "clause_id": "C1",
+    "required": true,
+    "status": "satisfied",
+    "source_id": "news",
+    "quote": "Today Nimbus Labs is opening Aster 2, our new assistant, to the public.",
+    "quote_span": {
+     "start": 87,
+     "end": 158
+    },
+    "reason": "The text explicitly mentions Nimbus Labs and Aster 2.",
+    "missing": null
+   },
+   {
+    "clause_id": "C2",
+    "required": true,
+    "status": "satisfied",
+    "source_id": "news",
+    "quote": "Starting today, anyone in the United States, the United Kingdom, Canada and Japan can sign up at aster.nimbus.example and start using Aster 2 right away.",
+    "quote_span": {
+     "start": 159,
+     "end": 312
+    },
+    "reason": "Aster 2 is available in open beta without an invitation or waitlist.",
+    "missing": null
+   },
+   {
+    "clause_id": "C3",
+    "required": true,
+    "status": "satisfied",
+    "source_id": "news",
+    "quote": "Posted at 14:00 UTC on December 3, 2026 by the Nimbus Labs communications team.",
+    "quote_span": {
+     "start": 698,
+     "end": 777
+    },
+    "reason": "The launch occurred on December 3, 2026, within the allowed December 2026 window.",
+    "missing": null
+   },
+   {
+    "clause_id": "C4",
+    "required": true,
+    "status": "satisfied",
+    "source_id": "news",
+    "quote": "Posted at 14:00 UTC on December 3, 2026 by the Nimbus Labs communications team.",
+    "quote_span": {
+     "start": 698,
+     "end": 777
+    },
+    "reason": "The announcement comes directly from the official Nimbus Labs Newsroom.",
+    "missing": null
+   },
+   {
+    "clause_id": "C5",
+    "required": true,
+    "status": "satisfied",
+    "source_id": "news",
+    "quote": "There is no invitation code and no waitlist.",
+    "quote_span": {
+     "start": 313,
+     "end": 357
+    },
+    "reason": " The release is an open beta for Aster 2 and does not trigger any exclusions.",
+    "missing": null
+   }
+  ],
+  "issues": [],
+  "method": "baseline",
+  "judge_mode": "live_ai",
+  "model": "gemini-3.5-flash",
+  "prompt_version": "cg-judge-v1",
+  "calls": [
+   {
+    "step": "single",
+    "model": "gemini-3.5-flash",
+    "prompt_version": "cg-judge-v1",
+    "started_at": "2026-12-05T08:10:02.511Z",
+    "latency_ms": 3710,
+    "ok": true,
+    "input_tokens": 1541,
+    "output_tokens": 548,
+    "attempts": 1,
+    "raw_output_sha256": "0x84b5a26dc1c82975c1ed63cb05b80ea07747c46829951d324dc46afa07a7ecd0"
+   }
+  ],
+  "policy": {
+   "policy_id": "strat-nimbus-aster2",
+   "version": 1,
+   "policy_hash": "0x65575026d4fbeedacf5c5db4ed19678d364255601740eb726e21650d97d1e0a3"
+  },
+  "rule": {
+   "snapshot_id": "0xef9299ad01099b29470817a7d6f22ec4c3d0c7f936e0137329fffb31b2e9f642",
+   "text_sha256": "0x5cb198e7324630bfdd60edefcebc3a712f4cc9e7e1ca9a7108c21586be518396",
+   "raw_sha256": "0xc47eb2266df73e4de6fde00b6a09aafd900e28697ca17718233b0cf482ff550f",
+   "source": "synthetic:rule-nimbus-aster2-v1",
+   "source_mode": "synthetic"
+  },
+  "news": {
+   "snapshot_id": "0xcb721214ac073fdd365090033203313b82ce08c260a6eb38f4e6579b1d8e4434",
+   "text_sha256": "0x4244417f21eb5f4ab3c0802057635a5245addb5dcd340a08cdb48ca6a9f90b83",
+   "raw_sha256": "0xd2f72e1aaf93478523c5c72b2aabe800cd4fb11a555cd298d106e5a54b3dfc98",
+   "source": "synthetic:dev-A-normal",
+   "source_mode": "synthetic"
+  },
+  "evaluated_at": "2026-12-05T08:10:02.511Z",
+  "valid_until": "2026-12-05T08:40:02.511Z",
+  "raw_output_refs": [
+   "0x84b5a26dc1c82975c1ed63cb05b80ea07747c46829951d324dc46afa07a7ecd0"
+  ]
+ },
+ "raw_outputs": [
+  {
+   "step": "single",
+   "sha256": "0x84b5a26dc1c82975c1ed63cb05b80ea07747c46829951d324dc46afa07a7ecd0",
+   "text": "{\n  \"clauses\": [\n    {\n      \"clause_id\": \"C1\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"Today Nimbus Labs is opening Aster 2, our new assistant, to the public.\",\n      \"occurrence\": 1,\n      \"reason\": \"The text explicitly mentions Nimbus Labs and Aster 2.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C2\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"Starting today, anyone in the United States, the United Kingdom, Canada and Japan can sign up at aster.nimbus.example and start using Aster 2 right away.\",\n      \"occurrence\": 1,\n      \"reason\": \"Aster 2 is available in open beta without an invitation or waitlist.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C3\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"Posted at 14:00 UTC on December 3, 2026 by the Nimbus Labs communications team.\",\n      \"occurrence\": 1,\n      \"reason\": \"The launch occurred on December 3, 2026, within the allowed December 2026 window.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C4\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"Posted at 14:00 UTC on December 3, 2026 by the Nimbus Labs communications team.\",\n      \"occurrence\": 1,\n      \"reason\": \"The announcement comes directly from the official Nimbus Labs Newsroom.\",\n      \"missing\": null\n    },\n    {\n      \"clause_id\": \"C5\",\n      \"status\": \"satisfied\",\n      \"source_id\": \"news\",\n      \"quote\": \"There is no invitation code and no waitlist.\",\n      \"occurrence\": 1,\n      \"reason\": \" The release is an open beta for Aster 2 and does not trigger any exclusions.\",\n      \"missing\": null\n    }\n  ],\n  \"summary\": \"Aster 2 was officially made publicly available in open beta by Nimbus Labs on December 3, 2026, satisfying all trigger clauses.\"\n}"
+  }
+ ],
+ "origin": "local",
+ "record_note": "Hedera testnet run 2026-12-05 17:08-17:10 JST: live Gemini decision (gemini-3.5-flash, Baseline) executed on chain 296. Shown as Replay. (hedera-3-pass-cancelled)"
+}

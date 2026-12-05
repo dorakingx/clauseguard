@@ -222,3 +222,19 @@ describe("minor fixes", () => {
     ]) expect(screenForInjection(t), t).toBeNull();
   });
 });
+
+describe("committed replay records are history (Hedera run, 2026-12-05)", () => {
+  it("a recorded pass inside its validity window never counts as 'can order now'", async () => {
+    const { readFileSync, readdirSync } = await import("node:fs");
+    const { loadCase } = await import("../src/lib/sources/cases");
+    const { currentEffective } = await import("../src/lib/service");
+    const f = readdirSync("records/decisions").find((n) => n.startsWith("dev-A-normal-hedera-1-"))!;
+    const rec = JSON.parse(readFileSync(`records/decisions/${f}`, "utf8"));
+    const fresh = { ...rec.decision, valid_until: new Date(Date.now() + 10 * 60_000).toISOString() };
+    const c = loadCase("dev-A-normal");
+    expect(currentEffective(c, fresh, "local").current).toBe(true);
+    const asReplay = currentEffective(c, fresh, "replay");
+    expect(asReplay.current).toBe(false);
+    expect(asReplay).toMatchObject({ label: "review", original: "pass" });
+  });
+});
