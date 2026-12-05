@@ -9,11 +9,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T13:46:10+09:00",
+  "updated": "2026-12-05T13:54:34+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally. The UI loop has reached 4.00 lower-of-two five times (rounds 78, 79, 81, 84, 91): every criterion ≥ 4 from both critics. Rounds 92–96: 3.91, 3.91, 3.73, 3.73, 3.64 — AI critics now trade small points round to round; iteration 97 is being scored. The 4.5 mean is out of reach for AI critics (Q10 capped at 4; they trade layout points round to round) — it needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは下位4.00に5回到達（78・79・81・84・91回目）：両批評者の全項目が4以上。92〜96回目は3.91、3.91、3.73、3.73、3.64：AI批評は回ごとに細かな点を入れ替え中。97回目を採点中。平均4.5はAI批評だけでは届きません（Q10は上限4、細かな配置の指摘が回ごとに入れ替わる）：5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
+    "en": "ClauseGuard works locally. The UI loop has reached 4.00 lower-of-two five times (rounds 78, 79, 81, 84, 91): every criterion ≥ 4 from both critics. Rounds 92–97: 3.91, 3.91, 3.73, 3.73, 3.64, 3.73 — AI critics now trade small points round to round (B gave 4.18 in round 97); iteration 98 is being scored. The 4.5 mean is out of reach for AI critics (Q10 capped at 4; they trade layout points round to round) — it needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは下位4.00に5回到達（78・79・81・84・91回目）：両批評者の全項目が4以上。92〜97回目は3.91、3.91、3.73、3.73、3.64、3.73：AI批評は回ごとに細かな点を入れ替え中（97回目のBは4.18）。98回目を採点中。平均4.5はAI批評だけでは届きません（Q10は上限4、細かな配置の指摘が回ごとに入れ替わる）：5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1881,6 +1881,14 @@
         "en": "Round 96: 3.64 lower-of-two (A 3.64, B 4.09). Iteration 97: Details divider pitch measured 57 px (stack gap was the cause), chips use the bar key's four looks, one Instruction-like chip, small-caps Details kicker. E2E 10/10, 48 shots clean.",
         "ja": "96回目は下位3.64（A 3.64、B 4.09）。97回目：詳細の区切り間隔を57pxに（原因は積み重ねの隙間）、チップを棒グラフの凡例と同じ4種に、Instruction-likeを1つのチップに、Detailsを小型大文字に。E2E 10/10、48枚クリーン。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 97: 3.73 lower-of-two (A 3.73, B 4.18). Iteration 98: last Details row fixed (measured 57 px), in-text chip on its own line, non-breaking dot, real amber in dark, dashed Not checked chip, inferred fill clear of the label. E2E 10/10, 48 shots clean.",
+        "ja": "97回目は下位3.73（A 3.73、B 4.18）。98回目：最後の詳細行を修正（測定57px）、本文中のチップを独立行に、点の改行防止、ダークで本来の琥珀色、未確認チップを破線枠に、推定の塗りをラベルから外す。E2E 10/10、48枚クリーン。"
+      }
     }
   ],
   "ui": {
@@ -2476,6 +2484,11 @@
         "round": 96,
         "label": "#96",
         "mean": 3.64
+      },
+      {
+        "round": 97,
+        "label": "#97",
+        "mean": 3.73
       }
     ],
     "runs": [
@@ -3802,7 +3815,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T13:46:10+09:00",
-    "commit": "847e0be"
+    "captured": "2026-12-05T13:54:34+09:00",
+    "commit": "83becff"
   }
 }

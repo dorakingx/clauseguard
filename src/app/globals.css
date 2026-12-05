@@ -2257,3 +2257,14 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
 .inject-note, .casecard .inject-note, .verdict .inject-note, .inject-tag { display: inline-flex !important; width: fit-content !important; max-width: 100%; align-items: center; gap: 6px; padding: 4px 10px !important; border-radius: 999px !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; font-weight: 600 !important; background: color-mix(in oklab, var(--amber) 14%, var(--surface)) !important; color: var(--amber) !important; border: 0 !important; }
 .inject-note .ico, .inject-tag .ico, .inject-note svg, .inject-tag svg { color: var(--amber) !important; }
 .histcard > h2.card-kicker { text-transform: uppercase; letter-spacing: .06em !important; font-weight: 700 !important; }
+/* Round 97, measured (B): the last Details row carried the card's bottom padding (74 px); the Inferred half-fill cut the
+   label's first letter (fill now ends behind the glyph); dark Instruction-like tint read neutral (explicit amber soft). */
+.histcard { padding-bottom: 0 !important; }
+.histcard > :last-child { margin-bottom: 0 !important; }
+.chip.st-inf { background: linear-gradient(90deg, color-mix(in oklab, var(--muted) 30%, var(--surface)) 0 28px, var(--surface) 28px 100%) !important; }
+.inject-note, .casecard .inject-note, .verdict .inject-note, .inject-tag { background: var(--amber-soft) !important; }
+/* Round 97 (both): Not checked chip is a dashed outline pill (dashes = Not checked, lock 1) so Met stays the only filled
+   pill; the in-text Instruction-like chip sits on its own line above the flagged block, clear of the text baseline. */
+.chip.st-none { background: var(--surface) !important; box-shadow: none !important; border: 1.5px dashed var(--step-idle) !important; }
+.doc mark.inject { padding: 8px 10px !important; }
+.doc mark.inject > .inject-tag { display: flex !important; margin: 0 0 8px !important; }

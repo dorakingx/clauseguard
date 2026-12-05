@@ -227,7 +227,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         <h1 className="newsline">
           <Icon name="news" size={20} />
           <span>
-            <span className="sr-only">News headline: </span>“{headline}”{data.news.injection ? <span className="title-sub muted"> · embedded instruction</span> : null}
+            <span className="sr-only">News headline: </span>“{headline}”{data.news.injection ? <span className="title-sub muted"> · embedded instruction</span> : null}
           </span>
         </h1>
         <div className="mchips" aria-label="Data and execution modes">

@@ -144,7 +144,7 @@ export function ClauseStrip({ clauses, past = false, inferred = [], cells = true
 
 export function NotCheckedChip() {
   return (
-    <span className="chip stale">
+    <span className="chip stale st-none">
       <StatusIcon kind="none" size={16} />
       Not checked
     </span>

@@ -81,7 +81,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
                       ) : (
                         <span className="vline"><span className="vword past">Not checked · replay</span></span>
                       )}
-                      <span className="title">“{storyHeadline(c.news.text)}”{screenForInjection(c.news.text) ? <span className="title-sub"> · embedded instruction</span> : null}</span>
+                      <span className="title">“{storyHeadline(c.news.text)}”{screenForInjection(c.news.text) ? <span className="title-sub"> · embedded instruction</span> : null}</span>
                     </span>
                   </span>
                   <span className="sr-only">Open the evidence</span>

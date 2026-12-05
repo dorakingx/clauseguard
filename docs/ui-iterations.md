@@ -2329,3 +2329,26 @@ bar key (an outline meant "can't tell" on bars, "Not met" on chips; Met, Inferre
 | Kicker reads as a row | "DETAILS" in small caps with tracking |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 97 | Mean |
+|---|---|
+| Critic A | 3.73 (Q4, Q8, Q10 = 3) |
+| Critic B | 4.18 (Q5, Q7 = 5) |
+| Lower of two | **3.73** |
+
+Both measured: the last Details row 74 px (it carried the card's bottom padding); the in-text Instruction-like chip
+rides the baseline; "· embedded instruction" wraps to start a line; the dark Instruction-like tint read neutral; the
+Not checked chip is a filled pill (Met should be the only filled pill). B: the Inferred half-fill cut the label's "I".
+
+## Iteration 98 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| Last Details row 74 px (both, measured) | Card bottom padding removed; pitch 57/57, last row 57–58 px |
+| In-text chip on the baseline (both) | Chip on its own line above the flagged block |
+| Dot wraps alone (both) | Non-breaking space before "· embedded instruction" |
+| Dark amber tint neutral (both, measured) | Explicit amber soft (54,39,15) |
+| Not checked chip filled (both) | Dashed outline pill (dashes = Not checked, lock 1) |
+| Inferred fill cuts the label (B) | Half-fill ends behind the glyph |
+
+Gate: E2E 10/10; 48 shots clean.
