@@ -338,8 +338,8 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
           {/* One order-row pattern for every case where nothing can be ordered */}
           <p className="noorder">
             <span className="pill state-pill quiet">Not placed</span>
-            {(() => { const why = !d ? "" : stale ? (past === "Stale" ? "Result is stale" : "Window expired") : d.verdict === "hold" ? "Trigger not met" : d.verdict === "review" ? "Needs a person's review" : STATE_TEXT[ou].label; return why ? <span className="small muted">{why}</span> : null; })()}
-            {L && <span className="small muted nowrap">Cap {units6(L.policy.totalCap)} cgUSD-T (test)</span>}
+            {(() => { const why = !d ? "" : stale ? (past === "Stale" ? "Result is stale" : "Window expired") : d.verdict === "hold" ? "Trigger not met" : d.verdict === "review" ? "Needs a person's review" : STATE_TEXT[ou].label; return why ? <span className="small muted">· {why}</span> : null; })()}
+            {L && <span className="small muted nowrap">· Cap {units6(L.policy.totalCap)} cgUSD-T (test)</span>}
           </p>
           {(!d || d.verdict === "pass") && (
           <details className="fold orderline">

@@ -2047,3 +2047,26 @@ from every other page (A: brand jumps 197 → 400; B: header not the same).
 | Check page header differs | Global header grid kept on every page; only the content column is centred |
 
 Also: 0.25 em between the clause quote marks and the tint (B). Gate: E2E 10/10; 48 shots clean; phone home 50 words.
+
+| Iteration 85 | Mean |
+|---|---|
+| Critic A | 3.91 (Q3 = 3) |
+| Critic B | 3.91 (Q8 = 3) |
+| Lower of two | **3.82** |
+
+Dropping the row tallies (iteration 85) cost what it saved: both critics say the bare bar shows proportions only (2/5
+and 3/7 look alike), its patterns start and end on cut stripes, and inferred ticks vs not-met hatch are hard to tell
+apart at 9 px. Both also name the dashed Not checked shackle (spinner-like; its dots blur to ~2 : 1 at row size) and
+the check page's data line off the content column.
+
+## Iteration 86 — 2026-12-05
+
+| Finding (both critics) | Change |
+|---|---|
+| Bar shows proportions, not clauses; cut patterns | One cell per clause with 2 px gaps on every bar (home rows and case heroes); each cell starts its own pattern |
+| No count on home rows | "met/total" (e.g. "2/5") at the end of each home bar; inferred clauses are not counted as met |
+| Inferred vs not met indistinct | Inferred is a half tint with an outline; only not met is hatched |
+| Dashed Not checked shackle | Solid outline shackle; the dash stays on the body |
+| Check page data line on its own axis | Data line on the 640 px column (header keeps the global grid) |
+
+Also: "Not placed · Window expired · Cap …" with separators (A). Gate: E2E 10/10; 48 shots clean; phone home 46 words.

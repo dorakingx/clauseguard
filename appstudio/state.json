@@ -9,11 +9,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T11:57:42+09:00",
+  "updated": "2026-12-05T12:06:08+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally. The UI loop has reached 4.00 lower-of-two four times (rounds 78, 79, 81, 84): every criterion ≥ 4 from both critics. Iteration 85 (rows draw each result once with a shared key, reasons beside 'Not placed') is being scored. The 4.5 mean still needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは下位4.00に4回到達（78・79・81・84回目）：両批評者の全項目が4以上。85回目（各行の結果を1回だけ描き共通の凡例、「未発注」の横に理由）を採点中。平均4.5には5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
+    "en": "ClauseGuard works locally. The UI loop has reached 4.00 lower-of-two four times (rounds 78, 79, 81, 84): every criterion ≥ 4 from both critics. Round 85 dipped to 3.82 (dropping row counts cost clarity); iteration 86 draws one cell per clause with a '2/5' count and is being scored. The 4.5 mean still needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは下位4.00に4回到達（78・79・81・84回目）：両批評者の全項目が4以上。85回目は3.82に低下（行の件数を外して分かりにくくなった）。86回目は条項ごとのセルと「2/5」の件数で採点中。平均4.5には5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1785,6 +1785,14 @@
         "en": "Round 84: 4.00 lower-of-two (A 4.00, B 4.09), every criterion ≥ 4 from both for the fourth time. Iteration 85: bar-only rows with one shared key, filled recorded Not-met octagon, 'Not placed · Window expired', content-width answer card, global header on the check page. E2E 10/10, 48 shots clean.",
         "ja": "84回目は下位4.00（A 4.00、B 4.09）、両者の全項目が4以上は4回目。85回目：行は棒グラフのみ＋共通の凡例、記録済みの未達八角形を塗りに、「未発注・期限切れ」、答えカードを内容幅に、確認ページも共通ヘッダー。E2E 10/10、48枚クリーン。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 85: 3.82 lower-of-two (A 3.91, B 3.91; different criteria at 3). Iteration 86: one cell per clause with a met/total count, inferred as a half tint, solid Not-checked shackle, check data line on the column. E2E 10/10, 48 shots clean.",
+        "ja": "85回目は下位3.82（A 3.91、B 3.91、3点の項目が別々）。86回目：条項ごとのセルと達成数/全体、推定は半分の濃さ、未確認の錠のつるを実線に、確認ページのデータ行を列に揃える。E2E 10/10、48枚クリーン。"
+      }
     }
   ],
   "ui": {
@@ -2320,6 +2328,11 @@
         "round": 84,
         "label": "#84",
         "mean": 4.0
+      },
+      {
+        "round": 85,
+        "label": "#85",
+        "mean": 3.82
       }
     ],
     "runs": [
@@ -2738,7 +2751,7 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 50,
+        "words_first": 46,
         "words_total": 133,
         "pictures_first": 11,
         "small_targets": 0,
@@ -3290,7 +3303,7 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 50,
+        "words_first": 46,
         "words_total": 133,
         "pictures_first": 11,
         "small_targets": 0,
@@ -3652,7 +3665,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T11:57:42+09:00",
-    "commit": "b949de2"
+    "captured": "2026-12-05T12:06:08+09:00",
+    "commit": "7766938"
   }
 }

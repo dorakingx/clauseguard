@@ -54,8 +54,7 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
             fill="none"
             stroke={state === "none" ? "var(--step-idle)" : t.side}
             strokeWidth={state === "none" ? (size < 40 ? 17 : 10) : 16}
-            strokeLinecap={state === "none" ? "butt" : "round"}
-            strokeDasharray={state === "none" ? "14 10" : undefined}
+            strokeLinecap="round"
           />
         )}
         {state !== "none" && <path d="M62 92 V64 a38 38 0 0 1 76 0 V92" fill="none" stroke="var(--surface)" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" transform="translate(-3 -2)" />}
@@ -111,11 +110,11 @@ export function SegBar({ clauses, inferred = [], past = false, width = 240, tall
   return (
     <span className={`segbar${past ? " past" : ""}`} style={{ width }}>
       <span className="sb-row" aria-hidden="true">
-        <span className="sb-track">
-          {segs.map((s) => (
-            <span key={s.k} className={`sb-${s.k}`} style={{ width: `${(s.v / n) * 100}%` }} />
-          ))}
+        {/* One cell per clause (2 px gaps), so "2 of 5" can be counted from the drawing and each pattern starts whole. */}
+        <span className="sb-track sb-cells">
+          {segs.flatMap((s) => Array.from({ length: s.v }, (_, i) => <span key={`${s.k}${i}`} className={`sb-cell sb-${s.k}`} />))}
         </span>
+        {!tallies && <span className="sb-count">{met}/{clauses.length}</span>}
       </span>
       {!tallies ? (
         <span className="sr-only">{segs.map((s) => s.label).join(", ")} of {clauses.length} clauses</span>
