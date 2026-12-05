@@ -12,8 +12,8 @@
   "updated": "2026-12-05T13:54:34+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally. The UI loop has reached 4.00 lower-of-two five times (rounds 78, 79, 81, 84, 91): every criterion ≥ 4 from both critics. Rounds 92–97: 3.91, 3.91, 3.73, 3.73, 3.64, 3.73 — AI critics now trade small points round to round (B gave 4.18 in round 97); iteration 98 is being scored. The 4.5 mean is out of reach for AI critics (Q10 capped at 4; they trade layout points round to round) — it needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは下位4.00に5回到達（78・79・81・84・91回目）：両批評者の全項目が4以上。92〜97回目は3.91、3.91、3.73、3.73、3.64、3.73：AI批評は回ごとに細かな点を入れ替え中（97回目のBは4.18）。98回目を採点中。平均4.5はAI批評だけでは届きません（Q10は上限4、細かな配置の指摘が回ごとに入れ替わる）：5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
+    "en": "ClauseGuard works locally. The UI loop is stopped (your instruction, no improvement): lower-of-two peaked at 4.00 (rounds 78, 79, 81, 84, 91) and rounds 89–98 stayed at 3.64–3.91 while the AI critics reversed their own requests. Iteration 98 is the shipped UI. Next real lever: a 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは停止（ご指示：改善なし）。下位スコアの最高は4.00（78・79・81・84・91回目）、89〜98回目は3.64〜3.91で、AI批評は自らの要望を回ごとに反転していました。98回目が確定版のUI。次の実質的な手段は5人の実ユーザー認識テスト（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1889,6 +1889,14 @@
         "en": "Round 97: 3.73 lower-of-two (A 3.73, B 4.18). Iteration 98: last Details row fixed (measured 57 px), in-text chip on its own line, non-breaking dot, real amber in dark, dashed Not checked chip, inferred fill clear of the label. E2E 10/10, 48 shots clean.",
         "ja": "97回目は下位3.73（A 3.73、B 4.18）。98回目：最後の詳細行を修正（測定57px）、本文中のチップを独立行に、点の改行防止、ダークで本来の琥珀色、未確認チップを破線枠に、推定の塗りをラベルから外す。E2E 10/10、48枚クリーン。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 98: 3.82 lower-of-two (A 3.82, B 4.09). Loop stopped on the user's instruction ('改善がないようであれば自己改善を止めて'): no upward trend since round 78; iteration 98 shipped.",
+        "ja": "98回目は下位3.82（A 3.82、B 4.09）。ご指示（「改善がないようであれば自己改善を止めて」）によりループ停止：78回目以降上昇傾向なし。98回目を確定版に。"
+      }
     }
   ],
   "ui": {
@@ -2489,6 +2497,11 @@
         "round": 97,
         "label": "#97",
         "mean": 3.73
+      },
+      {
+        "round": 98,
+        "label": "#98",
+        "mean": 3.82
       }
     ],
     "runs": [

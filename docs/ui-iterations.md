@@ -2352,3 +2352,20 @@ Not checked chip is a filled pill (Met should be the only filled pill). B: the I
 | Inferred fill cuts the label (B) | Half-fill ends behind the glyph |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 98 | Mean |
+|---|---|
+| Critic A | 3.82 (Q3, Q11 = 3) |
+| Critic B | 4.09 (Q5 = 5) |
+| Lower of two | **3.82** |
+
+## Loop stopped after round 98 — 2026-12-05
+
+Stopped at the user's instruction ("改善がないようであれば自己改善を止めて"): no improvement. Lower-of-two first reached 4.00
+in round 78 and again in rounds 79, 81, 84 and 91; rounds 89–98 stayed between 3.64 and 3.91. The two AI critics now
+reverse their own layout requests between rounds (desktop card width, bar-key position, clause-row emphasis), so further
+rounds trade points rather than add quality. Iteration 98 is the shipped version.
+
+Open findings from round 98 (not applied): Inferred chip fill to a true 50 %; "Would have ordered" row in secondary ink
+and "Not placed" as plain text; injection hero sized to its content; bar key on its own line on phones; full-width
+phone "Check your own text" row. The next real lever is a 5-person recognition test (needs approval).
