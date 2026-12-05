@@ -9,11 +9,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T11:38:47+09:00",
+  "updated": "2026-12-05T11:47:32+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally. The UI loop has reached 4.00 lower-of-two three times (rounds 78, 79, 81); round 82 scored 3.91 (A 3.91, B 4.09). Iteration 83 lets the answer card account for all 7 and turns history into one plain label; round-83 critics running. The 4.5 mean still needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは下位4.00に3回到達（78・79・81回目）。82回目は3.91（A 3.91、B 4.09）。83回目は答えカードで7件すべてを説明し、履歴を1行のラベルに。83回目の批評を実行中。平均4.5には5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
+    "en": "ClauseGuard works locally. The UI loop has reached 4.00 lower-of-two three times (rounds 78, 79, 81); rounds 82–83 scored 3.91 (one critic's Craft = 3). Iteration 84 puts Not checked outside the recorded group, gives each clause glyph one word and aligns the check page; round-84 critics running. The 4.5 mean still needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは下位4.00に3回到達（78・79・81回目）。82・83回目は3.91（片方の批評者の仕上げ項目が3）。84回目で未確認を記録グループの外へ、各記号に1語、確認ページの軸を統一。84回目の批評を実行中。平均4.5には5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1769,6 +1769,14 @@
         "en": "Round 82: 3.91 lower-of-two (A 3.91, B 4.09). Iteration 83: answer card spans the row with '1 not checked · 6 expired'; history is one plain dated label; Can't tell gets its own dotted-ring glyph; quote mark and double space fixed; check column centred. E2E 10/10, 48 shots clean.",
         "ja": "82回目は下位3.91（A 3.91、B 4.09）。83回目：答えカードを横幅いっぱいにし「未確認1・期限切れ6」を併記、履歴は日付入りの1行ラベル、判定不能は専用の点線リング記号、引用符と二重スペースを修正、確認ページを中央寄せ。E2E 10/10、48枚クリーン。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 83: 3.91 lower-of-two (A 3.91, B 4.09). Iteration 84: the recorded label heads only recorded groups (lock 4), Met / Not met on every clause chip, content-width answer card, check page on one axis, 16 px phone footer gutter, 20 px tally glyphs. E2E 10/10, 48 shots clean.",
+        "ja": "83回目は下位3.91（A 3.91、B 4.09）。84回目：記録ラベルは記録グループのみ（固定4）、全条項チップを達成／未達に統一、答えカードを内容幅に、確認ページを1軸に、スマホのフッター余白16px、集計記号20px。E2E 10/10、48枚クリーン。"
+      }
     }
   ],
   "ui": {
@@ -2294,6 +2302,11 @@
         "round": 82,
         "label": "#82",
         "mean": 3.91
+      },
+      {
+        "round": 83,
+        "label": "#83",
+        "mean": 3.91
       }
     ],
     "runs": [
@@ -2528,9 +2541,9 @@
         "file": "home-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 54,
-        "words_total": 160,
-        "pictures_first": 14,
+        "words_first": 57,
+        "words_total": 159,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -2552,7 +2565,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 52,
-        "words_total": 106,
+        "words_total": 105,
         "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
@@ -2712,9 +2725,9 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 58,
-        "words_total": 160,
-        "pictures_first": 16,
+        "words_first": 60,
+        "words_total": 159,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -2736,7 +2749,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 55,
-        "words_total": 106,
+        "words_total": 105,
         "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
@@ -2896,8 +2909,8 @@
         "file": "home-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 115,
-        "words_total": 177,
+        "words_first": 114,
+        "words_total": 176,
         "pictures_first": 22,
         "small_targets": 0,
         "type_sizes": [
@@ -2919,8 +2932,8 @@
         "file": "case-match-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 126,
-        "words_total": 249,
+        "words_first": 125,
+        "words_total": 248,
         "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
@@ -3080,9 +3093,9 @@
         "file": "home-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 54,
-        "words_total": 160,
-        "pictures_first": 14,
+        "words_first": 57,
+        "words_total": 159,
+        "pictures_first": 16,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -3104,7 +3117,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 52,
-        "words_total": 106,
+        "words_total": 105,
         "pictures_first": 12,
         "small_targets": 0,
         "type_sizes": [
@@ -3264,9 +3277,9 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 58,
-        "words_total": 160,
-        "pictures_first": 16,
+        "words_first": 60,
+        "words_total": 159,
+        "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -3288,7 +3301,7 @@
         "overflow": false,
         "status": 200,
         "words_first": 55,
-        "words_total": 106,
+        "words_total": 105,
         "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
@@ -3448,8 +3461,8 @@
         "file": "home-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 115,
-        "words_total": 177,
+        "words_first": 114,
+        "words_total": 176,
         "pictures_first": 22,
         "small_targets": 0,
         "type_sizes": [
@@ -3471,8 +3484,8 @@
         "file": "case-match-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 126,
-        "words_total": 249,
+        "words_first": 125,
+        "words_total": 248,
         "pictures_first": 17,
         "small_targets": 0,
         "type_sizes": [
@@ -3626,7 +3639,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T11:38:47+09:00",
-    "commit": "127f468"
+    "captured": "2026-12-05T11:47:32+09:00",
+    "commit": "6773da2"
   }
 }

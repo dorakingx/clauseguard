@@ -47,17 +47,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
             when={(() => { const t = rows.map((r) => r.s.latest?.decision.evaluated_at).filter(Boolean).sort().pop(); return t ? fmtShort(t).replace(/ \d{1,2}:\d{2} UTC$/, "") : undefined; })()}
           />
         </section>
-        <RecordedTray
-          counts={{
-            pass: rows.filter((r) => r.s.latest?.decision.verdict === "pass").length,
-            hold: rows.filter((r) => r.s.latest?.decision.verdict === "hold").length,
-            review: rows.filter((r) => r.s.latest?.decision.verdict === "review").length,
-          }}
-          when={(() => { const t = rows.map((r) => r.s.latest?.decision.evaluated_at).filter(Boolean).sort().pop(); return t ? fmtShort(t).replace(/ \d{1,2}:\d{2} UTC$/, "") : undefined; })()}
-        />
+
       </div>
 
-      {groups.map((g) => (
+      {(() => { const renderGroup = (g: string) => (
         <section key={g}>
           <div className="section-title">
             <h2>{GROUPS[g] ?? g}</h2>
@@ -126,7 +119,24 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
               ))}
           </div>
         </section>
-      ))}
+      );
+      const isRec = (g: string) => rows.some((r) => r.s.manifest.group === g && r.s.latest);
+      return (
+        <>
+          <div className="rec-scope">
+            <RecordedTray
+          counts={{
+            pass: rows.filter((r) => r.s.latest?.decision.verdict === "pass").length,
+            hold: rows.filter((r) => r.s.latest?.decision.verdict === "hold").length,
+            review: rows.filter((r) => r.s.latest?.decision.verdict === "review").length,
+          }}
+          when={(() => { const t = rows.map((r) => r.s.latest?.decision.evaluated_at).filter(Boolean).sort().pop(); return t ? fmtShort(t).replace(/ \d{1,2}:\d{2} UTC$/, "") : undefined; })()}
+        />
+            {groups.filter(isRec).map(renderGroup)}
+          </div>
+          {groups.some((g) => !isRec(g)) && <div className="nc-groups">{groups.filter((g) => !isRec(g)).map(renderGroup)}</div>}
+        </>
+      ); })()}
 
 
 

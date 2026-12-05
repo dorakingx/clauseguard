@@ -1998,3 +1998,29 @@ mark (A), clause-level recorded cue (B), per-word underline seams (B), phone dis
 
 Gate: E2E 10/10 (one run failed first: the heading's accessible name had picked up the breakdown — moved to its own
 screen-reader line); 48 shots clean; phone home 58 words.
+
+| Iteration 83 | Mean |
+|---|---|
+| Critic A | 3.91 (Q8 = 3, all others 4) |
+| Critic B | 4.09 (Q7 = 5, all others 4) |
+| Lower of two | **3.91** |
+
+Both critics name: the exclusion chip's "None found / Exclusion hit" puts two words on one glyph (and home counts
+"5 met" against 4 "Met" chips); the full-width desktop answer card is 64 % empty; the check page has two left axes;
+the phone check footer starts at x = 32 (my iteration-83 gutter fix doubled the margin); tally glyphs ~14 px (rule
+≥ 20 px); case columns end at different heights (not applied: the news card is sticky). B, honesty: the recorded label
+also sat above the Not checked group, against lock 4.
+
+## Iteration 84 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| Recorded label above Not checked (lock 4) | The label heads only the recorded groups; the Not checked group follows after a divider, outside it |
+| Exclusion chip: one glyph, two words; counts ≠ chips | Every clause chip says Met / Not met; the opened clause says what was excluded |
+| Desktop answer card mostly empty | Card sized to its content (numeral | 1 not checked · 6 expired) |
+| Check page two axes | Header and data line sit on the 640 px column |
+| Phone check footer at x = 32 | 16 px gutters below 1000 px |
+| Tally glyphs ~14 px | 20 px |
+
+The label now reads "◷ Recorded 4 Dec" ("expired" is in the answer card; 60-word gate after the larger glyphs).
+Gate: E2E 10/10; 48 shots clean; phone home 60 words.

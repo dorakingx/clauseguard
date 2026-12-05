@@ -120,7 +120,7 @@ export function SegBar({ clauses, inferred = [], past = false, width = 240 }: { 
       <span className="sb-labels">
         {segs.map((s) => (
           <span key={s.k} className={`sb-l sb-l-${s.k}`}>
-            <StatusIcon kind={s.k === "met" ? "satisfied" : s.k === "inf" ? "inferred" : s.k === "unk" ? "unknown" : "not_satisfied"} size={16} past={past} />
+            <StatusIcon kind={s.k === "met" ? "satisfied" : s.k === "inf" ? "inferred" : s.k === "unk" ? "unknown" : "not_satisfied"} size={20} past={past} />
             <b className="sb-n">{s.v}</b>
             <span className="sb-w"> {s.label.replace(/^\d+ /, "")}</span>
             <span className="sr-only sb-sr"> {s.label.replace(/^\d+ /, "")}</span>
@@ -277,7 +277,7 @@ export function RecordedTray({ counts, when }: { counts: { pass: number; hold: n
   // A plain label that scopes the rows below it; the per-verdict counts only repeated those rows (round 82, both critics).
   return (
     <h2 className="rec-tray rt-h" aria-label={`${recorded} recorded results${when ? `, ${when}` : ""}, expired`}>
-      <Icon name="clock" size={16} /><span>Recorded{when ? ` ${when}` : ""} · expired</span>
+      <Icon name="clock" size={16} /><span>Recorded{when ? ` ${when}` : ""}</span>
     </h2>
   );
 }

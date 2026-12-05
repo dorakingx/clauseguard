@@ -78,7 +78,9 @@ export function StatusIcon({ kind, size = 18, past = false }: { kind: ClauseStat
 
 /** Exception clauses are phrased negatively ("none of the exclusions applies"); name the outcome, not a double negative. */
 function clauseWord(status: ClauseStatus, kind?: string): string {
-  if (kind === "exception") return status === "satisfied" ? "None found" : status === "not_satisfied" ? "Exclusion hit" : "Can't tell";
+  // One word per glyph: the exclusion clause uses Met / Not met like every other clause (round 83, both critics);
+  // what was excluded is said in the opened clause. `kind` is kept for callers.
+  void kind;
   return CLAUSE_LABEL[status];
 }
 

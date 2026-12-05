@@ -2066,4 +2066,15 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
 .hero-pair > .rec-tray { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0; display: flex !important; align-items: center; gap: 6px; margin: 6px 0 8px; }
 .check-page { margin-left: auto !important; margin-right: auto !important; }
 @media (min-width: 1000px) { body:has(.check-page) footer.foot { margin-left: auto !important; margin-right: auto !important; } }
-@media (max-width: 600px) { body:has(.check-page) footer.foot { padding-left: 16px !important; padding-right: 16px !important; } }
+@media (max-width: 999px) { body:has(.check-page) footer.foot { margin-left: 0 !important; margin-right: 0 !important; max-width: none !important; padding-left: 16px !important; padding-right: 16px !important; } }
+
+/* ── Iteration 84: the recorded label heads only the recorded groups (Not checked sits after a divider, outside it);
+   desktop answer card sized to its content; check page on one axis (header + data line on the 640 column); exclusion
+   chip says Met / Not met; tally glyphs 20 px ── */
+.rec-scope > .rec-tray { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0; display: flex !important; align-items: center; gap: 6px; margin: 6px 0 8px; }
+.nc-groups { margin-top: 28px; padding-top: 4px; border-top: 1px solid var(--hairline); }
+@media (min-width: 1000px) { .hero-pair > .home-hero { justify-self: start; min-width: 520px; } }
+@media (min-width: 1000px) {
+  body:has(.check-page) .topbar > .wrap, body:has(.check-page) .modebar > .wrap { max-width: 640px !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; }
+}
+.sb-l svg { flex: none; }
