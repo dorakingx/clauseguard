@@ -2,7 +2,7 @@
 title: "ClauseGuard: an AI agent that reads the clause before it trades (ETHGlobal Agentic Markets)"
 description: "A news-reactive agent that shows clause-by-clause evidence and only then places a capped test-token order on Hedera testnet."
 tags: hackathon, ai, web3, hedera
-cover_image: https://raw.githubusercontent.com/dorakingx/clauseguard/main/docs/screenshot-case.png
+cover_image:   # uploaded in the DEV editor: demo video frame (held case on Hedera testnet)
 published: false
 ---
 
@@ -92,7 +92,7 @@ This project and this article were built with the help of AI: Claude Code wrote 
 
 ## Links
 
-- Code, evaluation and every testnet transaction: {% github dorakingx/clauseguard %}
+- Code, evaluation and every testnet transaction: {% embed https://github.com/dorakingx/clauseguard %}
 - Demo video: https://youtu.be/V3KOUtd_0lA
 
 If you build agents that act on text, I would like to hear how you keep the model out of the decision that moves money.

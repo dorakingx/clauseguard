@@ -1,9 +1,9 @@
 {
-  "article_url": "{{ARTICLE_URL}}",
+  "article_url": "https://dev.to/doraking/clauseguard-an-ai-agent-that-reads-the-clause-before-it-trades-ethglobal-agentic-markets-505a",
   "posts": {
-    "x": "A keyword bot buys on \"closed beta\". I built ClauseGuard for ETHGlobal Agentic Markets: an AI agent that quotes the exact clause before it trades, then places a capped test-token order on Hedera testnet.\n\nWrite-up, weak results included:\n{{ARTICLE_URL}}\n\n#ETHGlobal #Hedera",
-    "bluesky": "A keyword bot buys on \"closed beta\". I built ClauseGuard for ETHGlobal Agentic Markets: an AI agent that quotes the exact clause before it trades, then places a capped test-token order on Hedera testnet.\n\nWrite-up, weak results included:\n{{ARTICLE_URL}}",
-    "substack_note": "New write-up: ClauseGuard, my ETHGlobal Agentic Markets entry. The model reads the news and quotes each clause; code decides, and only a current match can place a small, capped test-token order on Hedera testnet. On unseen cases it got 7 of 12 right with 0 unsafe passes.\n\n{{ARTICLE_URL}}"
+    "x": "A keyword bot buys on \"closed beta\". I built ClauseGuard for ETHGlobal Agentic Markets: an AI agent that quotes the clause before it trades, then places a capped test-token order on Hedera testnet.\n\nWrite-up, weak results included:\nhttps://dev.to/doraking/clauseguard-an-ai-agent-that-reads-the-clause-before-it-trades-ethglobal-agentic-markets-505a\n\n#ETHGlobal #Hedera",
+    "bluesky": "A keyword bot buys on \"closed beta\". I built ClauseGuard for ETHGlobal Agentic Markets: an AI agent that quotes the exact clause before it trades, then places a capped test-token order on Hedera testnet.\n\nWrite-up, weak results included:",
+    "substack_note": "New write-up: ClauseGuard, my ETHGlobal Agentic Markets entry. The model reads the news and quotes each clause; code decides, and only a current match can place a small, capped test-token order on Hedera testnet. On unseen cases it got 7 of 12 right with 0 unsafe passes.\n\nhttps://dev.to/doraking/clauseguard-an-ai-agent-that-reads-the-clause-before-it-trades-ethglobal-agentic-markets-505a"
   },
   "card": {
     "title": "ClauseGuard: an AI agent that reads the clause before it trades (ETHGlobal Agentic Markets)",
