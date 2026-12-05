@@ -1673,6 +1673,14 @@
         "en": "Round 70: 3.73 (A 3.91, B 3.73) — my phone change dropped words and used 'now' ink for history counts. Fixed in iteration 71; round-71 critics running.",
         "ja": "70回目3.73（A 3.91、B 3.73）：スマホの変更で言葉が消え、履歴の数字が「今」と同じ濃さに。71回目で修正、71回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 71: 3.82 lower-of-two (A 3.82, B 4.09 — highest single score so far). Iteration 72 committed: reason under 0/7, shackle clip bug fixed; round-72 critics running.",
+        "ja": "71回目は下位3.82（A 3.82、B 4.09：過去最高）。72回目をコミット：0/7の下に理由、シャックルの切れを修正。72回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2138,6 +2146,11 @@
         "round": 70,
         "label": "#70",
         "mean": 3.73
+      },
+      {
+        "round": 71,
+        "label": "#71",
+        "mean": 3.82
       }
     ],
     "runs": [
