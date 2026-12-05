@@ -227,7 +227,7 @@ export function Summary({ counts, live, when, variant = "a", children }: { count
           <HeroLock state="none" size={24} /> {counts.none} not checked
         </p>
       )}
-      <div className="hist-row" aria-hidden="true">
+      {variant !== "a" && <div className="hist-row" aria-hidden="true">
         {variant === "c" ? (
           <>
             {tag}
@@ -259,9 +259,29 @@ export function Summary({ counts, live, when, variant = "a", children }: { count
             </span>
           </>
         )}
-      </div>
+      </div>}
       <span className="sr-only">{counts.pass} trigger matched, {counts.hold} held, {counts.review} needs review — recorded and expired; {counts.none} not checked. None can order now.</span>
       {children}
     </div>
+  );
+}
+
+/** History, outside the "Can order now" card (its own surface): recorded verdicts grouped, each a greyed padlock with a
+ *  clock badge, a count and the spec name. Never counted as "now". */
+export function RecordedTray({ counts, when }: { counts: { pass: number; hold: number; review: number }; when?: string }) {
+  const groups = ([["pass", counts.pass, "Trigger matched"], ["hold", counts.hold, "Held"], ["review", counts.review, "Needs review"]] as const).filter(([, v]) => v > 0);
+  const recorded = counts.pass + counts.hold + counts.review;
+  return (
+    <section className="rec-tray" aria-label={`${recorded} recorded results, expired`}>
+      <h2 className="rt-h"><Icon name="clock" size={16} /> Recorded{when ? ` ${when}` : ""} · expired</h2>
+      <ul className="rt-list">
+        {groups.map(([k, v, w]) => (
+          <li key={k}>
+            <HeroLock state={k} past size={56} />
+            <span><b>{v}</b> {w}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

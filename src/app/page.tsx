@@ -3,7 +3,7 @@ import { loadCase } from "@/lib/sources/cases";
 import { caseSummaries, currentEffective } from "@/lib/service";
 import { ClauseStrip, NotCheckedChip, SHORT_VERDICT, fmtShort, inferredClauses, storyHeadline } from "@/components/ui";
 import { Icon, type IconName } from "@/components/icons";
-import { HeroLock, SegBar, Summary, heroState } from "@/components/hero";
+import { HeroLock, RecordedTray, SegBar, Summary, heroState } from "@/components/hero";
 import { screenForInjection } from "@/lib/core/aggregate";
 
 export const dynamic = "force-dynamic";
@@ -33,19 +33,29 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
   const groups = [...new Set(rows.map((r) => r.s.manifest.group))];
   return (
     <>
-      <section className="hero home-hero">
-        <Summary
-          variant={variant}
+      <div className="hero-pair">
+        <section className="hero home-hero">
+          <Summary
+            variant={variant}
+            counts={{
+              pass: rows.filter((r) => r.s.latest?.decision.verdict === "pass").length,
+              hold: rows.filter((r) => r.s.latest?.decision.verdict === "hold").length,
+              review: rows.filter((r) => r.s.latest?.decision.verdict === "review").length,
+              none: rows.filter((r) => !r.s.latest).length,
+            }}
+            live={rows.filter((r) => r.eff?.current).length}
+            when={(() => { const t = rows.map((r) => r.s.latest?.decision.evaluated_at).filter(Boolean).sort().pop(); return t ? fmtShort(t).replace(/ \d{1,2}:\d{2} UTC$/, "") : undefined; })()}
+          />
+        </section>
+        <RecordedTray
           counts={{
             pass: rows.filter((r) => r.s.latest?.decision.verdict === "pass").length,
             hold: rows.filter((r) => r.s.latest?.decision.verdict === "hold").length,
             review: rows.filter((r) => r.s.latest?.decision.verdict === "review").length,
-            none: rows.filter((r) => !r.s.latest).length,
           }}
-          live={rows.filter((r) => r.eff?.current).length}
           when={(() => { const t = rows.map((r) => r.s.latest?.decision.evaluated_at).filter(Boolean).sort().pop(); return t ? fmtShort(t).replace(/ \d{1,2}:\d{2} UTC$/, "") : undefined; })()}
         />
-      </section>
+      </div>
 
       {groups.map((g) => (
         <section key={g}>

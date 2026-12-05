@@ -2008,3 +2008,18 @@ body:has(.check-page) footer.foot { max-width: 640px; margin-left: max(16px, cal
 body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0 !important; }
 @media (min-width: 1000px) { .home-hero .summary.hv-a > .hist-row { flex-wrap: nowrap !important; align-content: flex-start !important; } }
 @media (max-width: 600px) { .hv-a .hist-row { flex-wrap: nowrap !important; align-content: flex-start !important; } }
+
+/* ── Iteration 81: history leaves the "Can order now" card — its own surface beside it (desktop) or below it (phones);
+   the answer card holds only the answer ── */
+.hero-pair { display: grid; gap: 16px; margin-bottom: 8px; }
+@media (min-width: 1000px) { .hero-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); align-items: stretch; } .hero-pair > .home-hero { margin: 0 !important; } }
+.rec-tray { border: 1px solid var(--hairline); border-radius: 16px; background: var(--surface-2); padding: 18px 20px; display: grid; gap: 10px; align-content: center; }
+.rt-h { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--muted); font-family: var(--font); letter-spacing: 0; }
+.rt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rt-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.rt-list li b { color: var(--muted); font-weight: 700; }
+.rec-tray .herolock { width: 36px !important; height: 36px !important; flex: none; }
+@media (min-width: 1000px) { .home-hero .summary.hv-a { grid-template-columns: minmax(0, 1fr) !important; } .home-hero .summary.hv-a > * { grid-column: 1 !important; grid-row: auto !important; } }
+.hero-pair > .home-hero { padding: 0 !important; display: grid !important; }
+.hero-pair > .home-hero > .summary { height: 100%; box-sizing: border-box; margin: 0 !important; }
+.hero-pair { margin-top: 20px; margin-bottom: 20px; }

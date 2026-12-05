@@ -1935,3 +1935,20 @@ lone "2.".
 | Evidence stubs / lone "2." | Marks trimmed to the quoted words; a short final token is glued to the word before it |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 80 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | 3.64 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 4 | 4 | 4.09 |
+| Lower of two | 4 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | **3.64** |
+
+Single-critic variance: A dropped from 4.00 to 3.64 on a version close to round 79's. The one top fix both name: the
+history tray sits *inside* the "Can order now" card, so the card's "now" framing reaches past results (honesty).
+
+## Iteration 81 — 2026-12-05
+
+| Finding (both critics, top fix) | Change |
+|---|---|
+| History inside the "now" card | The answer card holds only "Can order now · 0/7 · 1 not checked"; history is its own surface ("◷ Recorded 4 Dec · expired" + three groups) beside it at ≥ 1000 px and below it on phones; both cards share top and bottom edges |
+
+Gate: E2E 10/10; 48 shots clean; phone home 54 words.
