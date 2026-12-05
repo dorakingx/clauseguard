@@ -1697,6 +1697,14 @@
         "en": "Round 73: 3.91 (A 4.00 with every criterion ≥ 4; B 3.91 — only the empty desktop check page held Q11 at 3). Iteration 74: two-column check page; round-74 critics running.",
         "ja": "73回目3.91（Aは全項目4以上で4.00、Bは3.91：デスクトップのチェック画面の空白だけがQ11を3に）。74回目：チェック画面を2列に。74回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 74: 3.73 — my new check-page panel reused a padlock (lock violation), capping Q10 at 2 for both. Fixed in iteration 75; round-75 critics running.",
+        "ja": "74回目3.73：新しいチェック画面のパネルで南京錠を流用（固定決定に違反）し、両者のQ10が2に。75回目で修正、75回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2177,6 +2185,11 @@
         "round": 73,
         "label": "#73",
         "mean": 3.91
+      },
+      {
+        "round": 74,
+        "label": "#74",
+        "mean": 3.73
       }
     ],
     "runs": [
