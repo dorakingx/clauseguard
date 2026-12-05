@@ -46,12 +46,12 @@ verify that news is true and does not predict outcomes; nothing here is audited.
   sequences.
 - **Agent core** (TypeScript): text snapshots with raw and normalised hashes, canonical policy hashing, an
   exact-quote checker, verdict aggregation, deterministic order building, pre-flight checks, reconcile after an
-  unknown send (no second order). 67 unit tests; 11 integration tests through the real executor on a local chain.
+  unknown send (no second order). 68 unit tests; 11 integration tests through the real executor on a local chain.
 - **AI step**: one bounded Gemini call (`gemini-3.5-flash`, temperature 0, JSON schema, no tools). The news is
   wrapped as untrusted data; a pre-screen flags instruction-like text.
 - **Evaluation**: 6 synthetic Development + Selection cases frozen in git before the first model call; a
   6-case Holdout set written and frozen by an independent QA agent the builder never read (`docs/evaluation.md`:
-  every trial reported, including the outages that left the Holdout unmeasured).
+  every trial reported; Holdout measured once by an independent agent: 7 / 12, 0 dangerous passes).
 - **Independent review**: a separate agent reviewed the code against the spec — 0 critical, 3 major (fixed with
   tests), 9 minor (`docs/verify-report.md`).
 - **Web app** (Next.js 15, React 19, viem): clause ↔ quote view, verdict as a padlock, order state, ledger read
@@ -71,7 +71,7 @@ Built with Claude Code from the author's development spec; `docs/development-pro
 ## Links
 - Repository: https://github.com/dorakingx/clauseguard
 - Live demo: none yet (a public deploy needs the author's approval)
-- Video (2–4 min): **[you]** upload `demo/out/clauseguard-demo-narrated.mp4` + `.srt`. **Narration: AI voice (Gemini TTS)** — the author's decision on 2026-12-05, although the event page says "DO NOT use a text to speech synthesizer / AI Voiceover" (risk accepted by the author; disclosed on the end card). An own-voice version can still be made with `sh demo/record.sh`.
+- Video (2–4 min): https://youtu.be/V3KOUtd_0lA (YouTube, unlisted, channel @dorakingxyz, English subtitles; uploaded 2026-12-05 18:40 JST). ETHGlobal also asks for the video to be uploaded to ETHGlobal.com in the form: use `demo/out/clauseguard-demo-narrated.mp4`. **Narration: AI voice (Gemini TTS)** — the author's decision on 2026-12-05, although the event page says "DO NOT use a text to speech synthesizer / AI Voiceover" (risk accepted by the author; disclosed on the end card). An own-voice version can still be made with `sh demo/record.sh`.
 
 ## Partner prize **[you]**
 Hedera — "Smartest DeFi Agent". Qualification needs at least one DeFi action executed on Hedera testnet or
