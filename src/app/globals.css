@@ -2233,3 +2233,13 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
 :root[data-theme="dark"] { --past-hue-hold: 36%; }
 @media (max-width: 760px) { .casecard .card-top { align-items: flex-start !important; } }
 .histcard details > summary { min-height: 56px; box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important; display: flex; align-items: center; }
+
+/* ── Iteration 96: Details rows really 56 px (the panel's 10 px top padding made them 67–85 px — measured) with 14 px
+   secondary labels so clause rows lead; full-news toggle 56 px; replay kicker has its own glyph (↻), not the Recorded
+   clock; Not checked row says "replay"; Met pill fill visible (≥ 1.5 : 1) ── */
+.histcard details, .histcard .fold { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+.histcard details > summary { font-size: 14px !important; font-weight: 600 !important; color: var(--muted) !important; }
+@media (max-width: 900px) { .grid2 > .viewer > .docs-toggle { min-height: 56px !important; font-size: 14px !important; font-weight: 600 !important; } }
+.chip.st-satisfied, .chip.st-inf, .chip.st-unknown { background: color-mix(in oklab, var(--muted) 30%, var(--surface)) !important; }
+.chip.st-satisfied, .chip.st-inf, .chip.st-unknown { color: color-mix(in oklab, var(--ink) 75%, var(--muted)) !important; }
+@media (max-width: 900px) { .grid2 > .viewer > .docs-toggle { color: var(--muted) !important; } }

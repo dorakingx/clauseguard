@@ -258,7 +258,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             /* Replay framing like every other case (round 94, both critics): the snapshot time, not the source line the
                news card already shows. No window is claimed — there is no decision to have one. */
             <span className="eyebrow">
-              <span className="nowrap"><Icon name="clock" size={14} /> Replay snapshot</span>
+              <span className="nowrap"><Icon name="replay" size={14} /> Replay snapshot</span>
               {data.news.snapshotAt && <span className="nowrap">{fmtShort(data.news.snapshotAt)}</span>}
             </span>
           )}

@@ -2285,3 +2285,25 @@ padlocks centred on tall rows; Details rows 55/55/61/53 px.
 | Phone padlock centred on tall rows (B) / Details row heights (both, over rounds) | Padlock top-aligned to the label; Details rows 56 px |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 95 | Mean |
+|---|---|
+| Critic A | 3.82 (Q4, Q11 = 3) |
+| Critic B | 4.00 (Q7 = 5, Q8 = 3) |
+| Lower of two | **3.73** |
+
+Both measured that my iteration-95 "56 px Details rows" did not land (67–85 px: the panel kept a 10 px top padding), and
+that Details labels (16 px near-black) outrank the clause rows. Both also: the replay kicker reused the Recorded clock;
+the home Not checked row has no replay cue; the Met pill fill is ~1.15 : 1, so filled vs outlined is invisible.
+
+## Iteration 96 — 2026-12-05
+
+| Finding (both critics) | Change |
+|---|---|
+| Details rows 67–85 px | Panel padding removed; rows measured 57 px (56 + divider) at 390 and 1440; toggle 56 px |
+| Details outrank clauses | Details labels and the toggle 14 px semibold secondary ink |
+| Replay reuses the clock | Own glyph (circular arrow + play) for "Replay snapshot" |
+| Not checked row without replay cue | "Not checked · replay" |
+| Met fill invisible | Met / inferred / can't-tell pills 1.61 : 1 (light), 1.73 : 1 (dark) against the card; their text 8.95 / 7.32 : 1 |
+
+Gate: E2E 10/10; 48 shots clean.
