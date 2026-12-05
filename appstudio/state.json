@@ -9,11 +9,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T12:34:40+09:00",
+  "updated": "2026-12-05T12:44:07+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "ClauseGuard works locally. The UI loop has reached 4.00 lower-of-two four times (rounds 78, 79, 81, 84); rounds 85–86 dipped (3.82, 3.73) while the clause bars were reworked. Rounds 87–88: 3.91, 3.82 (round 88 caught my badge regression). Iteration 89 fixes it, unifies phone case rows and centres the check card; being scored. AI critics now flip-flop on some layout choices; the 4.5 mean needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
-    "ja": "ClauseGuardはローカルで動作中。UIループは下位4.00に4回到達（78・79・81・84回目）。85・86回目は条項バーの作り直しで低下（3.82、3.73）。87・88回目は3.91、3.82（88回目で時計バッジの退行を指摘）。89回目で修正し、スマホの事例行を統一、確認カードを中央揃えに。採点中。AI批評はレイアウトの一部で意見が行き来しており、平均4.5には5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
+    "en": "ClauseGuard works locally. The UI loop has reached 4.00 lower-of-two four times (rounds 78, 79, 81, 84); rounds 85–86 dipped (3.82, 3.73) while the clause bars were reworked. Rounds 87–89: 3.91, 3.82, 3.82 — AI critics now trade small layout points. Iteration 90 (one measured chevron column, bars by the chevron, compact check rail) is being scored. AI critics now flip-flop on some layout choices; the 4.5 mean needs a real 5-person recognition test (your OK). The Hedera testnet run still needs HBAR.",
+    "ja": "ClauseGuardはローカルで動作中。UIループは下位4.00に4回到達（78・79・81・84回目）。85・86回目は条項バーの作り直しで低下（3.82、3.73）。87〜89回目は3.91、3.82、3.82：AI批評は細かなレイアウト点の入れ替わりに。90回目（測定で揃えた矢印の列、矢印横の棒、短い確認レール）を採点中。AI批評はレイアウトの一部で意見が行き来しており、平均4.5には5人の実ユーザー認識テストが必要（承認待ち）。Hederaテストネット実行はHBAR待ちです。"
   },
   "current_phase": "build",
   "phases": [
@@ -1817,6 +1817,14 @@
         "en": "Round 88: 3.82 lower-of-two (A 3.91, B 3.91) — my iteration-88 badge covered the verdict glyph. Iteration 89: badge on the corner, 320 captions hidden, check card on one axis, one row system on phone case cards, 16 px around the hero bar, '6 recorded · window closed'. Desktop card width locked after four flips. E2E 10/10, 48 shots clean.",
         "ja": "88回目は下位3.82（A 3.91、B 3.91）：88回目の時計バッジが判定記号を隠していた。89回目：バッジを角へ、320pxの補足を非表示、確認カードを1軸に、スマホ事例カードの行を統一、棒の上下16px、「6件記録・期限切れ」。デスクトップのカード幅は4回の往復を経て固定。E2E 10/10、48枚クリーン。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 89: 3.82 lower-of-two (A 3.91, B 3.91). Iteration 90: chevrons measured equal at every width, phone Details + full-news as one card, bars next to the chevron, check rail 520 px, inline links ≥ 24 px. E2E 10/10, 48 shots clean.",
+        "ja": "89回目は下位3.82（A 3.91、B 3.91）。90回目：全幅で矢印位置を測定して統一、スマホの詳細と全文を1枚に、棒を矢印の横へ、確認レール520px、インラインリンク24px以上。E2E 10/10、48枚クリーン。"
+      }
     }
   ],
   "ui": {
@@ -2371,6 +2379,11 @@
       {
         "round": 88,
         "label": "#88",
+        "mean": 3.82
+      },
+      {
+        "round": 89,
+        "label": "#89",
         "mean": 3.82
       }
     ],
@@ -3698,7 +3711,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T12:34:40+09:00",
-    "commit": "26e5529"
+    "captured": "2026-12-05T12:44:07+09:00",
+    "commit": "088279b"
   }
 }

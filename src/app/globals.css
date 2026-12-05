@@ -2145,7 +2145,22 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
    inset, same chevron column, full-bleed dividers); 16 px around the hero bar ── */
 .check-page > .stepcard > .gatecard { display: grid !important; justify-items: center; text-align: center; gap: 10px; }
 .verdict.hero > .segbar { margin-top: 6px !important; margin-bottom: 6px !important; }
+/* One row system (measured, round 89): every disclosure row is full-bleed in its card with its chevron 16 px from the
+   card edge — clause rows, Details rows and the full-news toggle, at every width. */
+.histcard details, .histcard .fold { margin-left: -18px !important; margin-right: -18px !important; padding-left: 16px !important; padding-right: 0 !important; }
+.histcard summary::after { right: 16px !important; }
 @media (max-width: 900px) {
-  .histcard details, .histcard .fold { margin-left: -18px !important; margin-right: -18px !important; padding-left: 16px !important; padding-right: 0 !important; }
-  .grid2 > .viewer > .docs-toggle { margin-left: -18px !important; margin-right: -18px !important; padding-left: 16px !important; padding-right: 9px !important; width: calc(100% + 36px) !important; box-sizing: border-box; }
+  .grid2 > .viewer > .docs-toggle { margin-left: -18px !important; margin-right: -18px !important; padding-left: 16px !important; padding-right: 16px !important; width: calc(100% + 36px) !important; box-sizing: border-box; min-height: 52px; }
 }
+
+/* ── Iteration 90: chevrons on one 16 px inset everywhere (measured equal at 320/390/1440); phone Details + full-news
+   toggle read as one card (no doubled line, no shadow seam, 52 px toggle row); home-row bar lane sits next to the
+   chevron; check rail capped at 520 px; inline evidence links ≥ 24 px tall ── */
+@media (max-width: 900px) {
+  .histcard { box-shadow: none !important; border-bottom: 0 !important; }
+  .grid2 > .viewer { box-shadow: none !important; }
+  .grid2 > .viewer:not(.open) { padding-top: 0 !important; padding-bottom: 0 !important; }
+}
+@media (min-width: 761px) { .casecard { justify-content: space-between !important; } }
+.check-page > .stepcard > .gate { max-width: 520px !important; width: 100% !important; justify-self: center; margin-left: auto !important; margin-right: auto !important; }
+.linkbtn, .quote .srcref { display: inline-flex; align-items: center; min-height: 24px; padding-top: 2px; padding-bottom: 2px; }

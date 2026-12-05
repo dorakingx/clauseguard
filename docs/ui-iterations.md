@@ -2148,3 +2148,26 @@ Both again asked to flip the desktop answer-card width — now locked (ui-decisi
 | Why 0? (B) | Hero: "◷ 6 recorded · window closed" |
 
 Gate: E2E 10/10; 48 shots clean; phone home 52 words.
+
+| Iteration 89 | Mean |
+|---|---|
+| Critic A | 3.91 (Q8 = 3) |
+| Critic B | 3.91 (Q4 = 3) |
+| Lower of two | **3.82** |
+
+Both measured that my iteration-89 "one chevron column" was not true: clause chevrons 16 px from the card edge, Details
+chevrons 8 px (and inset on desktop, 10 px off); the full-news toggle was a second card butted under Details (doubled
+line, shadow seam, 81 px row). Both also name: home-row bars float ~130 px short of the chevron; the check rail spans
+~1000 px; inline "in news" / "open rule" links ~18 px tall.
+
+## Iteration 90 — 2026-12-05
+
+| Finding (both critics) | Change |
+|---|---|
+| Chevron columns differ | Every disclosure row full-bleed with its chevron 16 px from the card edge; measured equal (320: 287/287/287, 390: 357/357/357, 1440: 781/781) |
+| Full-news toggle a second card | Phone Details + toggle one card: no doubled line, no shadow seam, 52 px row |
+| Bars float short of the chevron | Bar lane sits next to the chevron (desktop) |
+| Rail stretched | Check rail capped at 520 px, centred |
+| Inline links ~18 px | "in news" and "open rule" ≥ 24 px tall |
+
+Gate: E2E 10/10; 48 shots clean; phone home 52 words.
