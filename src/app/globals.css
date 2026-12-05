@@ -1913,3 +1913,10 @@ svg.herolock { overflow: visible; }
 @media (max-width: 600px) { .hv-a .hist-row .lr-tag { align-self: center; margin: 0 auto; } .hv-a .hist-row { justify-content: center; } }
 .modebar .ico { width: 16px !important; height: 16px !important; }
 .vword, .kicker, .eyebrow, .sum-lead, .sl-txt, .tiny, .small { letter-spacing: 0 !important; }
+
+/* ── Iteration 75: phone hero on one (centred) axis; each history label a fixed two-line box ── */
+@media (max-width: 600px) {
+  .home-hero .summary.hv-a { justify-items: center !important; text-align: center; }
+  .home-hero .summary.hv-a .hv-answer { justify-content: center; }
+  .hv-a .lr-g .sg-w { min-height: 2.5em; display: block; }
+}

@@ -1798,3 +1798,25 @@ labels / titles.
 | Tight tracking on small labels | Normal tracking below 16 px |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 74 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 2 | 4 | 3.73 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 2 | 4 | 3.91 |
+| Lower of two | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 2 | 4 | **3.73** |
+
+**My own lock violation:** the new "How a check works" panel used the outline Not-checked padlock for "a verdict per
+clause" — padlocks are verdicts only (lock #1). Both critics capped Q10 at 2 for it. Lesson: check every new
+illustration against `ui-decisions.md` before capture.
+
+## Iteration 75 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| Padlock reused in the check panel (my lock violation) | "No order" icon; text "A result per clause, with no order" |
+| "Your text" as a newspaper in the panel | Clipboard, as in the data-mode line and the Paste step |
+| "never orders" twice on the check page | Once (the card) |
+| Phone hero on two axes | One centred axis (label, numeral, reason, tag, grid) |
+| Phone history labels ragged | Fixed two-line label box per cell |
+
+Gate: E2E 10/10; 48 shots clean.
