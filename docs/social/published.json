@@ -21,7 +21,11 @@
       "time": "2026-12-05 20:12 JST",
       "text_sha256_16": "bd15c3d443cd9961",
       "verified": "public API getAuthorFeed shows the text and the link card to the article; URL 200 logged-out",
-      "method": "browser (bsky.app)"
+      "method": "browser (bsky.app)",
+      "deleted": {
+        "at": "2026-12-05 20:31 JST",
+        "reason": "link card showed the old cover; reposted with ?v=2 to refresh the preview (author's instruction)"
+      }
     },
     {
       "platform": "x",
@@ -30,7 +34,11 @@
       "time": "2026-12-05 20:13 JST",
       "text_sha256_16": "002a5291af24dfba",
       "verified": "found via signed-in search from:dorakingxyz; URL 200 logged-out (X serves an app shell; content not readable without login)",
-      "method": "browser (x.com)"
+      "method": "browser (x.com)",
+      "deleted": {
+        "at": "2026-12-05 20:31 JST",
+        "reason": "link card showed the old cover; reposted with ?v=2 to refresh the preview (author's instruction)"
+      }
     },
     {
       "platform": "substack",
@@ -39,7 +47,41 @@
       "time": "2026-12-05 20:14 JST",
       "text_sha256_16": "a37cfa29656904e4",
       "verified": "own notes feed shows the note; URL 200 logged-out",
-      "method": "browser (substack.com/notes)"
+      "method": "browser (substack.com/notes)",
+      "deleted": {
+        "at": "2026-12-05 20:31 JST",
+        "reason": "link card showed the old cover; reposted with ?v=2 to refresh the preview (author's instruction)"
+      }
+    },
+    {
+      "platform": "bluesky",
+      "account": "doraking.bsky.social",
+      "url": "https://bsky.app/profile/doraking.bsky.social/post/3n3w743rzkc2m",
+      "time": "2026-12-05 20:26 JST",
+      "text_sha256_16": "bd15c3d443cd9961",
+      "link": "https://dev.to/doraking/clauseguard-an-ai-agent-that-reads-the-clause-before-it-trades-ethglobal-agentic-markets-505a?v=2",
+      "verified": "composer preview showed the AI-generated cover before posting; post found after posting; URL 200 logged-out",
+      "method": "browser"
+    },
+    {
+      "platform": "x",
+      "account": "dorakingxyz",
+      "url": "https://x.com/dorakingxyz/status/2129176128657186878",
+      "time": "2026-12-05 20:28 JST",
+      "text_sha256_16": "facac2a9e36ad61c",
+      "link": "https://dev.to/doraking/clauseguard-an-ai-agent-that-reads-the-clause-before-it-trades-ethglobal-agentic-markets-505a?v=2",
+      "verified": "composer preview showed the AI-generated cover before posting; post found after posting; URL 200 logged-out",
+      "method": "browser"
+    },
+    {
+      "platform": "substack",
+      "account": "doraking",
+      "url": "https://substack.com/@doraking/note/c-404742656",
+      "time": "2026-12-05 20:30 JST",
+      "text_sha256_16": "cb7adc958f00fb5d",
+      "link": "https://dev.to/doraking/clauseguard-an-ai-agent-that-reads-the-clause-before-it-trades-ethglobal-agentic-markets-505a?v=2",
+      "verified": "composer preview showed the AI-generated cover before posting; post found after posting; URL 200 logged-out",
+      "method": "browser"
     }
   ],
   "devto_url": "https://dev.to/doraking/clauseguard-an-ai-agent-that-reads-the-clause-before-it-trades-ethglobal-agentic-markets-505a"

@@ -9,7 +9,7 @@
   "web"
  ],
  "hackathon": true,
- "updated": "2026-12-05T20:16:00+09:00",
+ "updated": "2026-12-05T20:33:00+09:00",
  "status": "done",
  "headline": {
   "en": "Submitted: ClauseGuard is in for ETHGlobal Agentic Markets (Partner Prizes only, Hedera), confirmed on the Hacker Dashboard at 19:45 JST. Edits stay possible until 2026-12-07 02:00 JST.",
@@ -933,31 +933,31 @@
    "url": "https://dev.to/doraking/clauseguard-an-ai-agent-that-reads-the-clause-before-it-trades-ethglobal-agentic-markets-505a"
   },
   {
-   "date": "2026-12-05T20:14:00+09:00",
+   "date": "2026-12-05T20:30:00+09:00",
    "kind": "url",
    "label": {
     "en": "Write-up: X post",
     "ja": "解説: X post"
    },
-   "url": "https://x.com/dorakingxyz/status/2129172327476916290"
+   "url": "https://x.com/dorakingxyz/status/2129176128657186878"
   },
   {
-   "date": "2026-12-05T20:14:00+09:00",
+   "date": "2026-12-05T20:30:00+09:00",
    "kind": "url",
    "label": {
     "en": "Write-up: Bluesky post",
     "ja": "解説: Bluesky post"
    },
-   "url": "https://bsky.app/profile/doraking.bsky.social/post/3n3w6c7wi2k2t"
+   "url": "https://bsky.app/profile/doraking.bsky.social/post/3n3w743rzkc2m"
   },
   {
-   "date": "2026-12-05T20:14:00+09:00",
+   "date": "2026-12-05T20:30:00+09:00",
    "kind": "url",
    "label": {
     "en": "Write-up: Substack note",
     "ja": "解説: Substack note"
    },
-   "url": "https://substack.com/@doraking/note/c-404735602"
+   "url": "https://substack.com/@doraking/note/c-404742656"
   }
  ],
  "checklist": [
@@ -2369,6 +2369,14 @@
    "summary": {
     "en": "20:00–20:14 JST: write-up published on DEV (doraking, AI disclosure: Fully Autonomous) and shared on Bluesky, X (@dorakingxyz) and Substack Notes after the author approved the texts.",
     "ja": "20:00〜20:14：DEVに解説記事を公開（doraking、AI開示：Fully Autonomous）。承認済みの文面でBluesky、X（@dorakingxyz）、Substack Notesに共有。"
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "phase": "post",
+   "summary": {
+    "en": "20:18–20:31 JST: DEV cover replaced by an image from DEV's AI generator; the three social posts (old link cards) deleted and reposted with ?v=2 after checking the new cover in each composer.",
+    "ja": "20:18〜20:31：DEVのカバーをDEVのAI生成画像に差し替え。古いリンクカードの3投稿を削除し、各作成画面で新しいカバーを確認してから ?v=2 付きで再投稿。"
    }
   }
  ],
