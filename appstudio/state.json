@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T09:45:41+09:00",
+  "updated": "2026-12-05T09:54:51+09:00",
   "status": "in_progress",
   "headline": {
     "en": "ClauseGuard works locally. The UI loop restarted with a new method (locked decisions + side-by-side variants): round 69 rose to 3.82 lower-of-two (A 3.91, B 4.00), with aesthetic impact at 4 from both for the first time. A 5-person recognition test is still the only way to reach 4.5 and needs your OK; the Hedera testnet run still needs HBAR.",
@@ -2927,9 +2927,9 @@
         "file": "check-1440-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 45,
-        "words_total": 45,
-        "pictures_first": 10,
+        "words_first": 71,
+        "words_total": 71,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3479,9 +3479,9 @@
         "file": "check-1440-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 45,
-        "words_total": 45,
-        "pictures_first": 10,
+        "words_first": 71,
+        "words_total": 71,
+        "pictures_first": 13,
         "small_targets": 0,
         "type_sizes": [
           34,
@@ -3496,7 +3496,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T09:45:41+09:00",
-    "commit": "704c798"
+    "captured": "2026-12-05T09:54:51+09:00",
+    "commit": "a143bbb"
   }
 }

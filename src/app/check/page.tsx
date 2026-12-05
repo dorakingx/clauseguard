@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Decision } from "@/lib/core/types";
 import { operatorPost, useOperator } from "@/components/OperatorBox";
 import { ClauseChip, ModePills, StatusIcon, VERDICT_LABEL, fmtTime } from "@/components/ui";
+import { HeroLock } from "@/components/hero";
 import { Icon } from "@/components/icons";
 
 const STRATEGIES = [
@@ -164,6 +165,16 @@ export default function CheckPage() {
           </ul>
           {d.issues.length > 0 && <p className="alert warn">Checks: {d.issues.map((i) => i.detail).join("; ")}</p>}
         </section>
+      )}
+      {!res && (
+        <aside className="how-art" aria-label="How a check works">
+          <p className="how-art-h">How a check works</p>
+          <ol>
+            <li><span className="ha-ico"><Icon name="news" size={28} /></span><span>Your text is saved as a snapshot</span></li>
+            <li><span className="ha-ico"><Icon name="checklist" size={28} /></span><span>Each clause needs a quote from it</span></li>
+            <li><span className="ha-ico"><HeroLock state="none" size={40} /></span><span>A verdict per clause — this page never orders</span></li>
+          </ol>
+        </aside>
       )}
     </div>
   );

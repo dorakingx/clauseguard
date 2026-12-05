@@ -1777,3 +1777,24 @@ to the history (B; lock #4), "now" lines / as-of time (each critic a different f
 | Hatched stripe at 3.43 : 1 | One step darker — 6.98 : 1 light / 7.46 : 1 dark |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 73 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | **4.00** (A's first all-≥ 4 round) |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3.91 |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | **3.91** (ties best) |
+
+Only one criterion below 4 (B's Q11, set by the empty desktop check page). Same-round agreements: check-1440 is
+~60 % empty; phone "Recorded" tag left while its grid is centred; ~10 px data-mode icons; tight tracking on small
+labels / titles.
+
+## Iteration 74 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| Desktop check page empty | Two columns at ≥ 1000 px: steps and sign-in left; "How a check works" right (snapshot → clauses need quotes → a verdict per clause, never an order) |
+| Tag vs grid axes on phones | Tag centred over the centred grid |
+| Data-mode icons ~10 px | 16 px |
+| Tight tracking on small labels | Normal tracking below 16 px |
+
+Gate: E2E 10/10; 48 shots clean.
