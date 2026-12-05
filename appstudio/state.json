@@ -1681,6 +1681,14 @@
         "en": "Round 71: 3.82 lower-of-two (A 3.82, B 4.09 — highest single score so far). Iteration 72 committed: reason under 0/7, shackle clip bug fixed; round-72 critics running.",
         "ja": "71回目は下位3.82（A 3.82、B 4.09：過去最高）。72回目をコミット：0/7の下に理由、シャックルの切れを修正。72回目の批評を実行中。"
       }
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "build",
+      "summary": {
+        "en": "Round 72: 3.82 (both 3.91; Q11 = 4 from both for the 4th round). Iteration 73: contrast regressions fixed with margin, continuous shackle; round-73 critics running.",
+        "ja": "72回目3.82（両者3.91、Q11は4回連続で両者4）。73回目：コントラストの退行を余裕を持って修正、シャックルを連続線に。73回目の批評を実行中。"
+      }
     }
   ],
   "ui": {
@@ -2150,6 +2158,11 @@
       {
         "round": 71,
         "label": "#71",
+        "mean": 3.82
+      },
+      {
+        "round": 72,
+        "label": "#72",
         "mean": 3.82
       }
     ],
