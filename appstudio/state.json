@@ -9,11 +9,11 @@
   "web"
  ],
  "hackathon": true,
- "updated": "2026-12-05T19:37:00+09:00",
- "status": "awaiting_review",
+ "updated": "2026-12-05T19:45:00+09:00",
+ "status": "done",
  "headline": {
-  "en": "Everything is entered on ETHGlobal (Partner Prizes only, Hedera) and the video is on YouTube (@dorakingxyz, unlisted) and on ETHGlobal. Only your final step is left: tick the attestations and press Submit project (D7). Deadline 2026-12-07 02:00 JST.",
-  "ja": "ETHGlobalへの入力（Partner Prizes only、Hedera）と、YouTube（@dorakingxyz、限定公開）・ETHGlobalへの動画アップロードが完了。残りはあなたの最後の操作のみ：誓約にチェックして「Submit project」を押す（D7）。締切は2026-12-07 02:00 JST。"
+  "en": "Submitted: ClauseGuard is in for ETHGlobal Agentic Markets (Partner Prizes only, Hedera), confirmed on the Hacker Dashboard at 19:45 JST. Edits stay possible until 2026-12-07 02:00 JST.",
+  "ja": "提出完了：ClauseGuardをETHGlobal Agentic Marketsに提出しました（Partner Prizes only、Hedera）。19:45にHacker Dashboardで確認。2026-12-07 02:00 JSTまで編集できます。"
  },
  "current_phase": "ship",
  "phases": [
@@ -446,7 +446,7 @@
   },
   {
    "id": "D7",
-   "status": "open",
+   "status": "decided",
    "title": {
     "en": "Submit on the ETHGlobal dashboard",
     "ja": "ETHGlobalのダッシュボードで提出"
@@ -489,8 +489,8 @@
     "en": "B by 2026-12-06 evening JST if no HBAR has arrived.",
     "ja": "12月6日夜（日本時間）までにHBARが届かなければB。"
    },
-   "decision": "",
-   "decided": ""
+   "decision": "提出した",
+   "decided": "2026-12-05"
   }
  ],
  "changes": [
@@ -1410,11 +1410,8 @@
     "ja": "提出（人の承認後）、入力した全文を docs/ に保存",
     "en": "Submitted (after the human's approval); exact form text saved in docs/"
    },
-   "status": "todo",
-   "evidence": {
-    "en": "Draft text in docs/submission-form.md. Nothing submitted (your action on the ETHGlobal dashboard)",
-    "ja": "下書きはdocs/submission-form.md。未提出（ETHGlobalのダッシュボードでのあなたの操作）"
-   },
+   "status": "pass",
+   "evidence": "Hacker Dashboard shows ClauseGuard, prize applied: Hedera (19:45 JST)",
    "required": true
   },
   {
@@ -1492,12 +1489,12 @@
  },
  "next": {
   "proposal": {
-   "en": "After you upload: I can check the video link and captions, and do a last pass on the submission text.",
-   "ja": "アップロード後、動画リンクと字幕を確認し、提出文の最終チェックを行えます。"
+   "en": "After judging: record feedback and results (post phase).",
+   "ja": "審査後：フィードバックと結果を記録します（post フェーズ）。"
   },
   "needs_from_you": {
-   "en": "On the ETHGlobal project page (Final step): read and tick the six attestations yourself, then press Submit project. Note: one says you will abide by all official rules, and the video uses AI narration.",
-   "ja": "ETHGlobalのプロジェクトページ（Final）で、6つの誓約をご自身で読んでチェックし、「Submit project」を押してください。注意：その中に『公式ルールをすべて守る』があり、動画はAIナレーションです。"
+   "en": "Nothing required. Optional: keep the repo public and the video unlisted until judging ends.",
+   "ja": "必須の作業はありません。任意：審査が終わるまでリポジトリの公開と動画の限定公開を維持してください。"
   },
   "reply": {
    "en": "app-studio clauseguard: Gemini billing enabled",
@@ -2304,6 +2301,14 @@
    "summary": {
     "en": "18:30–19:37 JST: YouTube channel switched to @dorakingxyz, video uploaded unlisted with subtitles (checks passed); ETHGlobal track, project, details, images, tech stack, Partner Prizes only + Hedera, video uploaded there; not submitted (attestations are the author's).",
     "ja": "18:30〜19:37：YouTubeを@dorakingxyzに切替え、字幕付きで限定公開アップロード（チェック通過）。ETHGlobalのトラック、プロジェクト、詳細、画像、技術、Partner Prizes only＋Hedera、動画を入力。未提出（誓約はご本人）。"
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "phase": "ship",
+   "summary": {
+    "en": "The author submitted on ETHGlobal; confirmed on the Hacker Dashboard at 19:45 JST (Hedera prize applied).",
+    "ja": "ETHGlobalでご本人が提出。19:45にHacker Dashboardで確認（Hedera賞に応募）。"
    }
   }
  ],

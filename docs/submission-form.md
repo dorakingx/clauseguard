@@ -1,6 +1,6 @@
 # Submission form — draft text (ETHGlobal Agentic Markets 2026)
 
-**Status (2026-12-05 19:37 JST): entered on the ETHGlobal Hacker Dashboard — track Building from Scratch, project "ClauseGuard" (DeFi, 🛡️), details, images (logo, cover, 5 screenshots), tech stack, "Partner Prizes only" with Hedera, demo video uploaded to ETHGlobal (passed its checks), repository passed automated checks. NOT SUBMITTED: the final attestations and the Submit button are the author's.** Submitting is the human author's action on the ETHGlobal
+**SUBMITTED by the author on 2026-12-05 (confirmed 19:45 JST on the Hacker Dashboard: project ClauseGuard, prize applied: Hedera; opted out of Top 10 finalist judging; editable until the deadline).** Entered on the ETHGlobal Hacker Dashboard — track Building from Scratch, project "ClauseGuard" (DeFi, 🛡️), details, images (logo, cover, 5 screenshots), tech stack, "Partner Prizes only" with Hedera, demo video uploaded to ETHGlobal (passed its checks), repository passed automated checks. The final attestations and the Submit button were the author's.** Submitting is the human author's action on the ETHGlobal
 Hacker Dashboard; this file is the exact text to paste, kept in the repo so what was sent can be checked later.
 Re-read `docs/official-rules.md` (and the live rules page) before submitting: deadline
 "Sunday, December 6th 2026 at 12:00 pm EST" = 2026-12-07 02:00 JST; late submissions are not accepted.
