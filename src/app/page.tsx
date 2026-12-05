@@ -72,11 +72,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
               .map(({ s, c, eff }) => (
                 <Link key={s.manifest.case_id} href={`/case/${s.manifest.case_id}`} className="casecard">
                   <span className="card-top">
-                    <HeroLock state={heroState(s.latest?.decision.verdict ?? null)} past={!!s.latest && !!eff && !eff.current} size={56} />
+                    <HeroLock state={heroState(s.latest?.decision.verdict ?? null)} past={!!s.latest && !!eff && !eff.current} size={40} />
                     <span className="card-head">
                       {s.latest && eff ? (
                         <span className="vline">
-                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{eff.current ? "" : "Recorded: "}{SHORT_VERDICT[s.latest.decision.verdict]}</span>
+                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{eff.current ? "" : `Recorded ${fmtShort(s.latest.decision.evaluated_at).replace(/ \d{1,2}:\d{2} UTC$/, "")}: `}{SHORT_VERDICT[s.latest.decision.verdict]}</span>
 
                         </span>
                       ) : (

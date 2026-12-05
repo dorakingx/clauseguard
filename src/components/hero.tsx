@@ -84,7 +84,7 @@ export function HeroLock({ state, past = false, size = 160, title, brand = false
       </g>
       {/* history badge */}
       {past && state !== "none" && (
-        <g transform={size < 80 ? "translate(166 166) scale(1.6)" : "translate(160 160) scale(1.45)"}>
+        <g transform={size < 48 ? "translate(158 158) scale(2.1)" : size < 80 ? "translate(166 166) scale(1.6)" : "translate(160 160) scale(1.45)"}>
           <circle r={size < 80 ? 24 : 22} fill="var(--surface)" />
           <circle r="16" fill="none" stroke={size < 80 ? "var(--muted)" : "var(--recorded)"} strokeWidth={size < 80 ? 6 : 5} />
           <path d="M0 -8 V0 L6 5" stroke={size < 80 ? "var(--muted)" : "var(--recorded)"} strokeWidth={size < 80 ? 6 : 5} strokeLinecap="round" fill="none" />
@@ -245,20 +245,15 @@ export function Summary({ counts, live, when, variant = "a", children }: { count
         {variant === "b" && <span className="hv-say">of {total} scenarios can place an order now</span>}
       </div>
       {variant === "a" && (
-        <p className="sr-only">{counts.none} not checked, {recorded} expired.</p>
+        <p className="sr-only">{counts.none} not checked, {recorded} recorded (expired).</p>
       )}
       {variant === "a" && (
         <ul className="hv-acct" aria-hidden="true">
           {counts.none > 0 && <li className="hv-unit"><HeroLock state="none" size={24} /> {counts.none} not checked</li>}
-          {recorded > 0 && <li className="hv-unit"><Icon name="clock" size={18} /> {recorded} expired</li>}
+          {recorded > 0 && <li className="hv-unit"><Icon name="clock" size={18} /> {recorded} recorded</li>}
         </ul>
       )}
-      {variant === "a" && recorded > 0 && (
-        <div className="hv-key" aria-hidden="true">
-          <span className="hv-key-h">One cell per clause</span>
-          <BarLegend />
-        </div>
-      )}
+
       {variant !== "a" && <div className="hist-row" aria-hidden="true">
         {variant === "c" ? (
           <>

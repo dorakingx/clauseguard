@@ -636,7 +636,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
                         <>
                           {c.quote && c.quote_span ? (
                             <button className="quote" onClick={() => jump(c)} aria-label={`Show quote for ${pc.id} in the ${c.source_id === "rule" ? "market rule" : "news"}`}>
-                            <q><Words text={c.quote} /></q>{" "}
+                            <span className="qq"><Words text={c.quote} quoted /></span>{" "}
                             <span className="srcref nowrap">
                               <Icon name={c.source_id === "rule" ? "rule" : "news"} size={16} /> in {c.source_id === "rule" ? "rule" : "news"}
                             </span>
@@ -837,11 +837,25 @@ function Plain({ text, inject }: { text: string; inject: string | null }) {
 }
 
 /** Evidence words in their own spans, so highlight tint and underline never cover the space at a line wrap. */
-function Words({ text }: { text: string }) {
+function Words({ text, quoted = false }: { text: string; quoted?: boolean }) {
   // Spaces stay outside the word spans; each word's small side padding bridges the gap within a line, so a wrap
-  // never drags tint or underline past the last word.
-  const parts = text.split(/(\s+)/);
-  return <>{parts.map((p, i) => (/^\s+$/.test(p) ? p : p ? <span key={i} className="ew">{p}</span> : null))}</>;
+  // never drags tint or underline past the last word. `quoted`: the quote marks hang against the first and last word
+  // (same line, no space, outside the tint) instead of floating as separate pseudo-elements.
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  return (
+    <>
+      {words.map((w, i) => {
+        const first = quoted && i === 0, last = quoted && i === words.length - 1;
+        const word = <span className={`ew${first ? " ew-first" : ""}${last ? " ew-last" : ""}`}>{w}</span>;
+        return (
+          <span key={i} className={quoted && (first || last) ? "qw" : undefined}>
+            {i > 0 ? " " : ""}
+            {quoted && (first || last) ? <span className="nowrap">{first ? "\u201C" : ""}{word}{last ? "\u201D" : ""}</span> : word}
+          </span>
+        );
+      })}
+    </>
+  );
 }
 
 /** Long hex strings (addresses) in monospace, breakable only between 4-character groups. */

@@ -45,7 +45,8 @@ export default function CheckPage() {
         <Icon name="arrow-right" size={18} className="flip" />
         <span>Scenarios</span>
       </a>
-      <h1>Check your own text</h1>
+      <h1 className="check-h">Check your own text</h1>
+      <section className="stepcard">
       <ol className="howflow gate" aria-label="Steps">
         {[
           { icon: "login" as const, word: "Sign in", sub: "as operator", on: !op },
@@ -71,6 +72,7 @@ export default function CheckPage() {
           <p className="small muted">Snapshot check · never orders.</p>
         </div>
       )}
+      </section>
       {op && <ModePills source="Your pasted text (saved snapshot)" judge="Live AI model" exec="No order from this page" />}
       {op && (
       <form onSubmit={submit} className="card stack">

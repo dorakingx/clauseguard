@@ -2098,3 +2098,28 @@ orphans at phone widths; the content-width home card leaves the desktop row empt
 Pattern noted: the desktop card width (rounds 81 → 82 → 84 → 86) and "Window expired" (84 → 86) flipped on both critics'
 requests; the band with the key is the version that fills the row with content instead of space.
 Gate: E2E 10/10; 48 shots clean; phone home 46 words.
+
+| Iteration 87 | Mean |
+|---|---|
+| Critic A | 3.91 (Q11 = 3) |
+| Critic B | 4.00 (Q7 = 5, Q11 = 3) |
+| Lower of two | **3.91** |
+
+Both critics put Q11 at 3 for the check page (three competing masses, two axes, tight gaps). Both also name: the bar
+key inside the answer band leaves dead space (move it to the "Recorded" lane); quote marks float off the tint and wrap
+alone; history has two words ("expired" in the hero, "Recorded" elsewhere); row clock badges ~11–13 px; the second
+recorded group carries no date/scope marker. B measured: the inferred half on light home rows was heavier ink than a
+met cell (5.65 vs 4.3 : 1) — fixed.
+
+## Iteration 88 — 2026-12-05
+
+| Finding (both critics) | Change |
+|---|---|
+| Check page: no focal element, two axes, tight gaps | Stepper inside one card with the sign-in action under a divider; heading 16 px; 24 px rhythm |
+| Key in the band; band dead space | Key back beside "◷ Recorded 4 Dec"; answer card sized to its content |
+| Quote marks float / wrap alone | Marks hang against the first and last word, no space, same line, outside the tint |
+| Two words for history | Hero says "6 recorded" (the locked history word); "Expired <window>" stays the case kicker |
+| Small row clock badge | Row padlocks drawn at their 40 px size, badge ~16 px |
+| Second group without a marker | Rows read "Recorded 4 Dec: <verdict>" |
+
+Also (B, measured): inferred half uses the met cell's ink on home rows. Gate: E2E 10/10; 48 shots clean; phone home 52.

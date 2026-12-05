@@ -2106,12 +2106,9 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
    the global content width with step labels centred under their tiles ── */
 .hv-key { display: none; }
 @media (min-width: 1000px) {
-  .hero-pair > .home-hero { justify-self: stretch !important; }
-  .home-hero .summary.hv-a { width: auto !important; grid-template-columns: auto auto 1fr !important; }
   .home-hero .summary.hv-a > .hv-key { display: grid; gap: 10px; grid-column: 3 !important; grid-row: 1 / span 2 !important; align-self: center; justify-self: end; padding-left: 40px; border-left: 1px solid var(--hairline); }
   .hv-key-h { font-size: 14px; font-weight: 600; color: var(--muted); }
   .hv-key .bar-legend { display: grid !important; grid-template-columns: auto auto; gap: 8px 24px; }
-  .rec-scope > .rec-tray .bar-legend { display: none !important; }
 }
 @media (max-width: 420px) { .bar-legend { display: grid !important; grid-template-columns: auto auto; gap: 6px 20px; } }
 .noorder { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
@@ -2124,3 +2121,19 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
 .check-page .gate li, .check-page .gate li:first-child, .check-page .gate li:last-child { flex: 1 1 0 !important; align-items: center !important; text-align: center !important; }
 .check-page .gate li .step-sub, .check-page .gate li:first-child .step-sub, .check-page .gate li:last-child .step-sub { text-align: center !important; }
 .check-page .gate::before { left: 16.67% !important; right: 16.67% !important; }
+/* Home rows: the inferred half uses the same (lower) ink as a met cell, never heavier (round 87, measured 5.65 vs 4.3 : 1). */
+.casecard .segbar.past .sb-inf { background: linear-gradient(90deg, var(--step-idle) 0 50%, var(--surface) 50% 100%) !important; box-shadow: inset 0 0 0 1.5px var(--step-idle) !important; }
+
+/* ── Iteration 88: one history word in the hero ("6 recorded"); bar key back in the "Recorded 4 Dec" lane and the band
+   sized to its content; rows dated ("Recorded 4 Dec: Held") so every recorded group carries its marker; 16 px clock
+   badge on row padlocks; quote marks hang against the first/last word (no gap, same line, outside the tint); check page:
+   the stepper sits inside the card as its one focal element, smaller heading, 24 px rhythm ── */
+.cl-body .quote .qq .ew { background: color-mix(in oklab, var(--brand) 20%, var(--surface)); text-decoration: none; padding: 0 0.15em 2px; margin: 0 -0.15em; border-bottom: 2px dotted color-mix(in oklab, var(--ink) 55%, var(--muted)); }
+.cl-body .quote .qq .ew-first { padding-left: 0; margin-left: 0; }
+.cl-body .quote .qq .ew-last { padding-right: 0; margin-right: 0; }
+.cl-body .quote .qq .nowrap { white-space: nowrap; }
+.check-page > h1.check-h { font-size: 16px !important; font-weight: 700; letter-spacing: 0; margin: 4px 0 0; line-height: 1.4; }
+.check-page > .stepcard { border: 1px solid var(--hairline); border-radius: 16px; background: var(--surface); padding: 24px; display: grid; gap: 24px; box-shadow: var(--shadow, none); }
+.check-page > .stepcard > .gate { margin: 0 !important; }
+.check-page > .stepcard > .gatecard { border: 0 !important; background: none !important; padding: 0 !important; box-shadow: none !important; border-top: 1px solid var(--hairline) !important; padding-top: 20px !important; border-radius: 0 !important; }
+@media (max-width: 600px) { .check-page > .stepcard { padding: 18px 14px; } }
