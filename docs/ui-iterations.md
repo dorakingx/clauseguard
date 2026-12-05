@@ -1890,3 +1890,27 @@ spec names everywhere).
 | "expired" said three times | Tag shortened to "Recorded 4 Dec" (clock + dashed tag carry it; the reason line says "6 expired") |
 
 Gate: E2E 10/10; 48 shots clean.
+
+| Iteration 78 | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | **4.00** |
+| Critic B | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 4 | **4.09** |
+| Lower of two | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | **4.00** (first round with every criterion ≥ 4 from both) |
+
+Half of the stop rule is met (every criterion ≥ 4); the mean ≥ 4.5 half is not. Same-round agreements: the history
+zone's tag doesn't say "expired" / "6 expired" repeats it (A) and the dashed tag clashes with the dashed Not-checked
+shackle (B) — both about the history header; the subline Not-checked glyph at 1.91 : 1 (B measured); ragged phone
+history labels; two stacked disclosure cards on phone case pages; check-page footer wider than its column.
+
+## Iteration 79 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| History header | A recessed tray (solid hairline) headed "◷ 6 expired · recorded 4 Dec"; dashes now mean only Not checked |
+| "expired" repeated | Under the numeral only "1 not checked" |
+| Subline glyph 1.91 : 1 | Drawn at small-size stroke — 4.30 / 4.95 : 1 max, 3.74 / 4.32 : 1 median ink |
+| Ragged phone labels | Phone history as stacked inline rows (padlock · count · word) |
+| Two phone disclosure cards | Details and "Show full news and rule text" joined into one container |
+| Check footer wider than the column | Footer on the column width |
+
+Gate: E2E 10/10; 48 shots clean.

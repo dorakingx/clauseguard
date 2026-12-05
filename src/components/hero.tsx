@@ -200,9 +200,10 @@ export type HeroVariant = "a" | "b" | "c";
 export function Summary({ counts, live, when, variant = "a", children }: { counts: { pass: number; hold: number; review: number; none: number }; live: number; when?: string; variant?: HeroVariant; children?: ReactNode }) {
   const total = counts.pass + counts.hold + counts.review + counts.none;
   const groups = ([["pass", counts.pass, "Trigger matched"], ["hold", counts.hold, "Held"], ["review", counts.review, "Needs review"]] as const).filter(([, v]) => v > 0);
+  const recorded = counts.pass + counts.hold + counts.review;
   const tag = (
-    <span className="chip rec-tag lr-tag">
-      <Icon name="clock" size={14} /> Recorded{when ? ` ${when}` : ""}
+    <span className="lr-head">
+      <Icon name="clock" size={16} /> {recorded} expired{when ? ` · recorded ${when}` : ""}
     </span>
   );
   const nc = counts.none > 0 && (
@@ -221,10 +222,9 @@ export function Summary({ counts, live, when, variant = "a", children }: { count
         <b className="hv-num">{live}{variant !== "b" && <span className="hv-den">/{total}</span>}</b>
         {variant === "b" && <span className="hv-say">of {total} scenarios can place an order now</span>}
       </div>
-      {variant === "a" && (
+      {variant === "a" && counts.none > 0 && (
         <p className="hv-unit" aria-hidden="true">
-          <Icon name="clock" size={16} /> {counts.pass + counts.hold + counts.review} expired
-          {counts.none ? <> · <HeroLock state="none" size={40} /> {counts.none} not checked</> : null}
+          <HeroLock state="none" size={24} /> {counts.none} not checked
         </p>
       )}
       <div className="hist-row" aria-hidden="true">

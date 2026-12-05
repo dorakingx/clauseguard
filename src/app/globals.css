@@ -1978,3 +1978,22 @@ svg.herolock { overflow: visible; }
 .hist-row .lr-g .herolock, .hist-row .lr-locks .herolock { opacity: 1 !important; }
 .home-hero .hv-unit .herolock { width: 22px !important; height: 22px !important; }
 .hv-unit .ico { width: 18px !important; height: 18px !important; }
+
+/* ── Iteration 79: history in a recessed tray headed "◷ 6 expired · recorded 4 Dec" (solid hairline; dashes now mean only
+   Not checked); only "1 not checked" under the numeral, its glyph drawn ≥ 3 : 1; phone history as stacked inline rows
+   (no ragged wraps); phone Details + full-news joined into one container; check-page footer on the column width ── */
+.hv-a .hist-row { background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 14px; padding: 14px 16px !important; border-top: 1px solid var(--hairline) !important; margin-top: 4px; }
+.lr-head { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.lr-head .ico { color: var(--muted); }
+@media (max-width: 600px) {
+  .hv-a .hist-row { flex-direction: column; align-items: flex-start !important; justify-content: flex-start !important; text-align: left; width: 100%; box-sizing: border-box; }
+  .hv-a .lr-groups { display: flex !important; flex-direction: column !important; align-items: flex-start; gap: 6px !important; }
+  .hv-a .lr-g { flex-direction: row !important; align-items: center !important; text-align: left !important; min-height: 0 !important; gap: 8px !important; }
+  .hv-a .lr-g .sg-w { min-height: 0 !important; display: inline !important; }
+  .hv-a .lr-g .sg-w b { display: inline !important; }
+  .casecard + .casecard {}
+  .histcard { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+  .grid2 > .viewer { margin-top: -16px !important; border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; border-top: 1px solid var(--hairline) !important; }
+}
+body:has(.check-page) footer.foot { max-width: 640px; margin-left: max(16px, calc((100% - 1048px) / 2)); }
+@media (min-width: 1000px) { .home-hero .summary.hv-a > .hist-row { align-items: flex-start !important; justify-content: center !important; border-left: 1px solid var(--hairline) !important; padding-left: 20px !important; } .hv-a .lr-groups { justify-content: flex-start !important; } }

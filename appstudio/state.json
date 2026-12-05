@@ -9,7 +9,7 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-05T10:46:14+09:00",
+  "updated": "2026-12-05T10:55:40+09:00",
   "status": "in_progress",
   "headline": {
     "en": "ClauseGuard works locally. The UI loop restarted with a new method (locked decisions + side-by-side variants): round 73 reached 3.91 lower-of-two (A 4.00 with every criterion ≥ 4, B 3.91). A 5-person recognition test is still the only way to reach 4.5 and needs your OK; the Hedera testnet run still needs HBAR.",
@@ -2463,9 +2463,9 @@
         "file": "home-320-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 45,
+        "words_first": 42,
         "words_total": 156,
-        "pictures_first": 17,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -2647,9 +2647,9 @@
         "file": "home-390-light.png",
         "overflow": false,
         "status": 200,
-        "words_first": 45,
+        "words_first": 42,
         "words_total": 156,
-        "pictures_first": 17,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -2833,7 +2833,7 @@
         "status": 200,
         "words_first": 111,
         "words_total": 173,
-        "pictures_first": 25,
+        "pictures_first": 24,
         "small_targets": 0,
         "type_sizes": [
           88,
@@ -3015,9 +3015,9 @@
         "file": "home-320-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 45,
+        "words_first": 42,
         "words_total": 156,
-        "pictures_first": 17,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -3199,9 +3199,9 @@
         "file": "home-390-dark.png",
         "overflow": false,
         "status": 200,
-        "words_first": 45,
+        "words_first": 42,
         "words_total": 156,
-        "pictures_first": 17,
+        "pictures_first": 15,
         "small_targets": 0,
         "type_sizes": [
           56,
@@ -3385,7 +3385,7 @@
         "status": 200,
         "words_first": 111,
         "words_total": 173,
-        "pictures_first": 25,
+        "pictures_first": 24,
         "small_targets": 0,
         "type_sizes": [
           88,
@@ -3561,7 +3561,7 @@
         }
       }
     ],
-    "captured": "2026-12-05T10:46:14+09:00",
-    "commit": "9c98308"
+    "captured": "2026-12-05T10:55:40+09:00",
+    "commit": "db9d5d3"
   }
 }
