@@ -31,3 +31,6 @@ test-results/
 artifacts/screens/r[0-9]*-*
 !artifacts/screens/r[0-9]*-1440-light-case_dev-A-mismatch.png
 !artifacts/screens/r[0-9]*-390-dark-case_dev-A-mismatch.png
+
+# demo video output (large recordings stay out of git)
+demo/out/
