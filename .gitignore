@@ -34,3 +34,6 @@ artifacts/screens/r[0-9]*-*
 
 # demo video output (large recordings stay out of git)
 demo/out/
+
+# transient probe written by the local blocker watcher
+scripts/.probe.tmp.ts
