@@ -47,7 +47,17 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
             when={(() => { const t = rows.map((r) => r.s.latest?.decision.evaluated_at).filter(Boolean).sort().pop(); return t ? fmtShort(t).replace(/ \d{1,2}:\d{2} UTC$/, "") : undefined; })()}
           />
         </section>
-
+        {/* Desktop: the secondary action anchors the right end of the answer row (shown only at ≥ 1000 px; the copy at the
+            page end serves narrower widths — display:none keeps a single link in the accessibility tree). */}
+        <p className="own-check own-top">
+          <Link className="btn own-btn" href="/check">
+            <Icon name="clipboard" size={18} />
+            <span className="own-txt">
+              <span>Check your own text</span>
+              <span className="small muted">operator only</span>
+            </span>
+          </Link>
+        </p>
       </div>
 
       {(() => { const renderGroup = (g: string) => (
@@ -76,7 +86,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
                     <span className="card-head">
                       {s.latest && eff ? (
                         <span className="vline">
-                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{eff.current ? "" : `Recorded ${fmtShort(s.latest.decision.evaluated_at).replace(/ \d{1,2}:\d{2} UTC$/, "")}: `}{SHORT_VERDICT[s.latest.decision.verdict]}</span>
+                          <span className={`vword ${eff.current ? s.latest.decision.verdict : "past"}`}>{eff.current ? "" : "Recorded: "}{SHORT_VERDICT[s.latest.decision.verdict]}</span>
 
                         </span>
                       ) : (
@@ -111,7 +121,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
                     ) : (
                       screenForInjection(c.news.text) ? (
                         <span className="inject-note tiny">
-                          <Icon name="alert" size={16} /> Pre-screened: instruction‑like text
+                          <Icon name="alert" size={16} /> Instruction-like text
                         </span>
                       ) : null
                     )}
@@ -141,7 +151,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
 
 
 
-      <p className="own-check">
+      <p className="own-check own-end">
         <Link className="btn own-btn" href="/check">
           <Icon name="clipboard" size={18} />
           <span className="own-txt">

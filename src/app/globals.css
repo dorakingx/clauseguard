@@ -2164,3 +2164,26 @@ body:has(.check-page) footer.foot { padding-left: 0 !important; padding-right: 0
 @media (min-width: 761px) { .casecard { justify-content: space-between !important; } }
 .check-page > .stepcard > .gate { max-width: 520px !important; width: 100% !important; justify-self: center; margin-left: auto !important; margin-right: auto !important; }
 .linkbtn, .quote .srcref { display: inline-flex; align-items: center; min-height: 24px; padding-top: 2px; padding-bottom: 2px; }
+/* Round 90, measured: the order disclosure row was inset (chevron 25 px from the edge, inset divider) — now the same
+   full-bleed row as every other disclosure; inferred cell outline 2 px like can't tell; injected address not bold. */
+.card.order .orderline { margin-left: -18px !important; margin-right: -18px !important; padding-left: 18px !important; padding-right: 0 !important; }
+.card.order .orderline > summary::after { right: 16px !important; }
+.segbar .sb-inf, .segbar.past .sb-inf, .casecard .segbar.past .sb-inf { box-shadow: inset 0 0 0 2px var(--step-idle) !important; }
+.segbar:not(.past) .sb-inf { box-shadow: inset 0 0 0 2px var(--past-base, var(--recorded)) !important; }
+.doc .hex, .doc code.hex, .hexwrap { font-weight: 400 !important; }
+
+/* ── Iteration 91: rows "Recorded: <verdict>" under the dated lane; the secondary action anchors the right end of the
+   desktop answer row; check card 640 px on the left axis with a full-bleed divider; shorter disclosure labels ── */
+.own-top { display: none; }
+@media (min-width: 1000px) {
+  .hero-pair { grid-template-columns: auto 1fr !important; align-items: end; }
+  .hero-pair > .rec-tray { grid-column: 1 / -1; }
+  .own-top { display: block; justify-self: end; margin: 0 !important; }
+  .own-end { display: none; }
+  .check-page > .stepcard { max-width: 640px; }
+}
+.check-page > .stepcard > .gatecard { margin-left: -24px !important; margin-right: -24px !important; padding-left: 24px !important; padding-right: 24px !important; }
+@media (max-width: 600px) { .check-page > .stepcard > .gatecard { margin-left: -14px !important; margin-right: -14px !important; padding-left: 14px !important; padding-right: 14px !important; } }
+.check-page > .stepcard > .gatecard { max-width: none !important; width: calc(100% + 48px) !important; box-sizing: border-box; justify-self: start; }
+@media (max-width: 600px) { .check-page > .stepcard > .gatecard { width: calc(100% + 28px) !important; } }
+.card.order .orderline { max-width: none !important; width: calc(100% + 36px) !important; box-sizing: border-box; }

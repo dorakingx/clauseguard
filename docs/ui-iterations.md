@@ -2171,3 +2171,27 @@ line, shadow seam, 81 px row). Both also name: home-row bars float ~130 px short
 | Inline links ~18 px | "in news" and "open rule" ≥ 24 px tall |
 
 Gate: E2E 10/10; 48 shots clean; phone home 52 words.
+
+| Iteration 90 | Mean |
+|---|---|
+| Critic A | 3.82 (Q8, Q11 = 3) |
+| Critic B | 4.09 (Q5 = 5) |
+| Lower of two | **3.82** |
+
+Both measured one disclosure row still inset: the hero "Would have ordered" row (chevron 25–26 px from the card edge,
+inset divider) — a `max-width: 100%` cancelled the negative margins. Both also name: "Recorded 4 Dec" said 7 times
+(lane + every row); the empty band right of the content-sized desktop answer card (locked width — fix by composition);
+the 1047 px check card around a 520 px rail with an inset divider; labels over three words.
+
+## Iteration 91 — 2026-12-05
+
+| Finding (both critics) | Change |
+|---|---|
+| Order row inset | Full-bleed like every other row; chevron 16 px from the edge (measured 16–17 at 320/390/1440) |
+| Date repeated on every row | Rows "Recorded: <verdict>"; the lane keeps the date |
+| Empty band right of the answer card | "Check your own text" anchors the right end of the answer row on desktop (card width unchanged, lock #9) |
+| Check card too wide, divider inset | Card 640 px on the left axis; divider full-bleed |
+| Long labels | "Trigger → market rule", "Limits", "Instruction-like text · data only" |
+
+Also (A, measured): inferred cell outline 2 px like can't tell; injected address in regular weight.
+Gate: E2E 10/10; 48 shots clean; phone home 46 words.

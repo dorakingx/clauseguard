@@ -292,7 +292,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
               <p className="why muted">{data.modelConfigured ? "An operator can check the saved snapshot." : "No AI key on this server."}</p>
               {data.news.injection && (
                 <p className="inject-note">
-                  <Icon name="alert" size={16} /> Pre-screened: instruction‑like text, treated as data
+                  <Icon name="alert" size={16} /> Instruction-like text · data only
                 </p>
               )}
             </>
@@ -673,7 +673,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
         <section className="card stack histcard">
           <h2>Details</h2>
           <details className="fold">
-            <summary>How the trigger maps to the market rule</summary>
+            <summary>Trigger → market rule</summary>
             <p className="small" style={{ marginTop: 6 }}>
               {P.trigger_summary}
             </p>
@@ -721,7 +721,7 @@ export function CaseScreen({ data }: { data: CaseScreenData }) {
             </details>
           )}
           <details className="fold">
-            <summary>Limits and contract</summary>
+            <summary>Limits</summary>
             <table className="kv" style={{ marginTop: 8 }}>
               <tbody>
                 <tr><td>Per order cap</td><td>{units6(P.limits.per_order_cap)} cgUSD-T</td></tr>
