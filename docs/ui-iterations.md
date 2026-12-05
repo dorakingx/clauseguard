@@ -2195,3 +2195,23 @@ the 1047 px check card around a 520 px rail with an inset divider; labels over t
 
 Also (A, measured): inferred cell outline 2 px like can't tell; injected address in regular weight.
 Gate: E2E 10/10; 48 shots clean; phone home 46 words.
+
+| Iteration 91 | Mean |
+|---|---|
+| Critic A | 4.00 (all 4) |
+| Critic B | 4.18 (Q5, Q7 = 5) |
+| Lower of two | **4.00** — every criterion ≥ 4 from both (fifth time: rounds 78, 79, 81, 84, 91) |
+
+Both name: "Check your own text" floats beside the desktop answer card (a second mass); on phones the met/total count
+sits ~40 px from the chevron; Not met chips read like Met chips at a glance (octagon ≈ circle at 16 px, same pill).
+B: the injection band wraps "only" alone at 320 px.
+
+## Iteration 92 — 2026-12-05
+
+| Finding (both critics) | Change |
+|---|---|
+| Floating secondary action | "Check your own text" moves into the header beside Sign in on desktop (hidden on the check page itself) |
+| Count far from the chevron (phones) | Chevron on the bar line, next to the count |
+| Not met chip ≈ Met chip | Not met is an outlined pill, Met stays filled — the clause column separates like the bar |
+
+Also: "Instruction-like · data only" (no orphan at 320). Gate: E2E 10/10; 48 shots clean; phone home 46 words.

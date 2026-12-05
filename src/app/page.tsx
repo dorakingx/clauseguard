@@ -47,17 +47,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
             when={(() => { const t = rows.map((r) => r.s.latest?.decision.evaluated_at).filter(Boolean).sort().pop(); return t ? fmtShort(t).replace(/ \d{1,2}:\d{2} UTC$/, "") : undefined; })()}
           />
         </section>
-        {/* Desktop: the secondary action anchors the right end of the answer row (shown only at ≥ 1000 px; the copy at the
-            page end serves narrower widths — display:none keeps a single link in the accessibility tree). */}
-        <p className="own-check own-top">
-          <Link className="btn own-btn" href="/check">
-            <Icon name="clipboard" size={18} />
-            <span className="own-txt">
-              <span>Check your own text</span>
-              <span className="small muted">operator only</span>
-            </span>
-          </Link>
-        </p>
       </div>
 
       {(() => { const renderGroup = (g: string) => (

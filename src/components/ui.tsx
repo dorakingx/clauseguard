@@ -90,7 +90,7 @@ function clauseWord(status: ClauseStatus, kind?: string): string {
 export function ClauseChip({ status, past = false, kind, inferred = false, plain = false }: { status: ClauseStatus; past?: boolean; kind?: string; inferred?: boolean; plain?: boolean }) {
   const label = inferred ? "Inferred" : clauseWord(status, kind);
   return (
-    <span className={`chip ${past ? "past" : inferred ? "unknown" : status}${plain ? " plain" : ""}`}>
+    <span className={`chip ${past ? "past" : inferred ? "unknown" : status} st-${inferred ? "inf" : status}${plain ? " plain" : ""}`}>
       {plain ? null : <StatusIcon kind={inferred ? "inferred" : status} past={past} size={20} />}
       <span className="chip-txt">{label}</span>
       {past && <span className="sr-only"> (as recorded)</span>}

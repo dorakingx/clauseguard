@@ -33,6 +33,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               ClauseGuard
             </Link>
             <span className="spacer" />
+            {/* Secondary action in the header on desktop (round 91, both critics): no floating button beside the answer. */}
+            <Link href="/check" className="btn small hdr-own">
+              Check your own text
+            </Link>
             <OperatorBox hideOn="/check" />
           </div>
         </header>
