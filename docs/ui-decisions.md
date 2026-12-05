@@ -24,3 +24,8 @@ measured failure (contrast, target, overflow, honesty) forces it. Each line cite
 - Big changes are judged **comparatively**: 2–3 variants side by side, each critic picks one; the winner ships.
 - Absolute rounds are run only on the shipped version, for the record.
 - Fix only what is measured, or what both critics name *and* does not contradict a lock.
+
+## Contested (recorded, not applied)
+- "Clauses as recorded <date>" heading on case pages: removed in iteration 64 at both critics' request (duplicate of
+  the hero kicker), requested back by both in rounds 68–69. History is already marked in the hero kicker, the
+  greyed chips and "Reason recorded then". Kept removed unless a real-user test shows the clause list misread.

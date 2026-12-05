@@ -1687,3 +1687,28 @@ Shipped **a** with the refinements both named:
 | (B) desktop numeral not dominant | 88 px at ≥ 1000 px (still one display size; 3 type sizes) |
 
 Gate: E2E 10/10; 48 shots clean; Not-checked 4.30 / 4.95 : 1.
+
+| Iteration 69 (absolute) | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Critic A | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3.91 |
+| Critic B | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 3 | 4 | 4.00 |
+| Lower of two | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | **3.82** (up from 3.55) |
+
+First round with **Q11 = 4 from both critics**. Same-round agreements that respect the locks: "0/7" has no unit or
+reason; phone hero history repeats the rows and pushes them down; phone row counts glyph-only (B) / no legend (A);
+focus ring crowds the headline; Held vs Needs-review history hues nearly identical; "1 Not checked" still reads as
+inside the history zone (A; lock #4). Contested and **not** applied (cycling item): "Clauses as recorded" heading
+(asked by both in r62–r63 to remove, now both ask to restore) — recorded in `ui-decisions.md`.
+
+## Iteration 70 — 2026-12-05
+
+| Finding | Change |
+|---|---|
+| No unit / reason | "of 7 scenarios · 6 recorded, window expired · 1 not checked" under the numeral |
+| Not checked near "Recorded" | Moved to the answer side (in the unit line); removed from the history zone |
+| Phone hero history repeats rows | One line of padlock + number chips on phones (words on desktop and in the screen-reader text) |
+| Phone row counts glyph-only | Count words back on phone rows |
+| Held vs Needs review hues | History hue 30 % light / 34 % dark (≤ 50 % rule); bodies 4.49 / 4.44 : 1 |
+| Focus ring crowds | 14 px under the back link |
+
+Gate: E2E 10/10; 48 shots clean.

@@ -1862,3 +1862,21 @@ main:has(> .gate) > * { max-width: 640px; margin-left: auto; margin-right: auto;
   .hv-a .lr-groups { flex-direction: column; align-items: flex-start; gap: 6px !important; }
 }
 @media (min-width: 1000px) { .hv-num { font-size: 88px; } .hv-a .lr-nc { flex-basis: auto; } }
+
+/* ── Iteration 70: unit + reason under the numeral ("of 7 scenarios · 6 recorded, window expired · 1 not checked");
+   Not checked leaves the history zone; phone history is one chip line (padlock + number) while phone rows get their
+   count words back; Held / Needs review history hues further apart (still ≤ 50 % hue); focus ring room ── */
+.hv-unit { margin: 0; font-size: 16px; color: var(--muted); }
+@media (min-width: 1000px) { .home-hero .summary.hv > .hv-unit { grid-column: 1 !important; grid-row: 3 !important; } .home-hero .summary.hv > .hist-row { grid-row: 1 / span 3 !important; } }
+@media (max-width: 600px) {
+  .hv-a .lr-groups { flex-direction: row !important; flex-wrap: nowrap; gap: 4px 14px !important; }
+  .hv-a .lr-g .sg-word { display: none; }
+  .hv-a .lr-g .sg-w b { color: var(--ink); }
+  .casecard .sb-labels .sb-w { display: inline !important; }
+  .casecard .sb-labels .sb-sr { display: none !important; }
+  .hist-row { gap: 8px 12px !important; }
+}
+:root { --past-hue: 30% !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --past-hue: 34% !important; } }
+:root[data-theme="dark"] { --past-hue: 34% !important; }
+.casecard .card-top + *, .casehead .backlink, .check-page > .backlink { margin-bottom: 14px !important; }

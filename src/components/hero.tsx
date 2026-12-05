@@ -219,6 +219,11 @@ export function Summary({ counts, live, when, variant = "a", children }: { count
         <b className="hv-num">{live}{variant !== "b" && <span className="hv-den">/{total}</span>}</b>
         {variant === "b" && <span className="hv-say">of {total} scenarios can place an order now</span>}
       </div>
+      {variant === "a" && (
+        <p className="hv-unit" aria-hidden="true">
+          of {total} scenarios · {counts.pass + counts.hold + counts.review} recorded, window expired{counts.none ? ` · ${counts.none} not checked` : ""}
+        </p>
+      )}
       <div className="hist-row" aria-hidden="true">
         {variant === "c" ? (
           <>
@@ -245,11 +250,10 @@ export function Summary({ counts, live, when, variant = "a", children }: { count
               {groups.map(([k, v, w]) => (
                 <span key={k} className="lr-g">
                   <HeroLock state={k} past={!live} size={56} />
-                  <span className="sg-w"><b>{v}</b> {w}</span>
+                  <span className="sg-w"><b>{v}</b><span className="sg-word"> {w}</span></span>
                 </span>
               ))}
             </span>
-            {nc}
           </>
         )}
       </div>
